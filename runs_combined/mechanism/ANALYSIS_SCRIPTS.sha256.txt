@@ -2,3 +2,13 @@ Analysis scripts frozen before any GPU result of the recognition test / third fa
 2094e6ed594e0819631949c4c15cee3a131c4d6d464dfadf5818192f27d7dca9  runs_combined/mechanism/third_family_analysis.py  (modified 2026-11-29 06:12:16.916124300 +0530)
 e490907b3703817fa04b2ca5bea7f70c71577202486a7c79be59335e9653f674  runs_combined/mechanism/recognition_analysis.py  (modified 2026-11-29 06:10:32.491133500 +0530)
 check: sha256sum runs_combined/mechanism/third_family_analysis.py runs_combined/mechanism/recognition_analysis.py
+
+UPDATE 2026-11-29 15:53:59 +0530 (amendment 2: reported-only per-answer-type table added to recognition_analysis.py; decision code unchanged; still before any GPU result):
+2094e6ed594e0819631949c4c15cee3a131c4d6d464dfadf5818192f27d7dca9  runs_combined/mechanism/third_family_analysis.py  (modified 2026-11-29 06:12:16.916124300 +0530)
+83e3b896e047c71c0a765ed20c60283efc0ab79e5d54c7556848c8d220d48253  runs_combined/mechanism/recognition_analysis.py  (modified 2026-11-29 15:53:09.743513500 +0530)
+current = the hashes in this UPDATE block; the block above is the earlier record (recognition_analysis.py e490907b... superseded).
+
+UPDATE 2026-11-29 15:59:35 +0530 (amendment 3: interpretation line amendment3() added to recognition_analysis.py; the section-1 decision code is unchanged; still before any GPU result):
+2094e6ed594e0819631949c4c15cee3a131c4d6d464dfadf5818192f27d7dca9  runs_combined/mechanism/third_family_analysis.py  (modified 2026-11-29 06:12:16.916124300 +0530)
+e10f17e01063530e52a98f530500b5d9a41b67bfa8775223682ef990def4d218  runs_combined/mechanism/recognition_analysis.py  (modified 2026-11-29 15:57:19.533761300 +0530)
+current = the hashes in this last UPDATE block (recognition_analysis.py 83e3b896... superseded).

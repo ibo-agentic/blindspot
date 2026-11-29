@@ -1,0 +1,10 @@
+trivia: 414 of 669 foils changed vs amendment 1 (61.9%)
+popqa: 0 of 616 foils changed vs amendment 1 (0.0%)
+golds, wrong answers and prompts unchanged for all items: True
+PopQA candidates (gold, foil, wrong) and foil item ids byte-identical to amendment 1: True
+trivia answer types over the 611 distinct items: other 228 (37%), PERSON 151 (25%), GPE/LOC 111 (18%), ORG 61 (10%), CARDINAL/QUANTITY 27 (4%), DATE 25 (4%), NORP 6 (1%), EVENT 1 (0%), WORK_OF_ART 1 (0%)
+trivia type source: ner 380, none 228, regex 3; fell back to 'other': 228 (37.3%)
+popqa answer types over the 529 distinct items: PERSON 198 (37%), other 160 (30%), GPE/LOC 126 (24%), ORG 35 (7%), NORP 8 (2%), WORK_OF_ART 2 (0%)
+popqa type source: ner 369, none 160; fell back to 'other': 160 (30.2%)
+trivia foils of the same answer type as the gold: 669 of 669
+trivia foil question similarity: median 0.19, 10th pct 0.10, 90th pct 0.38

@@ -1,0 +1,77 @@
+Trivia foil examples after amendment 2 (25 random trivia items, seed 2): foil = gold of the most similar other question (TF-IDF cosine) with the SAME answer type.
+
+Q: Which European country has regions called Karlovy Vary, Plzeň and South Bohemia?
+   gold: CZECH REPUBLIC  [GPE/LOC via ner]   |   foil: France  [GPE/LOC]   (sim 0.18; foil's question: In which country is the European Court of Human Rights?)
+
+Q: What is a “Scotch Bonnet”?
+   gold: Chili Pepper  [other via none]   |   foil: Staines  [other]   (sim 0.00; foil's question: Name the Surrey (UK) town which attempted to rebrand itself with the suffix '-on-Thames' due to reference by comedian Sasha Baron Cohen's wannabe gangster character?)
+
+Q: Who is currently the Supreme Governor of the Church of England?
+   gold: Queen Elizabeth II  [PERSON via ner]   |   foil: George W. Bush  [PERSON]   (sim 0.13; foil's question: First put on sale last week, Decision Points, currently ranked #1 in books on Amazon.com, is a memoir by what politician?)
+
+Q: What holiday is particularly associated with Morris Dancing?
+   gold: WHITSUNTIDE  [other via none]   |   foil: Side  [other]   (sim 0.22; foil's question: What is the collective term for a group of Morris dancers?)
+
+Q: Which mountain peak is the highest point in the Western Hemisphere?
+   gold: ACONCAGUA  [other via none]   |   foil: MOUNT MITCHELL  [other]   (sim 0.38; foil's question: Located in North Carolina, which is both the highest mountain in the Appalachians and the highest mountain east of the Mississippi?)
+
+Q: Of the ten most populated cities of the USA which is furthest north?
+   gold: Detroit  [GPE/LOC via ner]   |   foil: New York  [GPE/LOC]   (sim 0.25; foil's question: Which is the largest city in the USA?)
+
+Q: Who first drew Mickey Mouse when ?Disney first supplied the voice?
+   gold: Ub Iwerks  [PERSON via ner]   |   foil: Ivan Owen  [PERSON]   (sim 0.14; foil's question: Who originally provided the voice for TV's 'Basil Brush'?)
+
+Q: An anchor hallmark on a valuable metal item denotes it was made in which city?
+   gold: Birmingham  [GPE/LOC via ner]   |   foil: New York  [GPE/LOC]   (sim 0.10; foil's question: Which is the largest city in the USA?)
+
+Q: What city is considered the birthplace of jazz music?
+   gold: New Orleans  [GPE/LOC via ner]   |   foil: TRUMPET  [GPE/LOC]   (sim 0.23; foil's question: What instrument was played by jazz musician Bix Beiderbeck?)
+
+Q: In which parliament has the UK 87 seats for members who are elected for a five0-year term?
+   gold: European Parliament  [ORG via ner]   |   foil: 'CHALLENGER'  [ORG]   (sim 0.11; foil's question: What was the name of the US space shuttle that exploded on take-off in 1986, killing all 7 crew members?)
+
+Q: "Who composed the music for the 1924 ballet 'The Miraculous Mandarin""?"
+   gold: (BELA) BARTOK  [PERSON via ner]   |   foil: Sir ELTON JOHN  [PERSON]   (sim 0.29; foil's question: Who composed the music for ‘Billy Elliot, the Musical’?)
+
+Q: Meaning Fox in Spanish, what was the secret identity of Don Diego De La Vega?
+   gold: Zorro  [other via none]   |   foil: Horse  [other]   (sim 0.15; foil's question: The Spanish call which animal 'caballo'?)
+
+Q: What is the title of the final and unfinished novel by Charles Dickens?
+   gold: The Mystery of Edwin Drood  [PERSON via ner]   |   foil: ART NOUVEAU  [PERSON]   (sim 0.14; foil's question: Charles Rennie Mackintosh was a leading exponent of which art movement around the 1900's?)
+
+Q: White Gem is a variety of which vegetable?
+   gold: PARSNIP  [ORG via ner]   |   foil: Hansel & Gretel  [ORG]   (sim 0.15; foil's question: In a children's story, who followed little white stones and so reached their home?)
+
+Q: "In which film did Bacall say to Bogart, ""If you want me just whistle""?"
+   gold: 'TO HAVE AND TO HAVE NOT'  [other via none]   |   foil: False  [other]   (sim 0.18; foil's question: "In the film 'Casablanca', Humphrey Bogart said ""Play it again, Sam"". True or False?")
+
+Q: What was the name of the character played by Michael Caine in a total of five films, the first of which was ‘The Ipcress File’?
+   gold: Harry Palmer  [PERSON via ner]   |   foil: Peter Sellers  [PERSON]   (sim 0.20; foil's question: Who played Inspector Clouseau in the films made from 1963 to 1978?)
+
+Q: John and David Lloyd represented Great Britain in the early 1970s at what sport?
+   gold: Tennis  [other via none]   |   foil: Gun  [other]   (sim 0.17; foil's question: A harquebus/arquebus is an early form of?)
+
+Q: Which actor received 4 million dollars for his 10 minutes on screen in the film Superman?
+   gold: Marlon Brando  [PERSON via ner]   |   foil: Charlie Chaplain  [PERSON]   (sim 0.28; foil's question: Which actor has been portrayed most on screen by other actors?)
+
+Q: Pandalus borealis is more commonly called (and officially named by the UN Food and Agriculture Organization)?
+   gold: Northern prawn  [other via none]   |   foil: NBA  [other]   (sim 0.16; foil's question: David Stern was the commissioner of what organization?)
+
+Q: Conakry is the capital of which African country?
+   gold: Guinea  [GPE/LOC via ner]   |   foil: Liberia  [GPE/LOC]   (sim 0.53; foil's question: Which African country's capital is named after an American president?)
+
+Q: Which was the first year that the Queen's Christmas speech was televised?
+   gold: 1957  [DATE via ner]   |   foil: 1943  [DATE]   (sim 0.13; foil's question: In which year was the Dambuster's raid)
+
+Q: "What musical has the characters Roxie Hart, Velma Kelly, Billy Flynn, Matron ""Mama"" Morton, Amos Hart, Mary Sunshine, Fred Casely, Mrs. Borusewicz, Harrison and Go-to-Hell Kitty Baxter?"
+   gold: Chicago  [GPE/LOC via ner]   |   foil: SOUTH PACIFIC  [GPE/LOC]   (sim 0.05; foil's question: From which musical does the song 'Younger than Springtime' come?)
+
+Q: What TV show is set in the fictional Melbourne suburb of Erinsborough?
+   gold: Neighbours  [other via none]   |   foil: Red  [other]   (sim 0.13; foil's question: What colour jumper does fictional character Rupert the Bear wear?)
+
+Q: Peter O’Sullevan was a BBC commentator for which sport?
+   gold: Horse racing  [other via none]   |   foil: Football  [other]   (sim 0.39; foil's question: Kenneth Wolstenholme was a commentator for which sport?)
+
+Q: What is the nickname of the New Zealand women's cricket team?
+   gold: The White Ferns  [ORG via ner]   |   foil: The Blades  [ORG]   (sim 0.22; foil's question: What is the nickname of Sheffield United)
+

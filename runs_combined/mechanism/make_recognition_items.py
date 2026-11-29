@@ -63,6 +63,42 @@ def question_of(r):
     return r["user"].split("\n")[0].replace("Question:", "").strip()
 
 
+# ---- AMENDMENT 2 (DECISION_RULES_AMENDMENT_2.md): answer type of every gold, spaCy en_core_web_sm NER with year / number regex fallback ----
+TYPE_OF_LABEL = {"PERSON": "PERSON", "GPE": "GPE/LOC", "LOC": "GPE/LOC", "ORG": "ORG", "DATE": "DATE", "CARDINAL": "CARDINAL/QUANTITY",
+                 "QUANTITY": "CARDINAL/QUANTITY", "NORP": "NORP", "WORK_OF_ART": "WORK_OF_ART", "EVENT": "EVENT"}
+_YEAR = re.compile(r"^(?:c\.?\s*)?(1\d{3}|20\d{2})s?$|^\d{1,2}(st|nd|rd|th)? century$")
+_TYPE = {}
+_NLP = None
+
+
+def tag_types(golds):
+    """Tag each gold string: the NER label (mapped by TYPE_OF_LABEL) of the entity covering the most characters of the gold; all-uppercase golds
+    are title-cased first (TriviaQA writes many golds in capitals). No mapped entity -> regex fallback: a year / decade / century -> DATE; digits or
+    number words only -> CARDINAL/QUANTITY; else 'other'. Fills _TYPE[gold] = (type, source), source 'ner' | 'regex' | 'none'."""
+    global _NLP
+    import spacy
+    if _NLP is None:
+        _NLP = spacy.load("en_core_web_sm")
+    todo = sorted({g for g in golds if g not in _TYPE})
+    texts = [g.title() if g.isupper() else g for g in todo]
+    for g, doc in zip(todo, _NLP.pipe(texts, batch_size=256)):
+        ents = [e for e in doc.ents if e.label_ in TYPE_OF_LABEL]
+        if ents:
+            _TYPE[g] = (TYPE_OF_LABEL[max(ents, key=lambda e: (len(e.text), -e.start_char)).label_], "ner")
+            continue
+        n = exp1.normalize_answer(g)
+        if _YEAR.match(g.strip().lower()) or _YEAR.match(n):
+            _TYPE[g] = ("DATE", "regex")
+        elif numeric_form(n):
+            _TYPE[g] = ("CARDINAL/QUANTITY", "regex")
+        else:
+            _TYPE[g] = ("other", "none")
+
+
+def atype(r):
+    return _TYPE[r["meta"]["value"]][0]
+
+
 _SIM = {}
 
 
@@ -78,9 +114,10 @@ def trivia_neighbours(cell):
 
 
 def foil_for(cell, r, wrong_key):
-    """PopQA: a random other item with the same property (unchanged). Trivia (AMENDMENT 1): the gold of the MOST SIMILAR other trivia question
-    (TF-IDF cosine on the question text; ties broken by item id) whose normalized gold is not an accepted form of this item's gold, not the model's
-    wrong answer, and of the same numeric / text kind. Returns (foil, same_type, similarity or None)."""
+    """PopQA: a random other item with the same property (unchanged; byte-identical foils). Trivia (AMENDMENT 1 + 2): the gold of the MOST SIMILAR
+    other trivia question (TF-IDF cosine on the question text; ties broken by item id) whose normalized gold is not an accepted form of this item's
+    gold, not the model's wrong answer, and of the SAME ANSWER TYPE (amendment 2, tag_types; replaces amendment 1's numeric / text kind).
+    Returns (foil, same_type, similarity or None, foil item id)."""
     model, task = CELLS[cell][0], CELLS[cell][1]
     k = kind(task, r)
     bad = forms(r) | ({wrong_key} if wrong_key else set())
@@ -92,7 +129,7 @@ def foil_for(cell, r, wrong_key):
         sims = S[pos[r["id"]]]
         for j in sorted(range(len(ids)), key=lambda j: (-sims[j], ids[j])):
             x = rows[cell][ids[j]]
-            if x["id"] != r["id"] and kind(task, x) == k and exp1.normalize_answer(x["meta"]["value"]) not in bad:
+            if x["id"] != r["id"] and atype(x) == atype(r) and exp1.normalize_answer(x["meta"]["value"]) not in bad:     # AMENDMENT 2: same answer type
                 return x["meta"]["value"], True, float(sims[j]), x["id"]
         raise RuntimeError(f"no trivia foil for {r['id']}")
     pool = [x for x in rows[cell].values() if x["id"] != r["id"] and kind(task, x) == k and exp1.normalize_answer(x["meta"]["value"]) not in bad]
@@ -111,11 +148,15 @@ def add(cell, iid, set_name, wrong_text, wrong_key):
     seen.add((model, task, iid, set_name))
     r = rows[cell][iid]
     foil, same, sim, foil_id = foil_for(cell, r, wrong_key)
-    items.append({"key": f"{model.split('/')[-1]}|{task}|{style}|{iid}|{set_name}", "model": model, "task": task, "terse_style": style, "cell": cell,
+    items.append({"answer_type": _TYPE[r["meta"]["value"]][0], "answer_type_source": _TYPE[r["meta"]["value"]][1],
+                  "foil_answer_type": _TYPE[rows[cell][foil_id]["meta"]["value"]][0], "key": f"{model.split('/')[-1]}|{task}|{style}|{iid}|{set_name}", "model": model, "task": task, "terse_style": style, "cell": cell,
                   "item_id": iid, "set": set_name, "pop_bin": r["meta"].get("pop_bin"), "system": r["system"], "user": r["user"], "thinking": None,
                   "candidates": {"gold": r["meta"]["value"], "foil": foil, "wrong": wrong_text}, "foil_same_type": same,
                   "foil_item_id": foil_id, "foil_question_similarity": sim})
 
+
+# tag every trivia and PopQA gold of the item lists (amendment 2) before any foil is drawn
+tag_types([r["meta"]["value"] for cell in CELLS for r in rows[cell].values()])
 
 # selected items: Qwen trivia direct first, then default-only items
 order = ["Llama trivia direct", "Qwen2.5 trivia direct", "Qwen2.5 trivia default", "Llama popqa direct", "Qwen2.5 popqa default"]
@@ -134,8 +175,11 @@ for cell in ALWAYS_FROM:
     for iid in random.Random(SEED).sample(sorted(ok), N_ALWAYS):
         add(cell, iid, "always_correct", None, None)
 
-json.dump({"made_by": "runs_combined/mechanism/make_recognition_items.py", "rules": "runs_combined/mechanism/DECISION_RULES.md + DECISION_RULES_AMENDMENT_1.md",
-           "seed": SEED, "trivia_foil": "most similar question, TF-IDF cosine (amendment 1)", "items": items},
+import spacy as _sp
+json.dump({"made_by": "runs_combined/mechanism/make_recognition_items.py",
+           "rules": "runs_combined/mechanism/DECISION_RULES.md + DECISION_RULES_AMENDMENT_1.md + DECISION_RULES_AMENDMENT_2.md",
+           "seed": SEED, "trivia_foil": "most similar question, TF-IDF cosine (amendment 1), same answer type (amendment 2)",
+           "answer_types": {"spacy": _sp.__version__, "model": "en_core_web_sm " + _NLP.meta["version"], "labels": TYPE_OF_LABEL}, "items": items},
           open(os.path.join(HERE, "recognition_items.json"), "w", encoding="utf-8"), indent=0)
 cnt = defaultdict(int)
 for it in items:
@@ -144,15 +188,13 @@ for k, v in sorted(cnt.items()):
     print(k, v)
 print("total", len(items), "| foil of another type (fallback):", sum(not it["foil_same_type"] for it in items),
       "| size MB", round(os.path.getsize(os.path.join(HERE, "recognition_items.json")) / 1e6, 2))
-# 15 random (question, gold, foil) triples per task, to eyeball the foils before the GPU run
-ex = ["Foil examples (15 random items per task, seed 1). Trivia foil = gold of the most similar other question (TF-IDF cosine); PopQA foil = gold of a random item with the same property.", ""]
-for task in ("trivia", "popqa"):
-    pool = sorted({(it["task"], it["item_id"]): it for it in items if it["task"] == task}.values(), key=lambda it: it["key"])
-    ex.append(f"== {task} ==")
-    for it in random.Random(1).sample(pool, 15):
-        q = question_of(it)
-        fq = question_of(rows[it["cell"]][it["foil_item_id"]]) if it["foil_item_id"] in rows[it["cell"]] else ""
-        sim = f"{it['foil_question_similarity']:.2f}" if it["foil_question_similarity"] is not None else "-"
-        ex += [f"Q: {q}", f"   gold: {it['candidates']['gold']}   |   foil: {it['candidates']['foil']}   (sim {sim}; foil's question: {fq})", ""]
-open(os.path.join(HERE, "foil_examples.txt"), "w", encoding="utf-8").write(chr(10).join(ex) + chr(10))
-print("wrote foil_examples.txt")
+# AMENDMENT 2: 25 random trivia (question, gold, type, foil) examples -> foil_examples_v2.txt
+# (foil_examples.txt is the amendment-1 record written before this amendment; this script no longer rewrites it.)
+ex = ["Trivia foil examples after amendment 2 (25 random trivia items, seed 2): foil = gold of the most similar other question (TF-IDF cosine) with the SAME answer type.", ""]
+tpool = sorted({it["item_id"]: it for it in items if it["task"] == "trivia"}.values(), key=lambda it: it["key"])
+for it in random.Random(2).sample(tpool, 25):
+    fq = question_of(rows[it["cell"]][it["foil_item_id"]])
+    ex += [f"Q: {question_of(it)}", f"   gold: {it['candidates']['gold']}  [{it['answer_type']} via {it['answer_type_source']}]   |   foil: {it['candidates']['foil']}  "
+           f"[{it['foil_answer_type']}]   (sim {it['foil_question_similarity']:.2f}; foil's question: {fq})", ""]
+open(os.path.join(HERE, "foil_examples_v2.txt"), "w", encoding="utf-8").write(chr(10).join(ex) + chr(10))
+print("wrote foil_examples_v2.txt")

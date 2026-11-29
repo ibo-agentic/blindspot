@@ -102,7 +102,7 @@ def fake(r_ac, r_pu, r_tr, n_ac=400, n_pu=200, n_tr=80, r_ac_pop=None):
     def add(set_, task, model, wins, n):
         for i in range(n):
             k = f"{model}|{task}|{set_}|{i}"
-            items[k] = {"key": k, "set": set_, "task": task, "model": model, "pop_bin": i % 5}
+            items[k] = {"key": k, "set": set_, "task": task, "model": model, "pop_bin": i % 5, "answer_type": "PERSON" if i % 2 else "other"}
             w = i < round(wins * n)
             sc[k] = {"gold": {"mean_lp": -1.0 if w else -3.0}, "foil": {"mean_lp": -2.0}, "wrong": {"mean_lp": -1.5}}
     for m in ("A", "B"):
@@ -126,6 +126,10 @@ ro = dec2["reported_only"]
 assert abs(ro["sanity_trivia"]["rate"] - 0.98) < 0.011 and abs(ro["sanity_popqa"]["rate"] - 0.84) < 0.011 and ro["sanity_trivia_minus_popqa"]["ci"][0] > 0
 assert abs(ro["popqa_unrepaired_minus_always_correct"]["diff"] - (0.55 - 0.84)) < 0.02 and ro["popqa_unrepaired_minus_always_correct"]["ci"][1] < 0
 assert "Reported-only checks" in md2 and "foil difficulty" in md2 and dec2["verdict"].startswith("SUPPORTS")
+# amendment 2, reported only: per-answer-type table; the verdict does not depend on it
+bt = RA.by_type(*fake(0.98, 0.55, 0.9, r_ac_pop=0.84))
+assert set(bt) == {(t, ty) for t in ("trivia", "popqa") for ty in ("PERSON", "other")} and sum(len(v["always_correct"]) + len(v["selected"]) for v in bt.values()) == 680
+assert "by answer type (AMENDMENT 2" in md2 and "| trivia | PERSON |" in md2
 assert RA.decide(*fake(0.98, 0.55, 0.9, r_ac_pop=0.84))["verdict"] == RA.decide(*fake(0.91, 0.55, 0.9))["verdict"]
 
 # ---------------- 6. recognition items, frozen rules ----------------
@@ -135,7 +139,14 @@ assert len({it["key"] for it in ri}) == len(ri)
 assert all(it["candidates"]["gold"] and it["candidates"]["foil"] and exp1.normalize_answer(it["candidates"]["foil"]) != exp1.normalize_answer(it["candidates"]["gold"]) for it in ri)
 assert all((it["candidates"]["wrong"] is None) == (it["set"] == "always_correct") for it in ri)
 assert all((it["foil_question_similarity"] is not None) == (it["task"] == "trivia") and it["foil_item_id"] != it["item_id"] for it in ri)
-assert "amendment 1" in json.load(open(os.path.join(M, "recognition_items.json"), encoding="utf-8"))["trivia_foil"]
+RJ = json.load(open(os.path.join(M, "recognition_items.json"), encoding="utf-8"))
+assert "amendment 1" in RJ["trivia_foil"] and "same answer type (amendment 2)" in RJ["trivia_foil"] and RJ["answer_types"]["model"].startswith("en_core_web_sm")
+TYPES = {"PERSON", "GPE/LOC", "ORG", "DATE", "CARDINAL/QUANTITY", "NORP", "WORK_OF_ART", "EVENT", "other"}
+assert all(it["answer_type"] in TYPES and it["foil_answer_type"] in TYPES for it in ri)
+assert all(it["foil_answer_type"] == it["answer_type"] for it in ri if it["task"] == "trivia"), "amendment 2: trivia foil has the gold's answer type"
+for name, sha in (("DECISION_RULES_AMENDMENT_1", "08272bbabfd9eeb7c61727cf108a640953d34720509ebd25c56715fda9622823"), ("DECISION_RULES_AMENDMENT_2", None)):
+    h = hashlib.sha256(open(os.path.join(M, name + ".md"), "rb").read()).hexdigest()
+    assert f"sha256: {h}" in open(os.path.join(M, name + ".sha256.txt")).read() and (sha is None or h == sha), f"{name}.md changed after its hash was recorded"
 cnt = {}
 for it in ri:
     cnt[(it["model"].split("/")[-1], it["task"], it["set"])] = cnt.get((it["model"].split("/")[-1], it["task"], it["set"]), 0) + 1
@@ -176,3 +187,23 @@ import nbhash
 for name in ("exp1_RECOG.ipynb", "exp1_THIRD_SMOKE.ipynb", "exp1_THIRD.ipynb"):
     assert nbhash.embedded_sha256(name) == hashlib.sha256(open("exp1.py", "rb").read()).hexdigest(), f"{name} does not embed today's exp1.py"
 print("test_mechanism: new notebooks embed today's exp1.py")
+
+# ---------------- amendment 3: foil-difficulty interpretation line (the section-1 decision is printed unchanged) ----------------
+for args, kw, want in (((0.98, 0.55, 0.9), {"r_ac_pop": 0.84}, True),        # trivia sanity 98% vs PopQA 84%: +14 pp, CI above 0 -> confounded
+                       ((0.95, 0.55, 0.9), {}, False),                         # equal foil difficulty -> no confound
+                       ((1.0, 0.55, 0.9), {"r_ac_pop": 0.90}, False)):         # exactly +10 pp is not "more than 10 pp"
+    it_, sc_ = fake(*args, **kw)
+    d0 = RA.decide(it_, sc_)
+    dd, mdd = RA.report(it_, sc_)
+    assert dd["verdict"] == d0["verdict"], "amendment 3 must not change the section-1 decision"
+    assert dd["amendment3_confounded"] is want, (args, kw, dd["reported_only"]["sanity_trivia_minus_popqa"])
+    assert mdd.index("Decision (DECISION_RULES.md section 1)") < mdd.index("AMENDMENT 3:"), "original decision printed first, unchanged"
+    assert ("CONFOUNDED BY FOIL DIFFICULTY" in mdd and "main recognition evidence = within-PopQA contrast" in mdd) is want
+    assert ("no foil-difficulty confound" in mdd) is (not want)
+ro = {"sanity_trivia_minus_popqa": {"diff": 0.20, "ci": [-0.01, 0.40]}, "popqa_unrepaired_minus_always_correct": {"diff": -0.3, "ci": [-0.4, -0.2]}}
+assert RA.amendment3(ro)[0] is False, "a CI that crosses 0 is not a confound"
+ro["sanity_trivia_minus_popqa"]["ci"] = [0.01, 0.40]
+assert RA.amendment3(ro)[0] is True and "-30.0 pp [-40.0, -20.0]" in RA.amendment3(ro)[1]
+h3 = hashlib.sha256(open(os.path.join(M, "DECISION_RULES_AMENDMENT_3.md"), "rb").read()).hexdigest()
+assert f"sha256: {h3}" in open(os.path.join(M, "DECISION_RULES_AMENDMENT_3.sha256.txt")).read(), "DECISION_RULES_AMENDMENT_3.md changed after its hash was recorded"
+print("test_mechanism: amendment 3 checks passed")

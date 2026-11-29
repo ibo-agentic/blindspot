@@ -81,6 +81,37 @@ def decide(items, sc):
             "reported_only": reported_checks(items, sc)}
 
 
+CONFOUND_PP = 0.10      # AMENDMENT 3
+
+
+def amendment3(ro):
+    """AMENDMENT 3 (interpretation only; the section-1 decision is unchanged): if the always-correct gold-vs-foil win rate on trivia exceeds PopQA by
+    > 10 pp with a 95% CI above 0, the trivia-based decision is confounded by foil difficulty and the within-PopQA contrast (unrepaired vs
+    always-correct) is the main recognition evidence. Returns (confounded, verdict line)."""
+    d = ro["sanity_trivia_minus_popqa"]
+    c = ro["popqa_unrepaired_minus_always_correct"]
+    contrast = f"within-PopQA contrast unrepaired - always-correct {100 * c['diff']:+.1f} pp [{100 * c['ci'][0]:+.1f}, {100 * c['ci'][1]:+.1f}]"
+    foil = f"foil difficulty trivia - PopQA (always-correct) {100 * d['diff']:+.1f} pp [{100 * d['ci'][0]:+.1f}, {100 * d['ci'][1]:+.1f}]"
+    confounded = bool(d["diff"] > CONFOUND_PP and d["ci"][0] > 0)
+    if confounded:
+        line = (f"AMENDMENT 3: the trivia-based decision is CONFOUNDED BY FOIL DIFFICULTY ({foil} > 10 pp, CI above 0); "
+                f"main recognition evidence = {contrast}")
+    else:
+        line = f"AMENDMENT 3: no foil-difficulty confound ({foil}; needs > 10 pp with CI above 0); the section-1 decision stands as the main result ({contrast}, reported)"
+    return confounded, line
+
+
+def by_type(items, sc):
+    """AMENDMENT 2, reported only: gold-vs-foil wins per (task, answer type), split into the always-correct set and the selected items."""
+    out = defaultdict(lambda: {"always_correct": [], "selected": []})
+    for k, it in items.items():
+        if k in sc and it.get("answer_type"):
+            w = win(sc[k], "gold", "foil")
+            if w is not None:
+                out[(it["task"], it["answer_type"])]["always_correct" if it["set"] == "always_correct" else "selected"].append(w)
+    return dict(out)
+
+
 def reported_checks(items, sc):
     """AMENDMENT 1, reported only (not part of the decision):
     (a) foil difficulty: gold-vs-foil win rate on the always-correct (sanity) set per task, and trivia - PopQA;
@@ -98,7 +129,9 @@ def reported_checks(items, sc):
 
 def report(items, sc):
     dec = decide(items, sc)
+    dec["amendment3_confounded"], dec["amendment3_line"] = amendment3(dec["reported_only"])
     L = ["# Recognition test: results", "", f"**Decision (DECISION_RULES.md section 1): {dec['verdict']}**", "",
+         f"**{dec['amendment3_line']}**", "",
          f"* sanity: always-correct gold-vs-foil win rate {100 * dec['always_correct']:.1f}% (n {dec['n']['always_correct']}; needs >= 90%)",
          f"* PopQA-unrepaired win rate {100 * dec['popqa_unrepaired']:.1f}% (n {dec['n']['popqa_unrepaired']}); trivia-repaired {100 * dec['trivia_repaired']:.1f}% (n {dec['n']['trivia_repaired']})",
          f"* gap trivia-repaired - PopQA-unrepaired {100 * dec['gap']:+.1f} pp [{100 * dec['gap_ci'][0]:+.1f}, {100 * dec['gap_ci'][1]:+.1f}]", "",
@@ -123,6 +156,11 @@ def report(items, sc):
         v = [win(sc[k], "gold", "foil") for k, it in items.items() if it["set"] == "selected_unrepaired" and it["task"] == "popqa" and it.get("pop_bin") == b and k in sc]
         v = [x for x in v if x is not None]
         L.append(f"| {b} | {len(v)} | {100 * np.mean(v):.1f}% |" if v else f"| {b} | 0 | – |")
+    L += ["", "## Gold-vs-foil win rate by answer type (AMENDMENT 2; reported only, not part of the decision)", "",
+          "| task | answer type | always-correct (sanity): win rate (n) | selected items: win rate (n) |", "|---|---|---|---|"]
+    for (task, typ), v in sorted(by_type(items, sc).items()):
+        f = lambda x: f"{100 * np.mean(x):.1f}% ({len(x)})" if x else "–"
+        L.append(f"| {task} | {typ} | {f(v['always_correct'])} | {f(v['selected'])} |")
     n_items = len(items)
     n_scored = sum(1 for k in items if k in sc)
     L += ["", f"Scored items: {n_scored} of {n_items}." + (" **Some items are missing scores; the decision uses the scored items only.**" if n_scored < n_items else "")]

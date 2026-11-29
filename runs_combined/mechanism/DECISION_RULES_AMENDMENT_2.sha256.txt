@@ -1,0 +1,6 @@
+file: runs_combined/mechanism/DECISION_RULES_AMENDMENT_2.md
+sha256: 53adb79934e2a05e645aca8bc8087727fb803086f6834ec9421342be0f1616c0
+size_bytes: 4226
+modified (local, +05:30): 2026-11-29 15:53:03.145261500 +0530
+recorded: 2026-11-29 15:53:03 +0530 (before any GPU run of the recognition test; exp1_RECOG.ipynb regenerated after this record)
+unchanged: DECISION_RULES.md 66c61c9419fe27ea803c5f857bbf558c1220973c866effcff9a2842fae48f6af, DECISION_RULES_AMENDMENT_1.md 08272bbabfd9eeb7c61727cf108a640953d34720509ebd25c56715fda9622823

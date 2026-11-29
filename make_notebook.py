@@ -1315,6 +1315,10 @@ _DR = _os.path.join("runs_combined", "mechanism", "DECISION_RULES.sha256.txt")
 _DR_SHA = next((l.split(":", 1)[1].strip() for l in open(_DR) if l.startswith("sha256:")), "") if _os.path.exists(_DR) else ""
 _AM1 = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_1.sha256.txt")
 _AM1_SHA = next((l.split(":", 1)[1].strip() for l in open(_AM1) if l.startswith("sha256:")), "") if _os.path.exists(_AM1) else ""
+_AM2 = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_2.sha256.txt")
+_AM2_SHA = next((l.split(":", 1)[1].strip() for l in open(_AM2) if l.startswith("sha256:")), "") if _os.path.exists(_AM2) else ""
+_AM3 = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_3.sha256.txt")
+_AM3_SHA = next((l.split(":", 1)[1].strip() for l in open(_AM3) if l.startswith("sha256:")), "") if _os.path.exists(_AM3) else ""
 THIRD_MODELS = ["mistralai/Mistral-7B-Instruct-v0.3", "ibm-granite/granite-3.1-8b-instruct"]
 THIRD_TASKS = {"gsm8k": 1319, "cruxeval": 800, "trivia": 2000, "popqa": 2000}          # full item lists (seed 0), as in the Qwen / Llama runs
 # seconds per item (16 samples), start-up excluded, of the stored Llama-3.1-8B runs (the slower family; used as the upper estimate by the time guards)
@@ -1430,6 +1434,10 @@ OUT = "/kaggle/working/runs_RECOG"
 DECISION_RULES_SHA256 = "__DRSHA__"
 DECISION_RULES_AMENDMENT_1_SHA256 = "__AM1SHA__"     # trivia foil = most similar question (TF-IDF); reported-only checks
 print("DECISION_RULES_AMENDMENT_1.md sha256 recorded before this notebook was built:", DECISION_RULES_AMENDMENT_1_SHA256)
+DECISION_RULES_AMENDMENT_2_SHA256 = "__AM2SHA__"     # trivia foil of the same answer type (spaCy NER)
+print("DECISION_RULES_AMENDMENT_2.md sha256 recorded before this notebook was built:", DECISION_RULES_AMENDMENT_2_SHA256)
+DECISION_RULES_AMENDMENT_3_SHA256 = "__AM3SHA__"     # interpretation rule: foil-difficulty confound -> within-PopQA contrast is the main evidence
+print("DECISION_RULES_AMENDMENT_3.md sha256 recorded before this notebook was built:", DECISION_RULES_AMENDMENT_3_SHA256)
 MODELS = ["Qwen/Qwen2.5-7B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"]
 GATED = [m for m in MODELS if m.startswith(("meta-llama/", "mistralai/"))]
 ITEMS_FILE = "/kaggle/working/recognition_items.json"
@@ -1624,12 +1632,12 @@ print("STATUS:", json.dumps(status, indent=1))
 zip_outputs()
 '''
 
-if _RI is not None and _DR_SHA and _AM1_SHA:
+if _RI is not None and _DR_SHA and _AM1_SHA and _AM2_SHA and _AM3_SHA:
     _items_lit = repr(json.dumps(_RI))
     save("exp1_RECOG.ipynb", [
         md(RC_INTRO),
         md("## 1. Write the experiment script (self-contained)"), code(P1_WRITE),
-        md("## 2. Config (fixed) and Hugging Face token"), code(RC_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__AM1SHA__", _AM1_SHA).replace("__ITEMS__", _items_lit)), code(MECH_TOKEN),
+        md("## 2. Config (fixed) and Hugging Face token"), code(RC_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__AM1SHA__", _AM1_SHA).replace("__AM2SHA__", _AM2_SHA).replace("__AM3SHA__", _AM3_SHA).replace("__ITEMS__", _items_lit)), code(MECH_TOKEN),
         md("## 3. Helpers"), code(MECH_COMMON),
         md("## 4. Score both models (resumable)"), code(RC_RUN),
     ])

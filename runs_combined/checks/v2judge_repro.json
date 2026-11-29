@@ -1,0 +1,2054 @@
+[
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "n UW (master table)",
+  "stored": 52,
+  "vals": {
+   "current": 52,
+   "e7be16abb1": 52
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "n selected (master table)",
+  "stored": 59,
+  "vals": {
+   "current": 59,
+   "e7be16abb1": 59
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "broken (master table)",
+  "stored": -0.6779661016949153,
+  "vals": {
+   "current": -0.6779661016949152,
+   "e7be16abb1": -0.6779661016949152
+  },
+  "diff": {
+   "current": 1.1102230246251565e-14,
+   "e7be16abb1": 1.1102230246251565e-14
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "repaired (master table)",
+  "stored": 0.2711864406779661,
+  "vals": {
+   "current": 0.2711864406779661,
+   "e7be16abb1": 0.2711864406779661
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "repaired, finished only (master table)",
+  "stored": 0.35555555555555557,
+  "vals": {
+   "current": 0.35555555555555557,
+   "e7be16abb1": 0.35555555555555557
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "terse accuracy (graders_v2)",
+  "stored": 0.7970149253731343,
+  "vals": {
+   "current": 0.7970149253731343,
+   "e7be16abb1": 0.7970149253731343
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "cot accuracy (graders_v2)",
+  "stored": 0.906307409675444,
+  "vals": {
+   "current": 0.906307409675444,
+   "e7be16abb1": 0.906307409675444
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B trivia (direct)",
+  "what": "UW share (graders_v2)",
+  "stored": 0.026,
+  "vals": {
+   "current": 0.026,
+   "e7be16abb1": 0.026
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "n UW (master table)",
+  "stored": 117,
+  "vals": {
+   "current": 117,
+   "e7be16abb1": 117
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "n selected (master table)",
+  "stored": 108,
+  "vals": {
+   "current": 108,
+   "e7be16abb1": 108
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "broken (master table)",
+  "stored": -0.6203703703703703,
+  "vals": {
+   "current": -0.6203703703703703,
+   "e7be16abb1": -0.6203703703703703
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "repaired (master table)",
+  "stored": 0.24074074074074073,
+  "vals": {
+   "current": 0.24074074074074073,
+   "e7be16abb1": 0.24074074074074073
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "repaired, finished only (master table)",
+  "stored": 0.24299065420560748,
+  "vals": {
+   "current": 0.24299065420560748,
+   "e7be16abb1": 0.24299065420560748
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "terse accuracy (graders_v2)",
+  "stored": 0.6362522963870177,
+  "vals": {
+   "current": 0.6362522963870177,
+   "e7be16abb1": 0.6362522963870177
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "cot accuracy (graders_v2)",
+  "stored": 0.6641528406234288,
+  "vals": {
+   "current": 0.6641528406234288,
+   "e7be16abb1": 0.6641528406234288
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (default)",
+  "what": "UW share (graders_v2)",
+  "stored": 0.0585,
+  "vals": {
+   "current": 0.0585,
+   "e7be16abb1": 0.0585
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "n UW (master table)",
+  "stored": 128,
+  "vals": {
+   "current": 128,
+   "e7be16abb1": 128
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "n selected (master table)",
+  "stored": 159,
+  "vals": {
+   "current": 159,
+   "e7be16abb1": 159
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "broken (master table)",
+  "stored": -0.6415094339622642,
+  "vals": {
+   "current": -0.6415094339622641,
+   "e7be16abb1": -0.6415094339622641
+  },
+  "diff": {
+   "current": 1.1102230246251565e-14,
+   "e7be16abb1": 1.1102230246251565e-14
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "repaired (master table)",
+  "stored": 0.2641509433962264,
+  "vals": {
+   "current": 0.2641509433962264,
+   "e7be16abb1": 0.2641509433962264
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "repaired, finished only (master table)",
+  "stored": 0.2692307692307692,
+  "vals": {
+   "current": 0.2692307692307692,
+   "e7be16abb1": 0.2692307692307692
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "terse accuracy (graders_v2)",
+  "stored": 0.6333166583291646,
+  "vals": {
+   "current": 0.6333166583291646,
+   "e7be16abb1": 0.6333166583291646
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "cot accuracy (graders_v2)",
+  "stored": 0.6641528406234288,
+  "vals": {
+   "current": 0.6641528406234288,
+   "e7be16abb1": 0.6641528406234288
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B trivia (direct)",
+  "what": "UW share (graders_v2)",
+  "stored": 0.064,
+  "vals": {
+   "current": 0.064,
+   "e7be16abb1": 0.064
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "n UW (master table)",
+  "stored": 99,
+  "vals": {
+   "current": 99,
+   "e7be16abb1": 124
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 25
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "n selected (master table)",
+  "stored": 118,
+  "vals": {
+   "current": 118,
+   "e7be16abb1": 151
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 33
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "broken (master table)",
+  "stored": -0.46610169491525427,
+  "vals": {
+   "current": -0.4661016949152542,
+   "e7be16abb1": -0.46357615894039733
+  },
+  "diff": {
+   "current": 5.551115123125783e-15,
+   "e7be16abb1": 0.25255359748569406
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "repaired (master table)",
+  "stored": 0.05084745762711865,
+  "vals": {
+   "current": 0.05084745762711865,
+   "e7be16abb1": 0.046357615894039736
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -0.44898417330789114
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "repaired, finished only (master table)",
+  "stored": 0.06741573033707865,
+  "vals": {
+   "current": 0.06741573033707865,
+   "e7be16abb1": 0.058823529411764705
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -0.8592200925313944
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "terse accuracy (graders_v2)",
+  "stored": 0.35619351408825095,
+  "vals": {
+   "current": 0.35619351408825095,
+   "e7be16abb1": 0.2583732057416268
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -9.782030834662415
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "cot accuracy (graders_v2)",
+  "stored": 0.5495495495495496,
+  "vals": {
+   "current": 0.5495495495495496,
+   "e7be16abb1": 0.4361861861861862
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -11.33633633633634
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Llama-3.1-8B popqa (direct)",
+  "what": "UW share (graders_v2)",
+  "stored": 0.0495,
+  "vals": {
+   "current": 0.0495,
+   "e7be16abb1": 0.062
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 1.2499999999999998
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "n UW (master table)",
+  "stored": 109,
+  "vals": {
+   "current": 109,
+   "e7be16abb1": 141
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 32
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "n selected (master table)",
+  "stored": 98,
+  "vals": {
+   "current": 98,
+   "e7be16abb1": 125
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 27
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "broken (master table)",
+  "stored": -0.5408163265306123,
+  "vals": {
+   "current": -0.5408163265306123,
+   "e7be16abb1": -0.536
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.4816326530612258
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "repaired (master table)",
+  "stored": 0.09183673469387756,
+  "vals": {
+   "current": 0.09183673469387756,
+   "e7be16abb1": 0.064
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -2.7836734693877556
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "repaired, finished only (master table)",
+  "stored": 0.09183673469387756,
+  "vals": {
+   "current": 0.09183673469387756,
+   "e7be16abb1": 0.064
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -2.7836734693877556
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "terse accuracy (graders_v2)",
+  "stored": 0.2283840190816935,
+  "vals": {
+   "current": 0.2283840190816935,
+   "e7be16abb1": 0.16100178890876565
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -6.7382230172927855
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "cot accuracy (graders_v2)",
+  "stored": 0.2686491935483871,
+  "vals": {
+   "current": 0.2686491935483871,
+   "e7be16abb1": 0.1849798387096774
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -8.366935483870972
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen2.5-7B popqa (default)",
+  "what": "UW share (graders_v2)",
+  "stored": 0.0545,
+  "vals": {
+   "current": 0.0545,
+   "e7be16abb1": 0.0705
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 1.5999999999999994
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen3 trivia (master table / extra_checks)",
+  "what": "acc OFF",
+  "stored": 0.639,
+  "vals": {
+   "current": 0.639,
+   "e7be16abb1": 0.639
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen3 trivia (master table / extra_checks)",
+  "what": "acc ON",
+  "stored": 0.7285067873303167,
+  "vals": {
+   "current": 0.7285067873303167,
+   "e7be16abb1": 0.7285067873303167
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen3 trivia (master table / extra_checks)",
+  "what": "UW OFF (n)",
+  "stored": 175,
+  "vals": {
+   "current": 175,
+   "e7be16abb1": 175
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen3 trivia (master table / extra_checks)",
+  "what": "UW ON (n)",
+  "stored": 25,
+  "vals": {
+   "current": 25,
+   "e7be16abb1": 25
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen3 trivia (master table / extra_checks)",
+  "what": "n selected",
+  "stored": 213,
+  "vals": {
+   "current": 213,
+   "e7be16abb1": 213
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "Qwen3 trivia (master table / extra_checks)",
+  "what": "broken",
+  "stored": -0.6995305164319249,
+  "vals": {
+   "current": -0.6995305164319249,
+   "e7be16abb1": -0.6995305164319249
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "Qwen3 trivia (master table / extra_checks)",
+  "what": "repaired",
+  "stored": 0.3568075117370892,
+  "vals": {
+   "current": 0.3568075117370892,
+   "e7be16abb1": 0.3568075117370892
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-direct",
+  "what": "trivia mean",
+  "stored": 0.2641509433962264,
+  "vals": {
+   "current": 0.2641509433962264,
+   "e7be16abb1": 0.2641509433962264
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-direct",
+  "what": "PopQA mean",
+  "stored": 0.09183673469387756,
+  "vals": {
+   "current": 0.09183673469387756,
+   "e7be16abb1": 0.064
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -2.7836734693877556
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-direct",
+  "what": "gap computing - trivia",
+  "stored": 0.4407086019959589,
+  "vals": {
+   "current": 0.4407086019959589,
+   "e7be16abb1": 0.4407086019959589
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-direct",
+  "what": "gap trivia - PopQA",
+  "stored": 0.1723142087023489,
+  "vals": {
+   "current": 0.17231420870234887,
+   "e7be16abb1": 0.2001509433962264
+  },
+  "diff": {
+   "current": -2.7755575615628914e-15,
+   "e7be16abb1": 2.783673469387751
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-default",
+  "what": "trivia mean",
+  "stored": 0.24074074074074073,
+  "vals": {
+   "current": 0.24074074074074073,
+   "e7be16abb1": 0.24074074074074073
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-default",
+  "what": "PopQA mean",
+  "stored": 0.09183673469387756,
+  "vals": {
+   "current": 0.09183673469387756,
+   "e7be16abb1": 0.064
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -2.7836734693877556
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-default",
+  "what": "gap computing - trivia",
+  "stored": 0.4641188046514446,
+  "vals": {
+   "current": 0.4641188046514446,
+   "e7be16abb1": 0.4641188046514446
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Qwen2.5 trivia-default",
+  "what": "gap trivia - PopQA",
+  "stored": 0.14890400604686316,
+  "vals": {
+   "current": 0.14890400604686316,
+   "e7be16abb1": 0.17674074074074073
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 2.783673469387757
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Llama",
+  "what": "trivia mean",
+  "stored": 0.2711864406779661,
+  "vals": {
+   "current": 0.2711864406779661,
+   "e7be16abb1": 0.2711864406779661
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Llama",
+  "what": "PopQA mean",
+  "stored": 0.05084745762711865,
+  "vals": {
+   "current": 0.05084745762711865,
+   "e7be16abb1": 0.046357615894039736
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -0.44898417330789114
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Llama",
+  "what": "gap computing - trivia",
+  "stored": 0.41632082247880015,
+  "vals": {
+   "current": 0.41632082247880015,
+   "e7be16abb1": 0.41632082247880015
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "count": false
+ },
+ {
+  "src": "ordering test v2+judge, Llama",
+  "what": "gap trivia - PopQA",
+  "stored": 0.22033898305084743,
+  "vals": {
+   "current": 0.22033898305084745,
+   "e7be16abb1": 0.22482882478392635
+  },
+  "diff": {
+   "current": 2.7755575615628914e-15,
+   "e7be16abb1": 0.44898417330789253
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "n selected",
+  "stored": 216,
+  "vals": {
+   "current": 216,
+   "e7be16abb1": 276
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 60
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "n repaired",
+  "stored": 15,
+  "vals": {
+   "current": 15,
+   "e7be16abb1": 15
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "slope per decade (log-odds; shown x100)",
+  "stored": 0.00921390897717277,
+  "vals": {
+   "current": 0.00921390897717277,
+   "e7be16abb1": 0.005232318109966252
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -0.39815908672065176
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 0 selected",
+  "stored": 52,
+  "vals": {
+   "current": 52,
+   "e7be16abb1": 61
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 9
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 0 repaired",
+  "stored": 1,
+  "vals": {
+   "current": 1,
+   "e7be16abb1": 2
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 1
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 1 selected",
+  "stored": 65,
+  "vals": {
+   "current": 65,
+   "e7be16abb1": 70
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 5
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 1 repaired",
+  "stored": 4,
+  "vals": {
+   "current": 4,
+   "e7be16abb1": 2
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": -2
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 2 selected",
+  "stored": 44,
+  "vals": {
+   "current": 44,
+   "e7be16abb1": 52
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 8
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 2 repaired",
+  "stored": 2,
+  "vals": {
+   "current": 2,
+   "e7be16abb1": 3
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 1
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 3 selected",
+  "stored": 36,
+  "vals": {
+   "current": 36,
+   "e7be16abb1": 49
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 13
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 3 repaired",
+  "stored": 6,
+  "vals": {
+   "current": 6,
+   "e7be16abb1": 4
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": -2
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 4 selected",
+  "stored": 19,
+  "vals": {
+   "current": 19,
+   "e7be16abb1": 44
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 25
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "popularity regression v2+judge",
+  "what": "bin 4 repaired",
+  "stored": 2,
+  "vals": {
+   "current": 2,
+   "e7be16abb1": 4
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 2
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (default) cot",
+  "what": "n selected",
+  "stored": 108,
+  "vals": {
+   "current": 108,
+   "e7be16abb1": 108
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (default) cot",
+  "what": "repaired",
+  "stored": 0.23148148148148148,
+  "vals": {
+   "current": 0.23148148148148148,
+   "e7be16abb1": 0.23148148148148148
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (default) recall",
+  "what": "n selected",
+  "stored": 108,
+  "vals": {
+   "current": 108,
+   "e7be16abb1": 108
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (default) recall",
+  "what": "repaired",
+  "stored": 0.3148148148148148,
+  "vals": {
+   "current": 0.3148148148148148,
+   "e7be16abb1": 0.3148148148148148
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (default) stepback",
+  "what": "n selected",
+  "stored": 108,
+  "vals": {
+   "current": 108,
+   "e7be16abb1": 108
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (default) stepback",
+  "what": "repaired",
+  "stored": 0.12037037037037036,
+  "vals": {
+   "current": 0.12037037037037036,
+   "e7be16abb1": 0.12037037037037036
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (direct) cot",
+  "what": "n selected",
+  "stored": 159,
+  "vals": {
+   "current": 159,
+   "e7be16abb1": 159
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (direct) cot",
+  "what": "repaired",
+  "stored": 0.2641509433962264,
+  "vals": {
+   "current": 0.2641509433962264,
+   "e7be16abb1": 0.2641509433962264
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (direct) recall",
+  "what": "n selected",
+  "stored": 159,
+  "vals": {
+   "current": 159,
+   "e7be16abb1": 159
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (direct) recall",
+  "what": "repaired",
+  "stored": 0.2830188679245283,
+  "vals": {
+   "current": 0.2830188679245283,
+   "e7be16abb1": 0.2830188679245283
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (direct) stepback",
+  "what": "n selected",
+  "stored": 159,
+  "vals": {
+   "current": 159,
+   "e7be16abb1": 159
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B trivia (direct) stepback",
+  "what": "repaired",
+  "stored": 0.13836477987421383,
+  "vals": {
+   "current": 0.13836477987421383,
+   "e7be16abb1": 0.13836477987421383
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Llama-3.1-8B trivia (direct) cot",
+  "what": "n selected",
+  "stored": 59,
+  "vals": {
+   "current": 59,
+   "e7be16abb1": 59
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Llama-3.1-8B trivia (direct) cot",
+  "what": "repaired",
+  "stored": 0.3050847457627119,
+  "vals": {
+   "current": 0.3050847457627119,
+   "e7be16abb1": 0.3050847457627119
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Llama-3.1-8B trivia (direct) recall",
+  "what": "n selected",
+  "stored": 59,
+  "vals": {
+   "current": 59,
+   "e7be16abb1": 59
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Llama-3.1-8B trivia (direct) recall",
+  "what": "repaired",
+  "stored": 0.2033898305084746,
+  "vals": {
+   "current": 0.2033898305084746,
+   "e7be16abb1": 0.2033898305084746
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Llama-3.1-8B trivia (direct) stepback",
+  "what": "n selected",
+  "stored": 59,
+  "vals": {
+   "current": 59,
+   "e7be16abb1": 59
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Llama-3.1-8B trivia (direct) stepback",
+  "what": "repaired",
+  "stored": 0.2033898305084746,
+  "vals": {
+   "current": 0.2033898305084746,
+   "e7be16abb1": 0.2033898305084746
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B popqa (default) cot",
+  "what": "n selected",
+  "stored": 98,
+  "vals": {
+   "current": 98,
+   "e7be16abb1": 125
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 27
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B popqa (default) cot",
+  "what": "repaired",
+  "stored": 0.09183673469387756,
+  "vals": {
+   "current": 0.09183673469387756,
+   "e7be16abb1": 0.064
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -2.7836734693877556
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B popqa (default) recall",
+  "what": "n selected",
+  "stored": 98,
+  "vals": {
+   "current": 98,
+   "e7be16abb1": 125
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 27
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B popqa (default) recall",
+  "what": "repaired",
+  "stored": 0.11224489795918367,
+  "vals": {
+   "current": 0.11224489795918367,
+   "e7be16abb1": 0.096
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -1.624489795918367
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Qwen2.5-7B popqa (default) stepback",
+  "what": "n selected",
+  "stored": 98,
+  "vals": {
+   "current": 98,
+   "e7be16abb1": 125
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 27
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Qwen2.5-7B popqa (default) stepback",
+  "what": "repaired",
+  "stored": 0.10204081632653061,
+  "vals": {
+   "current": 0.10204081632653061,
+   "e7be16abb1": 0.072
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -3.004081632653062
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Llama-3.1-8B popqa (direct) cot",
+  "what": "n selected",
+  "stored": 118,
+  "vals": {
+   "current": 118,
+   "e7be16abb1": 151
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 33
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Llama-3.1-8B popqa (direct) cot",
+  "what": "repaired",
+  "stored": 0.059322033898305086,
+  "vals": {
+   "current": 0.059322033898305086,
+   "e7be16abb1": 0.059602649006622516
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.028061510831742936
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Llama-3.1-8B popqa (direct) recall",
+  "what": "n selected",
+  "stored": 118,
+  "vals": {
+   "current": 118,
+   "e7be16abb1": 151
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 33
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Llama-3.1-8B popqa (direct) recall",
+  "what": "repaired",
+  "stored": 0.06779661016949153,
+  "vals": {
+   "current": 0.06779661016949153,
+   "e7be16abb1": 0.0728476821192053
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.505107194971377
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "prompt test Llama-3.1-8B popqa (direct) stepback",
+  "what": "n selected",
+  "stored": 118,
+  "vals": {
+   "current": 118,
+   "e7be16abb1": 151
+  },
+  "diff": {
+   "current": 0,
+   "e7be16abb1": 33
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": true
+ },
+ {
+  "src": "prompt test Llama-3.1-8B popqa (direct) stepback",
+  "what": "repaired",
+  "stored": 0.03389830508474576,
+  "vals": {
+   "current": 0.03389830508474576,
+   "e7be16abb1": 0.033112582781456956
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -0.07857223032888064
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Qwen2.5 trivia (rounded in file)",
+  "what": "accuracy terse (low-valid = wrong)",
+  "stored": 0.633,
+  "vals": {
+   "current": 0.633,
+   "e7be16abb1": 0.633
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Qwen2.5 trivia (rounded in file)",
+  "what": "accuracy cot (low-valid = wrong)",
+  "stored": 0.66,
+  "vals": {
+   "current": 0.6605,
+   "e7be16abb1": 0.6605
+  },
+  "diff": {
+   "current": 0.04999999999999449,
+   "e7be16abb1": 0.04999999999999449
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Qwen2.5 trivia (rounded in file)",
+  "what": "UW accuracy (= repaired; 1 pp rounding)",
+  "stored": 0.26,
+  "vals": {
+   "current": 0.2641509433962264,
+   "e7be16abb1": 0.2641509433962264
+  },
+  "diff": {
+   "current": 0.4150943396226403,
+   "e7be16abb1": 0.4150943396226403
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Qwen2.5 popqa (rounded in file)",
+  "what": "accuracy terse (low-valid = wrong)",
+  "stored": 0.191,
+  "vals": {
+   "current": 0.1915,
+   "e7be16abb1": 0.135
+  },
+  "diff": {
+   "current": 0.050000000000000044,
+   "e7be16abb1": -5.6
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Qwen2.5 popqa (rounded in file)",
+  "what": "accuracy cot (low-valid = wrong)",
+  "stored": 0.267,
+  "vals": {
+   "current": 0.2665,
+   "e7be16abb1": 0.1835
+  },
+  "diff": {
+   "current": -0.050000000000000044,
+   "e7be16abb1": -8.350000000000001
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Qwen2.5 popqa (rounded in file)",
+  "what": "UW accuracy (= repaired; 1 pp rounding)",
+  "stored": 0.09,
+  "vals": {
+   "current": 0.09183673469387756,
+   "e7be16abb1": 0.064
+  },
+  "diff": {
+   "current": 0.18367346938775592,
+   "e7be16abb1": -2.5999999999999996
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Llama trivia (rounded in file)",
+  "what": "accuracy terse (low-valid = wrong)",
+  "stored": 0.6679999999999999,
+  "vals": {
+   "current": 0.6675,
+   "e7be16abb1": 0.6675
+  },
+  "diff": {
+   "current": -0.04999999999999449,
+   "e7be16abb1": -0.04999999999999449
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Llama trivia (rounded in file)",
+  "what": "accuracy cot (low-valid = wrong)",
+  "stored": 0.74,
+  "vals": {
+   "current": 0.74,
+   "e7be16abb1": 0.74
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": 0.0
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Llama trivia (rounded in file)",
+  "what": "UW accuracy (= repaired; 1 pp rounding)",
+  "stored": 0.27,
+  "vals": {
+   "current": 0.2711864406779661,
+   "e7be16abb1": 0.2711864406779661
+  },
+  "diff": {
+   "current": 0.1186440677966083,
+   "e7be16abb1": 0.1186440677966083
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Llama popqa (rounded in file)",
+  "what": "accuracy terse (low-valid = wrong)",
+  "stored": 0.335,
+  "vals": {
+   "current": 0.335,
+   "e7be16abb1": 0.243
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -9.200000000000003
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Llama popqa (rounded in file)",
+  "what": "accuracy cot (low-valid = wrong)",
+  "stored": 0.366,
+  "vals": {
+   "current": 0.366,
+   "e7be16abb1": 0.2905
+  },
+  "diff": {
+   "current": 0.0,
+   "e7be16abb1": -7.550000000000001
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": true
+  },
+  "count": false
+ },
+ {
+  "src": "policy_sim.md Llama popqa (rounded in file)",
+  "what": "UW accuracy (= repaired; 1 pp rounding)",
+  "stored": 0.05,
+  "vals": {
+   "current": 0.05084745762711865,
+   "e7be16abb1": 0.046357615894039736
+  },
+  "diff": {
+   "current": 0.08474576271186446,
+   "e7be16abb1": -0.3642384105960267
+  },
+  "flag": {
+   "current": false,
+   "e7be16abb1": false
+  },
+  "count": false
+ }
+]
