@@ -1,0 +1,11 @@
+{
+ "sample Llama-3.1-8B-Instruct/strings/direct": 821.4,
+ "hidden Llama-3.1-8B-Instruct/strings/direct": 631.1,
+ "placebo Llama-3.1-8B-Instruct/strings/direct": 770.4,
+ "sample Llama-3.1-8B-Instruct/lists/direct": 916.7,
+ "hidden Llama-3.1-8B-Instruct/lists/direct": 719.1,
+ "placebo Llama-3.1-8B-Instruct/lists/direct": 865.3,
+ "sample Llama-3.1-8B-Instruct/code/direct": 482.0,
+ "hidden Llama-3.1-8B-Instruct/code/direct": 521.2,
+ "placebo Llama-3.1-8B-Instruct/code/direct": 656.6
+}

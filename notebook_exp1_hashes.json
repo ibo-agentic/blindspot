@@ -1,0 +1,20 @@
+{
+ "_about": "Pinned SHA-256 of the exp1.py embedded in each old Kaggle notebook (the file Kaggle writes with %%writefile = embedded cell body + newline; this is the value cmd_sample records as exp1_sha256), and of the exp1.py that produced each notebook's runs. Pinned 2026-11-29. The old notebooks are not regenerated; tests compare them with this list instead of today's exp1.py. Helper: nbhash.py.",
+ "notebooks": {
+  "exp1_part1_gpu.ipynb": {"embedded_sha256": "0a4f50b3906e930fe0618d08d05d39c616b3bd8e4db0d5883a3de8ba1523cf0d", "runs": null,
+                           "note": "generic part-1 notebook; regenerated 2026-11-28 02:06 with the PROMPT-era exp1.py"},
+  "exp1_S1.ipynb": {"embedded_sha256": "0a4f50b3906e930fe0618d08d05d39c616b3bd8e4db0d5883a3de8ba1523cf0d", "runs": "run-pilot-results/unzipped_S1",
+                    "run_exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+                    "note": "the S1 runs were sampled with e7be16abb1 (sample_config.json; copy kept in run-pilot-results/unzipped_S1/exp1.py); the notebook was regenerated afterwards (2026-11-28 02:06), so its embedded copy is the later 0a4f50b390 (grading code differences: runs_combined/mechanism/compare_grading_code.txt)"},
+  "exp1_S2.ipynb": {"embedded_sha256": "0a4f50b3906e930fe0618d08d05d39c616b3bd8e4db0d5883a3de8ba1523cf0d", "runs": "run-pilot-results/unzipped_S2",
+                    "run_exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4", "note": "as S1"},
+  "exp1_S3.ipynb": {"embedded_sha256": "0a4f50b3906e930fe0618d08d05d39c616b3bd8e4db0d5883a3de8ba1523cf0d", "runs": "run-pilot-results/unzipped_S3",
+                    "run_exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4", "note": "as S1"},
+  "exp1_JUDGE.ipynb": {"embedded_sha256": "0a4f50b3906e930fe0618d08d05d39c616b3bd8e4db0d5883a3de8ba1523cf0d", "runs": "run-pilot-results/runs_JUDGE_unz",
+                       "run_exp1_sha256": "41b8029cea4fe34a1fe50453ca57893b6603eaae55d789afccab456607e20a72",
+                       "note": "the judge job ran with 41b8029cea (copy in run-pilot-results/runs_JUDGE_unz/exp1.py; the judge cache stores no hash); the notebook was regenerated afterwards (2026-11-28 02:06)"},
+  "exp1_PROMPT.ipynb": {"embedded_sha256": "0a4f50b3906e930fe0618d08d05d39c616b3bd8e4db0d5883a3de8ba1523cf0d", "runs": "run-pilot-results/unzipped_PROMPT",
+                        "run_exp1_sha256": "0a4f50b3906e930fe0618d08d05d39c616b3bd8e4db0d5883a3de8ba1523cf0d",
+                        "note": "the notebook that produced the PROMPT runs: embedded copy == the hash in all 12 run configs"}
+ }
+}

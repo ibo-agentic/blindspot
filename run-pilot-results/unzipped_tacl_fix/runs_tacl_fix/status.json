@@ -1,0 +1,6 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/code/direct": "ok",
+ "sample Qwen3-8B/gsm8k/direct_nothink": "ok",
+ "sample Qwen3-8B/code/direct_nothink": "ok"
+}

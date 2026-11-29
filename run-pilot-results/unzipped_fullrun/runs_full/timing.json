@@ -1,0 +1,8 @@
+{
+ "sample Qwen2.5-7B-Instruct/strings": 1056.5,
+ "hidden Qwen2.5-7B-Instruct/strings": 656.4,
+ "placebo Qwen2.5-7B-Instruct/strings": 788.8,
+ "sample Qwen2.5-7B-Instruct/lists": 1177.8,
+ "hidden Qwen2.5-7B-Instruct/lists": 721.0,
+ "placebo Qwen2.5-7B-Instruct/lists": 864.1
+}

@@ -1,0 +1,25 @@
+=== A. Qwen3-8B trivia, thinking OFF -> ON, full size (2000 items) ===
+  v2        acc OFF 0.519 ON 0.615 | UW share OFF 14.4% (289) ON 3.9% (77) | n_sel 342 | broken  -63pp [ -68, -58] | repaired  +27pp [ +22, +32] | cot low_valid 1%
+  v2+judge  acc OFF 0.639 ON 0.729 | UW share OFF 8.8% (175) ON 1.3% (25) | n_sel 213 | broken  -70pp [ -77, -63] | repaired  +36pp [ +30, +43] | cot low_valid 1%
+
+=== B. Temperature: Qwen2.5-7B, T=1.0 (p2e) vs T=0.7, same item ids, terse direct -> cot split-half ===
+  code    strict    T=1.0 ids  83 | n_sel  11 | broken  -91pp [-100, -71] | repaired  +91pp [ +69,+100] | cot low_valid 0%
+  code    strict    T=0.7 ids  83 | n_sel  15 | broken  -87pp [-100, -67] | repaired  +87pp [ +68,+100] | cot low_valid 0%
+  gsm8k   strict    T=1.0 ids 400 | n_sel  44 | broken  -70pp [ -85, -56] | repaired  +91pp [ +82, +98] | cot low_valid 0%
+  gsm8k   strict    T=0.7 ids 400 | n_sel  65 | broken  -78pp [ -89, -68] | repaired  +91pp [ +83, +97] | cot low_valid 0%
+  trivia  v2        T=1.0 ids 400 | n_sel  24 | broken  -54pp [ -76, -30] | repaired   +8pp [  +0, +22] | cot low_valid 4%
+  trivia  v2        T=0.7 ids 400 | n_sel  46 | broken  -61pp [ -76, -45] | repaired  +22pp [ +10, +34] | cot low_valid 2%
+  trivia  v2+judge  T=1.0 ids 400 | n_sel  19 | broken  -53pp [ -79, -24] | repaired  +11pp [  +0, +27] | cot low_valid 5%
+  trivia  v2+judge  T=0.7 ids 400 | n_sel  37 | broken  -76pp [ -89, -61] | repaired  +35pp [ +19, +51] | cot low_valid 3%
+
+=== C. Non-completion sensitivity: repaired among selected items where the cot run FINISHED (cot fate != low_valid); control on the same items ===
+  Llama- trivia v2        | all selected: n_sel 118 | broken  -63pp [ -72, -53] | repaired  +17pp [ +11, +24] | cot low_valid 16% | finished-only: n  99 of 118 selected, repaired  +20pp [ +13, +29]
+  Llama- trivia v2+judge  | all selected: n_sel  59 | broken  -68pp [ -79, -55] | repaired  +27pp [ +16, +39] | cot low_valid 24% | finished-only: n  45 of  59 selected, repaired  +36pp [ +21, +51]
+  Llama- popqa  v2        | all selected: n_sel 151 | broken  -46pp [ -56, -37] | repaired   +5pp [  +2,  +8] | cot low_valid 21% | finished-only: n 119 of 151 selected, repaired   +6pp [  +2, +10]
+  Llama- popqa  v2+judge  | all selected: n_sel 118 | broken  -47pp [ -57, -37] | repaired   +5pp [  +2,  +9] | cot low_valid 25% | finished-only: n  89 of 118 selected, repaired   +7pp [  +2, +12]
+  Qwen2. trivia v2        | all selected: n_sel 150 | broken  -51pp [ -60, -43] | repaired  +17pp [ +11, +23] | cot low_valid 1% | finished-only: n 149 of 150 selected, repaired  +17pp [ +11, +23]
+  Qwen2. trivia v2+judge  | all selected: n_sel 108 | broken  -62pp [ -71, -52] | repaired  +24pp [ +16, +33] | cot low_valid 1% | finished-only: n 107 of 108 selected, repaired  +24pp [ +16, +33]
+  Qwen2. trivia v2        | all selected: n_sel 233 | broken  -58pp [ -65, -52] | repaired  +18pp [ +14, +24] | cot low_valid 1% | finished-only: n 230 of 233 selected, repaired  +19pp [ +14, +24]
+  Qwen2. trivia v2+judge  | all selected: n_sel 159 | broken  -64pp [ -72, -56] | repaired  +26pp [ +20, +34] | cot low_valid 2% | finished-only: n 156 of 159 selected, repaired  +27pp [ +20, +34]
+  Qwen2. popqa  v2        | all selected: n_sel 125 | broken  -54pp [ -63, -44] | repaired   +6pp [  +2, +11] | cot low_valid 0% | finished-only: n 125 of 125 selected, repaired   +6pp [  +2, +11]
+  Qwen2. popqa  v2+judge  | all selected: n_sel  98 | broken  -54pp [ -65, -43] | repaired   +9pp [  +4, +16] | cot low_valid 0% | finished-only: n  98 of  98 selected, repaired   +9pp [  +4, +16]

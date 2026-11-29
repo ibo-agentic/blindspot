@@ -1,0 +1,16 @@
+150 rows with a hand label and a judge verdict
+
+  both models: n=150  3-class agreement 83.3% (kappa 0.70) | correct-vs-rest agreement 91.3% (kappa 0.82)
+    false-accept rate (judge 'correct' | hand 'incorrect'): 3/79 = 3.8% [1.3, 10.6]
+    false-reject rate (judge not 'correct' | hand 'correct'): 1/50 = 2.0% [0.4, 10.5]
+    confusion (rows = hand label, columns = judge): {'hand=correct': [49, 0, 1], 'hand=incorrect': [3, 76, 0], 'hand=ambiguous': [9, 12, 0]} order: correct / incorrect / ambiguous
+
+  Llama-3.1-8B-Instruct: n=75  3-class agreement 81.3% (kappa 0.67) | correct-vs-rest agreement 90.7% (kappa 0.81)
+    false-accept rate (judge 'correct' | hand 'incorrect'): 2/27 = 7.4% [2.1, 23.4]
+    false-reject rate (judge not 'correct' | hand 'correct'): 1/37 = 2.7% [0.5, 13.8]
+    confusion (rows = hand label, columns = judge): {'hand=correct': [36, 0, 1], 'hand=incorrect': [2, 25, 0], 'hand=ambiguous': [4, 7, 0]} order: correct / incorrect / ambiguous
+
+  Qwen2.5-7B-Instruct: n=75  3-class agreement 85.3% (kappa 0.67) | correct-vs-rest agreement 92.0% (kappa 0.76)
+    false-accept rate (judge 'correct' | hand 'incorrect'): 1/52 = 1.9% [0.3, 10.1]
+    false-reject rate (judge not 'correct' | hand 'correct'): 0/13 = 0.0% [0.0, 22.8]
+    confusion (rows = hand label, columns = judge): {'hand=correct': [13, 0, 0], 'hand=incorrect': [1, 51, 0], 'hand=ambiguous': [5, 5, 0]} order: correct / incorrect / ambiguous

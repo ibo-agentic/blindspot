@@ -1,0 +1,45 @@
+
+######## Llama popqa cot: 6617/32000 invalid samples (20.7%); steps low_valid 668/2000
+ keys of a sample: ['finish', 'key', 'key_lenient', 'mean_logprob', 'n_tokens', 'text']
+ reasons: {'no ANSWER: line': 5718, 'cap hit (finish=length)': 884, 'other': 10, 'empty ANSWER:': 5}
+ of the invalid samples, lenient parsing recovers 60/6617
+  --- popqa_4613096 | finish stop | tokens 226 | kind: no ANSWER: line | lenient key: None | truth: 'agha'
+  'To find the father of Jalal Agha, I will consider the context and available information. \n\nJalal Agha is an Afghan cricketer, so I will look for information related to Afghan cricketers. \n\nAfter researching, I found that Jalal Agha is an Afghan cricketer who played for the Afghanistan national cricket team.\n\nSince Jalal Agha is an Afghan cricketer, I will look for information about his family, specifically his father' ...
+  --- popqa_3909798 | finish stop | tokens 174 | kind: no ANSWER: line | lenient key: None | truth: 'mexico city'
+  "To find the answer, I'll try to recall information about Diana Estrada. Unfortunately, I don't have any immediate information about her. However, I'll attempt to reason through the question.\n\nSince I couldn't find any specific information about Diana Estrada, I'll need more context or details to narrow down the search. However, I'll try to provide a general answer based on possible matches.\n\nOne notable person with a" ...
+  --- popqa_1503142 | finish stop | tokens 222 | kind: no ANSWER: line | lenient key: None | truth: 'hard rock'
+  'To answer the question, I need to consider what "Restrictions" could refer to. It could be a book, a film, a video game, or something else. Since I don\'t have more context, I\'ll consider a few possibilities.\n\nOne possible interpretation is that "Restrictions" could be an album. If that\'s the case, I can try to think of a well-known album with that title. However, without more information, it\'s hard to pinpoint the ex' ...
+  --- popqa_3577069 | finish stop | tokens 176 | kind: no ANSWER: line | lenient key: None | truth: 'george abbott'
+  'To find the author of "Broadway", I\'ll consider the context and the term "Broadway". \n\nBroadway is a well-known street in New York City that is particularly famous for its theaters, where many musicals and plays are performed. Given this context, it\'s possible that the author of "Broadway" is referring to the street itself, but more likely it\'s referring to the musical "Broadway" or the street being the subject of a ' ...
+  --- popqa_4900350 | finish length | tokens 1024 | kind: cap hit (finish=length) | lenient key: None | truth: 'john barth'
+  'To determine the author of "Letters," I\'ll consider various possibilities. \n\nOne well-known work titled "Letters" is "Letters from a Stoic" by the Stoic philosopher Seneca, but that\'s not the only possibility.\n\nAnother well-known work is "Letters from a Birmingham Jail" by Martin Luther King Jr., which is a collection of his letters.\n\nHowever, the most famous work titled "Letters" is probably "Letters" by Rainer Mari' ...
+
+######## Qwen popqa default: 4366/32000 invalid samples (13.6%); steps low_valid 323/2000
+ keys of a sample: ['finish', 'key', 'key_lenient', 'mean_logprob', 'n_tokens', 'text']
+ reasons: {'empty ANSWER:': 1763, 'no ANSWER: line': 2505, 'echoed placeholder': 93, 'other': 1, 'cap hit (finish=length)': 4}
+ of the invalid samples, lenient parsing recovers 4348/4366
+  --- popqa_5260667 | finish stop | tokens 3 | kind: no ANSWER: line | lenient key: 'fiction' | truth: 'folk rock'
+  'Fiction'
+  --- popqa_1939215 | finish stop | tokens 9 | kind: empty ANSWER: | lenient key: 'yukio mishima' | truth: 'yukio mishima'
+  ' Yukio Mishima\nANSWER:'
+  --- popqa_1238475 | finish stop | tokens 10 | kind: empty ANSWER: | lenient key: 'ned sherrin' | truth: 'jasmin dizdar'
+  'Ned Sherrin\nANSWER:'
+  --- popqa_246499 | finish stop | tokens 4 | kind: no ANSWER: line | lenient key: 'av antics' | truth: 'fluxus'
+  'AV Antics'
+  --- popqa_665964 | finish stop | tokens 8 | kind: empty ANSWER: | lenient key: 'mark billingham' | truth: 'barry hines'
+  'Mark Billingham\nANSWER:'
+
+######## Qwen cruxeval default: 587/12800 invalid samples (4.6%); steps low_valid 41/800
+ keys of a sample: ['finish', 'key', 'key_lenient', 'mean_logprob', 'n_tokens', 'text']
+ reasons: {'other': 178, 'cap hit (finish=length)': 391, 'echoed placeholder': 18}
+ of the invalid samples, lenient parsing recovers 0/587
+  --- cruxeval_sample_115 | finish length | tokens 384 | kind: cap hit (finish=length) | lenient key: None | truth: "b'111; 115; 124; 124; 97; 103; 120; 53; '"
+  "The function `f` processes the input string `'os||agx5'` character by character after encoding it to `utf-8`. Here's the step-by-step breakdown:\n\n1. Encode the string 'os||agx5' to `utf-8`:\n   - 'o' -> 111\n   - 's' -> 115\n   - '|' -> 124\n   - '|' -> 124\n   - 'a' -> 97\n   - 'g' -> 103\n   - 'x' -> 120\n   - '5' -> 53\n\n2. Iterate over each byte value:\n   - 111; \n   - 115; \n   - 124; \n   - 124; \n   - 97; \n   - 103; \n   - " ...
+  --- cruxeval_sample_697 | finish stop | tokens 171 | kind: other | lenient key: None | truth: "('', '', 'not it')"
+  'The function `f("not it", "")` will raise a `ValueError` because `sep` is an empty string and `s.find(sep)` will attempt to find the first occurrence of an empty string in the input string, which is always 0 and causes `s[sep_index:sep_index + len(sep)]` to be `s[0:0]`, but the following slice `s[sep_index + len(sep):]` will try to slice from `0+len("")` to the end, which is essentially the same as `s[0:]`, but the p' ...
+  --- cruxeval_sample_261 | finish stop | tokens 76 | kind: other | lenient key: None | truth: '([], [12, 516, 5, 214, 51])'
+  "```python\nlows, higgs = [], []\nfor i in [12, 516, 5, 2, 3, 214, 51]:\n    if i < 5:\n        lows.append(i)\n    else:\n        higgs.append(i)\nlows.clear()\n```\nANSWER: [''', []]"
+  --- cruxeval_sample_721 | finish stop | tokens 169 | kind: other | lenient key: None | truth: '[-8, -7, -6, -5, 2]'
+  'The function `f` sorts the list `nums` in every iteration of the loop starting from the third element (index 2) and does this for the entire list, but since the list is already sorted before the loop starts, it will be sorted again and again, which does not change it. However, the `sort()` method sorts the list in-place and returns `None`, so the loop effectively does nothing except sort the list multiple times.\n\nThe' ...
+  --- cruxeval_sample_693 | finish length | tokens 384 | kind: cap hit (finish=length) | lenient key: None | truth: "'x0x0'"
+  "ANSWER: 'x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0x0"

@@ -1,0 +1,6 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia/direct": 319.4,
+ "sample Qwen2.5-7B-Instruct/code/direct": 173.7,
+ "sample Qwen3-8B/gsm8k/direct_nothink": 398.2,
+ "sample Qwen3-8B/code/direct_nothink": 199.6
+}

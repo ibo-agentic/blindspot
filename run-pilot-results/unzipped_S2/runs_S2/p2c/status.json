@@ -1,0 +1,10 @@
+{
+ "sample Qwen2.5-7B-Instruct/cruxeval": "ok",
+ "hidden Qwen2.5-7B-Instruct/cruxeval": "ok",
+ "placebo Qwen2.5-7B-Instruct/cruxeval": "ok",
+ "sample Qwen2.5-7B-Instruct/cruxeval/cot": "ok",
+ "sample Llama-3.1-8B-Instruct/cruxeval/direct": "ok",
+ "hidden Llama-3.1-8B-Instruct/cruxeval/direct": "ok",
+ "placebo Llama-3.1-8B-Instruct/cruxeval/direct": "ok",
+ "sample Llama-3.1-8B-Instruct/cruxeval/cot": "ok"
+}

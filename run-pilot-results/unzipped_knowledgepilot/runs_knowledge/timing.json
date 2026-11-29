@@ -1,0 +1,12 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia": 399.6,
+ "sample Qwen2.5-7B-Instruct/trivia/cot": 406.3,
+ "sample Qwen2.5-7B-Instruct/gsm8k": 217.1,
+ "sample Qwen2.5-7B-Instruct/gsm8k/cot": 1080.4,
+ "sample Llama-3.1-8B-Instruct/trivia": 502.9,
+ "sample Llama-3.1-8B-Instruct/trivia/cot": 1717.3,
+ "sample Llama-3.1-8B-Instruct/trivia/direct": 225.5,
+ "sample Llama-3.1-8B-Instruct/gsm8k": 609.7,
+ "sample Llama-3.1-8B-Instruct/gsm8k/cot": 2149.9,
+ "sample Llama-3.1-8B-Instruct/gsm8k/direct": 205.8
+}

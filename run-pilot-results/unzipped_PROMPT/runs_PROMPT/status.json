@@ -1,0 +1,15 @@
+{
+ "sample Qwen2.5-7B-Instruct/popqa/cot": "ok",
+ "sample Qwen2.5-7B-Instruct/popqa/recall": "ok",
+ "sample Qwen2.5-7B-Instruct/popqa/stepback": "ok",
+ "sample Qwen2.5-7B-Instruct/trivia/cot": "ok",
+ "sample Qwen2.5-7B-Instruct/trivia/recall": "ok",
+ "sample Qwen2.5-7B-Instruct/trivia/stepback": "ok",
+ "sample Llama-3.1-8B-Instruct/popqa/cot": "ok",
+ "sample Llama-3.1-8B-Instruct/popqa/recall": "ok",
+ "sample Llama-3.1-8B-Instruct/popqa/stepback": "ok",
+ "sample Llama-3.1-8B-Instruct/trivia/cot": "ok",
+ "sample Llama-3.1-8B-Instruct/trivia/recall": "ok",
+ "sample Llama-3.1-8B-Instruct/trivia/stepback": "ok",
+ "judge": "ok"
+}

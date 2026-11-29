@@ -1,0 +1,67 @@
+{
+  "cmd": "sample",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "task": "code",
+  "out": "/kaggle/working/runs_tacl_fix",
+  "n_steps": 150,
+  "k": 16,
+  "temperature": 0.7,
+  "max_tokens": 0,
+  "prompt_style": "direct",
+  "roots": [],
+  "min_valid": 12,
+  "min_unan_wrong": 30,
+  "seed": 0,
+  "backend": "vllm",
+  "tp": 2,
+  "placebo": false,
+  "boot": 1,
+  "folds": 5,
+  "inner_folds": 3,
+  "repeats": 5,
+  "n_jobs": 1,
+  "layer_stride": 1,
+  "n_boot": 1000,
+  "startup_s": 66.0,
+  "probe_overhead_s": null,
+  "model_filter": "",
+  "seed_mode": "engine",
+  "pool_steps": 0,
+  "n_audit": 150,
+  "labels": "",
+  "judge_backend": "hf",
+  "judge_cache": "",
+  "n_per": 30,
+  "n_draws": 20,
+  "boot_per_draw": 40,
+  "max_tokens_used": 96,
+  "sampling_seconds": 159.5773298740387,
+  "n_samples_without_logprob": 0,
+  "sampler": {
+    "seed_mode": "engine",
+    "engine_seed": 0,
+    "canary": {
+      "prompts": [
+        "Write a random 30-word story about any animal.",
+        "List 5 random words, one per line.",
+        "Invent a name for a brand-new colour and describe it in one sentence."
+      ],
+      "distinct_counts": [
+        15,
+        16,
+        16
+      ],
+      "k": 16,
+      "max_tokens": 96,
+      "rule": "median distinct >= max(2, K/4) = 4",
+      "run_before_real": true
+    },
+    "real_first5_distinct_counts": [
+      1,
+      12,
+      1,
+      2,
+      1
+    ]
+  }
+}

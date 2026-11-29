@@ -1,0 +1,128 @@
+<unknown>:1: SyntaxWarning: "\8" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\8"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: "\l" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\l"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\l" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\l"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\)"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\9" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\9"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\o" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\o"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\8" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\8"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: "\l" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\l"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\l" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\l"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\)"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\9" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\9"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\o" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\o"? A raw string is also an option.
+
+=== SPLIT-HALF CONTROL, STRICT labelling: select unanimous-wrong items on TERSE samples 1-8; fate judged on 8 samples (control = terse 9-16, cot = cot 9-16) ===
+model    task     pair                   n_sel |           control (terse 9-16)           |                cot (9-16)                |             cot - control [95% CI]            
+                                               |     STILL     mixed    maj ok    lowval |     STILL     mixed    maj ok    lowval |                d STILL          d maj-correct
+Llama    code     direct->cot               15 |      80.0%     20.0%      0.0%      0.0% |       0.0%     13.3%     80.0%      6.7% |   -80.0pp [-100.0, -57.9]   +80.0pp [ +58.3,+100.0]
+Llama    strings  direct->cot               31 |      64.5%     35.5%      0.0%      0.0% |       3.2%     41.9%     54.8%      0.0% |   -61.3pp [ -79.0, -41.4]   +54.8pp [ +36.8, +73.0]
+Llama    lists    direct->cot               34 |      73.5%     26.5%      0.0%      0.0% |       0.0%     35.3%     64.7%      0.0% |   -73.5pp [ -87.9, -61.7]   +64.7pp [ +48.1, +79.4]
+Llama    gsm8k    direct->cot               72 |      80.6%     19.4%      0.0%      0.0% |       1.4%      6.9%     91.7%      0.0% |   -79.2pp [ -88.3, -69.9]   +91.7pp [ +84.5, +97.2]
+Llama    trivia   direct->cot              118 |      82.2%     17.8%      0.0%      0.0% |      19.5%     47.5%     16.9%     16.1% |   -62.7pp [ -71.9, -52.9]   +16.9pp [ +10.6, +24.3]
+Llama    cruxeval direct->cot               59 |      67.8%     32.2%      0.0%      0.0% |       3.4%     42.4%     52.5%      1.7% |   -64.4pp [ -77.4, -51.9]   +52.5pp [ +40.0, +64.3]
+Llama    popqa    direct->cot              151 |      74.8%     25.2%      0.0%      0.0% |      28.5%     45.7%      4.6%     21.2% |   -46.4pp [ -55.8, -37.2]    +4.6pp [  +1.8,  +8.3]
+Qwen2    code     default->cot              27 |      81.5%     18.5%      0.0%      0.0% |       7.4%     29.6%     63.0%      0.0% |   -74.1pp [ -90.5, -58.8]   +63.0pp [ +45.5, +79.0]
+Qwen2    code     direct->cot               95 |      84.2%     15.8%      0.0%      0.0% |       0.0%     12.6%     87.4%      0.0% |   -84.2pp [ -90.9, -76.8]   +87.4pp [ +79.3, +93.5]
+Qwen2    strings  direct->cot               49 |      89.8%     10.2%      0.0%      0.0% |       0.0%     34.7%     65.3%      0.0% |   -89.8pp [ -97.4, -80.7]   +65.3pp [ +51.2, +78.6]
+Qwen2    lists    direct->cot               63 |      87.3%     12.7%      0.0%      0.0% |       0.0%     38.1%     61.9%      0.0% |   -87.3pp [ -94.7, -80.3]   +61.9pp [ +50.7, +72.5]
+Qwen2    gsm8k    default->cot             146 |      82.9%     16.4%      0.0%      0.7% |       5.5%      7.5%     87.0%      0.0% |   -77.4pp [ -84.2, -70.6]   +87.0pp [ +81.9, +92.1]
+Qwen2    gsm8k    direct->cot              214 |      83.2%     16.8%      0.0%      0.0% |       4.7%      7.5%     87.9%      0.0% |   -78.5pp [ -84.1, -72.8]   +87.9pp [ +83.3, +91.9]
+Qwen2    trivia   default->cot             150 |      81.3%     16.7%      0.0%      2.0% |      30.0%     52.7%     16.7%      0.7% |   -51.3pp [ -59.7, -43.0]   +16.7pp [ +11.1, +23.3]
+Qwen2    trivia   direct->cot              233 |      81.5%     18.5%      0.0%      0.0% |      23.6%     56.7%     18.5%      1.3% |   -57.9pp [ -64.5, -51.7]   +18.5pp [ +13.6, +24.1]
+Qwen2    cruxeval default->cot              32 |      62.5%     37.5%      0.0%      0.0% |       3.1%     46.9%     50.0%      0.0% |   -59.4pp [ -76.3, -42.4]   +50.0pp [ +33.3, +66.7]
+Qwen2    popqa    default->cot             125 |      84.0%     15.2%      0.0%      0.8% |      30.4%     63.2%      6.4%      0.0% |   -53.6pp [ -63.0, -44.4]    +6.4pp [  +2.4, +10.7]
+Qwen3    code     direct_nothink->direct   230 |      89.1%     10.9%      0.0%      0.0% |       0.4%      9.1%     90.4%      0.0% |   -88.7pp [ -93.0, -84.8]   +90.4pp [ +86.6, +94.3]
+Qwen3    gsm8k    direct_nothink->direct   419 |      90.5%      9.5%      0.0%      0.0% |       3.3%      1.4%     93.6%      1.7% |   -87.1pp [ -90.3, -83.6]   +93.6pp [ +91.1, +95.8]
+Qwen3    trivia   direct_nothink->direct   342 |      84.5%     15.5%      0.0%      0.0% |      21.3%     51.2%     26.9%      0.6% |   -63.2pp [ -68.3, -57.5]   +26.9pp [ +22.4, +31.7]
+
+=== SPLIT-HALF CONTROL, LENIENT labelling: select unanimous-wrong items on TERSE samples 1-8; fate judged on 8 samples (control = terse 9-16, cot = cot 9-16) ===
+model    task     pair                   n_sel |           control (terse 9-16)           |                cot (9-16)                |             cot - control [95% CI]            
+                                               |     STILL     mixed    maj ok    lowval |     STILL     mixed    maj ok    lowval |                d STILL          d maj-correct
+Llama    code     direct->cot               15 |      80.0%     20.0%      0.0%      0.0% |       0.0%     13.3%     80.0%      6.7% |   -80.0pp [-100.0, -57.9]   +80.0pp [ +58.3,+100.0]
+Llama    strings  direct->cot               31 |      64.5%     35.5%      0.0%      0.0% |       3.2%     41.9%     54.8%      0.0% |   -61.3pp [ -79.0, -41.4]   +54.8pp [ +36.8, +73.0]
+Llama    lists    direct->cot               34 |      73.5%     26.5%      0.0%      0.0% |       0.0%     35.3%     64.7%      0.0% |   -73.5pp [ -87.9, -61.7]   +64.7pp [ +48.1, +79.4]
+Llama    gsm8k    direct->cot               72 |      80.6%     19.4%      0.0%      0.0% |       1.4%      6.9%     91.7%      0.0% |   -79.2pp [ -88.3, -69.9]   +91.7pp [ +84.5, +97.2]
+Llama    trivia   direct->cot              141 |      80.9%     19.1%      0.0%      0.0% |      18.4%     46.1%     16.3%     19.1% |   -62.4pp [ -70.9, -53.9]   +16.3pp [ +10.5, +22.7]
+Llama    cruxeval direct->cot               59 |      67.8%     32.2%      0.0%      0.0% |       3.4%     42.4%     52.5%      1.7% |   -64.4pp [ -77.4, -51.9]   +52.5pp [ +40.0, +64.3]
+Llama    popqa    direct->cot              168 |      73.2%     26.8%      0.0%      0.0% |      26.8%     48.2%      5.4%     19.6% |   -46.4pp [ -55.4, -37.8]    +5.4pp [  +2.2,  +8.8]
+Qwen2    code     default->cot              27 |      81.5%     18.5%      0.0%      0.0% |       7.4%     29.6%     63.0%      0.0% |   -74.1pp [ -90.5, -58.8]   +63.0pp [ +45.5, +79.0]
+Qwen2    code     direct->cot               95 |      84.2%     15.8%      0.0%      0.0% |       0.0%     12.6%     87.4%      0.0% |   -84.2pp [ -90.9, -76.8]   +87.4pp [ +79.3, +93.5]
+Qwen2    strings  direct->cot               49 |      89.8%     10.2%      0.0%      0.0% |       0.0%     34.7%     65.3%      0.0% |   -89.8pp [ -97.4, -80.7]   +65.3pp [ +51.2, +78.6]
+Qwen2    lists    direct->cot               63 |      87.3%     12.7%      0.0%      0.0% |       0.0%     38.1%     61.9%      0.0% |   -87.3pp [ -94.7, -80.3]   +61.9pp [ +50.7, +72.5]
+Qwen2    gsm8k    default->cot             194 |      82.5%     17.5%      0.0%      0.0% |       4.6%      9.3%     86.1%      0.0% |   -77.8pp [ -83.9, -72.0]   +86.1pp [ +80.9, +91.0]
+Qwen2    gsm8k    direct->cot              216 |      83.3%     16.7%      0.0%      0.0% |       4.6%      7.4%     88.0%      0.0% |   -78.7pp [ -84.2, -73.1]   +88.0pp [ +83.4, +92.1]
+Qwen2    trivia   default->cot             227 |      81.5%     18.5%      0.0%      0.0% |      30.4%     53.7%     15.4%      0.4% |   -51.1pp [ -58.3, -44.2]   +15.4pp [ +10.7, +20.6]
+Qwen2    trivia   direct->cot              233 |      81.5%     18.5%      0.0%      0.0% |      23.6%     57.1%     18.9%      0.4% |   -57.9pp [ -64.5, -51.7]   +18.9pp [ +13.9, +24.6]
+Qwen2    cruxeval default->cot              32 |      62.5%     37.5%      0.0%      0.0% |       3.1%     46.9%     50.0%      0.0% |   -59.4pp [ -76.3, -42.4]   +50.0pp [ +33.3, +66.7]
+Qwen2    popqa    default->cot             196 |      76.0%     24.0%      0.0%      0.0% |      29.1%     64.8%      6.1%      0.0% |   -46.9pp [ -54.6, -39.1]    +6.1pp [  +3.2,  +9.3]
+Qwen3    code     direct_nothink->direct   230 |      89.1%     10.9%      0.0%      0.0% |       0.4%      9.1%     90.4%      0.0% |   -88.7pp [ -93.0, -84.8]   +90.4pp [ +86.6, +94.3]
+Qwen3    gsm8k    direct_nothink->direct   419 |      90.5%      9.5%      0.0%      0.0% |       3.3%      1.4%     93.6%      1.7% |   -87.1pp [ -90.3, -83.6]   +93.6pp [ +91.1, +95.8]
+Qwen3    trivia   direct_nothink->direct   342 |      84.5%     15.5%      0.0%      0.0% |      21.3%     51.2%     26.9%      0.6% |   -63.2pp [ -68.3, -57.5]   +26.9pp [ +22.4, +31.7]
+
+wrote runs_combined/phase2/main\regression_control.csv and .json (the .json also has the replicate using cot samples 1-8)

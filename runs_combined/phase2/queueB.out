@@ -1,0 +1,4 @@
+Qwen2.5-7B-Instruct__cruxeval: exit 0, 800 s
+Llama-3.1-8B-Instruct__cruxeval__direct: exit 0, 2671 s
+Qwen2.5-7B-Instruct__popqa: exit 0, 2497 s
+Llama-3.1-8B-Instruct__popqa__direct: exit 1, 7142 s

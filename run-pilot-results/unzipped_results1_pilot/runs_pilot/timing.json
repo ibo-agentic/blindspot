@@ -1,0 +1,7 @@
+{
+ "sample Qwen2.5-7B-Instruct/strings": 427.4,
+ "sample Qwen2.5-7B-Instruct/lists": 314.9,
+ "sample Llama-3.1-8B-Instruct/strings": 1535.0,
+ "sample Llama-3.1-8B-Instruct/lists": 1766.7,
+ "sample Llama-3.1-8B-Instruct/code": 887.6
+}

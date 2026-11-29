@@ -1,0 +1,8 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia/direct": 239.2,
+ "sample Qwen2.5-7B-Instruct/trivia/cot": 480.2,
+ "sample Qwen2.5-7B-Instruct/gsm8k/direct": 242.8,
+ "sample Qwen2.5-7B-Instruct/gsm8k/cot": 1033.6,
+ "sample Qwen2.5-7B-Instruct/code/direct": 171.7,
+ "sample Qwen2.5-7B-Instruct/code/cot": 1098.3
+}

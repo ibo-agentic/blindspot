@@ -1,0 +1,50 @@
+{
+ "Llama-3.1-8B-Instruct|accepted aliases": {
+  "spearman_acc": 0.16113655418632533,
+  "spearman_acc_p": 3.283403319752828e-11,
+  "spearman_fixed": 0.235036216183989,
+  "spearman_fixed_p": 0.030366799766601796
+ },
+ "Llama-3.1-8B-Instruct|answer frequency (log1p)": {
+  "spearman_acc": 0.06606543530390628,
+  "spearman_acc_p": 0.006834938329196779,
+  "spearman_fixed": 0.14073292419604896,
+  "spearman_fixed_p": 0.19890180685739048
+ },
+ "Llama-3.1-8B-Instruct|question length (words)": {
+  "spearman_acc": -0.04708013457254545,
+  "spearman_acc_p": 0.05404604056746904,
+  "spearman_fixed": 0.19481399702904534,
+  "spearman_fixed_p": 0.07399194357638313
+ },
+ "Llama-3.1-8B-Instruct|gold answer length (words)": {
+  "spearman_acc": -0.012578802111724274,
+  "spearman_acc_p": 0.6069404170931043,
+  "spearman_fixed": -0.05392238126900457,
+  "spearman_fixed_p": 0.624037811837174
+ },
+ "Qwen2.5-7B-Instruct|accepted aliases": {
+  "spearman_acc": 0.2454620051017378,
+  "spearman_acc_p": 2.370701169826584e-24,
+  "spearman_fixed": 0.0817591023330749,
+  "spearman_fixed_p": 0.30404719525895163
+ },
+ "Qwen2.5-7B-Instruct|answer frequency (log1p)": {
+  "spearman_acc": 0.14464108478083113,
+  "spearman_acc_p": 2.8597520775337097e-09,
+  "spearman_fixed": -0.14003204872112082,
+  "spearman_fixed_p": 0.07737819839253889
+ },
+ "Qwen2.5-7B-Instruct|question length (words)": {
+  "spearman_acc": -0.07060033487997255,
+  "spearman_acc_p": 0.003883969338821009,
+  "spearman_fixed": 0.012147706889840385,
+  "spearman_fixed_p": 0.8788253015694119
+ },
+ "Qwen2.5-7B-Instruct|gold answer length (words)": {
+  "spearman_acc": -0.0993166349445487,
+  "spearman_acc_p": 4.764832612911311e-05,
+  "spearman_fixed": 0.019444474275550367,
+  "spearman_fixed_p": 0.8071921633160934
+ }
+}

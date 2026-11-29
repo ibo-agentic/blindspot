@@ -1,0 +1,462 @@
+
+=== ERROR CONCENTRATION, STRICT labelling ===
+model    task     style    items   acc |  wrong-collision (n items) | distinct all distinct wrong |  mixed% flip(halves)% flip(margin<=2)%
+Llama    code     direct    1999  0.21 |            0.250      1727 |         7.21           7.76 |    85.1          60.2             52.9
+Llama    code     cot        400  0.78 |            0.525       204 |         2.49           2.20 |    68.8          11.5              9.5
+Llama    strings  direct    1942  0.36 |            0.418      1439 |         4.66           5.42 |    70.6          35.5             29.3
+Llama    strings  cot        400  0.51 |            0.246       297 |         5.88           5.98 |    85.2          41.5             35.2
+Llama    lists    direct    1987  0.41 |            0.435      1308 |         3.87           4.93 |    61.7          31.9             25.9
+Llama    lists    cot        394  0.54 |            0.217       274 |         5.47           6.08 |    75.6          41.4             33.2
+Llama    gsm8k    direct    1315  0.11 |            0.253      1256 |         7.96           7.95 |    91.7          64.3             57.3
+Llama    gsm8k    cot       1306  0.87 |            0.388       394 |         2.04           2.47 |    42.4           6.7              4.9
+Llama    trivia   direct    1675  0.67 |            0.560       713 |         2.36           3.48 |    39.1          14.3             10.6
+Llama    trivia   cot       1633  0.76 |            0.505       637 |         2.21           2.62 |    48.1          11.9              8.3
+Llama    cruxeval direct     788  0.32 |            0.436       644 |         5.09           5.43 |    78.8          39.3             32.9
+Llama    popqa    direct    1881  0.24 |            0.324      1526 |         6.08           6.97 |    75.6          42.9             35.8
+Llama    cruxeval cot        772  0.50 |            0.291       595 |         5.44           5.39 |    85.4          36.7             31.3
+Llama    popqa    cot       1332  0.39 |            0.344       975 |         4.72           5.22 |    76.4          34.7             30.1
+Qwen2    code     default    400  0.87 |            0.813        72 |         1.23           1.63 |    14.0           4.5              2.2
+Qwen2    code     direct    2000  0.26 |            0.589      1563 |         3.02           3.38 |    61.5          26.2             18.6
+Qwen2    code     cot        400  0.92 |            0.728        71 |         1.39           1.53 |    25.2           6.5              3.5
+Qwen2    strings  direct    1963  0.37 |            0.557      1358 |         3.26           3.96 |    57.6          23.7             18.8
+Qwen2    strings  cot        400  0.57 |            0.332       260 |         4.72           5.28 |    74.0          31.5             27.5
+Qwen2    lists    direct    2000  0.47 |            0.598      1143 |         2.45           3.31 |    43.7          19.1             14.4
+Qwen2    lists    cot        400  0.66 |            0.288       215 |         4.06           5.39 |    58.0          27.3             22.0
+Qwen2    gsm8k    default   1063  0.17 |            0.509       942 |         3.79           3.93 |    75.8          37.4             28.7
+Qwen2    gsm8k    direct    1290  0.23 |            0.524      1082 |         3.56           3.75 |    70.9          32.9             26.5
+Qwen2    gsm8k    cot       1317  0.87 |            0.622       314 |         1.64           2.06 |    31.1           6.8              4.4
+Qwen2    trivia   default   1633  0.53 |            0.548       896 |         2.80           3.73 |    47.9          18.3             14.4
+Qwen2    trivia   direct    1999  0.53 |            0.558      1076 |         2.78           3.88 |    46.3          17.2             13.2
+Qwen2    trivia   cot       1989  0.53 |            0.424      1218 |         3.78           4.62 |    62.2          24.4             19.6
+Qwen2    cruxeval default    759  0.38 |            0.399       606 |         4.75           4.90 |    80.5          36.1             29.2
+Qwen2    popqa    default   1677  0.16 |            0.328      1472 |         6.20           6.78 |    80.0          48.5             41.0
+Qwen2    cruxeval cot        775  0.57 |            0.399       532 |         4.25           4.44 |    76.1          29.8             22.8
+Qwen2    popqa    cot       1984  0.17 |            0.199      1761 |         8.89           9.50 |    87.3          60.7             56.8
+Qwen3    code     direct_nothink   798  0.33 |            0.669       563 |         2.47           2.92 |    45.6          17.7             13.5
+Qwen3    code     direct_think   800  0.88 |            0.617       298 |         1.82           1.83 |    44.9           7.8              4.4
+Qwen3    gsm8k    direct_nothink  1316  0.25 |            0.693      1031 |         2.34           2.59 |    49.7          18.8             13.2
+Qwen3    gsm8k    direct_think  1279  0.97 |            0.936        61 |         1.04           1.14 |     3.8           0.6              0.2
+Qwen3    trivia   direct_nothink  2000  0.51 |            0.635      1108 |         2.34           3.07 |    42.4          15.6             10.8
+Qwen3    trivia   direct_think  1989  0.58 |            0.461      1055 |         3.20           4.23 |    54.4          21.7             17.3
+
+PAIRED terse -> cot on the same items (strict); wrong-collision / distinct-wrong use items with >=2 / >=1 wrong samples in BOTH styles. fold = terse / cot.
+scope                      pair         items |       d(coll)=cot-terse [CI] |  distinct all cot/terse [CI] |  distinct wrong cot/terse [CI] |   mixed-set fold (our approx.) |  flip(halves) terse->cot
+Llama code                 direct->cot    399 |  +0.277 [+0.210,+0.347] (0.25->0.52) |   0.36 [ 0.32, 0.40] |    0.31 [ 0.27, 0.36] |   1.26x [ 1.18, 1.35] |      61.4% ->  11.5%
+Llama strings              direct->cot    391 |  -0.159 [-0.205,-0.109] (0.39->0.23) |   1.29 [ 1.20, 1.38] |    1.22 [ 1.11, 1.32] |   0.83x [ 0.78, 0.88] |      34.0% ->  41.4%
+Llama lists                direct->cot    393 |  -0.237 [-0.275,-0.195] (0.42->0.19) |   1.41 [ 1.31, 1.51] |    1.33 [ 1.23, 1.45] |   0.78x [ 0.73, 0.83] |      31.0% ->  41.5%
+Llama gsm8k                direct->cot   1302 |  +0.198 [+0.153,+0.239] (0.19->0.39) |   0.26 [ 0.24, 0.27] |    0.28 [ 0.26, 0.30] |   2.16x [ 2.02, 2.30] |      64.4% ->   6.7%
+Llama trivia               direct->cot   1372 |  -0.140 [-0.174,-0.104] (0.62->0.48) |   1.16 [ 1.11, 1.21] |    1.08 [ 1.00, 1.16] |   0.66x [ 0.61, 0.70] |      10.5% ->  12.7%
+Llama cruxeval             direct->cot    760 |  -0.141 [-0.169,-0.115] (0.42->0.28) |   1.11 [ 1.05, 1.16] |    1.06 [ 1.00, 1.12] |   0.92x [ 0.88, 0.95] |      37.6% ->  36.6%
+Llama popqa                direct->cot   1247 |  -0.056 [-0.077,-0.036] (0.39->0.33) |   0.98 [ 0.95, 1.02] |    0.95 [ 0.91, 0.99] |   0.87x [ 0.85, 0.90] |      34.8% ->  34.9%
+Qwen2 code                 default->cot   400 |  -0.152 [-0.266,-0.051] (0.84->0.69) |   1.13 [ 1.07, 1.19] |    1.22 [ 1.01, 1.49] |   0.55x [ 0.42, 0.70] |       4.5% ->   6.5%
+Qwen2 code                 direct->cot    400 |  +0.093 [-0.015,+0.200] (0.62->0.72) |   0.50 [ 0.45, 0.56] |    0.48 [ 0.39, 0.59] |   2.37x [ 2.00, 2.88] |      24.5% ->   6.5%
+Qwen2 strings              direct->cot    391 |  -0.236 [-0.282,-0.191] (0.52->0.29) |   1.54 [ 1.41, 1.69] |    1.57 [ 1.41, 1.75] |   0.79x [ 0.74, 0.85] |      21.5% ->  31.7%
+Qwen2 lists                direct->cot    400 |  -0.284 [-0.334,-0.236] (0.56->0.28) |   1.69 [ 1.55, 1.83] |    1.66 [ 1.49, 1.85] |   0.75x [ 0.68, 0.81] |      18.5% ->  27.3%
+Qwen2 gsm8k                default->cot  1062 |  +0.089 [+0.037,+0.140] (0.53->0.62) |   0.43 [ 0.40, 0.46] |    0.55 [ 0.49, 0.62] |   2.52x [ 2.29, 2.77] |      37.4% ->   6.2%
+Qwen2 gsm8k                direct->cot   1288 |  +0.093 [+0.037,+0.144] (0.50->0.59) |   0.46 [ 0.43, 0.48] |    0.55 [ 0.49, 0.61] |   2.31x [ 2.12, 2.53] |      32.8% ->   6.8%
+Qwen2 trivia               default->cot  1628 |  -0.118 [-0.141,-0.094] (0.54->0.42) |   1.28 [ 1.23, 1.32] |    1.27 [ 1.21, 1.33] |   0.80x [ 0.77, 0.83] |      18.2% ->  21.8%
+Qwen2 trivia               direct->cot   1988 |  -0.148 [-0.169,-0.127] (0.55->0.40) |   1.36 [ 1.31, 1.41] |    1.33 [ 1.27, 1.39] |   0.74x [ 0.71, 0.77] |      17.2% ->  24.4%
+Qwen2 cruxeval             default->cot   743 |  +0.021 [-0.009,+0.052] (0.37->0.39) |   0.88 [ 0.84, 0.91] |    0.85 [ 0.81, 0.90] |   1.06x [ 1.02, 1.11] |      35.4% ->  28.8%
+Qwen2 popqa                default->cot  1672 |  -0.138 [-0.153,-0.123] (0.32->0.18) |   1.45 [ 1.42, 1.49] |    1.45 [ 1.42, 1.49] |   0.92x [ 0.90, 0.94] |      48.6% ->  61.1%
+Llama execution (pooled)   direct->cot   1183 |  -0.065 [-0.107,-0.016] (0.36->0.30) |   0.89 [ 0.80, 0.98] |    0.89 [ 0.81, 0.99] |   0.94x [ 0.90, 0.99] |      42.3% ->  31.4%
+Qwen2 execution (pooled)   default->cot   400 |  -0.152 [-0.266,-0.051] (0.84->0.69) |   1.13 [ 1.07, 1.19] |    1.22 [ 1.01, 1.49] |   0.55x [ 0.42, 0.70] |       4.5% ->   6.5%
+Qwen2 execution (pooled)   direct->cot   1191 |  -0.209 [-0.244,-0.170] (0.55->0.35) |   1.23 [ 1.12, 1.35] |    1.43 [ 1.31, 1.55] |   1.03x [ 0.95, 1.13] |      21.5% ->  21.7%
+  'mixed-set fold' = share of non-unanimous items, terse / cot. OUR APPROXIMATION of the 'set where diversity can change the outcome' (the published abstract does not define that set); the 'flip' columns are our approximation too.
+
+DIFFICULTY-MATCHED collision check (strict): is cot's concentration just 'the remaining errors are the hardest items'?
+  (A) terse items vs cot items IN THE SAME ACCURACY BAND (each style's own accuracy);  (B) same items, banded by their cot accuracy, paired difference.
+
+  Llama code  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         303   0.23 |     29   0.41 |     +0.181 [+0.082,+0.285] |           28     +0.166 [+0.058,+0.287]
+    25-50%         |          21   0.44 |     38   0.56 |     +0.122 [-0.046,+0.262] |           37     +0.383 [+0.284,+0.500]
+    50-75%         |          13   0.56 |     42   0.55 |                (<20 items) |           40     +0.269 [+0.117,+0.413]
+    acc>=75%       |          16   0.62 |     95   0.54 |                (<20 items) |           85     +0.272 [+0.142,+0.398]
+    standardized: (A) +0.156 [+0.011,+0.250] -> cot MORE concentrated at matched difficulty;  (B) +0.277 [+0.210,+0.349] -> cot MORE concentrated at matched difficulty
+
+  Llama strings  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         234   0.39 |    147   0.11 |     -0.272 [-0.319,-0.226] |          146     -0.191 [-0.238,-0.144]
+    25-50%         |          23   0.63 |     31   0.36 |     -0.265 [-0.414,-0.085] |           28     -0.146 [-0.300,+0.007]
+    50-75%         |          19   0.50 |     49   0.39 |                (<20 items) |           35     -0.040 [-0.142,+0.081]
+    acc>=75%       |          18   0.64 |     64   0.38 |                (<20 items) |           50     -0.154 [-0.289,-0.021]
+    standardized: (A) -0.271 [-0.311,-0.221] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.159 [-0.204,-0.109] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama lists  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         210   0.39 |    123   0.11 |     -0.283 [-0.333,-0.235] |          123     -0.171 [-0.230,-0.118]
+    25-50%         |          20   0.67 |     62   0.28 |     -0.393 [-0.552,-0.242] |           55     -0.247 [-0.358,-0.141]
+    50-75%         |          10   0.62 |     50   0.29 |                (<20 items) |           42     -0.317 [-0.426,-0.211]
+    acc>=75%       |           7   0.62 |     38   0.37 |                (<20 items) |           19                (<20 items)
+    standardized: (A) -0.299 [-0.337,-0.241] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.218 [-0.271,-0.186] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama gsm8k  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |        1119   0.23 |     76   0.41 |     +0.178 [+0.108,+0.249] |           75     +0.262 [+0.188,+0.337]
+    25-50%         |          68   0.41 |     39   0.41 |     -0.002 [-0.133,+0.121] |           37     +0.177 [+0.043,+0.306]
+    50-75%         |          29   0.47 |    106   0.41 |     -0.065 [-0.196,+0.076] |          105     +0.201 [+0.128,+0.271]
+    acc>=75%       |          27   0.52 |    173   0.36 |     -0.161 [-0.332,+0.007] |          169     +0.172 [+0.100,+0.256]
+    standardized: (A) +0.042 [-0.018,+0.107] -> no difference at matched difficulty;  (B) +0.198 [+0.153,+0.239] -> cot MORE concentrated at matched difficulty
+
+  Llama trivia  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         295   0.63 |    223   0.50 |     -0.129 [-0.170,-0.086] |          214     -0.131 [-0.170,-0.093]
+    25-50%         |          57   0.57 |     74   0.52 |     -0.046 [-0.170,+0.065] |           62     -0.123 [-0.222,-0.027]
+    50-75%         |          52   0.65 |     95   0.51 |     -0.144 [-0.265,-0.024] |           55     -0.218 [-0.330,-0.108]
+    acc>=75%       |          78   0.64 |    160   0.50 |     -0.140 [-0.256,-0.022] |           68     -0.119 [-0.217,-0.021]
+    standardized: (A) -0.121 [-0.157,-0.084] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.140 [-0.174,-0.104] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama cruxeval  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         447   0.38 |    246   0.18 |     -0.200 [-0.236,-0.163] |          245     -0.130 [-0.169,-0.096]
+    25-50%         |          58   0.51 |    112   0.31 |     -0.200 [-0.301,-0.112] |          108     -0.098 [-0.151,-0.047]
+    50-75%         |          62   0.64 |    119   0.32 |     -0.315 [-0.415,-0.212] |          108     -0.167 [-0.236,-0.094]
+    acc>=75%       |          50   0.72 |    108   0.48 |     -0.239 [-0.366,-0.109] |           82     -0.197 [-0.300,-0.101]
+    standardized: (A) -0.222 [-0.253,-0.192] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.141 [-0.169,-0.115] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama popqa  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         791   0.38 |    669   0.32 |     -0.058 [-0.080,-0.035] |          667     -0.045 [-0.066,-0.025]
+    25-50%         |          46   0.41 |     92   0.34 |     -0.071 [-0.182,+0.035] |           87     -0.083 [-0.142,-0.024]
+    50-75%         |          31   0.46 |     72   0.36 |     -0.095 [-0.229,+0.035] |           56     -0.169 [-0.251,-0.080]
+    acc>=75%       |          46   0.46 |     83   0.50 |     +0.038 [-0.112,+0.205] |           49     -0.028 [-0.179,+0.132]
+    standardized: (A) -0.054 [-0.076,-0.033] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.056 [-0.077,-0.036] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 code  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |          43   0.83 |      9   0.74 |                (<20 items) |            8                (<20 items)
+    25-50%         |           8   0.66 |     14   0.71 |                (<20 items) |           10                (<20 items)
+    50-75%         |           9   0.79 |     23   0.79 |                (<20 items) |           18                (<20 items)
+    acc>=75%       |          12   0.88 |     25   0.67 |                (<20 items) |           10                (<20 items)
+    (a standardized estimate is n/a where no accuracy band has >= 20 items on both sides)
+    standardized: (A) +nan [+nan,+nan] -> n/a;  (B) +nan [+nan,+nan] -> n/a
+
+  Qwen2 code  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         286   0.61 |      9   0.74 |                (<20 items) |            9                (<20 items)
+    25-50%         |           6   0.59 |     14   0.71 |                (<20 items) |           14                (<20 items)
+    50-75%         |          10   0.64 |     23   0.79 |                (<20 items) |           22     +0.088 [-0.040,+0.231]
+    acc>=75%       |          11   0.82 |     25   0.67 |                (<20 items) |           23     +0.022 [-0.192,+0.244]
+    (a standardized estimate is n/a where no accuracy band has >= 20 items on both sides)
+    standardized: (A) +nan [+nan,+nan] -> n/a;  (B) +0.054 [-0.098,+0.206] -> no difference at matched difficulty
+
+  Qwen2 strings  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         230   0.54 |    124   0.19 |     -0.351 [-0.402,-0.300] |          123     -0.259 [-0.316,-0.206]
+    25-50%         |          14   0.63 |     33   0.38 |                (<20 items) |           28     -0.293 [-0.410,-0.186]
+    50-75%         |          13   0.79 |     44   0.44 |                (<20 items) |           34     -0.185 [-0.310,-0.067]
+    acc>=75%       |          12   0.64 |     53   0.53 |                (<20 items) |           33     -0.156 [-0.312,-0.015]
+    standardized: (A) -0.351 [-0.401,-0.297] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.236 [-0.282,-0.189] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 lists  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         201   0.58 |     87   0.19 |     -0.388 [-0.454,-0.324] |           85     -0.257 [-0.326,-0.187]
+    25-50%         |           9   0.72 |     43   0.25 |                (<20 items) |           41     -0.303 [-0.403,-0.216]
+    50-75%         |           8   0.75 |     44   0.34 |                (<20 items) |           38     -0.347 [-0.458,-0.226]
+    acc>=75%       |          10   0.85 |     41   0.47 |                (<20 items) |           31     -0.254 [-0.440,-0.057]
+    standardized: (A) -0.388 [-0.454,-0.323] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.284 [-0.334,-0.236] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 gsm8k  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         838   0.49 |     71   0.63 |     +0.138 [+0.059,+0.218] |           69     +0.108 [+0.025,+0.193]
+    25-50%         |          48   0.57 |     41   0.57 |     -0.003 [-0.149,+0.122] |           40     +0.155 [+0.038,+0.276]
+    50-75%         |          35   0.68 |     53   0.64 |     -0.042 [-0.185,+0.107] |           48     +0.052 [-0.064,+0.169]
+    acc>=75%       |          20   0.73 |     86   0.66 |     -0.069 [-0.246,+0.132] |           82     +0.062 [-0.035,+0.166]
+    standardized: (A) +0.041 [-0.016,+0.112] -> no difference at matched difficulty;  (B) +0.089 [+0.037,+0.140] -> cot MORE concentrated at matched difficulty
+
+  Qwen2 gsm8k  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         938   0.51 |     81   0.64 |     +0.129 [+0.050,+0.206] |           75     +0.117 [+0.028,+0.199]
+    25-50%         |          61   0.53 |     51   0.56 |     +0.024 [-0.091,+0.144] |           46     +0.140 [+0.016,+0.255]
+    50-75%         |          33   0.63 |     67   0.67 |     +0.041 [-0.089,+0.173] |           59     +0.124 [+0.012,+0.241]
+    acc>=75%       |          48   0.75 |    104   0.61 |     -0.138 [-0.263,-0.010] |           95     +0.031 [-0.061,+0.133]
+    standardized: (A) +0.030 [-0.024,+0.087] -> no difference at matched difficulty;  (B) +0.093 [+0.037,+0.144] -> cot MORE concentrated at matched difficulty
+
+  Qwen2 trivia  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         686   0.54 |    592   0.41 |     -0.125 [-0.150,-0.097] |          582     -0.112 [-0.135,-0.087]
+    25-50%         |          71   0.62 |    104   0.42 |     -0.199 [-0.295,-0.104] |           89     -0.174 [-0.251,-0.099]
+    50-75%         |          69   0.60 |    115   0.50 |     -0.098 [-0.206,+0.010] |           80     -0.034 [-0.124,+0.063]
+    acc>=75%       |          66   0.53 |    137   0.48 |     -0.047 [-0.172,+0.091] |           64     -0.200 [-0.314,-0.084]
+    standardized: (A) -0.122 [-0.146,-0.099] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.118 [-0.141,-0.094] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 trivia  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         849   0.54 |    778   0.40 |     -0.138 [-0.163,-0.114] |          748     -0.125 [-0.149,-0.102]
+    25-50%         |          69   0.62 |    136   0.44 |     -0.178 [-0.278,-0.081] |          104     -0.195 [-0.257,-0.133]
+    50-75%         |          64   0.68 |    140   0.47 |     -0.205 [-0.312,-0.108] |           79     -0.144 [-0.236,-0.060]
+    acc>=75%       |          87   0.59 |    164   0.47 |     -0.124 [-0.237,-0.016] |           65     -0.344 [-0.453,-0.227]
+    standardized: (A) -0.144 [-0.167,-0.122] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.148 [-0.169,-0.127] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 cruxeval  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         379   0.36 |    196   0.27 |     -0.090 [-0.130,-0.048] |          192     -0.007 [-0.041,+0.027]
+    25-50%         |          78   0.44 |     95   0.45 |     +0.012 [-0.077,+0.103] |           94     +0.034 [-0.029,+0.094]
+    50-75%         |          82   0.44 |     95   0.48 |     +0.045 [-0.046,+0.149] |           83     +0.099 [+0.026,+0.176]
+    acc>=75%       |          52   0.60 |    117   0.54 |     -0.057 [-0.217,+0.093] |          100     -0.001 [-0.093,+0.083]
+    standardized: (A) -0.039 [-0.073,-0.002] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) +0.021 [-0.009,+0.052] -> no difference at matched difficulty
+
+  Qwen2 popqa  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |        1375   0.32 |   1338   0.17 |     -0.141 [-0.155,-0.125] |         1333     -0.134 [-0.149,-0.119]
+    25-50%         |          41   0.51 |     62   0.28 |     -0.230 [-0.350,-0.105] |           56     -0.191 [-0.284,-0.097]
+    50-75%         |          27   0.47 |     31   0.40 |     -0.071 [-0.248,+0.117] |           23     -0.158 [-0.329,-0.016]
+    acc>=75%       |          24   0.51 |     50   0.37 |     -0.147 [-0.374,+0.066] |           26     -0.200 [-0.385,-0.027]
+    standardized: (A) -0.142 [-0.157,-0.127] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.138 [-0.153,-0.123] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama execution (pooled)  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         747   0.32 |    299   0.14 |     -0.182 [-0.217,-0.145] |          297     -0.149 [-0.185,-0.113]
+    25-50%         |          64   0.58 |    131   0.38 |     -0.199 [-0.298,-0.100] |          120     -0.029 [-0.113,+0.058]
+    50-75%         |          42   0.55 |    141   0.40 |     -0.143 [-0.251,-0.022] |          117     -0.034 [-0.113,+0.057]
+    acc>=75%       |          41   0.63 |    197   0.45 |     -0.177 [-0.314,-0.036] |          154     +0.044 [-0.066,+0.141]
+    standardized: (A) -0.181 [-0.213,-0.146] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.065 [-0.107,-0.016] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 execution (pooled)  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |          43   0.83 |      9   0.74 |                (<20 items) |            8                (<20 items)
+    25-50%         |           8   0.66 |     14   0.71 |                (<20 items) |           10                (<20 items)
+    50-75%         |           9   0.79 |     23   0.79 |                (<20 items) |           18                (<20 items)
+    acc>=75%       |          12   0.88 |     25   0.67 |                (<20 items) |           10                (<20 items)
+    (a standardized estimate is n/a where no accuracy band has >= 20 items on both sides)
+    standardized: (A) +nan [+nan,+nan] -> n/a;  (B) +nan [+nan,+nan] -> n/a
+
+  Qwen2 execution (pooled)  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         717   0.58 |    220   0.21 |     -0.369 [-0.403,-0.331] |          217     -0.236 [-0.283,-0.191]
+    25-50%         |          29   0.65 |     90   0.37 |     -0.276 [-0.415,-0.129] |           83     -0.231 [-0.303,-0.159]
+    50-75%         |          31   0.73 |    111   0.47 |     -0.255 [-0.388,-0.107] |           94     -0.187 [-0.270,-0.097]
+    acc>=75%       |          33   0.76 |    119   0.54 |     -0.225 [-0.363,-0.058] |           87     -0.144 [-0.258,-0.041]
+    standardized: (A) -0.334 [-0.369,-0.293] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.209 [-0.244,-0.170] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+=== ERROR CONCENTRATION, LENIENT labelling ===
+model    task     style    items   acc |  wrong-collision (n items) | distinct all distinct wrong |  mixed% flip(halves)% flip(margin<=2)%
+Llama    code     direct    1999  0.21 |            0.250      1727 |         7.21           7.76 |    85.1          60.2             52.9
+Llama    code     cot        400  0.78 |            0.525       204 |         2.49           2.20 |    68.8          11.5              9.5
+Llama    strings  direct    1942  0.36 |            0.418      1439 |         4.66           5.42 |    70.6          35.5             29.3
+Llama    strings  cot        400  0.51 |            0.246       297 |         5.88           5.98 |    85.2          41.5             35.2
+Llama    lists    direct    1987  0.41 |            0.435      1308 |         3.87           4.93 |    61.7          31.9             25.9
+Llama    lists    cot        394  0.54 |            0.217       274 |         5.47           6.08 |    75.6          41.4             33.2
+Llama    gsm8k    direct    1315  0.11 |            0.253      1256 |         7.96           7.95 |    91.7          64.3             57.3
+Llama    gsm8k    cot       1306  0.87 |            0.388       394 |         2.04           2.47 |    42.4           6.7              4.9
+Llama    trivia   direct    1993  0.67 |            0.544       874 |         2.45           3.54 |    41.3          14.9             10.9
+Llama    trivia   cot       1634  0.76 |            0.506       638 |         2.21           2.62 |    48.2          12.0              8.3
+Llama    cruxeval direct     788  0.32 |            0.436       644 |         5.09           5.43 |    78.8          39.3             32.9
+Llama    popqa    direct    1999  0.25 |            0.326      1624 |         6.10           6.96 |    76.3          42.6             35.3
+Llama    cruxeval cot        772  0.50 |            0.291       595 |         5.44           5.39 |    85.4          36.7             31.3
+Llama    popqa    cot       1338  0.39 |            0.341       981 |         4.75           5.25 |    76.5          34.8             30.3
+Qwen2    code     default    400  0.87 |            0.813        72 |         1.23           1.63 |    14.0           4.5              2.2
+Qwen2    code     direct    2000  0.26 |            0.589      1563 |         3.02           3.38 |    61.5          26.2             18.6
+Qwen2    code     cot        400  0.92 |            0.728        71 |         1.39           1.53 |    25.2           6.5              3.5
+Qwen2    strings  direct    1963  0.37 |            0.557      1358 |         3.26           3.96 |    57.6          23.7             18.8
+Qwen2    strings  cot        400  0.57 |            0.332       260 |         4.72           5.28 |    74.0          31.5             27.5
+Qwen2    lists    direct    2000  0.47 |            0.598      1143 |         2.45           3.31 |    43.7          19.1             14.4
+Qwen2    lists    cot        400  0.66 |            0.288       215 |         4.06           5.39 |    58.0          27.3             22.0
+Qwen2    gsm8k    default   1319  0.16 |            0.489      1184 |         4.03           4.12 |    78.2          38.8             29.6
+Qwen2    gsm8k    direct    1319  0.23 |            0.521      1111 |         3.60           3.78 |    71.5          33.4             27.1
+Qwen2    gsm8k    cot       1318  0.87 |            0.622       317 |         1.64           2.06 |    31.2           6.8              4.3
+Qwen2    trivia   default   1999  0.50 |            0.517      1179 |         3.24           4.26 |    52.2          20.8             16.5
+Qwen2    trivia   direct    2000  0.53 |            0.558      1076 |         2.78           3.88 |    46.2          17.2             13.2
+Qwen2    trivia   cot       1999  0.53 |            0.421      1239 |         3.85           4.60 |    63.9          24.3             19.5
+Qwen2    cruxeval default    759  0.38 |            0.399       606 |         4.75           4.90 |    80.5          36.1             29.2
+Qwen2    popqa    default   1999  0.15 |            0.321      1760 |         6.65           7.24 |    81.4          48.1             39.8
+Qwen2    cruxeval cot        775  0.57 |            0.399       532 |         4.25           4.44 |    76.1          29.8             22.8
+Qwen2    popqa    cot       2000  0.17 |            0.201      1787 |         8.91           9.44 |    88.0          60.6             56.5
+Qwen3    code     direct_nothink   798  0.33 |            0.669       563 |         2.47           2.92 |    45.6          17.7             13.5
+Qwen3    code     direct_think   800  0.88 |            0.617       298 |         1.82           1.83 |    44.9           7.8              4.4
+Qwen3    gsm8k    direct_nothink  1316  0.25 |            0.693      1031 |         2.34           2.59 |    49.7          18.8             13.2
+Qwen3    gsm8k    direct_think  1279  0.97 |            0.936        61 |         1.04           1.14 |     3.8           0.6              0.2
+Qwen3    trivia   direct_nothink  2000  0.51 |            0.635      1108 |         2.34           3.07 |    42.4          15.6             10.8
+Qwen3    trivia   direct_think  1989  0.58 |            0.461      1055 |         3.20           4.24 |    54.4          21.7             17.3
+
+PAIRED terse -> cot on the same items (lenient); wrong-collision / distinct-wrong use items with >=2 / >=1 wrong samples in BOTH styles. fold = terse / cot.
+scope                      pair         items |       d(coll)=cot-terse [CI] |  distinct all cot/terse [CI] |  distinct wrong cot/terse [CI] |   mixed-set fold (our approx.) |  flip(halves) terse->cot
+Llama code                 direct->cot    399 |  +0.277 [+0.210,+0.347] (0.25->0.52) |   0.36 [ 0.32, 0.40] |    0.31 [ 0.27, 0.36] |   1.26x [ 1.18, 1.35] |      61.4% ->  11.5%
+Llama strings              direct->cot    391 |  -0.159 [-0.205,-0.109] (0.39->0.23) |   1.29 [ 1.20, 1.38] |    1.22 [ 1.11, 1.32] |   0.83x [ 0.78, 0.88] |      34.0% ->  41.4%
+Llama lists                direct->cot    393 |  -0.237 [-0.275,-0.195] (0.42->0.19) |   1.41 [ 1.31, 1.51] |    1.33 [ 1.23, 1.45] |   0.78x [ 0.73, 0.83] |      31.0% ->  41.5%
+Llama gsm8k                direct->cot   1302 |  +0.198 [+0.153,+0.239] (0.19->0.39) |   0.26 [ 0.24, 0.27] |    0.28 [ 0.26, 0.30] |   2.16x [ 2.02, 2.30] |      64.4% ->   6.7%
+Llama trivia               direct->cot   1633 |  -0.125 [-0.156,-0.093] (0.61->0.48) |   1.10 [ 1.06, 1.15] |    1.02 [ 0.95, 1.10] |   0.72x [ 0.67, 0.76] |      10.7% ->  12.0%
+Llama cruxeval             direct->cot    760 |  -0.141 [-0.169,-0.115] (0.42->0.28) |   1.11 [ 1.05, 1.16] |    1.06 [ 1.00, 1.12] |   0.92x [ 0.88, 0.95] |      37.6% ->  36.6%
+Llama popqa                direct->cot   1338 |  -0.051 [-0.070,-0.032] (0.38->0.33) |   0.98 [ 0.94, 1.01] |    0.94 [ 0.91, 0.98] |   0.89x [ 0.86, 0.92] |      34.7% ->  34.8%
+Qwen2 code                 default->cot   400 |  -0.152 [-0.266,-0.051] (0.84->0.69) |   1.13 [ 1.07, 1.19] |    1.22 [ 1.01, 1.49] |   0.55x [ 0.42, 0.70] |       4.5% ->   6.5%
+Qwen2 code                 direct->cot    400 |  +0.093 [-0.015,+0.200] (0.62->0.72) |   0.50 [ 0.45, 0.56] |    0.48 [ 0.39, 0.59] |   2.37x [ 2.00, 2.88] |      24.5% ->   6.5%
+Qwen2 strings              direct->cot    391 |  -0.236 [-0.282,-0.191] (0.52->0.29) |   1.54 [ 1.41, 1.69] |    1.57 [ 1.41, 1.75] |   0.79x [ 0.74, 0.85] |      21.5% ->  31.7%
+Qwen2 lists                direct->cot    400 |  -0.284 [-0.334,-0.236] (0.56->0.28) |   1.69 [ 1.55, 1.83] |    1.66 [ 1.49, 1.85] |   0.75x [ 0.68, 0.81] |      18.5% ->  27.3%
+Qwen2 gsm8k                default->cot  1318 |  +0.105 [+0.058,+0.156] (0.51->0.61) |   0.41 [ 0.38, 0.43] |    0.52 [ 0.47, 0.57] |   2.51x [ 2.32, 2.75] |      38.8% ->   6.8%
+Qwen2 gsm8k                direct->cot   1318 |  +0.096 [+0.042,+0.147] (0.50->0.60) |   0.45 [ 0.43, 0.48] |    0.55 [ 0.50, 0.61] |   2.29x [ 2.11, 2.51] |      33.4% ->   6.8%
+Qwen2 trivia               default->cot  1998 |  -0.105 [-0.126,-0.086] (0.51->0.40) |   1.19 [ 1.15, 1.23] |    1.16 [ 1.11, 1.21] |   0.82x [ 0.79, 0.85] |      20.8% ->  24.3%
+Qwen2 trivia               direct->cot   1999 |  -0.152 [-0.173,-0.131] (0.55->0.39) |   1.38 [ 1.33, 1.44] |    1.35 [ 1.29, 1.41] |   0.72x [ 0.70, 0.75] |      17.2% ->  24.3%
+Qwen2 cruxeval             default->cot   743 |  +0.021 [-0.009,+0.052] (0.37->0.39) |   0.88 [ 0.84, 0.91] |    0.85 [ 0.81, 0.90] |   1.06x [ 1.02, 1.11] |      35.4% ->  28.8%
+Qwen2 popqa                default->cot  1999 |  -0.122 [-0.135,-0.108] (0.32->0.19) |   1.34 [ 1.31, 1.37] |    1.33 [ 1.30, 1.37] |   0.92x [ 0.91, 0.94] |      48.1% ->  60.6%
+Llama execution (pooled)   direct->cot   1183 |  -0.065 [-0.107,-0.016] (0.36->0.30) |   0.89 [ 0.80, 0.98] |    0.89 [ 0.81, 0.99] |   0.94x [ 0.90, 0.99] |      42.3% ->  31.4%
+Qwen2 execution (pooled)   default->cot   400 |  -0.152 [-0.266,-0.051] (0.84->0.69) |   1.13 [ 1.07, 1.19] |    1.22 [ 1.01, 1.49] |   0.55x [ 0.42, 0.70] |       4.5% ->   6.5%
+Qwen2 execution (pooled)   direct->cot   1191 |  -0.209 [-0.244,-0.170] (0.55->0.35) |   1.23 [ 1.12, 1.35] |    1.43 [ 1.31, 1.55] |   1.03x [ 0.95, 1.13] |      21.5% ->  21.7%
+  'mixed-set fold' = share of non-unanimous items, terse / cot. OUR APPROXIMATION of the 'set where diversity can change the outcome' (the published abstract does not define that set); the 'flip' columns are our approximation too.
+
+DIFFICULTY-MATCHED collision check (lenient): is cot's concentration just 'the remaining errors are the hardest items'?
+  (A) terse items vs cot items IN THE SAME ACCURACY BAND (each style's own accuracy);  (B) same items, banded by their cot accuracy, paired difference.
+
+  Llama code  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         303   0.23 |     29   0.41 |     +0.181 [+0.082,+0.285] |           28     +0.166 [+0.058,+0.287]
+    25-50%         |          21   0.44 |     38   0.56 |     +0.122 [-0.046,+0.262] |           37     +0.383 [+0.284,+0.500]
+    50-75%         |          13   0.56 |     42   0.55 |                (<20 items) |           40     +0.269 [+0.117,+0.413]
+    acc>=75%       |          16   0.62 |     95   0.54 |                (<20 items) |           85     +0.272 [+0.142,+0.398]
+    standardized: (A) +0.156 [+0.011,+0.250] -> cot MORE concentrated at matched difficulty;  (B) +0.277 [+0.210,+0.349] -> cot MORE concentrated at matched difficulty
+
+  Llama strings  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         234   0.39 |    147   0.11 |     -0.272 [-0.319,-0.226] |          146     -0.191 [-0.238,-0.144]
+    25-50%         |          23   0.63 |     31   0.36 |     -0.265 [-0.414,-0.085] |           28     -0.146 [-0.300,+0.007]
+    50-75%         |          19   0.50 |     49   0.39 |                (<20 items) |           35     -0.040 [-0.142,+0.081]
+    acc>=75%       |          18   0.64 |     64   0.38 |                (<20 items) |           50     -0.154 [-0.289,-0.021]
+    standardized: (A) -0.271 [-0.311,-0.221] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.159 [-0.204,-0.109] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama lists  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         210   0.39 |    123   0.11 |     -0.283 [-0.333,-0.235] |          123     -0.171 [-0.230,-0.118]
+    25-50%         |          20   0.67 |     62   0.28 |     -0.393 [-0.552,-0.242] |           55     -0.247 [-0.358,-0.141]
+    50-75%         |          10   0.62 |     50   0.29 |                (<20 items) |           42     -0.317 [-0.426,-0.211]
+    acc>=75%       |           7   0.62 |     38   0.37 |                (<20 items) |           19                (<20 items)
+    standardized: (A) -0.299 [-0.337,-0.241] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.218 [-0.271,-0.186] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama gsm8k  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |        1119   0.23 |     76   0.41 |     +0.178 [+0.108,+0.249] |           75     +0.262 [+0.188,+0.337]
+    25-50%         |          68   0.41 |     39   0.41 |     -0.002 [-0.133,+0.121] |           37     +0.177 [+0.043,+0.306]
+    50-75%         |          29   0.47 |    106   0.41 |     -0.065 [-0.196,+0.076] |          105     +0.201 [+0.128,+0.271]
+    acc>=75%       |          27   0.52 |    173   0.36 |     -0.161 [-0.332,+0.007] |          169     +0.172 [+0.100,+0.256]
+    standardized: (A) +0.042 [-0.018,+0.107] -> no difference at matched difficulty;  (B) +0.198 [+0.153,+0.239] -> cot MORE concentrated at matched difficulty
+
+  Llama trivia  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         343   0.61 |    258   0.51 |     -0.102 [-0.142,-0.063] |          249     -0.110 [-0.145,-0.075]
+    25-50%         |          69   0.58 |     89   0.52 |     -0.067 [-0.172,+0.029] |           76     -0.125 [-0.213,-0.047]
+    50-75%         |          68   0.64 |    106   0.49 |     -0.154 [-0.256,-0.051] |           64     -0.222 [-0.324,-0.115]
+    acc>=75%       |         116   0.59 |    184   0.51 |     -0.081 [-0.182,+0.018] |           88     -0.100 [-0.188,-0.007]
+    standardized: (A) -0.099 [-0.131,-0.067] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.125 [-0.156,-0.093] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama cruxeval  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         447   0.38 |    246   0.18 |     -0.200 [-0.236,-0.163] |          245     -0.130 [-0.169,-0.096]
+    25-50%         |          58   0.51 |    112   0.31 |     -0.200 [-0.301,-0.112] |          108     -0.098 [-0.151,-0.047]
+    50-75%         |          62   0.64 |    119   0.32 |     -0.315 [-0.415,-0.212] |          108     -0.167 [-0.236,-0.094]
+    acc>=75%       |          50   0.72 |    108   0.48 |     -0.239 [-0.366,-0.109] |           82     -0.197 [-0.300,-0.101]
+    standardized: (A) -0.222 [-0.253,-0.192] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.141 [-0.169,-0.115] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama popqa  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         846   0.38 |    717   0.32 |     -0.057 [-0.078,-0.037] |          714     -0.044 [-0.065,-0.024]
+    25-50%         |          48   0.40 |     97   0.34 |     -0.068 [-0.170,+0.028] |           92     -0.072 [-0.130,-0.015]
+    50-75%         |          39   0.43 |     83   0.38 |     -0.055 [-0.183,+0.056] |           65     -0.135 [-0.216,-0.049]
+    acc>=75%       |          54   0.47 |     84   0.50 |     +0.030 [-0.120,+0.193] |           51     -0.001 [-0.140,+0.153]
+    standardized: (A) -0.052 [-0.073,-0.033] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.051 [-0.070,-0.032] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 code  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |          43   0.83 |      9   0.74 |                (<20 items) |            8                (<20 items)
+    25-50%         |           8   0.66 |     14   0.71 |                (<20 items) |           10                (<20 items)
+    50-75%         |           9   0.79 |     23   0.79 |                (<20 items) |           18                (<20 items)
+    acc>=75%       |          12   0.88 |     25   0.67 |                (<20 items) |           10                (<20 items)
+    (a standardized estimate is n/a where no accuracy band has >= 20 items on both sides)
+    standardized: (A) +nan [+nan,+nan] -> n/a;  (B) +nan [+nan,+nan] -> n/a
+
+  Qwen2 code  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         286   0.61 |      9   0.74 |                (<20 items) |            9                (<20 items)
+    25-50%         |           6   0.59 |     14   0.71 |                (<20 items) |           14                (<20 items)
+    50-75%         |          10   0.64 |     23   0.79 |                (<20 items) |           22     +0.088 [-0.040,+0.231]
+    acc>=75%       |          11   0.82 |     25   0.67 |                (<20 items) |           23     +0.022 [-0.192,+0.244]
+    (a standardized estimate is n/a where no accuracy band has >= 20 items on both sides)
+    standardized: (A) +nan [+nan,+nan] -> n/a;  (B) +0.054 [-0.098,+0.206] -> no difference at matched difficulty
+
+  Qwen2 strings  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         230   0.54 |    124   0.19 |     -0.351 [-0.402,-0.300] |          123     -0.259 [-0.316,-0.206]
+    25-50%         |          14   0.63 |     33   0.38 |                (<20 items) |           28     -0.293 [-0.410,-0.186]
+    50-75%         |          13   0.79 |     44   0.44 |                (<20 items) |           34     -0.185 [-0.310,-0.067]
+    acc>=75%       |          12   0.64 |     53   0.53 |                (<20 items) |           33     -0.156 [-0.312,-0.015]
+    standardized: (A) -0.351 [-0.401,-0.297] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.236 [-0.282,-0.189] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 lists  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         201   0.58 |     87   0.19 |     -0.388 [-0.454,-0.324] |           85     -0.257 [-0.326,-0.187]
+    25-50%         |           9   0.72 |     43   0.25 |                (<20 items) |           41     -0.303 [-0.403,-0.216]
+    50-75%         |           8   0.75 |     44   0.34 |                (<20 items) |           38     -0.347 [-0.458,-0.226]
+    acc>=75%       |          10   0.85 |     41   0.47 |                (<20 items) |           31     -0.254 [-0.440,-0.057]
+    standardized: (A) -0.388 [-0.454,-0.323] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.284 [-0.334,-0.236] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 gsm8k  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |        1048   0.47 |     84   0.64 |     +0.164 [+0.083,+0.235] |           83     +0.112 [+0.025,+0.192]
+    25-50%         |          66   0.58 |     53   0.55 |     -0.028 [-0.149,+0.102] |           51     +0.116 [+0.006,+0.229]
+    50-75%         |          42   0.64 |     70   0.66 |     +0.018 [-0.109,+0.146] |           66     +0.145 [+0.046,+0.251]
+    acc>=75%       |          27   0.68 |    110   0.62 |     -0.058 [-0.208,+0.110] |          104     +0.069 [-0.021,+0.160]
+    standardized: (A) +0.056 [+0.001,+0.112] -> cot MORE concentrated at matched difficulty;  (B) +0.105 [+0.058,+0.156] -> cot MORE concentrated at matched difficulty
+
+  Qwen2 gsm8k  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         962   0.50 |     84   0.64 |     +0.133 [+0.059,+0.207] |           78     +0.127 [+0.036,+0.215]
+    25-50%         |          62   0.52 |     53   0.55 |     +0.026 [-0.081,+0.135] |           48     +0.112 [-0.001,+0.227]
+    50-75%         |          35   0.65 |     70   0.66 |     +0.008 [-0.126,+0.146] |           62     +0.123 [+0.013,+0.250]
+    acc>=75%       |          51   0.76 |    110   0.62 |     -0.140 [-0.265,-0.018] |          100     +0.046 [-0.048,+0.138]
+    standardized: (A) +0.026 [-0.029,+0.081] -> no difference at matched difficulty;  (B) +0.096 [+0.042,+0.147] -> cot MORE concentrated at matched difficulty
+
+  Qwen2 trivia  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         907   0.51 |    783   0.40 |     -0.105 [-0.127,-0.082] |          769     -0.089 [-0.112,-0.067]
+    25-50%         |          94   0.56 |    140   0.43 |     -0.130 [-0.213,-0.041] |          119     -0.177 [-0.245,-0.111]
+    50-75%         |          85   0.53 |    137   0.46 |     -0.066 [-0.161,+0.024] |          103     -0.064 [-0.148,+0.020]
+    acc>=75%       |          92   0.57 |    178   0.47 |     -0.096 [-0.203,+0.006] |           89     -0.195 [-0.291,-0.104]
+    standardized: (A) -0.104 [-0.125,-0.083] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.105 [-0.126,-0.086] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 trivia  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         854   0.54 |    783   0.40 |     -0.139 [-0.164,-0.113] |          751     -0.126 [-0.149,-0.102]
+    25-50%         |          69   0.62 |    141   0.43 |     -0.189 [-0.287,-0.094] |          108     -0.210 [-0.274,-0.151]
+    50-75%         |          65   0.68 |    137   0.46 |     -0.224 [-0.329,-0.122] |           77     -0.151 [-0.246,-0.061]
+    acc>=75%       |          87   0.59 |    178   0.47 |     -0.117 [-0.238,-0.006] |           69     -0.346 [-0.454,-0.248]
+    standardized: (A) -0.146 [-0.168,-0.125] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.152 [-0.173,-0.131] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 cruxeval  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         379   0.36 |    196   0.27 |     -0.090 [-0.130,-0.048] |          192     -0.007 [-0.041,+0.027]
+    25-50%         |          78   0.44 |     95   0.45 |     +0.012 [-0.077,+0.103] |           94     +0.034 [-0.029,+0.094]
+    50-75%         |          82   0.44 |     95   0.48 |     +0.045 [-0.046,+0.149] |           83     +0.099 [+0.026,+0.176]
+    acc>=75%       |          52   0.60 |    117   0.54 |     -0.057 [-0.217,+0.093] |          100     -0.001 [-0.093,+0.083]
+    standardized: (A) -0.039 [-0.073,-0.002] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) +0.021 [-0.009,+0.052] -> no difference at matched difficulty
+
+  Qwen2 popqa  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |        1651   0.31 |   1604   0.19 |     -0.124 [-0.136,-0.111] |         1598     -0.117 [-0.130,-0.105]
+    25-50%         |          47   0.49 |     74   0.28 |     -0.214 [-0.331,-0.097] |           67     -0.165 [-0.260,-0.075]
+    50-75%         |          36   0.39 |     40   0.37 |     -0.023 [-0.178,+0.119] |           31     -0.157 [-0.297,-0.028]
+    acc>=75%       |          26   0.63 |     68   0.39 |     -0.238 [-0.451,-0.030] |           30     -0.216 [-0.426,-0.023]
+    standardized: (A) -0.126 [-0.139,-0.112] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.122 [-0.135,-0.108] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Llama execution (pooled)  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         747   0.32 |    299   0.14 |     -0.182 [-0.217,-0.145] |          297     -0.149 [-0.185,-0.113]
+    25-50%         |          64   0.58 |    131   0.38 |     -0.199 [-0.298,-0.100] |          120     -0.029 [-0.113,+0.058]
+    50-75%         |          42   0.55 |    141   0.40 |     -0.143 [-0.251,-0.022] |          117     -0.034 [-0.113,+0.057]
+    acc>=75%       |          41   0.63 |    197   0.45 |     -0.177 [-0.314,-0.036] |          154     +0.044 [-0.066,+0.141]
+    standardized: (A) -0.181 [-0.213,-0.146] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.065 [-0.107,-0.016] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+  Qwen2 execution (pooled)  default->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |          43   0.83 |      9   0.74 |                (<20 items) |            8                (<20 items)
+    25-50%         |           8   0.66 |     14   0.71 |                (<20 items) |           10                (<20 items)
+    50-75%         |           9   0.79 |     23   0.79 |                (<20 items) |           18                (<20 items)
+    acc>=75%       |          12   0.88 |     25   0.67 |                (<20 items) |           10                (<20 items)
+    (a standardized estimate is n/a where no accuracy band has >= 20 items on both sides)
+    standardized: (A) +nan [+nan,+nan] -> n/a;  (B) +nan [+nan,+nan] -> n/a
+
+  Qwen2 execution (pooled)  direct->cot
+    accuracy band  | (A) terse n   coll |  cot n   coll |        diff cot-terse [CI] | (B) paired n                  diff [CI]
+    acc<25%        |         717   0.58 |    220   0.21 |     -0.369 [-0.403,-0.331] |          217     -0.236 [-0.283,-0.191]
+    25-50%         |          29   0.65 |     90   0.37 |     -0.276 [-0.415,-0.129] |           83     -0.231 [-0.303,-0.159]
+    50-75%         |          31   0.73 |    111   0.47 |     -0.255 [-0.388,-0.107] |           94     -0.187 [-0.270,-0.097]
+    acc>=75%       |          33   0.76 |    119   0.54 |     -0.225 [-0.363,-0.058] |           87     -0.144 [-0.258,-0.041]
+    standardized: (A) -0.334 [-0.369,-0.293] -> cot LESS concentrated (more dispersed) at matched difficulty;  (B) -0.209 [-0.244,-0.170] -> cot LESS concentrated (more dispersed) at matched difficulty
+
+wrote runs\concentration.csv and .json

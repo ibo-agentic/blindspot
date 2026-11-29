@@ -1,0 +1,17 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia/direct": "ok",
+ "hidden Qwen2.5-7B-Instruct/trivia/direct": "ok",
+ "placebo Qwen2.5-7B-Instruct/trivia/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/gsm8k/direct": "ok",
+ "hidden Qwen2.5-7B-Instruct/gsm8k/direct": "ok",
+ "placebo Qwen2.5-7B-Instruct/gsm8k/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/code/direct": "ok",
+ "hidden Qwen2.5-7B-Instruct/code/direct": "ok",
+ "placebo Qwen2.5-7B-Instruct/code/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/strings/direct": "ok",
+ "hidden Qwen2.5-7B-Instruct/strings/direct": "ok",
+ "placebo Qwen2.5-7B-Instruct/strings/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/lists/direct": "ok",
+ "hidden Qwen2.5-7B-Instruct/lists/direct": "ok",
+ "placebo Qwen2.5-7B-Instruct/lists/direct": "ok"
+}

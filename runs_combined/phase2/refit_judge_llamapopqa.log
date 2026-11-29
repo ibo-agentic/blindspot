@@ -1,0 +1,2 @@
+  relabelled Llama-3.1-8B-Instruct__popqa__direct: 1646 analysis steps (stored 1650; 29 new analysis steps without hidden state dropped); categories {'unan_wrong': 99, 'unan_correct': 450, 'mixed': 1303, 'low_valid': 148}
+  analyze Llama-3.1-8B-Instruct__popqa__direct: exit 0, 7861 s

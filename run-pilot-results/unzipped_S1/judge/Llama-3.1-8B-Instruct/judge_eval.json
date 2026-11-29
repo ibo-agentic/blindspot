@@ -1,0 +1,110 @@
+{
+ "both": {
+  "n": 150,
+  "agree_3class": 0.8333333333333334,
+  "kappa_3class": 0.699446982447704,
+  "agree_binary": 0.9133333333333333,
+  "kappa_binary": 0.8151658767772512,
+  "false_accept": 0.0379746835443038,
+  "false_accept_ci": [
+   0.012997851302069409,
+   0.10580236501437063
+  ],
+  "n_hand_incorrect": 79,
+  "false_reject": 0.02,
+  "false_reject_ci": [
+   0.0035391680889764604,
+   0.10495686471836953
+  ],
+  "n_hand_correct": 50,
+  "confusion": {
+   "hand=correct": {
+    "judge=correct": 49,
+    "judge=incorrect": 0,
+    "judge=ambiguous": 1
+   },
+   "hand=incorrect": {
+    "judge=correct": 3,
+    "judge=incorrect": 76,
+    "judge=ambiguous": 0
+   },
+   "hand=ambiguous": {
+    "judge=correct": 9,
+    "judge=incorrect": 12,
+    "judge=ambiguous": 0
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct": {
+  "n": 75,
+  "agree_3class": 0.8133333333333334,
+  "kappa_3class": 0.6714643304130163,
+  "agree_binary": 0.9066666666666666,
+  "kappa_binary": 0.8136315228966985,
+  "false_accept": 0.07407407407407407,
+  "false_accept_ci": [
+   0.020554221697383523,
+   0.2336997729073062
+  ],
+  "n_hand_incorrect": 27,
+  "false_reject": 0.02702702702702703,
+  "false_reject_ci": [
+   0.004786851054907726,
+   0.13824378437563367
+  ],
+  "n_hand_correct": 37,
+  "confusion": {
+   "hand=correct": {
+    "judge=correct": 36,
+    "judge=incorrect": 0,
+    "judge=ambiguous": 1
+   },
+   "hand=incorrect": {
+    "judge=correct": 2,
+    "judge=incorrect": 25,
+    "judge=ambiguous": 0
+   },
+   "hand=ambiguous": {
+    "judge=correct": 4,
+    "judge=incorrect": 7,
+    "judge=ambiguous": 0
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct": {
+  "n": 75,
+  "agree_3class": 0.8533333333333334,
+  "kappa_3class": 0.6654501216545012,
+  "agree_binary": 0.92,
+  "kappa_binary": 0.7639034627492131,
+  "false_accept": 0.019230769230769232,
+  "false_accept_ci": [
+   0.0034027204090655225,
+   0.10120746268024422
+  ],
+  "n_hand_incorrect": 52,
+  "false_reject": 0.0,
+  "false_reject_ci": [
+   0.0,
+   0.22810184305529166
+  ],
+  "n_hand_correct": 13,
+  "confusion": {
+   "hand=correct": {
+    "judge=correct": 13,
+    "judge=incorrect": 0,
+    "judge=ambiguous": 0
+   },
+   "hand=incorrect": {
+    "judge=correct": 1,
+    "judge=incorrect": 51,
+    "judge=ambiguous": 0
+   },
+   "hand=ambiguous": {
+    "judge=correct": 5,
+    "judge=incorrect": 5,
+    "judge=ambiguous": 0
+   }
+  }
+ }
+}

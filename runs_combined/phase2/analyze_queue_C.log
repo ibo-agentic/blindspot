@@ -1,0 +1,1006 @@
+
+$ C:\Python314\python.exe c:\projects\blindspot\exp1.py analyze --model Qwen/Qwen2.5-7B-Instruct --task strings --out c:\projects\blindspot\run-pilot-results\unzipped_S1/runs_S1/p2a --prompt_style direct --min_valid 12 --repeats 5 --boot 1 --n_jobs 2 --layer_stride 1
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "size_b": 7.0,
+ "task": "strings",
+ "backend": "vllm",
+ "prompt_style": "direct",
+ "categories_all_steps": {
+  "unan_wrong": 251,
+  "mixed": 1131,
+  "unan_correct": 581,
+  "low_valid": 37
+ },
+ "n_analysis": 1868,
+ "low_valid_frac": 0.0185,
+ "n_unan_wrong": 251,
+ "n_unan_correct": 581,
+ "per_sample_acc": 0.3902438211324722,
+ "vote_acc": 0.40256959314775165,
+ "share_of_vote_errors_that_are_unanimous": 0.224910394265233
+}
+dropped as low_valid: 1.8% of steps
+vs output_combined       real_pre_linear_all - output_len_logprob_all: dAUROC=+0.170 [0.13072836782944222, 0.21074079278797506]  dTypeA=+0.412 [0.2906234316622986, 0.5426500143554407]  beats=True
+vs output_combined       real_pre_linear_unanonly - output_len_logprob_unanonly: dAUROC=+0.156 [0.1139917811362378, 0.19822208639371167]  dTypeA=+0.283 [0.15801120148946238, 0.45437623659273146]  beats=True
+vs output_combined       real_post_linear_all - output_len_logprob_all: dAUROC=+0.210 [0.17400958171988024, 0.24932806644840907]  dTypeA=+0.567 [0.43562265459291893, 0.6817520234668761]  beats=True
+vs output_combined       real_post_linear_unanonly - output_len_logprob_unanonly: dAUROC=+0.208 [0.17122844708967203, 0.24895196875899805]  dTypeA=+0.478 [0.35439945200042744, 0.6061037727704393]  beats=True
+vs placebo               real_pre_linear_all - placebo_pre_linear_all: dAUROC=+0.100 [0.06823948847771649, 0.12991642929114708]  dTypeA=+0.226 [0.11408339012201456, 0.3533466852432369]  beats=True
+vs placebo               real_pre_linear_unanonly - placebo_pre_linear_unanonly: dAUROC=+0.123 [0.08764639266442288, 0.16040603964305453]  dTypeA=+0.319 [0.1640033825016564, 0.44448818897637793]  beats=True
+vs placebo               real_post_linear_all - placebo_post_linear_all: dAUROC=+0.088 [0.05972322471570824, 0.1186855935644506]  dTypeA=+0.204 [0.08950776459801724, 0.342205745669624]  beats=True
+vs placebo               real_post_linear_unanonly - placebo_post_linear_unanonly: dAUROC=+0.089 [0.06197384933934543, 0.11542203930485431]  dTypeA=+0.283 [0.15077439555287658, 0.38912837635801856]  beats=True
+vs text                  real_pre_linear_all - text_pre_tfidf_all: dAUROC=+0.127 [0.09159219387202511, 0.16169866302472166]  dTypeA=+0.226 [0.12026438254755596, 0.34114059054740675]  beats=True
+vs text                  real_pre_linear_unanonly - text_pre_tfidf_unanonly: dAUROC=+0.101 [0.0644555302695088, 0.13556820327467675]  dTypeA=+0.177 [0.041999017698777126, 0.3054476538291279]  beats=True
+vs text                  real_post_linear_all - text_post_tfidf_all: dAUROC=+0.150 [0.11416312155051012, 0.1905033338471103]  dTypeA=+0.314 [0.17419153692442602, 0.4549866912822338]  beats=True
+vs text                  real_post_linear_unanonly - text_post_tfidf_unanonly: dAUROC=+0.138 [0.09937374106031173, 0.17420577133283152]  dTypeA=+0.332 [0.1922587428065515, 0.45219751575320727]  beats=True
+
+probe                                    AUROC_unan  TPR@10%   TypeA      TypeA 95% CI  repeats(mean±sd)
+real_pre_linear_all                           0.864    0.550   0.500      [0.41, 0.62]  0.50±0.02 (n=5)
+real_pre_linear_unanonly                      0.849    0.546   0.495      [0.38, 0.63]  0.51±0.01 (n=5)
+real_pre_mlp_all                              0.859    0.594   0.548      [0.46, 0.62]  
+real_pre_linear_all@all16                     0.858    0.588   0.542      [0.43, 0.64]  0.54±0.00 (n=1)
+real_pre_linear_unanonly@all16                0.849    0.584   0.538      [0.40, 0.63]  0.54±0.00 (n=1)
+placebo_pre_linear_all                        0.765    0.347   0.274      [0.18, 0.37]  0.27±0.00 (n=1)
+placebo_pre_linear_unanonly                   0.726    0.259   0.177      [0.10, 0.30]  0.18±0.00 (n=1)
+real_post_linear_all                          0.905    0.689   0.655      [0.56, 0.76]  0.68±0.05 (n=5)
+real_post_linear_unanonly                     0.901    0.721   0.690      [0.56, 0.77]  0.70±0.01 (n=5)
+real_post_mlp_all                             0.919    0.773   0.748      [0.64, 0.82]  
+real_post_linear_all@all16                    0.896    0.664   0.627      [0.55, 0.73]  0.63±0.00 (n=1)
+real_post_linear_unanonly@all16               0.902    0.692   0.658      [0.57, 0.78]  0.66±0.00 (n=1)
+placebo_post_linear_all                       0.816    0.506   0.451      [0.32, 0.56]  0.45±0.00 (n=1)
+placebo_post_linear_unanonly                  0.813    0.466   0.407      [0.32, 0.50]  0.41±0.00 (n=1)
+output_neg_logprob_all                        0.679    0.171   0.079      [0.02, 0.17]  
+output_neg_logprob_unanonly                   0.688    0.163   0.070      [0.02, 0.17]  
+output_length_all                             0.552    0.036   0.000     [0.00, -0.00]  
+output_length_unanonly                        0.588    0.036   0.000     [0.00, -0.05]  
+output_len_logprob_all                        0.695    0.179   0.088      [0.02, 0.18]  
+output_len_logprob_unanonly                   0.693    0.291   0.212      [0.08, 0.29]  
+text_pre_tfidf_all                            0.737    0.347   0.274      [0.19, 0.38]  
+text_pre_tfidf_unanonly                       0.748    0.386   0.318      [0.23, 0.42]  
+text_post_tfidf_all                           0.754    0.406   0.340      [0.21, 0.47]  
+text_post_tfidf_unanonly                      0.763    0.422   0.358      [0.25, 0.46]  
+
+== Qwen2.5-7B-Instruct__strings__direct: exit 0, 2380 s
+
+$ C:\Python314\python.exe c:\projects\blindspot\exp1.py analyze --model meta-llama/Llama-3.1-8B-Instruct --task popqa --out c:\projects\blindspot\run-pilot-results\unzipped_S3/runs_S3/p2d --prompt_style direct --min_valid 12 --repeats 5 --boot 1 --n_jobs 2 --layer_stride 1
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\sklearn\decomposition\_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "size_b": 8.0,
+ "task": "popqa",
+ "backend": "vllm",
+ "prompt_style": "direct",
+ "categories_all_steps": {
+  "mixed": 1422,
+  "unan_correct": 335,
+  "unan_wrong": 124,
+  "low_valid": 119
+ },
+ "n_analysis": 1650,
+ "low_valid_frac": 0.0595,
+ "n_unan_wrong": 124,
+ "n_unan_correct": 335,
+ "per_sample_acc": 0.2735784770784771,
+ "vote_acc": 0.29454545454545455,
+ "share_of_vote_errors_that_are_unanimous": 0.10652920962199312
+}
+dropped as low_valid: 5.9% of steps
+vs output_combined       real_pre_linear_all - output_len_logprob_all: dAUROC=+0.146 [0.09078460096147738, 0.1989529060782636]  dTypeA=+0.287 [0.10839508837566254, 0.4410947853093292]  beats=True
+vs output_combined       real_pre_linear_unanonly - output_len_logprob_unanonly: dAUROC=+0.136 [0.07140024555127568, 0.20270994611585277]  dTypeA=+0.224 [0.042298268125240145, 0.3849988658825053]  beats=True
+vs output_combined       real_post_linear_all - output_len_logprob_all: dAUROC=+0.117 [0.06338451226165291, 0.17308527228055842]  dTypeA=+0.161 [0.009255464480874344, 0.3432742054693274]  beats=True
+vs output_combined       real_post_linear_unanonly - output_len_logprob_unanonly: dAUROC=+0.071 [0.002399184787392896, 0.14090881849618728]  dTypeA=+0.116 [-0.09122392624035786, 0.2461057254122131]  beats=False
+vs placebo               real_pre_linear_all - placebo_pre_linear_all: dAUROC=+0.051 [-0.0007442505202377876, 0.10188126057380506]  dTypeA=+0.134 [-0.0326919324943908, 0.29569892473118276]  beats=False
+vs placebo               real_pre_linear_unanonly - placebo_pre_linear_unanonly: dAUROC=+0.076 [0.013733170378753433, 0.13303577975002984]  dTypeA=+0.161 [0.0, 0.3252431053722301]  beats=False
+vs placebo               real_post_linear_all - placebo_post_linear_all: dAUROC=+0.211 [0.14143392936953797, 0.28210158392323476]  dTypeA=+0.197 [0.059438632355299004, 0.36114130434782604]  beats=True
+vs placebo               real_post_linear_unanonly - placebo_post_linear_unanonly: dAUROC=+0.143 [0.06332999791638293, 0.22221262898742195]  dTypeA=+0.170 [0.042071837780793, 0.2910161332292479]  beats=True
+vs text                  real_pre_linear_all - text_pre_tfidf_all: dAUROC=+0.066 [0.019988622754491037, 0.11250394472871537]  dTypeA=+0.161 [0.0, 0.31872351421188627]  beats=False
+vs text                  real_pre_linear_unanonly - text_pre_tfidf_unanonly: dAUROC=+0.075 [0.01915607659225408, 0.1286678994656557]  dTypeA=+0.170 [0.042680454176804515, 0.3361673064287443]  beats=True
+vs text                  real_post_linear_all - text_post_tfidf_all: dAUROC=+0.029 [-0.017138576774163816, 0.07289285343471268]  dTypeA=+0.036 [-0.09921038198477225, 0.19102883454106273]  beats=False
+vs text                  real_post_linear_unanonly - text_post_tfidf_unanonly: dAUROC=+0.014 [-0.041515385834542666, 0.07316324399657738]  dTypeA=+0.116 [-0.009111262902246517, 0.24597267660244762]  beats=False
+
+probe                                    AUROC_unan  TPR@10%   TypeA      TypeA 95% CI  repeats(mean±sd)
+real_pre_linear_all                           0.774    0.444   0.382      [0.24, 0.50]  0.36±0.03 (n=5)
+real_pre_linear_unanonly                      0.768    0.411   0.346      [0.23, 0.47]  0.25±0.05 (n=5)
+real_pre_mlp_all                              0.753    0.444   0.382      [0.24, 0.50]  
+real_pre_linear_all@all16                     0.760    0.367   0.297      [0.18, 0.43]  0.30±0.00 (n=1)
+real_pre_linear_unanonly@all16                0.713    0.339   0.266      [0.12, 0.40]  0.27±0.00 (n=1)
+placebo_pre_linear_all                        0.723    0.323   0.247      [0.11, 0.37]  0.25±0.00 (n=1)
+placebo_pre_linear_unanonly                   0.692    0.266   0.185      [0.06, 0.31]  0.18±0.00 (n=1)
+real_post_linear_all                          0.745    0.331   0.256      [0.15, 0.42]  0.34±0.05 (n=5)
+real_post_linear_unanonly                     0.703    0.315   0.238      [0.13, 0.34]  0.21±0.02 (n=5)
+real_post_mlp_all                             0.747    0.427   0.364      [0.19, 0.51]  
+real_post_linear_all@all16                    0.728    0.404   0.337      [0.19, 0.45]  0.34±0.00 (n=1)
+real_post_linear_unanonly@all16               0.712    0.266   0.185      [0.09, 0.31]  0.18±0.00 (n=1)
+placebo_post_linear_all                       0.534    0.153   0.059      [0.00, 0.15]  0.06±0.00 (n=1)
+placebo_post_linear_unanonly                  0.560    0.161   0.068      [0.00, 0.15]  0.07±0.00 (n=1)
+output_neg_logprob_all                        0.613    0.202   0.113      [0.03, 0.23]  
+output_neg_logprob_unanonly                   0.617    0.218   0.131      [0.04, 0.22]  
+output_length_all                             0.575    0.129   0.032      [0.00, 0.12]  
+output_length_unanonly                        0.566    0.129   0.032      [0.00, 0.10]  
+output_len_logprob_all                        0.628    0.185   0.095      [0.00, 0.22]  
+output_len_logprob_unanonly                   0.632    0.210   0.122      [0.01, 0.30]  
+text_pre_tfidf_all                            0.707    0.298   0.220      [0.08, 0.36]  
+text_pre_tfidf_unanonly                       0.693    0.258   0.176      [0.05, 0.26]  
+text_post_tfidf_all                           0.716    0.298   0.220      [0.11, 0.35]  
+text_post_tfidf_unanonly                      0.689    0.210   0.122      [0.01, 0.21]  
+
+== Llama-3.1-8B-Instruct__popqa__direct: exit 0, 5484 s

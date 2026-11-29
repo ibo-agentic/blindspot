@@ -1,0 +1,17 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia/direct": 731.6,
+ "hidden Qwen2.5-7B-Instruct/trivia/direct": 419.2,
+ "placebo Qwen2.5-7B-Instruct/trivia/direct": 526.6,
+ "sample Qwen2.5-7B-Instruct/gsm8k/direct": 594.5,
+ "hidden Qwen2.5-7B-Instruct/gsm8k/direct": 319.3,
+ "placebo Qwen2.5-7B-Instruct/gsm8k/direct": 431.2,
+ "sample Qwen2.5-7B-Instruct/code/direct": 460.1,
+ "hidden Qwen2.5-7B-Instruct/code/direct": 545.4,
+ "placebo Qwen2.5-7B-Instruct/code/direct": 667.7,
+ "sample Qwen2.5-7B-Instruct/strings/direct": 857.4,
+ "hidden Qwen2.5-7B-Instruct/strings/direct": 583.7,
+ "placebo Qwen2.5-7B-Instruct/strings/direct": 693.7,
+ "sample Qwen2.5-7B-Instruct/lists/direct": 1077.2,
+ "hidden Qwen2.5-7B-Instruct/lists/direct": 645.1,
+ "placebo Qwen2.5-7B-Instruct/lists/direct": 742.1
+}

@@ -1,0 +1,2 @@
+25 trivia/popqa runs
+TOTAL distinct (task,item,answer) pairs the v2 grader calls wrong: 71445

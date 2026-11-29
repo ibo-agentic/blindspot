@@ -1,0 +1,34 @@
+
+=== Llama-3.1-8B-Instruct: EQUAL-POWER decodability. Every task down-sampled to 40 unanimous-wrong + 51 unanimous-correct items (minimum over its tasks: unan-wrong {'cruxeval': 40, 'gsm8k': 58, 'trivia': 104, 'code': 54, 'lists': 116, 'strings': 114}, unan-correct {'cruxeval': 127, 'gsm8k': 51, 'trivia': 916, 'code': 243, 'lists': 645, 'strings': 457}); probes RE-FITTED on each of 20 balanced subsamples ===
+  task     style   | full data: uw/uc  AUROC        Type A [CI] |   BALANCED probe AUROC [95%]         Type A [95%] |   BALANCED placebo AUROC [95%]
+  code     direct  |      54/243       0.773   0.44 [0.27,0.60] |      0.808 [0.670,0.912]    0.45 [0.10,0.75] |        0.476 [0.235,0.648]
+  strings  direct  |     114/457       0.901   0.72 [0.60,0.81] |      0.843 [0.714,0.936]    0.53 [0.07,0.88] |        0.690 [0.492,0.848]
+  lists    direct  |     116/645       0.933   0.75 [0.65,0.84] |      0.917 [0.795,0.988]    0.72 [0.23,1.00] |        0.743 [0.572,0.896]
+  gsm8k    direct  |      58/51        0.632   0.04 [0.00,0.22] |      0.653 [0.513,0.794]    0.10 [0.00,0.43] |        0.458 [0.289,0.617]
+  trivia   direct  |     104/916       0.659   0.16 [0.05,0.26] |      0.649 [0.469,0.827]    0.16 [0.00,0.51] |        0.471 [0.279,0.662]
+  cruxeval direct  |      40/127       0.702   0.28 [0.02,0.53] |      0.739 [0.595,0.882]    0.27 [0.00,0.68] |        0.675 [0.535,0.818]
+    equal-power AUROC difference code     - gsm8k: +0.155 [-0.038,+0.333]  -> not distinguishable
+    equal-power AUROC difference strings  - gsm8k: +0.190 [+0.005,+0.374]  -> gsm8k CLEARLY less decodable
+    equal-power AUROC difference lists    - gsm8k: +0.264 [+0.099,+0.426]  -> gsm8k CLEARLY less decodable
+    equal-power AUROC difference trivia   - gsm8k: -0.004 [-0.228,+0.223]  -> not distinguishable
+    equal-power AUROC difference cruxeval - gsm8k: +0.086 [-0.121,+0.295]  -> not distinguishable
+
+=== Qwen2.5-7B-Instruct: EQUAL-POWER decodability. Every task down-sampled to 21 unanimous-wrong + 116 unanimous-correct items (minimum over its tasks: unan-wrong {'code': 356, 'gsm8k': 141, 'lists': 286, 'strings': 251, 'trivia': 161, 'cruxeval': 21, 'popqa': 141}, unan-correct {'code': 414, 'gsm8k': 116, 'lists': 840, 'strings': 581, 'trivia': 670, 'cruxeval': 127, 'popqa': 195}); probes RE-FITTED on each of 20 balanced subsamples ===
+  task     style   | full data: uw/uc  AUROC        Type A [CI] |   BALANCED probe AUROC [95%]         Type A [95%] |   BALANCED placebo AUROC [95%]
+  code     direct  |     356/414       0.891   0.60 [0.52,0.71] |      0.837 [0.643,0.953]    0.49 [0.07,0.91] |        0.601 [0.399,0.828]
+  strings  direct  |     251/581       0.901   0.69 [0.56,0.77] |      0.829 [0.615,0.949]    0.51 [0.09,0.91] |        0.732 [0.507,0.881]
+  lists    direct  |     286/840       0.914   0.74 [0.67,0.81] |      0.824 [0.659,0.943]    0.45 [0.01,0.87] |        0.681 [0.501,0.846]
+  gsm8k    direct  |     141/116       0.654   0.19 [0.04,0.28] |      0.585 [0.352,0.779]    0.14 [0.00,0.44] |        0.492 [0.284,0.700]
+  gsm8k    default |     141/116       0.627   0.09 [0.00,0.26] |      0.569 [0.393,0.768]    0.11 [0.00,0.40] |        0.483 [0.311,0.629]
+  trivia   direct  |     161/670       0.794   0.37 [0.28,0.47] |      0.729 [0.557,0.894]    0.29 [0.00,0.70] |        0.456 [0.262,0.675]
+  trivia   default |     161/670       0.672   0.23 [0.13,0.32] |      0.629 [0.386,0.812]    0.16 [0.00,0.52] |        0.456 [0.239,0.652]
+  cruxeval default |      21/127       0.778   0.37 [0.13,0.63] |      0.835 [0.692,0.938]    0.48 [0.17,0.79] |        0.582 [0.460,0.698]
+  popqa    default |     141/195       0.743   0.28 [0.13,0.49] |      0.688 [0.471,0.861]    0.19 [0.00,0.57] |        0.524 [0.332,0.714]
+    equal-power AUROC difference code     - gsm8k: +0.268 [+0.012,+0.501]  -> gsm8k CLEARLY less decodable
+    equal-power AUROC difference strings  - gsm8k: +0.260 [-0.026,+0.489]  -> not distinguishable
+    equal-power AUROC difference lists    - gsm8k: +0.254 [+0.010,+0.467]  -> gsm8k CLEARLY less decodable
+    equal-power AUROC difference trivia   - gsm8k: +0.060 [-0.247,+0.313]  -> not distinguishable
+    equal-power AUROC difference cruxeval - gsm8k: +0.266 [+0.032,+0.479]  -> gsm8k CLEARLY less decodable
+    equal-power AUROC difference popqa    - gsm8k: +0.119 [-0.163,+0.378]  -> not distinguishable
+
+wrote runs_combined/phase2/main/power\equal_power.csv and .json

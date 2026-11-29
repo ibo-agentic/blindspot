@@ -1,0 +1,101 @@
+﻿row_id,item_id,judge_key,answer_normalized,judge_verdict,answer_model,produced_by,source,stratum_population,stratum_sample,weight,pop_bin,s_pop
+P001,popqa_1454544,popqa:1454544,jonathan nolan and christopher nolan,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,4,142251
+P002,popqa_5059829,popqa:5059829,mike newell,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,507,25,20.28,1,356
+P003,popqa_5783022,popqa:5783022,greece,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct+Qwen2.5-7B-Instruct,cot+terse_unanimous,79,25,3.16,3,3500
+P004,popqa_3183040,popqa:3183040,brent runyon,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,1,237
+P005,popqa_1594309,popqa:1594309,somali politician,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,terse_unanimous,79,25,3.16,2,680
+P006,popqa_6262080,popqa:6262080,not specified,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,0,37
+P007,popqa_2436408,popqa:2436408,tom holland,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,1,206
+P008,popqa_5934054,popqa:5934054,comedy thriller,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,3,2216
+P009,popqa_3243026,popqa:3243026,roman catholicism,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,1,392
+P010,popqa_465467,popqa:465467,filmmaker,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct+Qwen2.5-7B-Instruct,cot,79,25,3.16,2,1371
+P011,popqa_2965151,popqa:2965151,white and red,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,3,3405
+P012,popqa_3465542,popqa:3465542,writer and translator,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,0,57
+P013,popqa_4478015,popqa:4478015,nicholas hytner and michael frayn,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,4,11541
+P014,popqa_3908749,popqa:3908749,nanna sin,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,4,11514
+P015,popqa_3194694,popqa:3194694,charles roven arnon milchan and emma thomas,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,4,99894
+P016,popqa_3338045,popqa:3338045,david grossman,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,2,1250
+P017,popqa_1657651,popqa:1657651,drew pearce and shane black,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,79,25,3.16,4,72606
+P018,popqa_354960,popqa:354960,vielha,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,79,25,3.16,3,3186
+P019,popqa_2703525,popqa:2703525,sitcom,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,2,1780
+P020,popqa_4196338,popqa:4196338,science fiction,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,388,25,15.52,4,18997
+P021,popqa_3598663,popqa:3598663,pearl poet,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,208
+P022,popqa_46385,popqa:46385,stephen baxter,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,0,155
+P023,popqa_5449961,popqa:5449961,edmund white,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,1,203
+P024,popqa_4869744,popqa:4869744,roger waters david gilmour,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,3,7336
+P025,popqa_3243026,popqa:3243026,catholic,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,1,392
+P026,popqa_5936243,popqa:5936243,nnedi okorafor,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,388,25,15.52,2,932
+P027,popqa_3184793,popqa:3184793,none,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,2,711
+P028,popqa_2187704,popqa:2187704,none,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,0,65
+P029,popqa_3598663,popqa:3598663,gonzalo de berceo,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,208
+P030,popqa_2965151,popqa:2965151,red white blue,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,3,3405
+P031,popqa_3963198,popqa:3963198,catholic,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,2,1677
+P032,popqa_2020002,popqa:2020002,jrpg,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,3,3244
+P033,popqa_5899136,popqa:5899136,reality documentary,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,1,268
+P034,popqa_3141012,popqa:3141012,luxembourg,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,1,225
+P035,popqa_5879710,popqa:5879710,james hogg,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,1,383
+P036,popqa_4934580,popqa:4934580,rob reiner,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,3,4386
+P037,popqa_2187704,popqa:2187704,poland,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,75,25,3.0,0,65
+P038,popqa_4176391,popqa:4176391,catholicism,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,75,25,3.0,0,69
+P039,popqa_1862252,popqa:1862252,rock,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,4,32192
+P040,popqa_2344027,popqa:2344027,bounty hunter,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,3,2488
+P041,popqa_2493408,popqa:2493408,spy thriller,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,79,25,3.16,1,513
+P042,popqa_2369618,popqa:2369618,scott hicks,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,1,202
+P043,popqa_4403337,popqa:4403337,n,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,1,394
+P044,popqa_3025476,popqa:3025476,romantic comedy drama,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,79,25,3.16,4,18628
+P045,popqa_5899136,popqa:5899136,reality crime documentary,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,1,268
+P046,popqa_2664743,popqa:2664743,haydn,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct+Qwen2.5-7B-Instruct,cot,79,25,3.16,0,59
+P047,popqa_5953840,popqa:5953840,fritz lang,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,388,25,15.52,2,1334
+P048,popqa_5635249,popqa:5635249,outkast,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,79,25,3.16,3,3689
+P049,popqa_1657651,popqa:1657651,drew pearce shane black,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,4,72606
+P050,popqa_349904,popqa:349904,eastern cape,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,75,25,3.0,4,22905
+P051,popqa_4725190,popqa:4725190,shipbuilder and naval architect,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,236
+P052,popqa_10011,popqa:10011,flume,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,0,176
+P053,popqa_1454544,popqa:1454544,christopher nolan jonathan nolan david s goyer,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,4,142251
+P054,popqa_6480919,popqa:6480919,roman catholic,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,0,123
+P055,popqa_2557986,popqa:2557986,debussy,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,263
+P056,popqa_2904733,popqa:2904733,judaism,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,0,109
+P057,popqa_3184793,popqa:3184793,answer n,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,2,711
+P058,popqa_6329420,popqa:6329420,john legend and common,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,4,33329
+P059,popqa_5616884,popqa:5616884,john avildsen,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,3,8683
+P060,popqa_5347843,popqa:5347843,tarawa,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct+Qwen2.5-7B-Instruct,cot+terse_unanimous,79,25,3.16,4,80370
+P061,popqa_1305822,popqa:1305822,anglicanism,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,4,69770
+P062,popqa_1201217,popqa:1201217,billy wilder,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,terse_unanimous,388,25,15.52,2,679
+P063,popqa_2557986,popqa:2557986,prokofiev,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,1,263
+P064,popqa_2557986,popqa:2557986,hector berlioz,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,507,25,20.28,1,263
+P065,popqa_2537936,popqa:2537936,roman catholic,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,4,52990
+P066,popqa_2490295,popqa:2490295,gavin oconnor,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,285
+P067,popqa_5242947,popqa:5242947,richard taylor,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,222
+P068,popqa_4974601,popqa:4974601,cole porter,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct+Qwen2.5-7B-Instruct,cot+terse_unanimous,388,25,15.52,4,30025
+P069,popqa_3711257,popqa:3711257,bob fosse,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,3,3240
+P070,popqa_232809,popqa:232809,brussels,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,0,60
+P071,popqa_2602746,popqa:2602746,melville bell,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,79,25,3.16,4,94860
+P072,popqa_5899136,popqa:5899136,reality tv crime,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,1,268
+P073,popqa_2965151,popqa:2965151,red and white,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,3,3405
+P074,popqa_4258960,popqa:4258960,jerome kern,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,211
+P075,popqa_5934054,popqa:5934054,comedy,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,388,25,15.52,3,2216
+P076,popqa_2187704,popqa:2187704,gmina,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,0,65
+P077,popqa_6262080,popqa:6262080,christianity,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,0,37
+P078,popqa_2664743,popqa:2664743,carl philipp emanuel bach,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,388,25,15.52,0,59
+P079,popqa_4918912,popqa:4918912,mathematician,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,1,199
+P080,popqa_1862252,popqa:1862252,alternative rock,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,75,25,3.0,4,32192
+P081,popqa_4502272,popqa:4502272,haruki murakami,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,273
+P082,popqa_386932,popqa:386932,berlin,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,507,25,20.28,1,186
+P083,popqa_5348157,popqa:5348157,science fiction,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,75,25,3.0,1,183
+P084,popqa_2904733,popqa:2904733,none specified,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,0,109
+P085,popqa_2240375,popqa:2240375,philip ii,correct,Qwen2.5-7B-Instruct,Llama-3.1-8B-Instruct+Qwen2.5-7B-Instruct,cot,75,25,3.0,3,7605
+P086,popqa_4502272,popqa:4502272,ernest hemingway,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,terse_unanimous,507,25,20.28,1,273
+P087,popqa_291990,popqa:291990,francois poulenc,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,3,2764
+P088,popqa_122591,popqa:122591,luc besson,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,388,25,15.52,2,914
+P089,popqa_5360347,popqa:5360347,platformer,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,507,25,20.28,1,425
+P090,popqa_3454738,popqa:3454738,gap,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,290
+P091,popqa_4996780,popqa:4996780,geneva,incorrect,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot+terse_unanimous,388,25,15.52,1,455
+P092,popqa_2040678,popqa:2040678,john mcnaughton,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,75,25,3.0,1,322
+P093,popqa_5070392,popqa:5070392,rock and roll,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,75,25,3.0,3,6537
+P094,popqa_4502272,popqa:4502272,alex jones,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,273
+P095,popqa_1305822,popqa:1305822,christianity,correct,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot+terse_unanimous,75,25,3.0,4,69770
+P096,popqa_2490295,popqa:2490295,sohrab habibulla,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,1,285
+P097,popqa_1657651,popqa:1657651,shane black and drew pearce,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,4,72606
+P098,popqa_279140,popqa:279140,robert chartoff,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,2,1337
+P099,popqa_3465542,popqa:3465542,composer,incorrect,Qwen2.5-7B-Instruct,Qwen2.5-7B-Instruct,cot,507,25,20.28,0,57
+P100,popqa_2493408,popqa:2493408,thriller drama,correct,Llama-3.1-8B-Instruct,Llama-3.1-8B-Instruct,cot,79,25,3.16,1,513

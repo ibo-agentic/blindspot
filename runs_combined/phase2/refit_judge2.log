@@ -1,0 +1,8 @@
+skip (done) p2a Qwen2.5-7B-Instruct__trivia__direct
+skip (done) p2d Llama-3.1-8B-Instruct__popqa__direct
+  relabelled Qwen2.5-7B-Instruct__popqa: 1449 analysis steps (stored 1454; 12 new analysis steps without hidden state dropped); categories {'unan_wrong': 109, 'unan_correct': 261, 'mixed': 1295, 'low_valid': 335}
+  analyze Qwen2.5-7B-Instruct__popqa: exit 0, 1824 s
+  relabelled Llama-3.1-8B-Instruct__trivia__direct: 1613 analysis steps (stored 1618; 18 new analysis steps without hidden state dropped); categories {'unan_wrong': 52, 'unan_correct': 1118, 'mixed': 487, 'low_valid': 343}
+  analyze Llama-3.1-8B-Instruct__trivia__direct: exit 0, 4455 s
+  relabelled Qwen2.5-7B-Instruct__trivia: 1562 analysis steps (stored 1598; 12 new analysis steps without hidden state dropped); categories {'unan_wrong': 117, 'unan_correct': 815, 'mixed': 689, 'low_valid': 379}
+  analyze Qwen2.5-7B-Instruct__trivia: exit 0, 1554 s

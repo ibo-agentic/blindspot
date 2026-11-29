@@ -1,0 +1,73 @@
+hand labels: 150 audit rows
+  rows by kind: {'matching': 147, 'echoed placeholder (parser)': 2, 'tie artefact (displayed answer already accepted)': 1}
+  1 tie-artefact rows are EXCLUDED from the false-negative rates below (their displayed answer was never graded wrong)
+
+  stratum                  model                    n       FN rate [95% CI]  incl. ambiguous | of the FN: parser (echo) / matching
+  cot_persisting           both                    50  34.0% [22.4,47.8]            54.0% | 0 / 17
+  cot_persisting           Llama-3.1-8B-Instruct   25  52.0% [33.5,70.0]            72.0% | 0 / 13
+  cot_persisting           Qwen2.5-7B-Instruct     25  16.0% [ 6.4,34.7]            36.0% | 0 / 4
+  random_wrong             both                    49  26.5% [16.2,40.3]            34.7% | 0 / 13
+  random_wrong             Llama-3.1-8B-Instruct   24  45.8% [27.9,64.9]            54.2% | 0 / 11
+  random_wrong             Qwen2.5-7B-Instruct     25   8.0% [ 2.2,25.0]            16.0% | 0 / 2
+  terse_unanimous_wrong    both                    50  38.0% [25.9,51.8]            52.0% | 0 / 19
+  terse_unanimous_wrong    Llama-3.1-8B-Instruct   25  48.0% [30.0,66.5]            64.0% | 0 / 12
+  terse_unanimous_wrong    Qwen2.5-7B-Instruct     25  28.0% [14.3,47.6]            40.0% | 0 / 7
+  ALL                      both                   149  32.9% [25.9,40.8]
+  ALL                      Llama-3.1-8B-Instruct   74  48.6% [37.6,59.8]
+  ALL                      Qwen2.5-7B-Instruct     75  17.3% [10.4,27.4]
+
+  GRADER VERSIONS on the labelled rows (v1 = original exact match, v2 = main grader, v3 = v2 + whole-word containment + year range):
+  version    fixes (label=correct) of     wrongly accepts (label=incorrect) of   ambiguous accepted
+  v1                0 / 49                                  0 / 79                       0 / 21
+  v2                0 / 49                                  0 / 79                       0 / 21
+  v3               27 / 49                                  0 / 79                       2 / 21
+
+  v3 WRONGLY ACCEPTS (labelled incorrect): 0
+
+  false negatives v3 still MISSES (labelled correct): 22
+    [Llama terse_unanimou] What were Pangaea and Gondwana? | gold: Continents | answer: ANSWER: Supercontinents.
+    [Llama terse_unanimou] Spider, Idiot’s Delight, Canfield, Pyramid and Clock are all | gold: Patience | answer: ANSWER: Solitaire.
+    [Llama terse_unanimou] Which quadrilateral has one pair of parallel edges of unequa | gold: Trapezium | answer: ANSWER: Trapezoid
+    [Llama terse_unanimou] Indians used wampum for money, what was wampum | gold: Beads or shells | answer: ANSWER: Shell beads.
+    [Llama terse_unanimou] How many players are there in a Curling team? | gold: FOUR | answer: ANSWER: 4
+    [Llama terse_unanimou] In what city is Coney Island located? | gold: New York City | answer: ANSWER: Brooklyn
+    [Llama terse_unanimou] Which post was held by Dame Eliza Manningham-Buller from 200 | gold: Head of MI5 | answer: ANSWER: Director-General of MI5.
+    [Qwen2 terse_unanimou] What would a polyandric woman have more than one of? | gold: HUSBAND | answer: husbands ANSWER: husbands
+    [Qwen2 terse_unanimou] According to the film Gremlins, if you are looking after a G | gold: Bright Light | answer: sunlight ANSWER: sunlight
+    [Llama cot_persisting] Whose arch nemisis is the Red Skull? | gold: Captain America's | answer: ANSWER: Captain America
+    [Llama cot_persisting] A member of which profession would reside in a manse | gold: Clergyman | answer: ANSWER: Minister
+    [Llama cot_persisting] What word best describes a triangle where one angle is equal | gold: Right angled | answer: ANSWER: Right triangle
+    [Llama cot_persisting] What was the name of Butch Cassidy's gang | gold: The Hole in the Wall Gang | answer: ANSWER: The Wild Bunch
+    [Llama cot_persisting] What nationality is James Rodriguez who won the Golden Boot  | gold: COLOMBIA | answer: ANSWER: Colombian
+    [Qwen2 cot_persisting] What is the Milky Way? | gold: The local galaxy | answer: Galaxy ANSWER: Galaxy
+    [Qwen2 cot_persisting] What was the name of Butch Cassidy's gang | gold: The Hole in the Wall Gang | answer: ANSWER: The Wild Bunch
+    [Qwen2 cot_persisting] Which quadrilateral has one pair of parallel edges of unequa | gold: Trapezium | answer: Trapezoid ANSWER: Trapezoid
+    [Llama random_wrong] English playwright Chrisopher Marlowe coined the phrase 'The | gold: Helen of Troy | answer: ANSWER: Helen
+    [Llama random_wrong] Pancetta is a type of what? | gold: Bacon | answer: ANSWER: Italian cured meat.
+    [Llama random_wrong] What was the name of the band, featuring members of Thin Liz | gold: The Greedies (originally The Greedy Bastards) | answer: ANSWER: The Greedy Bastards
+    [Llama random_wrong] The America's Cup trophy was held by America from 1852 until | gold: Australia II of Australia | answer: ANSWER: Australia II
+    [Qwen2 random_wrong] "What does ""casa grande"" mean in Spanish?" | gold: Big House | answer: large house ANSWER: large house
+
+  v3 by model (fixes of the 'correct' rows / wrongly accepts of the 'incorrect' rows):
+    Llama-3.1-8B-Instruct  fixes 20/36   wrongly accepts 0/27
+    Qwen2.5-7B-Instruct    fixes 7/13   wrongly accepts 0/52
+
+  CHEAP-RULE CANDIDATES on the 22 false negatives v3 still misses (and on the 'incorrect' rows, to price the false accepts):
+    plural               would catch 2 of the 22 remaining misses; would wrongly accept 0 of the 79 'incorrect' rows
+    number               would catch 1 of the 22 remaining misses; would wrongly accept 0 of the 79 'incorrect' rows
+    reverse_containment  would catch 5 of the 22 remaining misses; would wrongly accept 0 of the 79 'incorrect' rows
+
+  time-dependent questions among the labelled rows: 6; labelled correct among them: 0
+
+EFFECT OF GRADER FALSE NEGATIVES on the main (measured rate, per model) trivia numbers
+  model                    task    terse    assumed FN rate among terse-UW | unan-wrong share  cot fix rate
+  Llama-3.1-8B-Instruct    trivia  direct                              48% |             2.7%         29.6%
+  Qwen2.5-7B-Instruct      trivia  default                             28% |             5.8%         24.2%
+
+HAND-LABEL-CORRECTED ESTIMATE (no GPU). The terse-unanimous-wrong (UW) items split into those cot fixed and those it did not; a share s_f / s_nf of each group is really CORRECT (grader false negatives, from the labelled rows of the same model: s_nf from the co
+  model                  ambiguous counted as n_f (fixed) rows  n_nf rows |  UW rate observed        corrected [95%] | cot-fix share observed        corrected [95%]
+  Llama-3.1-8B-Instruct  wrong (primary)           4 (s_f 1/4)    46 (24/46) |              5.2%    2.7% [ 1.9, 3.6] |                  15.4%   21.0% [ 8.5,35.7]
+  Qwen2.5-7B-Instruct    wrong (primary)           5 (s_f 0/5)    45 (11/45) |              8.1%    6.3% [ 5.0, 7.6] |                  17.4%   20.6% [12.9,29.1]
+  Llama-3.1-8B-Instruct  correct                   4 (s_f 2/4)    46 (32/46) |              5.2%    1.7% [ 1.1, 2.6] |                  15.4%   22.4% [ 6.0,43.0]
+  Qwen2.5-7B-Instruct    correct                   5 (s_f 0/5)    45 (19/45) |              8.1%    5.1% [ 3.9, 6.4] |                  17.4%   25.3% [15.7,35.9]
+  (only false negatives INSIDE the terse-unanimous-wrong set are corrected; false negatives elsewhere, e.g. in mixed items, are not, and the row sample is 25 per model and stratum.)

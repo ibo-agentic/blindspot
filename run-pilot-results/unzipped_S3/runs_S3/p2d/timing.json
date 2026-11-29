@@ -1,0 +1,10 @@
+{
+ "sample Qwen2.5-7B-Instruct/popqa": 703.6,
+ "hidden Qwen2.5-7B-Instruct/popqa": 323.6,
+ "placebo Qwen2.5-7B-Instruct/popqa": 450.5,
+ "sample Qwen2.5-7B-Instruct/popqa/cot": 1852.6,
+ "sample Llama-3.1-8B-Instruct/popqa/direct": 1044.2,
+ "hidden Llama-3.1-8B-Instruct/popqa/direct": 407.4,
+ "placebo Llama-3.1-8B-Instruct/popqa/direct": 504.6,
+ "sample Llama-3.1-8B-Instruct/popqa/cot": 7004.8
+}

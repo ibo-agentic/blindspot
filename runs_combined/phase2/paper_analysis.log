@@ -1,0 +1,47 @@
+1. figures written to runs_combined/phase2/figures/ (decodability_vs_repair_main / _v2, .pdf + .png).
+   not plotted (no hidden states -> no Type A): Qwen2. code (default), Qwen3- code (direct_nothink), Qwen3- gsm8k (direct_nothink), Qwen3- trivia (direct_nothink)
+
+2. ORDERING TEST: repaired(computing) > repaired(trivia) > repaired(PopQA), per model family
+   computing = macro-average over code, strings, lists, gsm8k, CRUXEval (execution + gsm8k + CRUXEval); items resampled by group inside each task; gaps in pp, 95% bootstrap CIs.
+   [v2      ] Qwen2.5 trivia-direct  computing +70.5pp [+65.3,+75.9] | trivia +18.5 [+13.8,+23.8] | PopQA  +6.4 [+2.3,+11.0] | gap computing-trivia +52.0 [+44.6,+59.1] (P>0 1.000) | gap trivia-PopQA +12.1 [+5.5,+18.6] (P>0 0.999) | min computing task +50pp (cruxeval)
+   [v2      ] Qwen2.5 trivia-default computing +70.5pp [+65.1,+75.8] | trivia +16.7 [+11.0,+23.0] | PopQA  +6.4 [+2.5,+11.0] | gap computing-trivia +53.8 [+45.6,+61.8] (P>0 1.000) | gap trivia-PopQA +10.3 [+3.2,+17.2] (P>0 0.996) | min computing task +50pp (cruxeval)
+   [v2      ] Llama                  computing +68.8pp [+61.3,+75.7] | trivia +16.9 [+10.7,+24.2] | PopQA  +4.6 [+1.5,+8.3] | gap computing-trivia +51.8 [+41.5,+61.4] (P>0 1.000) | gap trivia-PopQA +12.3 [+5.1,+20.0] (P>0 1.000) | min computing task +53pp (cruxeval)
+   [v2+judge] Qwen2.5 trivia-direct  computing +70.5pp [+65.3,+75.4] | trivia +26.4 [+19.9,+33.5] | PopQA  +9.2 [+3.8,+15.2] | gap computing-trivia +44.1 [+35.0,+52.3] (P>0 1.000) | gap trivia-PopQA +17.2 [+8.7,+26.1] (P>0 1.000) | min computing task +50pp (cruxeval)
+   [v2+judge] Qwen2.5 trivia-default computing +70.5pp [+65.0,+75.6] | trivia +24.1 [+16.3,+32.7] | PopQA  +9.2 [+4.0,+15.3] | gap computing-trivia +46.4 [+36.5,+55.9] (P>0 1.000) | gap trivia-PopQA +14.9 [+4.9,+24.8] (P>0 0.999) | min computing task +50pp (cruxeval)
+   [v2+judge] Llama                  computing +68.8pp [+61.5,+75.7] | trivia +27.1 [+16.1,+39.1] | PopQA  +5.1 [+1.7,+9.5] | gap computing-trivia +41.6 [+27.6,+55.0] (P>0 1.000) | gap trivia-PopQA +22.0 [+10.5,+34.1] (P>0 1.000) | min computing task +53pp (cruxeval)
+
+3. POPULARITY TREND (PopQA; outcome = selected terse-unanimous-wrong item becomes majority-correct under cot, samples 9-16; the control is 0% majority-correct by construction)
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\statsmodels\discrete\discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\statsmodels\discrete\discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+   [v2      ] pooled (n=276 selected items, 15 repaired): slope per +1 log10(s_pop) = +0.523 log-odds, Wald 95% CI [+0.014, +1.033], p=0.044; bootstrap 95% CI [-0.032, +1.065]; odds ratio per decade 1.69 [1.01, 2.81]; family term (Llama vs Qwen) -0.51; Spearman(item outcome, log s_pop) +0.108 (p=0.075)
+              per family: {'Qwen2.5': (0.6375769960673114, [-0.026305276144301004, 1.3014592682789239], 125, 8), 'Llama': (0.35533541620385195, [-0.45750805644014375, 1.1681788888478477], 151, 7)}
+              repaired / selected by popularity bin (0 rare ... 4 famous), pooled over both models: bin 0: 2/61 = 3%, bin 1: 2/70 = 3%, bin 2: 3/52 = 6%, bin 3: 4/49 = 8%, bin 4: 4/44 = 9%
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\statsmodels\discrete\discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\statsmodels\discrete\discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\statsmodels\discrete\discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\statsmodels\discrete\discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+   [v2+judge] pooled (n=216 selected items, 15 repaired): slope per +1 log10(s_pop) = +0.921 log-odds, Wald 95% CI [+0.323, +1.519], p=0.003; bootstrap 95% CI [+0.336, +1.599]; odds ratio per decade 2.51 [1.38, 4.57]; family term (Llama vs Qwen) -0.94; Spearman(item outcome, log s_pop) +0.181 (p=0.008)
+              per family: {'Qwen2.5': (1.045004580477513, [0.28666742707410175, 1.8033417338809241], 98, 9), 'Llama': (0.6969331183238444, [-0.32011571414080564, 1.7139819507884946], 118, 6)}
+              repaired / selected by popularity bin (0 rare ... 4 famous), pooled over both models: bin 0: 1/52 = 2%, bin 1: 4/65 = 6%, bin 2: 2/44 = 5%, bin 3: 6/36 = 17%, bin 4: 2/19 = 11%
+
+4. DECODABILITY vs REPAIR: Spearman(Type A, repaired) across cells with hidden states
+   [main] 16 cells: rho = -0.10; cell-bootstrap 95% CI [-0.62, +0.55]; with measurement error (CIs as SD) [-0.57, +0.52]; computing cells only (n=11) rho -0.46; knowledge cells only (n=5) rho -0.10; Pearson -0.00
+   [v2  ] 16 cells: rho = -0.01; cell-bootstrap 95% CI [-0.56, +0.65]; with measurement error (CIs as SD) [-0.51, +0.59]; computing cells only (n=11) rho -0.46; knowledge cells only (n=5) rho +0.10; Pearson +0.15
+
+5. PROBE vs TEXT (TF-IDF of the reply text) vs OUTPUT vs PLACEBO on trivia / PopQA (unanimous-only fits, AUROC [95% CI]; paired differences probe - baseline)
+   Llama- popqa  direct  : probe 0.771 [0.723,0.816] (Type A 0.29) | text 0.771 [0.729,0.813] (Type A 0.28) | output 0.544 [0.484,0.606] (Type A 0.00) | placebo 0.521 [0.463,0.585] (Type A 0.00)
+       probe - text +0.000 [-0.048,+0.045] | probe - output +0.227 [+0.150,+0.296] | probe - placebo +0.250 [+0.182,+0.319]
+   Qwen2. popqa  default : probe 0.761 [0.711,0.811] (Type A 0.32) | text 0.793 [0.747,0.836] (Type A 0.30) | output 0.408 [0.347,0.470] (Type A 0.00) | placebo 0.575 [0.512,0.640] (Type A 0.17)
+       probe - text -0.031 [-0.082,+0.022] | probe - output +0.354 [+0.270,+0.434] | probe - placebo +0.186 [+0.121,+0.252]
+   Llama- trivia direct  : probe 0.680 [0.600,0.757] (Type A 0.27) | text 0.587 [0.496,0.671] (Type A 0.12) | output 0.499 [0.428,0.566] (Type A 0.00) | placebo 0.585 [0.509,0.656] (Type A 0.00)
+       probe - text +0.094 [-0.017,+0.206] | probe - output +0.181 [+0.089,+0.277] | probe - placebo +0.096 [-0.009,+0.209]
+   Qwen2. trivia default : probe 0.775 [0.729,0.817] (Type A 0.32) | text 0.537 [0.480,0.594] (Type A 0.00) | output 0.534 [0.484,0.588] (Type A 0.02) | placebo 0.500 [0.440,0.560] (Type A 0.08)
+       probe - text +0.237 [+0.171,+0.302] | probe - output +0.240 [+0.174,+0.299] | probe - placebo +0.274 [+0.192,+0.348]
+   Qwen2. trivia direct  : probe 0.835 [0.798,0.871] (Type A 0.48) | text 0.570 [0.514,0.624] (Type A 0.08) | output 0.443 [0.391,0.494] (Type A 0.00) | placebo 0.463 [0.409,0.513] (Type A 0.00)
+       probe - text +0.266 [+0.208,+0.325] | probe - output +0.393 [+0.331,+0.449] | probe - placebo +0.372 [+0.309,+0.439]

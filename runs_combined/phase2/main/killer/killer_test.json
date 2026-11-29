@@ -1,0 +1,3426 @@
+{
+ "Llama-3.1-8B-Instruct|code|direct->cot|strict": {
+  "n": 12,
+  "n_not_fixed": 1,
+  "n_fixed": 11,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.3588769142939286,
+    "mean_not_fixed": 0.9987938404083252,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.32417841120199725,
+    "mean_not_fixed": 0.8250732421875,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": NaN,
+    "mean_fixed": 0.5886628386308737,
+    "mean_not_fixed": 0.7264142632484436,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": NaN,
+    "mean_fixed": 0.021951028610518817,
+    "mean_not_fixed": 0.5942735075950623,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.44625638154419983,
+    "mean_not_fixed": 0.5363404750823975,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": NaN,
+    "mean_fixed": 0.4687368165362965,
+    "mean_not_fixed": 0.5184152126312256,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.5996838022362102,
+    "mean_not_fixed": 0.8300359845161438,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": NaN,
+    "mean_fixed": 0.49604396657510236,
+    "mean_not_fixed": 0.49341103434562683,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.6041754348711534,
+    "mean_not_fixed": 0.8348727226257324,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|code|direct->cot|lenient": {
+  "n": 12,
+  "n_not_fixed": 1,
+  "n_fixed": 11,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.3588769142939286,
+    "mean_not_fixed": 0.9987938404083252,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.32417841120199725,
+    "mean_not_fixed": 0.8250732421875,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": NaN,
+    "mean_fixed": 0.5886628386308737,
+    "mean_not_fixed": 0.7264142632484436,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": NaN,
+    "mean_fixed": 0.021951028610518817,
+    "mean_not_fixed": 0.5942735075950623,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.44625638154419983,
+    "mean_not_fixed": 0.5363404750823975,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": NaN,
+    "mean_fixed": 0.4687368165362965,
+    "mean_not_fixed": 0.5184152126312256,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.5996838022362102,
+    "mean_not_fixed": 0.8300359845161438,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": NaN,
+    "mean_fixed": 0.49604396657510236,
+    "mean_not_fixed": 0.49341103434562683,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.6041754348711534,
+    "mean_not_fixed": 0.8348727226257324,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|cruxeval|direct->cot|strict": {
+  "n": 39,
+  "n_not_fixed": 20,
+  "n_fixed": 19,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.5578947368421052,
+    "mean_fixed": 0.40586199484900326,
+    "mean_not_fixed": 0.4543627652805299,
+    "auroc_ci": [
+     0.35445071010860485,
+     0.7409365079365077
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5763157894736842,
+    "mean_fixed": 0.41952752748406247,
+    "mean_not_fixed": 0.5120246078819036,
+    "auroc_ci": [
+     0.3885283672647803,
+     0.7605921052631579
+    ],
+    "auroc_diff_vs_ref": -0.018421052631579005,
+    "auroc_diff_vs_ref_ci": [
+     -0.22764090484678723,
+     0.1868501970166056
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6578947368421053,
+    "mean_fixed": 0.31497218721884374,
+    "mean_not_fixed": 0.519219410372898,
+    "auroc_ci": [
+     0.4727817505720824,
+     0.8222354497354497
+    ],
+    "auroc_diff_vs_ref": -0.10000000000000009,
+    "auroc_diff_vs_ref_ci": [
+     -0.31430900621118024,
+     0.11844965675057204
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.5789473684210527,
+    "mean_fixed": 0.31689576223786725,
+    "mean_not_fixed": 0.37120986809022727,
+    "auroc_ci": [
+     0.39496457489878545,
+     0.7611341354723707
+    ],
+    "auroc_diff_vs_ref": -0.021052631578947434,
+    "auroc_diff_vs_ref_ci": [
+     -0.21126169786096252,
+     0.16172020315043012
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5789473684210527,
+    "mean_fixed": 0.5404287115915826,
+    "mean_not_fixed": 0.6000883623957634,
+    "auroc_ci": [
+     0.38624007936507937,
+     0.7526315789473684
+    ],
+    "auroc_diff_vs_ref": -0.021052631578947434,
+    "auroc_diff_vs_ref_ci": [
+     -0.25137141071843755,
+     0.20271284829721356
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6105263157894737,
+    "mean_fixed": 0.4486348032951355,
+    "mean_not_fixed": 0.4794200211763382,
+    "auroc_ci": [
+     0.4157278103929319,
+     0.7948026315789474
+    ],
+    "auroc_diff_vs_ref": -0.052631578947368474,
+    "auroc_diff_vs_ref_ci": [
+     -0.3394736842105263,
+     0.2055555555555555
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.631578947368421,
+    "mean_fixed": 0.5011532761548695,
+    "mean_not_fixed": 0.5055142536759376,
+    "auroc_ci": [
+     0.4444295900178253,
+     0.8095488721804511
+    ],
+    "auroc_diff_vs_ref": -0.0736842105263158,
+    "auroc_diff_vs_ref_ci": [
+     -0.2700956172983027,
+     0.14176256613756605
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5986842105263158,
+    "mean_fixed": 0.4859156326243752,
+    "mean_not_fixed": 0.4983260422945023,
+    "auroc_ci": [
+     0.4183110554163186,
+     0.7778070175438596
+    ],
+    "auroc_diff_vs_ref": -0.0407894736842106,
+    "auroc_diff_vs_ref_ci": [
+     -0.29287698412698415,
+     0.21324338587109481
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5657894736842105,
+    "mean_fixed": 0.5107422251450388,
+    "mean_not_fixed": 0.5084925994277001,
+    "auroc_ci": [
+     0.3736842105263158,
+     0.7528736772486772
+    ],
+    "auroc_diff_vs_ref": -0.007894736842105288,
+    "auroc_diff_vs_ref_ci": [
+     -0.2139132925897632,
+     0.21696846282372595
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|cruxeval|direct->cot|lenient": {
+  "n": 39,
+  "n_not_fixed": 20,
+  "n_fixed": 19,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.5578947368421052,
+    "mean_fixed": 0.40586199484900326,
+    "mean_not_fixed": 0.4543627652805299,
+    "auroc_ci": [
+     0.35445071010860485,
+     0.7409365079365077
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5763157894736842,
+    "mean_fixed": 0.41952752748406247,
+    "mean_not_fixed": 0.5120246078819036,
+    "auroc_ci": [
+     0.3885283672647803,
+     0.7605921052631579
+    ],
+    "auroc_diff_vs_ref": -0.018421052631579005,
+    "auroc_diff_vs_ref_ci": [
+     -0.22764090484678723,
+     0.1868501970166056
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6578947368421053,
+    "mean_fixed": 0.31497218721884374,
+    "mean_not_fixed": 0.519219410372898,
+    "auroc_ci": [
+     0.4727817505720824,
+     0.8222354497354497
+    ],
+    "auroc_diff_vs_ref": -0.10000000000000009,
+    "auroc_diff_vs_ref_ci": [
+     -0.31430900621118024,
+     0.11844965675057204
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.5789473684210527,
+    "mean_fixed": 0.31689576223786725,
+    "mean_not_fixed": 0.37120986809022727,
+    "auroc_ci": [
+     0.39496457489878545,
+     0.7611341354723707
+    ],
+    "auroc_diff_vs_ref": -0.021052631578947434,
+    "auroc_diff_vs_ref_ci": [
+     -0.21126169786096252,
+     0.16172020315043012
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5789473684210527,
+    "mean_fixed": 0.5404287115915826,
+    "mean_not_fixed": 0.6000883623957634,
+    "auroc_ci": [
+     0.38624007936507937,
+     0.7526315789473684
+    ],
+    "auroc_diff_vs_ref": -0.021052631578947434,
+    "auroc_diff_vs_ref_ci": [
+     -0.25137141071843755,
+     0.20271284829721356
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6105263157894737,
+    "mean_fixed": 0.4486348032951355,
+    "mean_not_fixed": 0.4794200211763382,
+    "auroc_ci": [
+     0.4157278103929319,
+     0.7948026315789474
+    ],
+    "auroc_diff_vs_ref": -0.052631578947368474,
+    "auroc_diff_vs_ref_ci": [
+     -0.3394736842105263,
+     0.2055555555555555
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.631578947368421,
+    "mean_fixed": 0.5011532761548695,
+    "mean_not_fixed": 0.5055142536759376,
+    "auroc_ci": [
+     0.4444295900178253,
+     0.8095488721804511
+    ],
+    "auroc_diff_vs_ref": -0.0736842105263158,
+    "auroc_diff_vs_ref_ci": [
+     -0.2700956172983027,
+     0.14176256613756605
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5986842105263158,
+    "mean_fixed": 0.4859156326243752,
+    "mean_not_fixed": 0.4983260422945023,
+    "auroc_ci": [
+     0.4183110554163186,
+     0.7778070175438596
+    ],
+    "auroc_diff_vs_ref": -0.0407894736842106,
+    "auroc_diff_vs_ref_ci": [
+     -0.29287698412698415,
+     0.21324338587109481
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5657894736842105,
+    "mean_fixed": 0.5107422251450388,
+    "mean_not_fixed": 0.5084925994277001,
+    "auroc_ci": [
+     0.3736842105263158,
+     0.7528736772486772
+    ],
+    "auroc_diff_vs_ref": -0.007894736842105288,
+    "auroc_diff_vs_ref_ci": [
+     -0.2139132925897632,
+     0.21696846282372595
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|gsm8k|direct->cot|strict": {
+  "n": 58,
+  "n_not_fixed": 2,
+  "n_fixed": 56,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.6490517575169049,
+    "mean_not_fixed": 0.564774677157402,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.5429066544332143,
+    "mean_not_fixed": 0.49889552034437656,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": NaN,
+    "mean_fixed": 0.729531156124202,
+    "mean_not_fixed": 0.6082651615142822,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": NaN,
+    "mean_fixed": 0.5423463593636241,
+    "mean_not_fixed": 0.6216953247785568,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.6752784796325224,
+    "mean_not_fixed": 0.8337851166725159,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": NaN,
+    "mean_fixed": 0.5184946336916515,
+    "mean_not_fixed": 0.4846664369106293,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.5877733815993581,
+    "mean_not_fixed": 0.6206119656562805,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": NaN,
+    "mean_fixed": 0.4972552949828761,
+    "mean_not_fixed": 0.49648210406303406,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.5922778477626187,
+    "mean_not_fixed": 0.6242001354694366,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|gsm8k|direct->cot|lenient": {
+  "n": 58,
+  "n_not_fixed": 2,
+  "n_fixed": 56,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.6490517575169049,
+    "mean_not_fixed": 0.564774677157402,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.5429066544332143,
+    "mean_not_fixed": 0.49889552034437656,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": NaN,
+    "mean_fixed": 0.729531156124202,
+    "mean_not_fixed": 0.6082651615142822,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": NaN,
+    "mean_fixed": 0.5423463593636241,
+    "mean_not_fixed": 0.6216953247785568,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": NaN,
+    "mean_fixed": 0.6752784796325224,
+    "mean_not_fixed": 0.8337851166725159,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": NaN,
+    "mean_fixed": 0.5184946336916515,
+    "mean_not_fixed": 0.4846664369106293,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.5877733815993581,
+    "mean_not_fixed": 0.6206119656562805,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": NaN,
+    "mean_fixed": 0.4972552949828761,
+    "mean_not_fixed": 0.49648210406303406,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": NaN,
+    "mean_fixed": 0.5922778477626187,
+    "mean_not_fixed": 0.6242001354694366,
+    "auroc_ci": [
+     NaN,
+     NaN
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|lists|direct->cot|strict": {
+  "n": 24,
+  "n_not_fixed": 9,
+  "n_fixed": 15,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.5185185185185185,
+    "mean_fixed": 0.7019755116353432,
+    "mean_not_fixed": 0.6908517513010237,
+    "auroc_ci": [
+     0.28431372549019607,
+     0.7573319327731091
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5037037037037037,
+    "mean_fixed": 0.6449845187366009,
+    "mean_not_fixed": 0.6933900142709414,
+    "auroc_ci": [
+     0.2766994047619048,
+     0.7500961538461538
+    ],
+    "auroc_diff_vs_ref": 0.014814814814814836,
+    "auroc_diff_vs_ref_ci": [
+     -0.1929599567099567,
+     0.25441520467836254
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6666666666666666,
+    "mean_fixed": 0.6901728016149719,
+    "mean_not_fixed": 0.804789478942338,
+    "auroc_ci": [
+     0.41962972689075634,
+     0.8939983164983164
+    ],
+    "auroc_diff_vs_ref": -0.14814814814814814,
+    "auroc_diff_vs_ref_ci": [
+     -0.37857142857142856,
+     0.09263071895424835
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.5925925925925926,
+    "mean_fixed": 0.36102968094249566,
+    "mean_not_fixed": 0.45845028509696323,
+    "auroc_ci": [
+     0.32135582010582014,
+     0.8281361607142858
+    ],
+    "auroc_diff_vs_ref": -0.07407407407407407,
+    "auroc_diff_vs_ref_ci": [
+     -0.3335526315789474,
+     0.19447055137844613
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.7925925925925926,
+    "mean_fixed": 0.4410467972358068,
+    "mean_not_fixed": 0.6798363327980042,
+    "auroc_ci": [
+     0.5882119514472456,
+     0.9603329613095238
+    ],
+    "auroc_diff_vs_ref": -0.27407407407407414,
+    "auroc_diff_vs_ref_ci": [
+     -0.5303321678321679,
+     -0.014982811306340861
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6296296296296297,
+    "mean_fixed": 0.5243517518043518,
+    "mean_not_fixed": 0.586555239227083,
+    "auroc_ci": [
+     0.3998214285714286,
+     0.8572142857142856
+    ],
+    "auroc_diff_vs_ref": -0.11111111111111116,
+    "auroc_diff_vs_ref_ci": [
+     -0.4019709363035155,
+     0.15084325396825393
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.6148148148148148,
+    "mean_fixed": 0.4794361333052317,
+    "mean_not_fixed": 0.4855388667848375,
+    "auroc_ci": [
+     0.36534090909090905,
+     0.8487710084033613
+    ],
+    "auroc_diff_vs_ref": -0.09629629629629632,
+    "auroc_diff_vs_ref_ci": [
+     -0.46873224431818183,
+     0.28434873949579825
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5111111111111111,
+    "mean_fixed": 0.49000816941261294,
+    "mean_not_fixed": 0.4924028515815735,
+    "auroc_ci": [
+     0.2628125,
+     0.7500868055555555
+    ],
+    "auroc_diff_vs_ref": 0.007407407407407418,
+    "auroc_diff_vs_ref_ci": [
+     -0.3971149918300654,
+     0.40366334033613427
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.6666666666666666,
+    "mean_fixed": 0.4883345663547516,
+    "mean_not_fixed": 0.493106484413147,
+    "auroc_ci": [
+     0.4602380952380952,
+     0.8796977124183006
+    ],
+    "auroc_diff_vs_ref": -0.14814814814814814,
+    "auroc_diff_vs_ref_ci": [
+     -0.47368421052631576,
+     0.21326155462184873
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|lists|direct->cot|lenient": {
+  "n": 24,
+  "n_not_fixed": 9,
+  "n_fixed": 15,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.5185185185185185,
+    "mean_fixed": 0.7019755116353432,
+    "mean_not_fixed": 0.6908517513010237,
+    "auroc_ci": [
+     0.28431372549019607,
+     0.7573319327731091
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5037037037037037,
+    "mean_fixed": 0.6449845187366009,
+    "mean_not_fixed": 0.6933900142709414,
+    "auroc_ci": [
+     0.2766994047619048,
+     0.7500961538461538
+    ],
+    "auroc_diff_vs_ref": 0.014814814814814836,
+    "auroc_diff_vs_ref_ci": [
+     -0.1929599567099567,
+     0.25441520467836254
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6666666666666666,
+    "mean_fixed": 0.6901728016149719,
+    "mean_not_fixed": 0.804789478942338,
+    "auroc_ci": [
+     0.41962972689075634,
+     0.8939983164983164
+    ],
+    "auroc_diff_vs_ref": -0.14814814814814814,
+    "auroc_diff_vs_ref_ci": [
+     -0.37857142857142856,
+     0.09263071895424835
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.5925925925925926,
+    "mean_fixed": 0.36102968094249566,
+    "mean_not_fixed": 0.45845028509696323,
+    "auroc_ci": [
+     0.32135582010582014,
+     0.8281361607142858
+    ],
+    "auroc_diff_vs_ref": -0.07407407407407407,
+    "auroc_diff_vs_ref_ci": [
+     -0.3335526315789474,
+     0.19447055137844613
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.7925925925925926,
+    "mean_fixed": 0.4410467972358068,
+    "mean_not_fixed": 0.6798363327980042,
+    "auroc_ci": [
+     0.5882119514472456,
+     0.9603329613095238
+    ],
+    "auroc_diff_vs_ref": -0.27407407407407414,
+    "auroc_diff_vs_ref_ci": [
+     -0.5303321678321679,
+     -0.014982811306340861
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6296296296296297,
+    "mean_fixed": 0.5243517518043518,
+    "mean_not_fixed": 0.586555239227083,
+    "auroc_ci": [
+     0.3998214285714286,
+     0.8572142857142856
+    ],
+    "auroc_diff_vs_ref": -0.11111111111111116,
+    "auroc_diff_vs_ref_ci": [
+     -0.4019709363035155,
+     0.15084325396825393
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.6148148148148148,
+    "mean_fixed": 0.4794361333052317,
+    "mean_not_fixed": 0.4855388667848375,
+    "auroc_ci": [
+     0.36534090909090905,
+     0.8487710084033613
+    ],
+    "auroc_diff_vs_ref": -0.09629629629629632,
+    "auroc_diff_vs_ref_ci": [
+     -0.46873224431818183,
+     0.28434873949579825
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5111111111111111,
+    "mean_fixed": 0.49000816941261294,
+    "mean_not_fixed": 0.4924028515815735,
+    "auroc_ci": [
+     0.2628125,
+     0.7500868055555555
+    ],
+    "auroc_diff_vs_ref": 0.007407407407407418,
+    "auroc_diff_vs_ref_ci": [
+     -0.3971149918300654,
+     0.40366334033613427
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.6666666666666666,
+    "mean_fixed": 0.4883345663547516,
+    "mean_not_fixed": 0.493106484413147,
+    "auroc_ci": [
+     0.4602380952380952,
+     0.8796977124183006
+    ],
+    "auroc_diff_vs_ref": -0.14814814814814814,
+    "auroc_diff_vs_ref_ci": [
+     -0.47368421052631576,
+     0.21326155462184873
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|strings|direct->cot|strict": {
+  "n": 23,
+  "n_not_fixed": 8,
+  "n_fixed": 15,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.6083333333333333,
+    "mean_fixed": 0.7261837927935024,
+    "mean_not_fixed": 0.7989079020917416,
+    "auroc_ci": [
+     0.28217760180995477,
+     0.8597222222222222
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.675,
+    "mean_fixed": 0.7070285891493161,
+    "mean_not_fixed": 0.7865127380937338,
+    "auroc_ci": [
+     0.2822352941176471,
+     0.9524181547619047
+    ],
+    "auroc_diff_vs_ref": -0.06666666666666676,
+    "auroc_diff_vs_ref_ci": [
+     -0.40469117647058817,
+     0.22236111111111104
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6583333333333333,
+    "mean_fixed": 0.6257363305116693,
+    "mean_not_fixed": 0.8263282831758261,
+    "auroc_ci": [
+     0.39135416666666667,
+     0.8928571428571429
+    ],
+    "auroc_diff_vs_ref": -0.050000000000000044,
+    "auroc_diff_vs_ref_ci": [
+     -0.3414253393665158,
+     0.23096546310832014
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.6916666666666667,
+    "mean_fixed": 0.3265846954658628,
+    "mean_not_fixed": 0.5383766561280936,
+    "auroc_ci": [
+     0.41105555555555556,
+     0.9011828449328448
+    ],
+    "auroc_diff_vs_ref": -0.08333333333333337,
+    "auroc_diff_vs_ref_ci": [
+     -0.3472718253968254,
+     0.14999999999999997
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.7916666666666666,
+    "mean_fixed": 0.4816932042439779,
+    "mean_not_fixed": 0.7405415251851082,
+    "auroc_ci": [
+     0.49330963154492574,
+     0.9898253532182103
+    ],
+    "auroc_diff_vs_ref": -0.18333333333333335,
+    "auroc_diff_vs_ref_ci": [
+     -0.4921269841269841,
+     0.07907407407407398
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.4166666666666667,
+    "mean_fixed": 0.5098104854424794,
+    "mean_not_fixed": 0.4786145053803921,
+    "auroc_ci": [
+     0.16958176691729324,
+     0.6923076923076923
+    ],
+    "auroc_diff_vs_ref": 0.1916666666666666,
+    "auroc_diff_vs_ref_ci": [
+     -0.15789473684210525,
+     0.5
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.55,
+    "mean_fixed": 0.6635410865147908,
+    "mean_not_fixed": 0.7215855605900288,
+    "auroc_ci": [
+     0.2857142857142857,
+     0.7737807765151512
+    ],
+    "auroc_diff_vs_ref": 0.05833333333333324,
+    "auroc_diff_vs_ref_ci": [
+     -0.30589435774309726,
+     0.39584686147186143
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.4875,
+    "mean_fixed": 0.5104151626427968,
+    "mean_not_fixed": 0.5176216475665569,
+    "auroc_ci": [
+     0.2543981481481482,
+     0.7238690476190476
+    ],
+    "auroc_diff_vs_ref": 0.12083333333333329,
+    "auroc_diff_vs_ref_ci": [
+     -0.20605698529411767,
+     0.43336088154269975
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5666666666666667,
+    "mean_fixed": 0.6416998585065206,
+    "mean_not_fixed": 0.7016565538942814,
+    "auroc_ci": [
+     0.315625,
+     0.7779040404040403
+    ],
+    "auroc_diff_vs_ref": 0.04166666666666663,
+    "auroc_diff_vs_ref_ci": [
+     -0.3556944444444444,
+     0.390736607142857
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|strings|direct->cot|lenient": {
+  "n": 23,
+  "n_not_fixed": 8,
+  "n_fixed": 15,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.6083333333333333,
+    "mean_fixed": 0.7261837927935024,
+    "mean_not_fixed": 0.7989079020917416,
+    "auroc_ci": [
+     0.28217760180995477,
+     0.8597222222222222
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.675,
+    "mean_fixed": 0.7070285891493161,
+    "mean_not_fixed": 0.7865127380937338,
+    "auroc_ci": [
+     0.2822352941176471,
+     0.9524181547619047
+    ],
+    "auroc_diff_vs_ref": -0.06666666666666676,
+    "auroc_diff_vs_ref_ci": [
+     -0.40469117647058817,
+     0.22236111111111104
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6583333333333333,
+    "mean_fixed": 0.6257363305116693,
+    "mean_not_fixed": 0.8263282831758261,
+    "auroc_ci": [
+     0.39135416666666667,
+     0.8928571428571429
+    ],
+    "auroc_diff_vs_ref": -0.050000000000000044,
+    "auroc_diff_vs_ref_ci": [
+     -0.3414253393665158,
+     0.23096546310832014
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.6916666666666667,
+    "mean_fixed": 0.3265846954658628,
+    "mean_not_fixed": 0.5383766561280936,
+    "auroc_ci": [
+     0.41105555555555556,
+     0.9011828449328448
+    ],
+    "auroc_diff_vs_ref": -0.08333333333333337,
+    "auroc_diff_vs_ref_ci": [
+     -0.3472718253968254,
+     0.14999999999999997
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.7916666666666666,
+    "mean_fixed": 0.4816932042439779,
+    "mean_not_fixed": 0.7405415251851082,
+    "auroc_ci": [
+     0.49330963154492574,
+     0.9898253532182103
+    ],
+    "auroc_diff_vs_ref": -0.18333333333333335,
+    "auroc_diff_vs_ref_ci": [
+     -0.4921269841269841,
+     0.07907407407407398
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.4166666666666667,
+    "mean_fixed": 0.5098104854424794,
+    "mean_not_fixed": 0.4786145053803921,
+    "auroc_ci": [
+     0.16958176691729324,
+     0.6923076923076923
+    ],
+    "auroc_diff_vs_ref": 0.1916666666666666,
+    "auroc_diff_vs_ref_ci": [
+     -0.15789473684210525,
+     0.5
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.55,
+    "mean_fixed": 0.6635410865147908,
+    "mean_not_fixed": 0.7215855605900288,
+    "auroc_ci": [
+     0.2857142857142857,
+     0.7737807765151512
+    ],
+    "auroc_diff_vs_ref": 0.05833333333333324,
+    "auroc_diff_vs_ref_ci": [
+     -0.30589435774309726,
+     0.39584686147186143
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.4875,
+    "mean_fixed": 0.5104151626427968,
+    "mean_not_fixed": 0.5176216475665569,
+    "auroc_ci": [
+     0.2543981481481482,
+     0.7238690476190476
+    ],
+    "auroc_diff_vs_ref": 0.12083333333333329,
+    "auroc_diff_vs_ref_ci": [
+     -0.20605698529411767,
+     0.43336088154269975
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5666666666666667,
+    "mean_fixed": 0.6416998585065206,
+    "mean_not_fixed": 0.7016565538942814,
+    "auroc_ci": [
+     0.315625,
+     0.7779040404040403
+    ],
+    "auroc_diff_vs_ref": 0.04166666666666663,
+    "auroc_diff_vs_ref_ci": [
+     -0.3556944444444444,
+     0.390736607142857
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|trivia|direct->cot|strict": {
+  "n": 85,
+  "n_not_fixed": 69,
+  "n_fixed": 16,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.463768115942029,
+    "mean_fixed": 0.3937073833690192,
+    "mean_not_fixed": 0.34965415894001056,
+    "auroc_ci": [
+     0.3152117571596977,
+     0.6454184198223468
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.4067028985507246,
+    "mean_fixed": 0.5655905520543456,
+    "mean_not_fixed": 0.4769166530703829,
+    "auroc_ci": [
+     0.2386176863793646,
+     0.550310932260228
+    ],
+    "auroc_diff_vs_ref": 0.05706521739130438,
+    "auroc_diff_vs_ref_ci": [
+     -0.1458767947652749,
+     0.28899197946442
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.552536231884058,
+    "mean_fixed": 0.2950273635974554,
+    "mean_not_fixed": 0.3332838623653093,
+    "auroc_ci": [
+     0.38122523016889215,
+     0.7158119658119658
+    ],
+    "auroc_diff_vs_ref": -0.08876811594202899,
+    "auroc_diff_vs_ref_ci": [
+     -0.3137027797576622,
+     0.15335021097046417
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.4230072463768116,
+    "mean_fixed": 0.23513820592779666,
+    "mean_not_fixed": 0.21188258001094926,
+    "auroc_ci": [
+     0.2885154473554128,
+     0.567796994255062
+    ],
+    "auroc_diff_vs_ref": 0.040760869565217406,
+    "auroc_diff_vs_ref_ci": [
+     -0.14957924662402272,
+     0.2565803676224011
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5561594202898551,
+    "mean_fixed": 0.447613961994648,
+    "mean_not_fixed": 0.4787858001131942,
+    "auroc_ci": [
+     0.4006807839977248,
+     0.6978032194744151
+    ],
+    "auroc_diff_vs_ref": -0.09239130434782611,
+    "auroc_diff_vs_ref_ci": [
+     -0.27362763481184527,
+     0.12132387528320203
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.592391304347826,
+    "mean_fixed": 0.3620826341211796,
+    "mean_not_fixed": 0.3817276792681735,
+    "auroc_ci": [
+     0.4302239262073116,
+     0.7495221327967806
+    ],
+    "auroc_diff_vs_ref": -0.12862318840579706,
+    "auroc_diff_vs_ref_ci": [
+     -0.35555268578019444,
+     0.1256278538812785
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5380434782608695,
+    "mean_fixed": 0.4862424246966839,
+    "mean_not_fixed": 0.49557277646617615,
+    "auroc_ci": [
+     0.3687110139432485,
+     0.6992325927885652
+    ],
+    "auroc_diff_vs_ref": -0.07427536231884052,
+    "auroc_diff_vs_ref_ci": [
+     -0.3401854531991518,
+     0.22951169359559767
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.4904891304347826,
+    "mean_fixed": 0.49241492338478565,
+    "mean_not_fixed": 0.49792651249014813,
+    "auroc_ci": [
+     0.2941918216918217,
+     0.6924129778672032
+    ],
+    "auroc_diff_vs_ref": -0.026721014492753603,
+    "auroc_diff_vs_ref_ci": [
+     -0.30144047619047615,
+     0.28049404761904756
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5,
+    "mean_fixed": 0.4946687426418066,
+    "mean_not_fixed": 0.49796878557274304,
+    "auroc_ci": [
+     0.3608837953091685,
+     0.6440932278453328
+    ],
+    "auroc_diff_vs_ref": -0.03623188405797101,
+    "auroc_diff_vs_ref_ci": [
+     -0.29987865212049997,
+     0.2174438990182328
+    ]
+   }
+  }
+ },
+ "Llama-3.1-8B-Instruct|trivia|direct->cot|lenient": {
+  "n": 85,
+  "n_not_fixed": 69,
+  "n_fixed": 16,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.463768115942029,
+    "mean_fixed": 0.3937073833690192,
+    "mean_not_fixed": 0.34965415894001056,
+    "auroc_ci": [
+     0.3152117571596977,
+     0.6454184198223468
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.4067028985507246,
+    "mean_fixed": 0.5655905520543456,
+    "mean_not_fixed": 0.4769166530703829,
+    "auroc_ci": [
+     0.2386176863793646,
+     0.550310932260228
+    ],
+    "auroc_diff_vs_ref": 0.05706521739130438,
+    "auroc_diff_vs_ref_ci": [
+     -0.1458767947652749,
+     0.28899197946442
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.552536231884058,
+    "mean_fixed": 0.2950273635974554,
+    "mean_not_fixed": 0.3332838623653093,
+    "auroc_ci": [
+     0.38122523016889215,
+     0.7158119658119658
+    ],
+    "auroc_diff_vs_ref": -0.08876811594202899,
+    "auroc_diff_vs_ref_ci": [
+     -0.3137027797576622,
+     0.15335021097046417
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.4230072463768116,
+    "mean_fixed": 0.23513820592779666,
+    "mean_not_fixed": 0.21188258001094926,
+    "auroc_ci": [
+     0.2885154473554128,
+     0.567796994255062
+    ],
+    "auroc_diff_vs_ref": 0.040760869565217406,
+    "auroc_diff_vs_ref_ci": [
+     -0.14957924662402272,
+     0.2565803676224011
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5561594202898551,
+    "mean_fixed": 0.447613961994648,
+    "mean_not_fixed": 0.4787858001131942,
+    "auroc_ci": [
+     0.4006807839977248,
+     0.6978032194744151
+    ],
+    "auroc_diff_vs_ref": -0.09239130434782611,
+    "auroc_diff_vs_ref_ci": [
+     -0.27362763481184527,
+     0.12132387528320203
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.592391304347826,
+    "mean_fixed": 0.3620826341211796,
+    "mean_not_fixed": 0.3817276792681735,
+    "auroc_ci": [
+     0.4302239262073116,
+     0.7495221327967806
+    ],
+    "auroc_diff_vs_ref": -0.12862318840579706,
+    "auroc_diff_vs_ref_ci": [
+     -0.35555268578019444,
+     0.1256278538812785
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5380434782608695,
+    "mean_fixed": 0.4862424246966839,
+    "mean_not_fixed": 0.49557277646617615,
+    "auroc_ci": [
+     0.3687110139432485,
+     0.6992325927885652
+    ],
+    "auroc_diff_vs_ref": -0.07427536231884052,
+    "auroc_diff_vs_ref_ci": [
+     -0.3401854531991518,
+     0.22951169359559767
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.4904891304347826,
+    "mean_fixed": 0.49241492338478565,
+    "mean_not_fixed": 0.49792651249014813,
+    "auroc_ci": [
+     0.2941918216918217,
+     0.6924129778672032
+    ],
+    "auroc_diff_vs_ref": -0.026721014492753603,
+    "auroc_diff_vs_ref_ci": [
+     -0.30144047619047615,
+     0.28049404761904756
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5,
+    "mean_fixed": 0.4946687426418066,
+    "mean_not_fixed": 0.49796878557274304,
+    "auroc_ci": [
+     0.3608837953091685,
+     0.6440932278453328
+    ],
+    "auroc_diff_vs_ref": -0.03623188405797101,
+    "auroc_diff_vs_ref_ci": [
+     -0.29987865212049997,
+     0.2174438990182328
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|code|direct->cot|strict": {
+  "n": 80,
+  "n_not_fixed": 8,
+  "n_fixed": 72,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.6371527777777778,
+    "mean_fixed": 0.7652637143231308,
+    "mean_not_fixed": 0.9494388550519943,
+    "auroc_ci": [
+     0.47030406807804065,
+     0.7914345238095238
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.53125,
+    "mean_fixed": 0.6539383800182905,
+    "mean_not_fixed": 0.6431915014982224,
+    "auroc_ci": [
+     0.28402548725637183,
+     0.798125
+    ],
+    "auroc_diff_vs_ref": 0.10590277777777779,
+    "auroc_diff_vs_ref_ci": [
+     -0.08084379984051034,
+     0.2748069498069498
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.578125,
+    "mean_fixed": 0.7512398935699215,
+    "mean_not_fixed": 0.8332619816064835,
+    "auroc_ci": [
+     0.35709586466165416,
+     0.7850148472850678
+    ],
+    "auroc_diff_vs_ref": 0.05902777777777779,
+    "auroc_diff_vs_ref_ci": [
+     -0.07148496240601511,
+     0.21234106076571835
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.6111111111111112,
+    "mean_fixed": 0.6528502219718777,
+    "mean_not_fixed": 0.7834501340985298,
+    "auroc_ci": [
+     0.477876449875725,
+     0.751392720713073
+    ],
+    "auroc_diff_vs_ref": 0.02604166666666663,
+    "auroc_diff_vs_ref_ci": [
+     -0.16035871918720856,
+     0.2192150620618689
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5920138888888888,
+    "mean_fixed": 0.6406568742046753,
+    "mean_not_fixed": 0.7475833147764206,
+    "auroc_ci": [
+     0.44078536184210526,
+     0.7450958611547525
+    ],
+    "auroc_diff_vs_ref": 0.04513888888888895,
+    "auroc_diff_vs_ref_ci": [
+     -0.1331743777056277,
+     0.24781716417910443
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.5642361111111112,
+    "mean_fixed": 0.5322653220759498,
+    "mean_not_fixed": 0.5262161307036877,
+    "auroc_ci": [
+     0.4118488184747583,
+     0.7207742195615329
+    ],
+    "auroc_diff_vs_ref": 0.07291666666666663,
+    "auroc_diff_vs_ref_ci": [
+     -0.18713218288560754,
+     0.33140591966173366
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5989583333333334,
+    "mean_fixed": 0.6489773992862966,
+    "mean_not_fixed": 0.7585899159312248,
+    "auroc_ci": [
+     0.3593633540372671,
+     0.8107896103896103
+    ],
+    "auroc_diff_vs_ref": 0.03819444444444442,
+    "auroc_diff_vs_ref_ci": [
+     -0.2095861442991039,
+     0.2671702488687783
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.6614583333333334,
+    "mean_fixed": 0.5629731965147786,
+    "mean_not_fixed": 0.6110633984208107,
+    "auroc_ci": [
+     0.4421285124410125,
+     0.8571676587301587
+    ],
+    "auroc_diff_vs_ref": -0.02430555555555558,
+    "auroc_diff_vs_ref_ci": [
+     -0.2787022703818369,
+     0.22462142857142853
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5920138888888888,
+    "mean_fixed": 0.6281598090297646,
+    "mean_not_fixed": 0.7310755960643291,
+    "auroc_ci": [
+     0.3619861111111111,
+     0.8039533995416348
+    ],
+    "auroc_diff_vs_ref": 0.04513888888888895,
+    "auroc_diff_vs_ref_ci": [
+     -0.18399555764736972,
+     0.2760850694444444
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|code|direct->cot|lenient": {
+  "n": 80,
+  "n_not_fixed": 8,
+  "n_fixed": 72,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.6371527777777778,
+    "mean_fixed": 0.7652637143231308,
+    "mean_not_fixed": 0.9494388550519943,
+    "auroc_ci": [
+     0.47030406807804065,
+     0.7914345238095238
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.53125,
+    "mean_fixed": 0.6539383800182905,
+    "mean_not_fixed": 0.6431915014982224,
+    "auroc_ci": [
+     0.28402548725637183,
+     0.798125
+    ],
+    "auroc_diff_vs_ref": 0.10590277777777779,
+    "auroc_diff_vs_ref_ci": [
+     -0.08084379984051034,
+     0.2748069498069498
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.578125,
+    "mean_fixed": 0.7512398935699215,
+    "mean_not_fixed": 0.8332619816064835,
+    "auroc_ci": [
+     0.35709586466165416,
+     0.7850148472850678
+    ],
+    "auroc_diff_vs_ref": 0.05902777777777779,
+    "auroc_diff_vs_ref_ci": [
+     -0.07148496240601511,
+     0.21234106076571835
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.6111111111111112,
+    "mean_fixed": 0.6528502219718777,
+    "mean_not_fixed": 0.7834501340985298,
+    "auroc_ci": [
+     0.477876449875725,
+     0.751392720713073
+    ],
+    "auroc_diff_vs_ref": 0.02604166666666663,
+    "auroc_diff_vs_ref_ci": [
+     -0.16035871918720856,
+     0.2192150620618689
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5920138888888888,
+    "mean_fixed": 0.6406568742046753,
+    "mean_not_fixed": 0.7475833147764206,
+    "auroc_ci": [
+     0.44078536184210526,
+     0.7450958611547525
+    ],
+    "auroc_diff_vs_ref": 0.04513888888888895,
+    "auroc_diff_vs_ref_ci": [
+     -0.1331743777056277,
+     0.24781716417910443
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.5642361111111112,
+    "mean_fixed": 0.5322653220759498,
+    "mean_not_fixed": 0.5262161307036877,
+    "auroc_ci": [
+     0.4118488184747583,
+     0.7207742195615329
+    ],
+    "auroc_diff_vs_ref": 0.07291666666666663,
+    "auroc_diff_vs_ref_ci": [
+     -0.18713218288560754,
+     0.33140591966173366
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5989583333333334,
+    "mean_fixed": 0.6489773992862966,
+    "mean_not_fixed": 0.7585899159312248,
+    "auroc_ci": [
+     0.3593633540372671,
+     0.8107896103896103
+    ],
+    "auroc_diff_vs_ref": 0.03819444444444442,
+    "auroc_diff_vs_ref_ci": [
+     -0.2095861442991039,
+     0.2671702488687783
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.6614583333333334,
+    "mean_fixed": 0.5629731965147786,
+    "mean_not_fixed": 0.6110633984208107,
+    "auroc_ci": [
+     0.4421285124410125,
+     0.8571676587301587
+    ],
+    "auroc_diff_vs_ref": -0.02430555555555558,
+    "auroc_diff_vs_ref_ci": [
+     -0.2787022703818369,
+     0.22462142857142853
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5920138888888888,
+    "mean_fixed": 0.6281598090297646,
+    "mean_not_fixed": 0.7310755960643291,
+    "auroc_ci": [
+     0.3619861111111111,
+     0.8039533995416348
+    ],
+    "auroc_diff_vs_ref": 0.04513888888888895,
+    "auroc_diff_vs_ref_ci": [
+     -0.18399555764736972,
+     0.2760850694444444
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|cruxeval|default->cot|strict": {
+  "n": 21,
+  "n_not_fixed": 12,
+  "n_fixed": 9,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.8148148148148148,
+    "mean_fixed": 0.19494965543142623,
+    "mean_not_fixed": 0.5502666969162723,
+    "auroc_ci": [
+     0.6,
+     0.980787037037037
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.7407407407407407,
+    "mean_fixed": 0.3602726062138875,
+    "mean_not_fixed": 0.70971819316037,
+    "auroc_ci": [
+     0.5,
+     0.9363636363636364
+    ],
+    "auroc_diff_vs_ref": 0.07407407407407407,
+    "auroc_diff_vs_ref_ci": [
+     -0.15309833024118732,
+     0.3241354875283446
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.75,
+    "mean_fixed": 0.044509465307917315,
+    "mean_not_fixed": 0.41511701414128765,
+    "auroc_ci": [
+     0.5192045454545455,
+     0.9286744505494505
+    ],
+    "auroc_diff_vs_ref": 0.06481481481481477,
+    "auroc_diff_vs_ref_ci": [
+     -0.23657699443413735,
+     0.35596590909090886
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.6527777777777778,
+    "mean_fixed": 0.21027165868630013,
+    "mean_not_fixed": 0.3598600208060816,
+    "auroc_ci": [
+     0.37962962962962965,
+     0.9092803030303028
+    ],
+    "auroc_diff_vs_ref": 0.16203703703703698,
+    "auroc_diff_vs_ref_ci": [
+     -0.16335034013605437,
+     0.48078703703703696
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.6527777777777778,
+    "mean_fixed": 0.3785792184062302,
+    "mean_not_fixed": 0.5055974448720614,
+    "auroc_ci": [
+     0.3877203153988868,
+     0.8796843434343434
+    ],
+    "auroc_diff_vs_ref": 0.16203703703703698,
+    "auroc_diff_vs_ref_ci": [
+     -0.11113945578231287,
+     0.4519675925925926
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6666666666666666,
+    "mean_fixed": 0.40887658132447136,
+    "mean_not_fixed": 0.47200143337249756,
+    "auroc_ci": [
+     0.3845588235294118,
+     0.8888888888888888
+    ],
+    "auroc_diff_vs_ref": 0.14814814814814814,
+    "auroc_diff_vs_ref_ci": [
+     -0.14444444444444438,
+     0.4637801484230054
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5092592592592593,
+    "mean_fixed": 0.46665870481067234,
+    "mean_not_fixed": 0.47005482763051987,
+    "auroc_ci": [
+     0.23469387755102042,
+     0.7636631016042781
+    ],
+    "auroc_diff_vs_ref": 0.30555555555555547,
+    "auroc_diff_vs_ref_ci": [
+     -0.06687499999999998,
+     0.6481481481481481
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5879629629629629,
+    "mean_fixed": 0.4693106909592946,
+    "mean_not_fixed": 0.48965229094028473,
+    "auroc_ci": [
+     0.3111111111111111,
+     0.8367538265306123
+    ],
+    "auroc_diff_vs_ref": 0.22685185185185186,
+    "auroc_diff_vs_ref_ci": [
+     -0.15386363636363637,
+     0.5778741496598638
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5462962962962963,
+    "mean_fixed": 0.4853004250261519,
+    "mean_not_fixed": 0.48878414928913116,
+    "auroc_ci": [
+     0.24988636363636366,
+     0.8092340067340066
+    ],
+    "auroc_diff_vs_ref": 0.2685185185185185,
+    "auroc_diff_vs_ref_ci": [
+     -0.07426767676767675,
+     0.6000462962962962
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|cruxeval|default->cot|lenient": {
+  "n": 21,
+  "n_not_fixed": 12,
+  "n_fixed": 9,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.8148148148148148,
+    "mean_fixed": 0.19494965543142623,
+    "mean_not_fixed": 0.5502666969162723,
+    "auroc_ci": [
+     0.6,
+     0.980787037037037
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.7407407407407407,
+    "mean_fixed": 0.3602726062138875,
+    "mean_not_fixed": 0.70971819316037,
+    "auroc_ci": [
+     0.5,
+     0.9363636363636364
+    ],
+    "auroc_diff_vs_ref": 0.07407407407407407,
+    "auroc_diff_vs_ref_ci": [
+     -0.15309833024118732,
+     0.3241354875283446
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.75,
+    "mean_fixed": 0.044509465307917315,
+    "mean_not_fixed": 0.41511701414128765,
+    "auroc_ci": [
+     0.5192045454545455,
+     0.9286744505494505
+    ],
+    "auroc_diff_vs_ref": 0.06481481481481477,
+    "auroc_diff_vs_ref_ci": [
+     -0.23657699443413735,
+     0.35596590909090886
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.6527777777777778,
+    "mean_fixed": 0.21027165868630013,
+    "mean_not_fixed": 0.3598600208060816,
+    "auroc_ci": [
+     0.37962962962962965,
+     0.9092803030303028
+    ],
+    "auroc_diff_vs_ref": 0.16203703703703698,
+    "auroc_diff_vs_ref_ci": [
+     -0.16335034013605437,
+     0.48078703703703696
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.6527777777777778,
+    "mean_fixed": 0.3785792184062302,
+    "mean_not_fixed": 0.5055974448720614,
+    "auroc_ci": [
+     0.3877203153988868,
+     0.8796843434343434
+    ],
+    "auroc_diff_vs_ref": 0.16203703703703698,
+    "auroc_diff_vs_ref_ci": [
+     -0.11113945578231287,
+     0.4519675925925926
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6666666666666666,
+    "mean_fixed": 0.40887658132447136,
+    "mean_not_fixed": 0.47200143337249756,
+    "auroc_ci": [
+     0.3845588235294118,
+     0.8888888888888888
+    ],
+    "auroc_diff_vs_ref": 0.14814814814814814,
+    "auroc_diff_vs_ref_ci": [
+     -0.14444444444444438,
+     0.4637801484230054
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5092592592592593,
+    "mean_fixed": 0.46665870481067234,
+    "mean_not_fixed": 0.47005482763051987,
+    "auroc_ci": [
+     0.23469387755102042,
+     0.7636631016042781
+    ],
+    "auroc_diff_vs_ref": 0.30555555555555547,
+    "auroc_diff_vs_ref_ci": [
+     -0.06687499999999998,
+     0.6481481481481481
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5879629629629629,
+    "mean_fixed": 0.4693106909592946,
+    "mean_not_fixed": 0.48965229094028473,
+    "auroc_ci": [
+     0.3111111111111111,
+     0.8367538265306123
+    ],
+    "auroc_diff_vs_ref": 0.22685185185185186,
+    "auroc_diff_vs_ref_ci": [
+     -0.15386363636363637,
+     0.5778741496598638
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5462962962962963,
+    "mean_fixed": 0.4853004250261519,
+    "mean_not_fixed": 0.48878414928913116,
+    "auroc_ci": [
+     0.24988636363636366,
+     0.8092340067340066
+    ],
+    "auroc_diff_vs_ref": 0.2685185185185185,
+    "auroc_diff_vs_ref_ci": [
+     -0.07426767676767675,
+     0.6000462962962962
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|gsm8k|default->cot|strict": {
+  "n": 141,
+  "n_not_fixed": 18,
+  "n_fixed": 123,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.44850948509485095,
+    "mean_fixed": 0.6044402019292536,
+    "mean_not_fixed": 0.5598152053571539,
+    "auroc_ci": [
+     0.2991090863491823,
+     0.5900847107438015
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.3956639566395664,
+    "mean_fixed": 0.5598273850386826,
+    "mean_not_fixed": 0.44894563594263875,
+    "auroc_ci": [
+     0.2640079365079365,
+     0.5448665223665222
+    ],
+    "auroc_diff_vs_ref": 0.05284552845528456,
+    "auroc_diff_vs_ref_ci": [
+     -0.13104839002682805,
+     0.22899303114454445
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.45754290876242093,
+    "mean_fixed": 0.6290422784882915,
+    "mean_not_fixed": 0.581937542081707,
+    "auroc_ci": [
+     0.31520136131593873,
+     0.6039426944971537
+    ],
+    "auroc_diff_vs_ref": -0.009033423667569984,
+    "auroc_diff_vs_ref_ci": [
+     -0.17130468750000008,
+     0.1563383100937025
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.42366757000903343,
+    "mean_fixed": 0.5707363924522679,
+    "mean_not_fixed": 0.49097630091839367,
+    "auroc_ci": [
+     0.26489106925658684,
+     0.57765044011107
+    ],
+    "auroc_diff_vs_ref": 0.024841915085817512,
+    "auroc_diff_vs_ref_ci": [
+     -0.14311386857892763,
+     0.19364346294907056
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.45121951219512196,
+    "mean_fixed": 0.6249664579101695,
+    "mean_not_fixed": 0.5728069701128535,
+    "auroc_ci": [
+     0.28879269449715367,
+     0.6086222099965207
+    ],
+    "auroc_diff_vs_ref": -0.0027100271002710175,
+    "auroc_diff_vs_ref_ci": [
+     -0.21654384920634923,
+     0.20861553850190206
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.4878048780487805,
+    "mean_fixed": 0.5127948084013249,
+    "mean_not_fixed": 0.5093230836921268,
+    "auroc_ci": [
+     0.34895820610687023,
+     0.6395048664122137
+    ],
+    "auroc_diff_vs_ref": -0.03929539295392953,
+    "auroc_diff_vs_ref_ci": [
+     -0.2412899446763866,
+     0.1394645680606158
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.544263775971093,
+    "mean_fixed": 0.5009439316222338,
+    "mean_not_fixed": 0.5170638395680321,
+    "auroc_ci": [
+     0.3961020752327914,
+     0.6984857635893011
+    ],
+    "auroc_diff_vs_ref": -0.09575429087624204,
+    "auroc_diff_vs_ref_ci": [
+     -0.3088650367720135,
+     0.10594724539913598
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5919150858175248,
+    "mean_fixed": 0.4959011579432139,
+    "mean_not_fixed": 0.49936067726877,
+    "auroc_ci": [
+     0.4221543814712419,
+     0.7449751984126984
+    ],
+    "auroc_diff_vs_ref": -0.1434056007226739,
+    "auroc_diff_vs_ref_ci": [
+     -0.34377069807223104,
+     0.07336692008181568
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5388437217705511,
+    "mean_fixed": 0.5046232817618828,
+    "mean_not_fixed": 0.5186921440892749,
+    "auroc_ci": [
+     0.3985746585455888,
+     0.6883928571428571
+    ],
+    "auroc_diff_vs_ref": -0.09033423667570012,
+    "auroc_diff_vs_ref_ci": [
+     -0.2979245730550284,
+     0.09758895502645498
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|gsm8k|default->cot|lenient": {
+  "n": 141,
+  "n_not_fixed": 18,
+  "n_fixed": 123,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.44850948509485095,
+    "mean_fixed": 0.6044402019292536,
+    "mean_not_fixed": 0.5598152053571539,
+    "auroc_ci": [
+     0.2991090863491823,
+     0.5900847107438015
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.3956639566395664,
+    "mean_fixed": 0.5598273850386826,
+    "mean_not_fixed": 0.44894563594263875,
+    "auroc_ci": [
+     0.2640079365079365,
+     0.5448665223665222
+    ],
+    "auroc_diff_vs_ref": 0.05284552845528456,
+    "auroc_diff_vs_ref_ci": [
+     -0.13104839002682805,
+     0.22899303114454445
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.45754290876242093,
+    "mean_fixed": 0.6290422784882915,
+    "mean_not_fixed": 0.581937542081707,
+    "auroc_ci": [
+     0.31520136131593873,
+     0.6039426944971537
+    ],
+    "auroc_diff_vs_ref": -0.009033423667569984,
+    "auroc_diff_vs_ref_ci": [
+     -0.17130468750000008,
+     0.1563383100937025
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.42366757000903343,
+    "mean_fixed": 0.5707363924522679,
+    "mean_not_fixed": 0.49097630091839367,
+    "auroc_ci": [
+     0.26489106925658684,
+     0.57765044011107
+    ],
+    "auroc_diff_vs_ref": 0.024841915085817512,
+    "auroc_diff_vs_ref_ci": [
+     -0.14311386857892763,
+     0.19364346294907056
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.45121951219512196,
+    "mean_fixed": 0.6249664579101695,
+    "mean_not_fixed": 0.5728069701128535,
+    "auroc_ci": [
+     0.28879269449715367,
+     0.6086222099965207
+    ],
+    "auroc_diff_vs_ref": -0.0027100271002710175,
+    "auroc_diff_vs_ref_ci": [
+     -0.21654384920634923,
+     0.20861553850190206
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.4878048780487805,
+    "mean_fixed": 0.5127948084013249,
+    "mean_not_fixed": 0.5093230836921268,
+    "auroc_ci": [
+     0.34895820610687023,
+     0.6395048664122137
+    ],
+    "auroc_diff_vs_ref": -0.03929539295392953,
+    "auroc_diff_vs_ref_ci": [
+     -0.2412899446763866,
+     0.1394645680606158
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.544263775971093,
+    "mean_fixed": 0.5009439316222338,
+    "mean_not_fixed": 0.5170638395680321,
+    "auroc_ci": [
+     0.3961020752327914,
+     0.6984857635893011
+    ],
+    "auroc_diff_vs_ref": -0.09575429087624204,
+    "auroc_diff_vs_ref_ci": [
+     -0.3088650367720135,
+     0.10594724539913598
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5919150858175248,
+    "mean_fixed": 0.4959011579432139,
+    "mean_not_fixed": 0.49936067726877,
+    "auroc_ci": [
+     0.4221543814712419,
+     0.7449751984126984
+    ],
+    "auroc_diff_vs_ref": -0.1434056007226739,
+    "auroc_diff_vs_ref_ci": [
+     -0.34377069807223104,
+     0.07336692008181568
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.5388437217705511,
+    "mean_fixed": 0.5046232817618828,
+    "mean_not_fixed": 0.5186921440892749,
+    "auroc_ci": [
+     0.3985746585455888,
+     0.6883928571428571
+    ],
+    "auroc_diff_vs_ref": -0.09033423667570012,
+    "auroc_diff_vs_ref_ci": [
+     -0.2979245730550284,
+     0.09758895502645498
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|gsm8k|direct->cot|strict": {
+  "n": 180,
+  "n_not_fixed": 20,
+  "n_fixed": 160,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.401875,
+    "mean_fixed": 0.5647686315770499,
+    "mean_not_fixed": 0.42269078865647314,
+    "auroc_ci": [
+     0.2968687996031746,
+     0.5083027874902876
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.4571875,
+    "mean_fixed": 0.4908929996425286,
+    "mean_not_fixed": 0.44316582567989826,
+    "auroc_ci": [
+     0.32851881808307587,
+     0.5902630492499668
+    ],
+    "auroc_diff_vs_ref": -0.05531250000000004,
+    "auroc_diff_vs_ref_ci": [
+     -0.19411793213546846,
+     0.08065841478052123
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.5653125,
+    "mean_fixed": 0.5335165170102755,
+    "mean_not_fixed": 0.6138039642653894,
+    "auroc_ci": [
+     0.436457742606245,
+     0.6958494084362139
+    ],
+    "auroc_diff_vs_ref": -0.1634375,
+    "auroc_diff_vs_ref_ci": [
+     -0.32532110164141415,
+     -0.01672340917183063
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.4075,
+    "mean_fixed": 0.4740522806532681,
+    "mean_not_fixed": 0.39485432058572767,
+    "auroc_ci": [
+     0.2915464993324972,
+     0.5458589222975694
+    ],
+    "auroc_diff_vs_ref": -0.005624999999999991,
+    "auroc_diff_vs_ref_ci": [
+     -0.1866868257600523,
+     0.15232617277900296
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.4125,
+    "mean_fixed": 0.5519366620108486,
+    "mean_not_fixed": 0.48273160122334957,
+    "auroc_ci": [
+     0.2688501996935664,
+     0.5689006024096385
+    ],
+    "auroc_diff_vs_ref": -0.010624999999999996,
+    "auroc_diff_vs_ref_ci": [
+     -0.15439824278285816,
+     0.14330147972843757
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.3425,
+    "mean_fixed": 0.4973824054002762,
+    "mean_not_fixed": 0.46082934737205505,
+    "auroc_ci": [
+     0.2355827970279447,
+     0.4737882420606279
+    ],
+    "auroc_diff_vs_ref": 0.059374999999999956,
+    "auroc_diff_vs_ref_ci": [
+     -0.10520127781675821,
+     0.2177820491588517
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.456875,
+    "mean_fixed": 0.5535241423174739,
+    "mean_not_fixed": 0.5237252831459045,
+    "auroc_ci": [
+     0.3118442654392022,
+     0.582631756158072
+    ],
+    "auroc_diff_vs_ref": -0.05499999999999999,
+    "auroc_diff_vs_ref_ci": [
+     -0.1879650442965181,
+     0.0718853090935169
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.47109375,
+    "mean_fixed": 0.5013904144987464,
+    "mean_not_fixed": 0.49682663232088087,
+    "auroc_ci": [
+     0.341611628150403,
+     0.600629971590909
+    ],
+    "auroc_diff_vs_ref": -0.06921875,
+    "auroc_diff_vs_ref_ci": [
+     -0.24462961954878115,
+     0.09440668518228762
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.4603125,
+    "mean_fixed": 0.5500164296478033,
+    "mean_not_fixed": 0.5251114577054977,
+    "auroc_ci": [
+     0.3214054333623694,
+     0.5922831880248022
+    ],
+    "auroc_diff_vs_ref": -0.05843750000000003,
+    "auroc_diff_vs_ref_ci": [
+     -0.18458485958485965,
+     0.0744836488812392
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|gsm8k|direct->cot|lenient": {
+  "n": 180,
+  "n_not_fixed": 20,
+  "n_fixed": 160,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.401875,
+    "mean_fixed": 0.5647686315770499,
+    "mean_not_fixed": 0.42269078865647314,
+    "auroc_ci": [
+     0.2968687996031746,
+     0.5083027874902876
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.4571875,
+    "mean_fixed": 0.4908929996425286,
+    "mean_not_fixed": 0.44316582567989826,
+    "auroc_ci": [
+     0.32851881808307587,
+     0.5902630492499668
+    ],
+    "auroc_diff_vs_ref": -0.05531250000000004,
+    "auroc_diff_vs_ref_ci": [
+     -0.19411793213546846,
+     0.08065841478052123
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.5653125,
+    "mean_fixed": 0.5335165170102755,
+    "mean_not_fixed": 0.6138039642653894,
+    "auroc_ci": [
+     0.436457742606245,
+     0.6958494084362139
+    ],
+    "auroc_diff_vs_ref": -0.1634375,
+    "auroc_diff_vs_ref_ci": [
+     -0.32532110164141415,
+     -0.01672340917183063
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.4075,
+    "mean_fixed": 0.4740522806532681,
+    "mean_not_fixed": 0.39485432058572767,
+    "auroc_ci": [
+     0.2915464993324972,
+     0.5458589222975694
+    ],
+    "auroc_diff_vs_ref": -0.005624999999999991,
+    "auroc_diff_vs_ref_ci": [
+     -0.1866868257600523,
+     0.15232617277900296
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.4125,
+    "mean_fixed": 0.5519366620108486,
+    "mean_not_fixed": 0.48273160122334957,
+    "auroc_ci": [
+     0.2688501996935664,
+     0.5689006024096385
+    ],
+    "auroc_diff_vs_ref": -0.010624999999999996,
+    "auroc_diff_vs_ref_ci": [
+     -0.15439824278285816,
+     0.14330147972843757
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.3425,
+    "mean_fixed": 0.4973824054002762,
+    "mean_not_fixed": 0.46082934737205505,
+    "auroc_ci": [
+     0.2355827970279447,
+     0.4737882420606279
+    ],
+    "auroc_diff_vs_ref": 0.059374999999999956,
+    "auroc_diff_vs_ref_ci": [
+     -0.10520127781675821,
+     0.2177820491588517
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.456875,
+    "mean_fixed": 0.5535241423174739,
+    "mean_not_fixed": 0.5237252831459045,
+    "auroc_ci": [
+     0.3118442654392022,
+     0.582631756158072
+    ],
+    "auroc_diff_vs_ref": -0.05499999999999999,
+    "auroc_diff_vs_ref_ci": [
+     -0.1879650442965181,
+     0.0718853090935169
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.47109375,
+    "mean_fixed": 0.5013904144987464,
+    "mean_not_fixed": 0.49682663232088087,
+    "auroc_ci": [
+     0.341611628150403,
+     0.600629971590909
+    ],
+    "auroc_diff_vs_ref": -0.06921875,
+    "auroc_diff_vs_ref_ci": [
+     -0.24462961954878115,
+     0.09440668518228762
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.4603125,
+    "mean_fixed": 0.5500164296478033,
+    "mean_not_fixed": 0.5251114577054977,
+    "auroc_ci": [
+     0.3214054333623694,
+     0.5922831880248022
+    ],
+    "auroc_diff_vs_ref": -0.05843750000000003,
+    "auroc_diff_vs_ref_ci": [
+     -0.18458485958485965,
+     0.0744836488812392
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|lists|direct->cot|strict": {
+  "n": 55,
+  "n_not_fixed": 16,
+  "n_fixed": 39,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.5608974358974359,
+    "mean_fixed": 0.7238153317608894,
+    "mean_not_fixed": 0.8305856361985207,
+    "auroc_ci": [
+     0.399992784992785,
+     0.735762987012987
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5801282051282052,
+    "mean_fixed": 0.631269810291437,
+    "mean_not_fixed": 0.7350411049555987,
+    "auroc_ci": [
+     0.43276773500097715,
+     0.7365211640211641
+    ],
+    "auroc_diff_vs_ref": -0.019230769230769273,
+    "auroc_diff_vs_ref_ci": [
+     -0.15000816993464045,
+     0.1276657595249876
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6778846153846154,
+    "mean_fixed": 0.7212628733653289,
+    "mean_not_fixed": 0.8709454666823149,
+    "auroc_ci": [
+     0.5015049540125528,
+     0.8378683035714285
+    ],
+    "auroc_diff_vs_ref": -0.11698717948717952,
+    "auroc_diff_vs_ref_ci": [
+     -0.2638865546218487,
+     0.0198711993243243
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.5753205128205128,
+    "mean_fixed": 0.557780678498649,
+    "mean_not_fixed": 0.6420785114169121,
+    "auroc_ci": [
+     0.4157390873015873,
+     0.7556516290726817
+    ],
+    "auroc_diff_vs_ref": -0.014423076923076872,
+    "auroc_diff_vs_ref_ci": [
+     -0.22582930651691266,
+     0.17762599206349194
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5352564102564102,
+    "mean_fixed": 0.5908051073739233,
+    "mean_not_fixed": 0.6316029372392222,
+    "auroc_ci": [
+     0.34430091185410333,
+     0.7488092222534947
+    ],
+    "auroc_diff_vs_ref": 0.02564102564102566,
+    "auroc_diff_vs_ref_ci": [
+     -0.16275401069518725,
+     0.1974399313501143
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6730769230769231,
+    "mean_fixed": 0.5910134491248008,
+    "mean_not_fixed": 0.6977348383516073,
+    "auroc_ci": [
+     0.4843745111076345,
+     0.8515759585084034
+    ],
+    "auroc_diff_vs_ref": -0.11217948717948723,
+    "auroc_diff_vs_ref_ci": [
+     -0.30004048582995946,
+     0.09431089743589736
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5016025641025641,
+    "mean_fixed": 0.5789022613794376,
+    "mean_not_fixed": 0.5864574462175369,
+    "auroc_ci": [
+     0.327490512654296,
+     0.67886958869931
+    ],
+    "auroc_diff_vs_ref": 0.059294871794871806,
+    "auroc_diff_vs_ref_ci": [
+     -0.1394345545235638,
+     0.24885979044122242
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.6073717948717948,
+    "mean_fixed": 0.4988336876416818,
+    "mean_not_fixed": 0.5059691779315472,
+    "auroc_ci": [
+     0.4401138716356108,
+     0.7517478553921569
+    ],
+    "auroc_diff_vs_ref": -0.04647435897435892,
+    "auroc_diff_vs_ref_ci": [
+     -0.21797786458333326,
+     0.16796962278313074
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.4935897435897436,
+    "mean_fixed": 0.5744913610128256,
+    "mean_not_fixed": 0.5670961234718561,
+    "auroc_ci": [
+     0.30656134483365605,
+     0.666407008134949
+    ],
+    "auroc_diff_vs_ref": 0.06730769230769229,
+    "auroc_diff_vs_ref_ci": [
+     -0.1470702962035878,
+     0.27179723502304143
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|lists|direct->cot|lenient": {
+  "n": 55,
+  "n_not_fixed": 16,
+  "n_fixed": 39,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.5608974358974359,
+    "mean_fixed": 0.7238153317608894,
+    "mean_not_fixed": 0.8305856361985207,
+    "auroc_ci": [
+     0.399992784992785,
+     0.735762987012987
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5801282051282052,
+    "mean_fixed": 0.631269810291437,
+    "mean_not_fixed": 0.7350411049555987,
+    "auroc_ci": [
+     0.43276773500097715,
+     0.7365211640211641
+    ],
+    "auroc_diff_vs_ref": -0.019230769230769273,
+    "auroc_diff_vs_ref_ci": [
+     -0.15000816993464045,
+     0.1276657595249876
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.6778846153846154,
+    "mean_fixed": 0.7212628733653289,
+    "mean_not_fixed": 0.8709454666823149,
+    "auroc_ci": [
+     0.5015049540125528,
+     0.8378683035714285
+    ],
+    "auroc_diff_vs_ref": -0.11698717948717952,
+    "auroc_diff_vs_ref_ci": [
+     -0.2638865546218487,
+     0.0198711993243243
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.5753205128205128,
+    "mean_fixed": 0.557780678498649,
+    "mean_not_fixed": 0.6420785114169121,
+    "auroc_ci": [
+     0.4157390873015873,
+     0.7556516290726817
+    ],
+    "auroc_diff_vs_ref": -0.014423076923076872,
+    "auroc_diff_vs_ref_ci": [
+     -0.22582930651691266,
+     0.17762599206349194
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.5352564102564102,
+    "mean_fixed": 0.5908051073739233,
+    "mean_not_fixed": 0.6316029372392222,
+    "auroc_ci": [
+     0.34430091185410333,
+     0.7488092222534947
+    ],
+    "auroc_diff_vs_ref": 0.02564102564102566,
+    "auroc_diff_vs_ref_ci": [
+     -0.16275401069518725,
+     0.1974399313501143
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.6730769230769231,
+    "mean_fixed": 0.5910134491248008,
+    "mean_not_fixed": 0.6977348383516073,
+    "auroc_ci": [
+     0.4843745111076345,
+     0.8515759585084034
+    ],
+    "auroc_diff_vs_ref": -0.11217948717948723,
+    "auroc_diff_vs_ref_ci": [
+     -0.30004048582995946,
+     0.09431089743589736
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.5016025641025641,
+    "mean_fixed": 0.5789022613794376,
+    "mean_not_fixed": 0.5864574462175369,
+    "auroc_ci": [
+     0.327490512654296,
+     0.67886958869931
+    ],
+    "auroc_diff_vs_ref": 0.059294871794871806,
+    "auroc_diff_vs_ref_ci": [
+     -0.1394345545235638,
+     0.24885979044122242
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.6073717948717948,
+    "mean_fixed": 0.4988336876416818,
+    "mean_not_fixed": 0.5059691779315472,
+    "auroc_ci": [
+     0.4401138716356108,
+     0.7517478553921569
+    ],
+    "auroc_diff_vs_ref": -0.04647435897435892,
+    "auroc_diff_vs_ref_ci": [
+     -0.21797786458333326,
+     0.16796962278313074
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.4935897435897436,
+    "mean_fixed": 0.5744913610128256,
+    "mean_not_fixed": 0.5670961234718561,
+    "auroc_ci": [
+     0.30656134483365605,
+     0.666407008134949
+    ],
+    "auroc_diff_vs_ref": 0.06730769230769229,
+    "auroc_diff_vs_ref_ci": [
+     -0.1470702962035878,
+     0.27179723502304143
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|popqa|default->cot|strict": {
+  "n": 141,
+  "n_not_fixed": 132,
+  "n_fixed": 9,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.4696969696969697,
+    "mean_fixed": 0.6792455476695776,
+    "mean_not_fixed": 0.6201126632724315,
+    "auroc_ci": [
+     0.2625542569788823,
+     0.6889111922141119
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5050505050505051,
+    "mean_fixed": 0.5963096271475984,
+    "mean_not_fixed": 0.5920911819030703,
+    "auroc_ci": [
+     0.3126541296838069,
+     0.709607747272221
+    ],
+    "auroc_diff_vs_ref": -0.03535353535353536,
+    "auroc_diff_vs_ref_ci": [
+     -0.21900276258828894,
+     0.16544191919191922
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.553030303030303,
+    "mean_fixed": 0.6227140866426958,
+    "mean_not_fixed": 0.6533031744069321,
+    "auroc_ci": [
+     0.3749632352941176,
+     0.7271055437100213
+    ],
+    "auroc_diff_vs_ref": -0.08333333333333326,
+    "auroc_diff_vs_ref_ci": [
+     -0.22268571117301916,
+     0.051908396946564794
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.37373737373737376,
+    "mean_fixed": 0.5754231909910837,
+    "mean_not_fixed": 0.4598476100069347,
+    "auroc_ci": [
+     0.22918443496801708,
+     0.5571371264730639
+    ],
+    "auroc_diff_vs_ref": 0.09595959595959597,
+    "auroc_diff_vs_ref_ci": [
+     -0.15571011078473762,
+     0.34438131313131304
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.38636363636363635,
+    "mean_fixed": 0.6650510794586606,
+    "mean_not_fixed": 0.5685688568928251,
+    "auroc_ci": [
+     0.23719068216635125,
+     0.5602991103848947
+    ],
+    "auroc_diff_vs_ref": 0.08333333333333337,
+    "auroc_diff_vs_ref_ci": [
+     -0.16825565070082613,
+     0.37031804224301207
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.7744107744107744,
+    "mean_fixed": 0.4727550148963928,
+    "mean_not_fixed": 0.5723094736987894,
+    "auroc_ci": [
+     0.6644501879699248,
+     0.8717631788624155
+    ],
+    "auroc_diff_vs_ref": -0.3047138047138047,
+    "auroc_diff_vs_ref_ci": [
+     -0.5298020934971015,
+     -0.043656716417910545
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.6422558922558923,
+    "mean_fixed": 0.47619497444894576,
+    "mean_not_fixed": 0.5163259000489206,
+    "auroc_ci": [
+     0.4616773730409475,
+     0.7963959547914772
+    ],
+    "auroc_diff_vs_ref": -0.17255892255892258,
+    "auroc_diff_vs_ref_ci": [
+     -0.4147487614448765,
+     0.07749780412823884
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5765993265993266,
+    "mean_fixed": 0.5029986004034678,
+    "mean_not_fixed": 0.5007642304355447,
+    "auroc_ci": [
+     0.31552415886357493,
+     0.7932465317333739
+    ],
+    "auroc_diff_vs_ref": -0.10690235690235683,
+    "auroc_diff_vs_ref_ci": [
+     -0.4087746875632266,
+     0.2513107984920119
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.6254208754208754,
+    "mean_fixed": 0.47434357470936245,
+    "mean_not_fixed": 0.5147522378600005,
+    "auroc_ci": [
+     0.490531015037594,
+     0.7729744136460553
+    ],
+    "auroc_diff_vs_ref": -0.1557239057239057,
+    "auroc_diff_vs_ref_ci": [
+     -0.3662171547723567,
+     0.07157246774784089
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|popqa|default->cot|lenient": {
+  "n": 141,
+  "n_not_fixed": 132,
+  "n_fixed": 9,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.4696969696969697,
+    "mean_fixed": 0.6792455476695776,
+    "mean_not_fixed": 0.6201126632724315,
+    "auroc_ci": [
+     0.2625542569788823,
+     0.6889111922141119
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.5050505050505051,
+    "mean_fixed": 0.5963096271475984,
+    "mean_not_fixed": 0.5920911819030703,
+    "auroc_ci": [
+     0.3126541296838069,
+     0.709607747272221
+    ],
+    "auroc_diff_vs_ref": -0.03535353535353536,
+    "auroc_diff_vs_ref_ci": [
+     -0.21900276258828894,
+     0.16544191919191922
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.553030303030303,
+    "mean_fixed": 0.6227140866426958,
+    "mean_not_fixed": 0.6533031744069321,
+    "auroc_ci": [
+     0.3749632352941176,
+     0.7271055437100213
+    ],
+    "auroc_diff_vs_ref": -0.08333333333333326,
+    "auroc_diff_vs_ref_ci": [
+     -0.22268571117301916,
+     0.051908396946564794
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.37373737373737376,
+    "mean_fixed": 0.5754231909910837,
+    "mean_not_fixed": 0.4598476100069347,
+    "auroc_ci": [
+     0.22918443496801708,
+     0.5571371264730639
+    ],
+    "auroc_diff_vs_ref": 0.09595959595959597,
+    "auroc_diff_vs_ref_ci": [
+     -0.15571011078473762,
+     0.34438131313131304
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.38636363636363635,
+    "mean_fixed": 0.6650510794586606,
+    "mean_not_fixed": 0.5685688568928251,
+    "auroc_ci": [
+     0.23719068216635125,
+     0.5602991103848947
+    ],
+    "auroc_diff_vs_ref": 0.08333333333333337,
+    "auroc_diff_vs_ref_ci": [
+     -0.16825565070082613,
+     0.37031804224301207
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.7744107744107744,
+    "mean_fixed": 0.4727550148963928,
+    "mean_not_fixed": 0.5723094736987894,
+    "auroc_ci": [
+     0.6644501879699248,
+     0.8717631788624155
+    ],
+    "auroc_diff_vs_ref": -0.3047138047138047,
+    "auroc_diff_vs_ref_ci": [
+     -0.5298020934971015,
+     -0.043656716417910545
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.6422558922558923,
+    "mean_fixed": 0.47619497444894576,
+    "mean_not_fixed": 0.5163259000489206,
+    "auroc_ci": [
+     0.4616773730409475,
+     0.7963959547914772
+    ],
+    "auroc_diff_vs_ref": -0.17255892255892258,
+    "auroc_diff_vs_ref_ci": [
+     -0.4147487614448765,
+     0.07749780412823884
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.5765993265993266,
+    "mean_fixed": 0.5029986004034678,
+    "mean_not_fixed": 0.5007642304355447,
+    "auroc_ci": [
+     0.31552415886357493,
+     0.7932465317333739
+    ],
+    "auroc_diff_vs_ref": -0.10690235690235683,
+    "auroc_diff_vs_ref_ci": [
+     -0.4087746875632266,
+     0.2513107984920119
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.6254208754208754,
+    "mean_fixed": 0.47434357470936245,
+    "mean_not_fixed": 0.5147522378600005,
+    "auroc_ci": [
+     0.490531015037594,
+     0.7729744136460553
+    ],
+    "auroc_diff_vs_ref": -0.1557239057239057,
+    "auroc_diff_vs_ref_ci": [
+     -0.3662171547723567,
+     0.07157246774784089
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|trivia|default->cot|strict": {
+  "n": 160,
+  "n_not_fixed": 132,
+  "n_fixed": 28,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.49837662337662336,
+    "mean_fixed": 0.47194802348219256,
+    "mean_not_fixed": 0.4654182850167534,
+    "auroc_ci": [
+     0.3668233866895022,
+     0.6190553695436508
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.6068722943722944,
+    "mean_fixed": 0.45619156850235804,
+    "mean_not_fixed": 0.5603161144077383,
+    "auroc_ci": [
+     0.4895386168764897,
+     0.7225866530320073
+    ],
+    "auroc_diff_vs_ref": -0.10849567099567103,
+    "auroc_diff_vs_ref_ci": [
+     -0.22006834429195532,
+     -0.004796097930940561
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.5911796536796536,
+    "mean_fixed": 0.4494202289164865,
+    "mean_not_fixed": 0.5506874196210199,
+    "auroc_ci": [
+     0.47548833700896426,
+     0.7052364881229171
+    ],
+    "auroc_diff_vs_ref": -0.09280303030303028,
+    "auroc_diff_vs_ref_ci": [
+     -0.2590277186781115,
+     0.07657810939060938
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.46185064935064934,
+    "mean_fixed": 0.3983143408383642,
+    "mean_not_fixed": 0.3768412437656838,
+    "auroc_ci": [
+     0.34251632991290243,
+     0.5769380100026322
+    ],
+    "auroc_diff_vs_ref": 0.03652597402597402,
+    "auroc_diff_vs_ref_ci": [
+     -0.09960326824376146,
+     0.1648683515140703
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.454004329004329,
+    "mean_fixed": 0.5284291899630001,
+    "mean_not_fixed": 0.5032887574511044,
+    "auroc_ci": [
+     0.3486101257023277,
+     0.5612795323047252
+    ],
+    "auroc_diff_vs_ref": 0.04437229437229434,
+    "auroc_diff_vs_ref_ci": [
+     -0.10392485172713675,
+     0.18288897272249163
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.5841450216450217,
+    "mean_fixed": 0.42249552479812075,
+    "mean_not_fixed": 0.4411249698111505,
+    "auroc_ci": [
+     0.4602001953125,
+     0.6841364419061459
+    ],
+    "auroc_diff_vs_ref": -0.08576839826839833,
+    "auroc_diff_vs_ref_ci": [
+     -0.22245230753591755,
+     0.05637925091911766
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.6339285714285714,
+    "mean_fixed": 0.4879374514733042,
+    "mean_not_fixed": 0.5059555078094656,
+    "auroc_ci": [
+     0.532482788532741,
+     0.7294984126984128
+    ],
+    "auroc_diff_vs_ref": -0.13555194805194803,
+    "auroc_diff_vs_ref_ci": [
+     -0.2903521543357398,
+     0.016142949308755733
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.492288961038961,
+    "mean_fixed": 0.5018149859138897,
+    "mean_not_fixed": 0.49932154719576693,
+    "auroc_ci": [
+     0.36858945569725765,
+     0.6064380104516411
+    ],
+    "auroc_diff_vs_ref": 0.006087662337662336,
+    "auroc_diff_vs_ref_ci": [
+     -0.16499858580877239,
+     0.17619578635330466
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.6366341991341992,
+    "mean_fixed": 0.486720791884831,
+    "mean_not_fixed": 0.5061378948616259,
+    "auroc_ci": [
+     0.5383670818825339,
+     0.729483907569945
+    ],
+    "auroc_diff_vs_ref": -0.1382575757575758,
+    "auroc_diff_vs_ref_ci": [
+     -0.2978175757713157,
+     0.013443510737628261
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|trivia|default->cot|lenient": {
+  "n": 160,
+  "n_not_fixed": 132,
+  "n_fixed": 28,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.49837662337662336,
+    "mean_fixed": 0.47194802348219256,
+    "mean_not_fixed": 0.4654182850167534,
+    "auroc_ci": [
+     0.3668233866895022,
+     0.6190553695436508
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.6068722943722944,
+    "mean_fixed": 0.45619156850235804,
+    "mean_not_fixed": 0.5603161144077383,
+    "auroc_ci": [
+     0.4895386168764897,
+     0.7225866530320073
+    ],
+    "auroc_diff_vs_ref": -0.10849567099567103,
+    "auroc_diff_vs_ref_ci": [
+     -0.22006834429195532,
+     -0.004796097930940561
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.5911796536796536,
+    "mean_fixed": 0.4494202289164865,
+    "mean_not_fixed": 0.5506874196210199,
+    "auroc_ci": [
+     0.47548833700896426,
+     0.7052364881229171
+    ],
+    "auroc_diff_vs_ref": -0.09280303030303028,
+    "auroc_diff_vs_ref_ci": [
+     -0.2590277186781115,
+     0.07657810939060938
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.46185064935064934,
+    "mean_fixed": 0.3983143408383642,
+    "mean_not_fixed": 0.3768412437656838,
+    "auroc_ci": [
+     0.34251632991290243,
+     0.5769380100026322
+    ],
+    "auroc_diff_vs_ref": 0.03652597402597402,
+    "auroc_diff_vs_ref_ci": [
+     -0.09960326824376146,
+     0.1648683515140703
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.454004329004329,
+    "mean_fixed": 0.5284291899630001,
+    "mean_not_fixed": 0.5032887574511044,
+    "auroc_ci": [
+     0.3486101257023277,
+     0.5612795323047252
+    ],
+    "auroc_diff_vs_ref": 0.04437229437229434,
+    "auroc_diff_vs_ref_ci": [
+     -0.10392485172713675,
+     0.18288897272249163
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.5841450216450217,
+    "mean_fixed": 0.42249552479812075,
+    "mean_not_fixed": 0.4411249698111505,
+    "auroc_ci": [
+     0.4602001953125,
+     0.6841364419061459
+    ],
+    "auroc_diff_vs_ref": -0.08576839826839833,
+    "auroc_diff_vs_ref_ci": [
+     -0.22245230753591755,
+     0.05637925091911766
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.6339285714285714,
+    "mean_fixed": 0.4879374514733042,
+    "mean_not_fixed": 0.5059555078094656,
+    "auroc_ci": [
+     0.532482788532741,
+     0.7294984126984128
+    ],
+    "auroc_diff_vs_ref": -0.13555194805194803,
+    "auroc_diff_vs_ref_ci": [
+     -0.2903521543357398,
+     0.016142949308755733
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.492288961038961,
+    "mean_fixed": 0.5018149859138897,
+    "mean_not_fixed": 0.49932154719576693,
+    "auroc_ci": [
+     0.36858945569725765,
+     0.6064380104516411
+    ],
+    "auroc_diff_vs_ref": 0.006087662337662336,
+    "auroc_diff_vs_ref_ci": [
+     -0.16499858580877239,
+     0.17619578635330466
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.6366341991341992,
+    "mean_fixed": 0.486720791884831,
+    "mean_not_fixed": 0.5061378948616259,
+    "auroc_ci": [
+     0.5383670818825339,
+     0.729483907569945
+    ],
+    "auroc_diff_vs_ref": -0.1382575757575758,
+    "auroc_diff_vs_ref_ci": [
+     -0.2978175757713157,
+     0.013443510737628261
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|trivia|direct->cot|strict": {
+  "n": 189,
+  "n_not_fixed": 158,
+  "n_fixed": 31,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.3862801143323806,
+    "mean_fixed": 0.6687226516585196,
+    "mean_not_fixed": 0.5463373982344785,
+    "auroc_ci": [
+     0.2769916240595253,
+     0.4907123497910136
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.3791343405471621,
+    "mean_fixed": 0.6703221120180622,
+    "mean_not_fixed": 0.5389451793677916,
+    "auroc_ci": [
+     0.27081129274452254,
+     0.4786441866394696
+    ],
+    "auroc_diff_vs_ref": 0.007145773785218468,
+    "auroc_diff_vs_ref_ci": [
+     -0.08095405705093667,
+     0.08738359603488878
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.47243772968558595,
+    "mean_fixed": 0.5658033853096347,
+    "mean_not_fixed": 0.5299101571708659,
+    "auroc_ci": [
+     0.36128786281537706,
+     0.5942914397540944
+    ],
+    "auroc_diff_vs_ref": -0.08615761535320537,
+    "auroc_diff_vs_ref_ci": [
+     -0.20782785930584677,
+     0.034237847570991305
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.49132298897509186,
+    "mean_fixed": 0.39757091263609545,
+    "mean_not_fixed": 0.382861932509732,
+    "auroc_ci": [
+     0.3773540941348269,
+     0.6057228101063636
+    ],
+    "auroc_diff_vs_ref": -0.10504287464271128,
+    "auroc_diff_vs_ref_ci": [
+     -0.2752753471739665,
+     0.05580991018971448
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.4777460187831768,
+    "mean_fixed": 0.5028408203394182,
+    "mean_not_fixed": 0.4957486965422389,
+    "auroc_ci": [
+     0.3775465121393385,
+     0.5894481491853459
+    ],
+    "auroc_diff_vs_ref": -0.09146590445079622,
+    "auroc_diff_vs_ref_ci": [
+     -0.2560811892011788,
+     0.06629325643300776
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.4824418129848918,
+    "mean_fixed": 0.4392955514692491,
+    "mean_not_fixed": 0.43336660103707375,
+    "auroc_ci": [
+     0.37225690748368584,
+     0.5872286544692206
+    ],
+    "auroc_diff_vs_ref": -0.09616169865251123,
+    "auroc_diff_vs_ref_ci": [
+     -0.2176510581362333,
+     0.029876160046773164
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.41241322988975093,
+    "mean_fixed": 0.5247742524070125,
+    "mean_not_fixed": 0.5111142947703977,
+    "auroc_ci": [
+     0.3075172920761156,
+     0.5163928073841866
+    ],
+    "auroc_diff_vs_ref": -0.026133115557370357,
+    "auroc_diff_vs_ref_ci": [
+     -0.1768156610470275,
+     0.12581569952439312
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.453756635361372,
+    "mean_fixed": 0.5031676061691777,
+    "mean_not_fixed": 0.49987319696553145,
+    "auroc_ci": [
+     0.3515602697865155,
+     0.5564353595122825
+    ],
+    "auroc_diff_vs_ref": -0.06747652102899143,
+    "auroc_diff_vs_ref_ci": [
+     -0.219427804484205,
+     0.08483257636074114
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.4209881584320131,
+    "mean_fixed": 0.520888872684971,
+    "mean_not_fixed": 0.510582193920884,
+    "auroc_ci": [
+     0.3203292214884126,
+     0.5255230226022627
+    ],
+    "auroc_diff_vs_ref": -0.03470804409963252,
+    "auroc_diff_vs_ref_ci": [
+     -0.17946214541349415,
+     0.11078259948179893
+    ]
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct|trivia|direct->cot|lenient": {
+  "n": 189,
+  "n_not_fixed": 158,
+  "n_fixed": 31,
+  "scores": {
+   "probe (unanimous-only fit)": {
+    "auroc": 0.3862801143323806,
+    "mean_fixed": 0.6687226516585196,
+    "mean_not_fixed": 0.5463373982344785,
+    "auroc_ci": [
+     0.2769916240595253,
+     0.4907123497910136
+    ]
+   },
+   "probe (all-steps fit)": {
+    "auroc": 0.3791343405471621,
+    "mean_fixed": 0.6703221120180622,
+    "mean_not_fixed": 0.5389451793677916,
+    "auroc_ci": [
+     0.27081129274452254,
+     0.4786441866394696
+    ],
+    "auroc_diff_vs_ref": 0.007145773785218468,
+    "auroc_diff_vs_ref_ci": [
+     -0.08095405705093667,
+     0.08738359603488878
+    ]
+   },
+   "probe (pre-answer)": {
+    "auroc": 0.47243772968558595,
+    "mean_fixed": 0.5658033853096347,
+    "mean_not_fixed": 0.5299101571708659,
+    "auroc_ci": [
+     0.36128786281537706,
+     0.5942914397540944
+    ],
+    "auroc_diff_vs_ref": -0.08615761535320537,
+    "auroc_diff_vs_ref_ci": [
+     -0.20782785930584677,
+     0.034237847570991305
+    ]
+   },
+   "PLACEBO probe": {
+    "auroc": 0.49132298897509186,
+    "mean_fixed": 0.39757091263609545,
+    "mean_not_fixed": 0.382861932509732,
+    "auroc_ci": [
+     0.3773540941348269,
+     0.6057228101063636
+    ],
+    "auroc_diff_vs_ref": -0.10504287464271128,
+    "auroc_diff_vs_ref_ci": [
+     -0.2752753471739665,
+     0.05580991018971448
+    ]
+   },
+   "PLACEBO probe (all-steps fit)": {
+    "auroc": 0.4777460187831768,
+    "mean_fixed": 0.5028408203394182,
+    "mean_not_fixed": 0.4957486965422389,
+    "auroc_ci": [
+     0.3775465121393385,
+     0.5894481491853459
+    ],
+    "auroc_diff_vs_ref": -0.09146590445079622,
+    "auroc_diff_vs_ref_ci": [
+     -0.2560811892011788,
+     0.06629325643300776
+    ]
+   },
+   "TEXT TF-IDF": {
+    "auroc": 0.4824418129848918,
+    "mean_fixed": 0.4392955514692491,
+    "mean_not_fixed": 0.43336660103707375,
+    "auroc_ci": [
+     0.37225690748368584,
+     0.5872286544692206
+    ],
+    "auroc_diff_vs_ref": -0.09616169865251123,
+    "auroc_diff_vs_ref_ci": [
+     -0.2176510581362333,
+     0.029876160046773164
+    ]
+   },
+   "OUTPUT length + log-prob": {
+    "auroc": 0.41241322988975093,
+    "mean_fixed": 0.5247742524070125,
+    "mean_not_fixed": 0.5111142947703977,
+    "auroc_ci": [
+     0.3075172920761156,
+     0.5163928073841866
+    ],
+    "auroc_diff_vs_ref": -0.026133115557370357,
+    "auroc_diff_vs_ref_ci": [
+     -0.1768156610470275,
+     0.12581569952439312
+    ]
+   },
+   "OUTPUT answer length": {
+    "auroc": 0.453756635361372,
+    "mean_fixed": 0.5031676061691777,
+    "mean_not_fixed": 0.49987319696553145,
+    "auroc_ci": [
+     0.3515602697865155,
+     0.5564353595122825
+    ],
+    "auroc_diff_vs_ref": -0.06747652102899143,
+    "auroc_diff_vs_ref_ci": [
+     -0.219427804484205,
+     0.08483257636074114
+    ]
+   },
+   "OUTPUT log-prob": {
+    "auroc": 0.4209881584320131,
+    "mean_fixed": 0.520888872684971,
+    "mean_not_fixed": 0.510582193920884,
+    "auroc_ci": [
+     0.3203292214884126,
+     0.5255230226022627
+    ],
+    "auroc_diff_vs_ref": -0.03470804409963252,
+    "auroc_diff_vs_ref_ci": [
+     -0.17946214541349415,
+     0.11078259948179893
+    ]
+   }
+  }
+ }
+}

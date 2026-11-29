@@ -1,0 +1,14 @@
+{
+ "seed": 20261129,
+ "per_stratum": 25,
+ "population": {
+  "correct|Llama-3.1-8B-Instruct": 79,
+  "correct|Qwen2.5-7B-Instruct": 75,
+  "incorrect|Llama-3.1-8B-Instruct": 388,
+  "incorrect|Qwen2.5-7B-Instruct": 507
+ },
+ "shared_pairs_assigned_at_random": 30,
+ "ambiguous_excluded": 14,
+ "no_verdict_excluded": 0,
+ "judge_cache": "run-pilot-results\\runs_JUDGE_unz\\runs_JUDGE\\llama\\judge_cache.json"
+}

@@ -1,0 +1,5 @@
+Qwen2.5-7B-Instruct__gsm8k__direct: exit 0, 1240 s
+Qwen2.5-7B-Instruct__trivia__direct: exit 0, 4003 s
+Qwen2.5-7B-Instruct__code__direct: exit 0, 5849 s
+Qwen2.5-7B-Instruct__strings__direct: exit 1, 2018 s
+Qwen2.5-7B-Instruct__lists__direct: exit 0, 4275 s

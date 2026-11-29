@@ -1,0 +1,31 @@
+=== SPLIT-HALF CONTROL, STRICT labelling: select unanimous-wrong items on TERSE samples 1-8; fate judged on 8 samples (control = terse 9-16, cot = cot 9-16) ===
+model    task     pair           n_sel |           control (terse 9-16)           |                cot (9-16)                |             cot - control [95% CI]            
+                                       |     STILL     mixed    maj ok    lowval |     STILL     mixed    maj ok    lowval |                d STILL          d maj-correct
+Llama    code     default->cot       8 |      62.5%     37.5%      0.0%      0.0% |      12.5%     62.5%     25.0%      0.0% |   -50.0pp [ -87.5, -14.3]   +25.0pp [  +0.0, +60.0]
+Llama    code     direct->cot       11 |      90.9%      9.1%      0.0%      0.0% |       9.1%      9.1%     81.8%      0.0% |   -81.8pp [-100.0, -33.3]   +81.8pp [ +50.0,+100.0]
+Llama    strings  default->cot       2 |      50.0%     50.0%      0.0%      0.0% |       0.0%    100.0%      0.0%      0.0% |   -50.0pp [-100.0,  +0.0]    +0.0pp [  +0.0,  +0.0]
+Llama    strings  direct->cot       26 |      76.9%     23.1%      0.0%      0.0% |       3.8%     50.0%     46.2%      0.0% |   -73.1pp [ -89.5, -55.6]   +46.2pp [ +27.3, +63.3]
+Llama    lists    direct->cot       36 |      80.6%     19.4%      0.0%      0.0% |       0.0%     38.9%     61.1%      0.0% |   -80.6pp [ -91.7, -68.9]   +61.1pp [ +47.1, +76.0]
+Llama    gsm8k    direct->cot       72 |      80.6%     19.4%      0.0%      0.0% |       1.4%      6.9%     91.7%      0.0% |   -79.2pp [ -88.2, -69.7]   +91.7pp [ +84.8, +97.2]
+Llama    trivia   direct->cot      118 |      82.2%     17.8%      0.0%      0.0% |      19.5%     47.5%     16.9%     16.1% |   -62.7pp [ -71.5, -52.9]   +16.9pp [ +10.4, +24.0]
+Qwen2    code     default->cot      27 |      81.5%     18.5%      0.0%      0.0% |       7.4%     29.6%     63.0%      0.0% |   -74.1pp [ -90.9, -57.1]   +63.0pp [ +46.1, +79.2]
+Qwen2    strings  default->cot      42 |      73.8%     26.2%      0.0%      0.0% |       0.0%     42.9%     57.1%      0.0% |   -73.8pp [ -87.5, -58.3]   +57.1pp [ +39.0, +72.1]
+Qwen2    lists    default->cot      46 |      84.8%     15.2%      0.0%      0.0% |       0.0%     34.8%     65.2%      0.0% |   -84.8pp [ -94.0, -73.8]   +65.2pp [ +48.8, +80.9]
+Qwen2    gsm8k    default->cot     146 |      82.9%     16.4%      0.0%      0.7% |       5.5%      7.5%     87.0%      0.0% |   -77.4pp [ -83.9, -70.5]   +87.0pp [ +81.4, +92.1]
+Qwen2    trivia   default->cot     156 |      80.1%     17.9%      0.0%      1.9% |      30.1%     52.6%     16.7%      0.6% |   -50.0pp [ -58.6, -41.6]   +16.7pp [ +11.1, +22.8]
+=== SPLIT-HALF CONTROL, LENIENT labelling: select unanimous-wrong items on TERSE samples 1-8; fate judged on 8 samples (control = terse 9-16, cot = cot 9-16) ===
+model    task     pair           n_sel |           control (terse 9-16)           |                cot (9-16)                |             cot - control [95% CI]            
+                                       |     STILL     mixed    maj ok    lowval |     STILL     mixed    maj ok    lowval |                d STILL          d maj-correct
+Llama    code     default->cot       8 |      62.5%     37.5%      0.0%      0.0% |      12.5%     62.5%     25.0%      0.0% |   -50.0pp [ -87.5, -14.3]   +25.0pp [  +0.0, +60.0]
+Llama    code     direct->cot       11 |      90.9%      9.1%      0.0%      0.0% |       9.1%      9.1%     81.8%      0.0% |   -81.8pp [-100.0, -33.3]   +81.8pp [ +50.0,+100.0]
+Llama    strings  default->cot       2 |      50.0%     50.0%      0.0%      0.0% |       0.0%    100.0%      0.0%      0.0% |   -50.0pp [-100.0,  +0.0]    +0.0pp [  +0.0,  +0.0]
+Llama    strings  direct->cot       26 |      76.9%     23.1%      0.0%      0.0% |       3.8%     50.0%     46.2%      0.0% |   -73.1pp [ -89.5, -55.6]   +46.2pp [ +27.3, +63.3]
+Llama    lists    direct->cot       36 |      80.6%     19.4%      0.0%      0.0% |       0.0%     38.9%     61.1%      0.0% |   -80.6pp [ -91.7, -68.9]   +61.1pp [ +47.1, +76.0]
+Llama    gsm8k    direct->cot       72 |      80.6%     19.4%      0.0%      0.0% |       1.4%      6.9%     91.7%      0.0% |   -79.2pp [ -88.2, -69.7]   +91.7pp [ +84.8, +97.2]
+Llama    trivia   direct->cot      141 |      80.9%     19.1%      0.0%      0.0% |      18.4%     46.1%     16.3%     19.1% |   -62.4pp [ -70.5, -53.8]   +16.3pp [ +10.5, +22.6]
+Qwen2    code     default->cot      27 |      81.5%     18.5%      0.0%      0.0% |       7.4%     29.6%     63.0%      0.0% |   -74.1pp [ -90.9, -57.1]   +63.0pp [ +46.1, +79.2]
+Qwen2    strings  default->cot      42 |      73.8%     26.2%      0.0%      0.0% |       0.0%     42.9%     57.1%      0.0% |   -73.8pp [ -87.5, -58.3]   +57.1pp [ +39.0, +72.1]
+Qwen2    lists    default->cot      46 |      84.8%     15.2%      0.0%      0.0% |       0.0%     34.8%     65.2%      0.0% |   -84.8pp [ -94.0, -73.8]   +65.2pp [ +48.8, +80.9]
+Qwen2    gsm8k    default->cot     194 |      82.5%     17.5%      0.0%      0.0% |       4.6%      9.3%     86.1%      0.0% |   -77.8pp [ -83.4, -71.9]   +86.1pp [ +81.0, +90.8]
+Qwen2    trivia   default->cot     221 |      80.1%     19.9%      0.0%      0.0% |      29.9%     53.8%     15.8%      0.5% |   -50.2pp [ -57.5, -43.1]   +15.8pp [ +11.1, +20.8]
+wrote C:/Users/Ibo/AppData/Local/Temp/claude/ea9c442d3f25d348/69c6f7ed-f639-4854-80e4-a8c885990071/scratchpad/full\regression_control.csv and .json (the .json also has the replicate using cot samples 1-8)

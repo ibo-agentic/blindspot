@@ -1,0 +1,21 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia": 677.4,
+ "hidden Qwen2.5-7B-Instruct/trivia": 364.1,
+ "placebo Qwen2.5-7B-Instruct/trivia": 495.3,
+ "sample Qwen2.5-7B-Instruct/gsm8k": 457.2,
+ "hidden Qwen2.5-7B-Instruct/gsm8k": 284.2,
+ "placebo Qwen2.5-7B-Instruct/gsm8k": 419.9,
+ "sample Llama-3.1-8B-Instruct/trivia/direct": 697.3,
+ "hidden Llama-3.1-8B-Instruct/trivia/direct": 403.0,
+ "placebo Llama-3.1-8B-Instruct/trivia/direct": 546.9,
+ "sample Llama-3.1-8B-Instruct/gsm8k/direct": 412.4,
+ "hidden Llama-3.1-8B-Instruct/gsm8k/direct": 363.1,
+ "placebo Llama-3.1-8B-Instruct/gsm8k/direct": 496.1,
+ "sample Qwen2.5-7B-Instruct/trivia/cot": 1527.3,
+ "sample Qwen2.5-7B-Instruct/gsm8k/cot": 3241.5,
+ "sample Llama-3.1-8B-Instruct/trivia/cot": 8221.0,
+ "sample Llama-3.1-8B-Instruct/gsm8k/cot": 6494.0,
+ "sample Llama-3.1-8B-Instruct/code/cot": 1546.9,
+ "sample Llama-3.1-8B-Instruct/strings/cot": 2331.7,
+ "sample Llama-3.1-8B-Instruct/lists/cot": 3168.8
+}

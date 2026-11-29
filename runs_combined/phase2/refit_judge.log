@@ -1,0 +1,11 @@
+  relabelled Qwen2.5-7B-Instruct__trivia__direct: 1923 analysis steps (stored 1924; 12 new analysis steps without hidden state dropped); categories {'unan_wrong': 128, 'unan_correct': 1058, 'mixed': 801, 'low_valid': 13}
+  analyze Qwen2.5-7B-Instruct__trivia__direct: exit 0, 4016 s
+Traceback (most recent call last):
+  File "c:\projects\blindspot\runs_combined\phase2\refit_judge.py", line 89, in <module>
+    cfg = relabel(d, od, jmap)
+  File "c:\projects\blindspot\runs_combined\phase2\refit_judge.py", line 49, in relabel
+    out = np.lib.format.open_memmap(os.path.join(out_dir, f"{pre}{rep}.npy"), mode="w+", dtype=H.dtype, shape=(len(sel),) + H.shape[1:])
+  File "C:\Users\Ibo\AppData\Roaming\Python\Python314\site-packages\numpy\lib\_format_impl.py", line 966, in open_memmap
+    with open(os.fspath(filename), mode + 'b') as fp:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'run-pilot-results/relabel_judge\\p2d\\Llama-3.1-8B-Instruct__popqa__direct\\pre.npy'

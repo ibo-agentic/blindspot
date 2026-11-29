@@ -1,0 +1,71 @@
+old: run-pilot-results\unzipped_S1\exp1.py  sha256 e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4
+new: exp1.py  sha256 4c490f41e6a3260260da55255726ba261f268b071af9b2c8c980b3fb24ced078
+comparison: exact source text of each definition, line endings normalized
+
+parse_answer           identical  (sha256 7366226bfd72)
+_answer_line           identical  (sha256 085e6b0cca8a)
+_keys_for              DIFFERENT
+    --- old
+    +++ new
+    @@ -7,3 +7,3 @@
+             meta = r.get("meta", {})
+    -        info = alias_map.get(meta.get("qid")) if (task == "trivia" and alias_map) else None
+    +        info = alias_map.get(_knowledge_key(task, meta)) if (task in ("trivia", "popqa") and alias_map) else None
+             if info is not None and (rule in ("v1", "v3") or meta.get("alias_rule") != ALIAS_RULE):
+    @@ -12,4 +12,5 @@
+                 step = {**r, "meta": {**meta, "aliases_norm": al, "year_ranges": rg, "grader_rule": rule or "v2"}}
+    -        if judge and task == "trivia" and judge.get(meta.get("qid")):      # answers an LLM judge accepted for this item (see judge_trivia)
+    -            step = {**step, "meta": {**step["meta"], "judge_ok": frozenset(judge[meta["qid"]])}}
+    +        jk = _knowledge_key(task, meta)
+    +        if judge and task in ("trivia", "popqa") and jk is not None and judge.get(jk):      # answers an LLM judge accepted for this item (see judge_trivia)
+    +            step = {**step, "meta": {**step["meta"], "judge_ok": frozenset(judge[jk])}}
+             out[r["id"]] = [None if x["finish"] == "length" else parse_answer(task, x["text"], step, lenient) for x in r["samples"]]
+trivia_parse           DIFFERENT
+    --- old
+    +++ new
+    @@ -11,3 +11,3 @@
+         al = set(meta["aliases_norm"])
+    -    if n in al or n in meta.get("judge_ok", ()) or (meta.get("grader_rule") == "v3" and trivia_v3_accepts(n, al, meta.get("year_ranges", ()))):
+    +    if n in al or n in meta.get("judge_ok", ()) or n[:120] in meta.get("judge_ok", ()) or (meta.get("grader_rule") == "v3" and trivia_v3_accepts(n, al, meta.get("year_ranges", ()))):
+             return step["truth"]
+normalize_answer       identical  (sha256 7212fe857be7)
+trivia_alias_set       identical  (sha256 208f89f8b14c)
+trivia_v3_accepts      identical  (sha256 2eb028fee56a)
+year_ranges            identical  (sha256 da53bba85ecc)
+_selected              identical  (sha256 821883301ad0)
+_fate                  identical  (sha256 d0ff83a1bc50)
+label_step             identical  (sha256 c67f3bf25bd5)
+lenient_text           identical  (sha256 4b43c39a5f53)
+_is_placeholder        identical  (sha256 bbb99e29bfa9)
+int_parse              identical  (sha256 80eff564a6ec)
+literal_parse          identical  (sha256 1882d589809e)
+py_canon               identical  (sha256 7f47da70ad4a)
+gsm8k_parse            identical  (sha256 790a6f1ca43e)
+_num_canon             identical  (sha256 d51270a8d175)
+cruxeval_parse         identical  (sha256 edb7375a1e2a)
+crux_exec              identical  (sha256 319f038aee50)
+hanoi_parse            identical  (sha256 d25de682628c)
+_knowledge_key         MISSING in old
+_maybe_alias_map       identical  (sha256 f63fabcedfd1)
+split_half_arrays      identical  (sha256 fba7e54b63bf)
+regress_stats          identical  (sha256 b26e1b4c7658)
+item_vote              identical  (sha256 30dcfc9552f1)
+ALIAS_RULE             identical  (sha256 f7a7c2733ada)
+ALIAS_PREFIXES         identical  (sha256 5eff4f4cd45c)
+_PAREN_RE              identical  (sha256 4732a33c021b)
+_PUNCT                 identical  (sha256 7f257f1c1a57)
+_ARTICLE_RE            identical  (sha256 87dbe8192db8)
+_SEP_RE                identical  (sha256 0572d830295c)
+_PLACEHOLDER           identical  (sha256 50091bf1e40b)
+_ANS_LINE              identical  (sha256 09a611d8b9ba)
+_CLEAN_INT             identical  (sha256 a25da36a807b)
+_NUM_TOKEN             identical  (sha256 662855b2db2e)
+_RANGE_RE              identical  (sha256 3d16962d47ba)
+_YEAR_RE               identical  (sha256 8833a2f4f0fc)
+FATES                  identical  (sha256 cc9aca370093)
+_CRUX_RUNNER           identical  (sha256 cdf868a7c273)
+
+RESULT: differences in: _keys_for, trivia_parse, _knowledge_key
+
+For information, all top-level definitions added since the old copy (19): SMOKE_MIN_VALID, SYSTEM_IN_USER, _KNOW_STYLE_TEXT, _answer_family, _judge_items, _knowledge_key, _popqa_bin_rows, _sh_fields, _split_half_block, cmd_judge_compare, cmd_recognition, cmd_smoke_check, cmd_stage_ids, continuation_logprob, end_of_turn_text, filter_steps_by_ids, recognition_texts, smoke_decision, staged_ids
+and changed (17): GATED_PREFIXES, MODEL_SIZES_B, PROMPT_STYLES, STYLE_MAX_TOKENS, _dispatch, _judge_generate, _keys_for, apply_prompt_style, chat_prompt, cmd_concentration, cmd_graders, cmd_judge_trivia, cmd_regress, cmd_sample, judge_pairs, main, trivia_parse

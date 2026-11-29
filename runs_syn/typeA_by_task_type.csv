@@ -1,0 +1,2 @@
+family,model,prompt_style,task_type,task,n_unan_wrong,typeA,ci_lo,ci_hi,auroc,placebo_typeA,beats_output,beats_placebo,beats_text
+tiny,tiny,default,execution,mult,162,0.33470507544581624,0.24334632753919563,0.4444444444444445,0.6972830494728305,0.0,True,True,True

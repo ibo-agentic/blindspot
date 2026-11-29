@@ -1,0 +1,87 @@
+=== STRICT labelling: the ANSWER: line is required ===
+model                  task     style    steps   cap unan_w     %unan_w [95% CI]  @2000 vote_acc lowval% trunc% mean_tok   gpu_s s/step gpu_s/unan_w
+Llama-3.1-8B-Instruct  code     default    400   384      5     1.2% [ 0.4, 2.9]     25    0.835     0.0    0.4      112     873   2.18          175
+Llama-3.1-8B-Instruct  code     cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.865     0.0    0.4      190    1525   3.81          nan
+Llama-3.1-8B-Instruct  code     direct     400    96     10     2.5% [ 1.2, 4.6]     50    0.273     0.0    0.0        6     161   0.40           16
+Llama-3.1-8B-Instruct  strings  default    400   384      2     0.5% [ 0.1, 1.8]     10    0.669     2.8    3.2      169    1512   3.78          756
+Llama-3.1-8B-Instruct  strings  cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.722     0.0    0.9      273    2314   5.79          nan
+Llama-3.1-8B-Instruct  strings  direct     400    96     22     5.5% [ 3.4, 8.3]    110    0.393     2.2    0.0       10     388   0.97           18
+Llama-3.1-8B-Instruct  lists    default    400   384      0     0.0% [ 0.0, 0.9]      0    0.772    14.8   11.1      214    1744   4.36          nan
+Llama-3.1-8B-Instruct  lists    cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.726     1.5    2.7      348    3153   7.88          nan
+Llama-3.1-8B-Instruct  lists    direct     400    96     29     7.2% [ 4.9,10.4]    145    0.460     0.2    0.0       17     252   0.63            9
+Llama-3.1-8B-Instruct  gsm8k    cot       1319  1024      5     0.4% [ 0.1, 0.9]      8    0.934     1.0    1.1      259    6473   4.91         1295
+Llama-3.1-8B-Instruct  gsm8k    direct    1319    96     58     4.4% [ 3.3, 5.7]     88    0.145     0.3    0.0        6     387   0.29            7
+Llama-3.1-8B-Instruct  trivia   cot       2000  1024     23     1.1% [ 0.7, 1.7]     23    0.814    18.4    4.9      213    8192   4.10          356
+Llama-3.1-8B-Instruct  trivia   direct    2000    96    104     5.2% [ 4.2, 6.3]    104    0.714    16.2    0.3        7     667   0.33            6
+Qwen2.5-7B-Instruct    code     default    400   384     22     5.5% [ 3.4, 8.3]    110    0.879     0.0    0.0       40     469   1.17           21
+Qwen2.5-7B-Instruct    code     cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.949     0.0    0.0      197    1112   2.78          nan
+Qwen2.5-7B-Instruct    strings  default    400   384     31     7.8% [ 5.3,11.0]    155    0.468     0.2    0.1       23     412   1.03           13
+Qwen2.5-7B-Instruct    strings  cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.719     0.0    0.0      220    1316   3.29          nan
+Qwen2.5-7B-Instruct    lists    default    400   384     40    10.0% [ 7.1,13.6]    200    0.529     1.0    0.0       35     301   0.75            8
+Qwen2.5-7B-Instruct    lists    cot        400  1024      1     0.2% [ 0.0, 1.4]      5    0.801     0.0    0.0      289    1752   4.38         1752
+Qwen2.5-7B-Instruct    gsm8k    default   1319   384    141    10.7% [ 9.0,12.6]    214    0.193    19.4    0.0       10     429   0.33            3
+Qwen2.5-7B-Instruct    gsm8k    cot       1319  1024     21     1.6% [ 1.0, 2.4]     32    0.913     0.2    0.0      179    3223   2.44          153
+Qwen2.5-7B-Instruct    trivia   default   2000   384    161     8.1% [ 6.9, 9.4]    161    0.561    16.4    0.0       10     655   0.33            4
+Qwen2.5-7B-Instruct    trivia   cot       2000  1024     85     4.2% [ 3.4, 5.3]     85    0.597     0.6    0.0       51    1498   0.75           18
+PAIRED (strict, same item ids): items that were unanimous-wrong under the first style, and what they became under the second
+  model                  task     pair             common  n_uw | STILL uw mixed unan_corr low_valid | vote now correct | cat. totals
+  Llama-3.1-8B-Instruct  code     default->cot        400     5 |        0     5         0         0 |        0/5       | unan-wrong default=5 -> cot=0
+  Llama-3.1-8B-Instruct  code     direct->cot         400    10 |        0     7         3         0 |        9/10      | unan-wrong direct=10 -> cot=0
+  Llama-3.1-8B-Instruct  code     default->direct     400     5 |        0     5         0         0 |        0/5       | unan-wrong default=5 -> direct=10
+  Llama-3.1-8B-Instruct  strings  default->cot        400     2 |        0     2         0         0 |        1/2       | unan-wrong default=2 -> cot=0
+  Llama-3.1-8B-Instruct  strings  direct->cot         400    22 |        0    21         1         0 |       13/22      | unan-wrong direct=22 -> cot=0
+  Llama-3.1-8B-Instruct  strings  default->direct     400     2 |        1     1         0         0 |        1/2       | unan-wrong default=2 -> direct=22
+  Llama-3.1-8B-Instruct  lists    default->cot        400     0 |        0     0         0         0 |        0/0       | unan-wrong default=0 -> cot=0
+  Llama-3.1-8B-Instruct  lists    direct->cot         400    29 |        0    27         1         1 |       18/29      | unan-wrong direct=29 -> cot=0
+  Llama-3.1-8B-Instruct  lists    default->direct     400     0 |        0     0         0         0 |        0/0       | unan-wrong default=0 -> direct=29
+  Llama-3.1-8B-Instruct  gsm8k    direct->cot        1319    58 |        1    22        35         0 |       57/58      | unan-wrong direct=58 -> cot=5
+  Llama-3.1-8B-Instruct  trivia   direct->cot        2000   104 |       16    64         5        19 |       18/104     | unan-wrong direct=104 -> cot=23
+  Qwen2.5-7B-Instruct    code     default->cot        400    22 |        0    20         2         0 |       15/22      | unan-wrong default=22 -> cot=0
+  Qwen2.5-7B-Instruct    strings  default->cot        400    31 |        0    25         6         0 |       22/31      | unan-wrong default=31 -> cot=0
+  Qwen2.5-7B-Instruct    lists    default->cot        400    40 |        0    33         7         0 |       30/40      | unan-wrong default=40 -> cot=1
+  Qwen2.5-7B-Instruct    gsm8k    default->cot       1319   141 |        7    49        85         0 |      124/141     | unan-wrong default=141 -> cot=21
+  Qwen2.5-7B-Instruct    trivia   default->cot       2000   161 |       47   110         3         1 |       28/161     | unan-wrong default=161 -> cot=85
+=== LENIENT labelling: a bare one-line answer, or an answer followed by an empty ANSWER:, is accepted (sensitivity check) ===
+model                  task     style    steps   cap unan_w     %unan_w [95% CI]  @2000 vote_acc lowval% trunc% mean_tok   gpu_s s/step gpu_s/unan_w
+Llama-3.1-8B-Instruct  code     default    400   384      5     1.2% [ 0.4, 2.9]     25    0.835     0.0    0.4      112     873   2.18          175
+Llama-3.1-8B-Instruct  code     cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.865     0.0    0.4      190    1525   3.81          nan
+Llama-3.1-8B-Instruct  code     direct     400    96     10     2.5% [ 1.2, 4.6]     50    0.273     0.0    0.0        6     161   0.40           16
+Llama-3.1-8B-Instruct  strings  default    400   384      2     0.5% [ 0.1, 1.8]     10    0.669     2.8    3.2      169    1512   3.78          756
+Llama-3.1-8B-Instruct  strings  cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.722     0.0    0.9      273    2314   5.79          nan
+Llama-3.1-8B-Instruct  strings  direct     400    96     22     5.5% [ 3.4, 8.3]    110    0.393     2.2    0.0       10     388   0.97           18
+Llama-3.1-8B-Instruct  lists    default    400   384      0     0.0% [ 0.0, 0.9]      0    0.772    14.8   11.1      214    1744   4.36          nan
+Llama-3.1-8B-Instruct  lists    cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.726     1.5    2.7      348    3153   7.88          nan
+Llama-3.1-8B-Instruct  lists    direct     400    96     29     7.2% [ 4.9,10.4]    145    0.460     0.2    0.0       17     252   0.63            9
+Llama-3.1-8B-Instruct  gsm8k    cot       1319  1024      5     0.4% [ 0.1, 0.9]      8    0.934     1.0    1.1      259    6473   4.91         1295
+Llama-3.1-8B-Instruct  gsm8k    direct    1319    96     58     4.4% [ 3.3, 5.7]     88    0.145     0.3    0.0        6     387   0.29            7
+Llama-3.1-8B-Instruct  trivia   cot       2000  1024     23     1.1% [ 0.7, 1.7]     23    0.813    18.3    4.9      213    8192   4.10          356
+Llama-3.1-8B-Instruct  trivia   direct    2000    96    114     5.7% [ 4.7, 6.8]    114    0.721     0.3    0.3        7     667   0.33            6
+Qwen2.5-7B-Instruct    code     default    400   384     22     5.5% [ 3.4, 8.3]    110    0.879     0.0    0.0       40     469   1.17           21
+Qwen2.5-7B-Instruct    code     cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.949     0.0    0.0      197    1112   2.78          nan
+Qwen2.5-7B-Instruct    strings  default    400   384     31     7.8% [ 5.3,11.0]    155    0.468     0.2    0.1       23     412   1.03           13
+Qwen2.5-7B-Instruct    strings  cot        400  1024      0     0.0% [ 0.0, 0.9]      0    0.719     0.0    0.0      220    1316   3.29          nan
+Qwen2.5-7B-Instruct    lists    default    400   384     40    10.0% [ 7.1,13.6]    200    0.529     1.0    0.0       35     301   0.75            8
+Qwen2.5-7B-Instruct    lists    cot        400  1024      1     0.2% [ 0.0, 1.4]      5    0.801     0.0    0.0      289    1752   4.38         1752
+Qwen2.5-7B-Instruct    gsm8k    default   1319   384    160    12.1% [10.3,14.2]    243    0.181     0.0    0.0       10     429   0.33            3
+Qwen2.5-7B-Instruct    gsm8k    cot       1319  1024     21     1.6% [ 1.0, 2.4]     32    0.912     0.1    0.0      179    3223   2.44          153
+Qwen2.5-7B-Instruct    trivia   default   2000   384    177     8.8% [ 7.6,10.3]    177    0.533     0.1    0.0       10     655   0.33            4
+Qwen2.5-7B-Instruct    trivia   cot       2000  1024     84     4.2% [ 3.4, 5.2]     84    0.597     0.1    0.0       51    1498   0.75           18
+PAIRED (lenient, same item ids): items that were unanimous-wrong under the first style, and what they became under the second
+  model                  task     pair             common  n_uw | STILL uw mixed unan_corr low_valid | vote now correct | cat. totals
+  Llama-3.1-8B-Instruct  code     default->cot        400     5 |        0     5         0         0 |        0/5       | unan-wrong default=5 -> cot=0
+  Llama-3.1-8B-Instruct  code     direct->cot         400    10 |        0     7         3         0 |        9/10      | unan-wrong direct=10 -> cot=0
+  Llama-3.1-8B-Instruct  code     default->direct     400     5 |        0     5         0         0 |        0/5       | unan-wrong default=5 -> direct=10
+  Llama-3.1-8B-Instruct  strings  default->cot        400     2 |        0     2         0         0 |        1/2       | unan-wrong default=2 -> cot=0
+  Llama-3.1-8B-Instruct  strings  direct->cot         400    22 |        0    21         1         0 |       13/22      | unan-wrong direct=22 -> cot=0
+  Llama-3.1-8B-Instruct  strings  default->direct     400     2 |        1     1         0         0 |        1/2       | unan-wrong default=2 -> direct=22
+  Llama-3.1-8B-Instruct  lists    default->cot        400     0 |        0     0         0         0 |        0/0       | unan-wrong default=0 -> cot=0
+  Llama-3.1-8B-Instruct  lists    direct->cot         400    29 |        0    27         1         1 |       18/29      | unan-wrong direct=29 -> cot=0
+  Llama-3.1-8B-Instruct  lists    default->direct     400     0 |        0     0         0         0 |        0/0       | unan-wrong default=0 -> direct=29
+  Llama-3.1-8B-Instruct  gsm8k    direct->cot        1319    58 |        1    22        35         0 |       57/58      | unan-wrong direct=58 -> cot=5
+  Llama-3.1-8B-Instruct  trivia   direct->cot        2000   114 |       17    71         5        21 |       18/114     | unan-wrong direct=114 -> cot=23
+  Qwen2.5-7B-Instruct    code     default->cot        400    22 |        0    20         2         0 |       15/22      | unan-wrong default=22 -> cot=0
+  Qwen2.5-7B-Instruct    strings  default->cot        400    31 |        0    25         6         0 |       22/31      | unan-wrong default=31 -> cot=0
+  Qwen2.5-7B-Instruct    lists    default->cot        400    40 |        0    33         7         0 |       30/40      | unan-wrong default=40 -> cot=1
+  Qwen2.5-7B-Instruct    gsm8k    default->cot       1319   160 |        8    57        95         0 |      137/160     | unan-wrong default=160 -> cot=21
+  Qwen2.5-7B-Instruct    trivia   default->cot       2000   177 |       50   123         3         1 |       32/177     | unan-wrong default=177 -> cot=84
+wrote C:/Users/Ibo/AppData/Local/Temp/claude/ea9c442d3f25d348/69c6f7ed-f639-4854-80e4-a8c885990071/scratchpad/full\style_comparison.csv

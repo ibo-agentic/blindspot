@@ -1,0 +1,10 @@
+{
+ "sample Qwen2.5-7B-Instruct/cruxeval": 2015.0,
+ "hidden Qwen2.5-7B-Instruct/cruxeval": 302.8,
+ "placebo Qwen2.5-7B-Instruct/cruxeval": 410.7,
+ "sample Qwen2.5-7B-Instruct/cruxeval/cot": 4604.5,
+ "sample Llama-3.1-8B-Instruct/cruxeval/direct": 1227.2,
+ "hidden Llama-3.1-8B-Instruct/cruxeval/direct": 301.6,
+ "placebo Llama-3.1-8B-Instruct/cruxeval/direct": 419.3,
+ "sample Llama-3.1-8B-Instruct/cruxeval/cot": 8224.9
+}

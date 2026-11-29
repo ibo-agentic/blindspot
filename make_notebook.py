@@ -1,0 +1,1659 @@
+"""Builds the two Kaggle notebooks from exp1.py (so they always embed the current script).
+   exp1_part1_gpu.ipynb : sample + hidden + placebo (GPU T4 x2); modes: smoke / quickpilot / main
+   exp1_part2_cpu.ipynb : analyze + report (CPU only; also runs on a laptop)
+Usage: python make_notebook.py"""
+import json
+
+src = open("exp1.py", encoding="utf-8").read()
+
+
+def md(text):
+    return {"cell_type": "markdown", "metadata": {}, "source": text.strip("\n").splitlines(True)}
+
+
+def code(text):
+    return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [],
+            "source": text.strip("\n").splitlines(True)}
+
+
+def save(name, cells):
+    import os as _o
+    only = [x.strip() for x in _o.environ.get("NB_ONLY", "").split(",") if x.strip()]
+    if only and name not in only:            # NB_ONLY=a.ipynb,b.ipynb: write only these notebooks (the others keep the exp1.py they were run with)
+        print("skipped (NB_ONLY):", name)
+        return
+    nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                                       "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+    with open(name, "w", encoding="utf-8") as f:
+        json.dump(nb, f, indent=1)
+    print("wrote", name, "with", len(cells), "cells")
+
+
+# ===========================================================================
+# PART 1 (GPU)
+# ===========================================================================
+
+P1_INTRO = """
+# Experiment 1, Part 1 (GPU): collect the data
+
+**What this part does.** For each run (model, task, prompt style), it asks 16 answers per step, finds the steps where all 16 answers agree
+but are wrong (*unanimous errors*), and (optionally) records the model's hidden states, also for a random-weight *placebo* copy of the model.
+**No analysis happens here.** Everything is saved under `/kaggle/working/<out>`.
+
+**Modes** (set `MODE` in the config cell):
+1. `smoke`: tiny and fast, checks the whole pipeline incl. your HF token, the Llama template and the two prompt variants. Run this first.
+2. `quickpilot`: 400 steps, sample only: Qwen-7B and Llama-3.1-8B on strings/lists (+ Llama on code). *(already done)*
+3. `fullrun`: **Qwen-7B on strings, then lists**, 2000 steps, K=16, sample + hidden + placebo. This is the data for Part 2.
+4. `reasoningpilot`: **does verbosity explain the consensus errors?** 400 steps, K=16, sample only.
+   * Qwen-7B on code with the **default** prompt (400 steps; the baseline that pairs with the cot code run), then
+   * Qwen-7B on code, strings, lists with a **chain-of-thought** prompt (`cot`: "think step by step, then give ANSWER:", token cap 1024).
+   * Llama-3.1-8B on code, strings, lists with a **direct** prompt (`direct`: "no explanation, only the ANSWER: line", token cap 96: room for long list/dict answers, too short to reason).
+   The original prompts are untouched; the variant is saved as `prompt_style` in `sample_config.json` and in the run-folder name
+   (`..._code__cot`). The last cells print, per run: unanimous-wrong share, vote accuracy, mean answer tokens and GPU seconds.
+5. `main`: the earlier main run (Qwen 3B + 7B code, 2000 steps). *(already done)*
+6. `journalrun`: **second model family** for the probe analysis: **Llama-3.1-8B, `direct` prompt** (cap 96) on strings, lists, code;
+   2000 steps, K=16, sample + hidden + placebo.
+7. `knowledgepilot`: **when does chain-of-thought fix unanimous errors?** 400 fixed, seeded items per task, K=16, sample only.
+   * `trivia` (TriviaQA validation, `rc.nocontext`, graded by normalized alias match) = errors of *knowledge*; `gsm8k` (test split, numeric final answer,
+     exact match) = errors of *executing a procedure*. Both load with the `datasets` library, so **Internet must be ON**.
+   * Styles: `default` (answer directly, one `ANSWER:` line), `cot` (think step by step first, cap 1024), `direct` (Llama only: exactly one line, cap 96).
+     The **same items** are used in every style, so the last cells show, for each item that was unanimous-wrong under `default`, what happened under `cot`.
+   * Qwen-7B: trivia + gsm8k x (default, cot). Llama-8B: trivia + gsm8k x (default, cot, direct).
+8. `knowledgefull`: **the full knowledge-vs-execution data.** Qwen-7B and Llama-8B on trivia and gsm8k; the **terse** style (Qwen `default`, Llama `direct`)
+   with sample + hidden + placebo (for the probe analysis), and `cot` **sample only on the same items**, so every item is paired. trivia: seeded 2000 of the
+   9960 unique TriviaQA validation questions; gsm8k: **all 1319** test problems (the test split has no more; train items are deliberately not used).
+   **Last in the list:** Llama-8B `cot` on code, strings, lists (400 items, the same steps as the earlier pilots, sample only) to fill the missing Llama execution cot cell.
+   Internet must be ON (datasets). Expect **two sessions** (see the estimate): the loop will not start a run that cannot finish inside the time budget.
+
+9. `taclpilot`: **Phase 1 of the TACL plan**, sample only, 150 items per run, K=16.
+   * Qwen2.5-7B with the `direct` prompt on trivia, gsm8k, code.
+   * **Qwen3-8B thinking OFF and ON** on trivia, gsm8k, code: the same one-line `direct` user prompt, only the chat template's official `enable_thinking`
+     switch differs (styles `direct_nothink` cap 96, `direct_think` cap **2048 tokens including the thinking**); the final `ANSWER:` line is read after the
+     `</think>` block (an unclosed thinking block = truncated = invalid).
+   * New task **cruxeval** (CRUXEval-O: predict the output of a function; graded by executing `f(input) == predicted` in a sandbox: separate process, timeout, no
+     file/network access, imports whitelisted; the model's text is only `literal_eval`'ed) and new task **popqa** (alias match against `possible_answers`;
+     popularity `s_pop` kept in the meta; 30 items from each of 5 popularity bins). Both for Qwen2.5-7B (default + cot) and Llama-8B (direct + cot).
+   Internet must be ON (datasets). Qwen3 needs a recent vLLM (the install cell takes the latest).
+
+10. **Phase 2** (priority 2a-2e; see the estimate and the session plan below). `phase2a` (Qwen2.5-7B `direct` on trivia / gsm8k / code / strings / lists, the same item lists as before,
+    S+H+P), `phase2b_trivia` / `phase2b_gsm8k` / `phase2b_code` (Qwen3-8B thinking OFF vs ON, sample only; item counts in `P2B`; `phase2b_hidden` = optional hidden states for
+    thinking-OFF), `phase2c` (CRUXEval, all 800 items), `phase2d` (PopQA, 2000 items stratified by popularity), `phase2e` (temperature 1.0, 400 items, Qwen2.5-7B direct + cot).
+    Runs on smaller item sets use `--pool_steps`: they are the FIRST n items of the earlier lists, so they are nested in (paired with) the earlier runs.
+
+**Llama is gated.** Add a Kaggle secret named `HF_TOKEN` (Add-ons -> Secrets; a *read* token from huggingface.co/settings/tokens), attach it
+to this notebook, and accept the Llama licenses on their Hugging Face pages with the same account.
+
+**Settings:** GPU **T4 x2**, Internet **ON**. The loop skips finished stages, so after a 12-hour timeout just re-run. To use the results in
+Part 2 (or to compare locally), click **Save Version -> Save & Run All (Commit)** so the output folder becomes this notebook's output.
+"""
+
+P1_INSTALL = '''
+# Install vLLM. vLLM pins its own torch; if that breaks torch/CUDA we fall back to the (slow) HF backend.
+import subprocess, sys
+print("torch before:", subprocess.run([sys.executable, "-c", "import torch; print(torch.__version__)"],
+                                      capture_output=True, text=True).stdout.strip())
+r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm"], capture_output=True, text=True)
+print(r.stdout[-1500:], r.stderr[-1500:])
+chk = subprocess.run([sys.executable, "-c",
+                      "import torch, vllm; assert torch.cuda.is_available(); print(torch.__version__, vllm.__version__, torch.cuda.device_count(), 'GPUs')"],
+                     capture_output=True, text=True)
+if chk.returncode == 0:
+    BACKEND = "vllm"
+    print("OK: vLLM usable ->", chk.stdout.strip())
+else:
+    BACKEND = "hf"
+    print("!" * 70)
+    print("vLLM install/import FAILED or broke torch/CUDA; falling back to BACKEND='hf'.")
+    print("HF sampling is MUCH slower (many hours at 400+ steps). Use tiny N_STEPS and small models only.")
+    print(chk.stderr[-1500:])
+    print("!" * 70)
+'''
+
+P1_WRITE = "%%writefile /kaggle/working/exp1.py\n" + src
+
+P1_CONFIG = '''
+# Config. ONE backend for all models in a run (log-prob baselines are not comparable otherwise).
+import math, os
+MODE = "smoke"          # "smoke" first; Phase 2: "S1" (~10.4 h) | "S2" (~9.7 h) | "S3" (~3.3 h), see below; or any single preset (phase2b_gsm8k, phase2c, ...)
+Q05, Q3, Q7 = "Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen2.5-7B-Instruct"
+L3, L8 = "meta-llama/Llama-3.2-3B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"
+QW3 = "Qwen/Qwen3-8B"      # thinking OFF / ON via the chat template's official enable_thinking switch (styles direct_nothink / direct_think)
+ALL = ("sample", "hidden", "placebo")
+D = "default"           # run = (model, task, prompt_style); styles: default (original prompt) | cot | direct
+# ---- Phase 2 sizing, re-fitted to the MEASURED taclpilot numbers. P2B = items of the Qwen3 thinking comparison (nested in the earlier item lists) ----
+P2B = {"trivia": 2000, "gsm8k": 1319, "code": 800}
+POOL = {"trivia": 2000, "gsm8k": 1319, "code": 2000, "strings": 2000, "lists": 2000}   # the earlier item lists; smaller runs take their FIRST n items (nested, paired)
+S_THINK = {"trivia": 8.6, "gsm8k": 12.1, "code": 5.0}                                    # MEASURED in taclpilot: GPU s per item, Qwen3-8B thinking ON (mean 311 / 397 / 244 tokens x 16 samples at 520-770 tok/s)
+
+
+def _est(items, sec_item, hidden_s=0.0, placebo_s=0.0):
+    """Guard estimate in hours for one run: 100 s vLLM start-up (measured in taclpilot) + items x measured s/item + hidden + placebo seconds, +10% margin."""
+    return round(1.1 * (100 + items * sec_item + hidden_s + placebo_s) / 3600, 2)
+
+
+PRESETS = {
+    # tiny: tests the whole pipeline incl. the HF token, the Llama template and both prompt variants
+    "smoke": dict(runs=[(Q05, "strings", D), (Q05, "lists", D), (Q05, "code", "cot"), (Q05, "code", "direct"), (L3, "strings", D)],
+                  n_steps=20, k=4, stages=ALL, out="/kaggle/working/runs_smoke"),
+    # DONE: which combos give >= ~5% unanimous-wrong? (sample only)
+    "quickpilot": dict(runs=[(Q7, "strings", D), (Q7, "lists", D), (L8, "strings", D), (L8, "lists", D), (L8, "code", D)],
+                       n_steps=400, k=16, stages=("sample",), out="/kaggle/working/runs_pilot"),
+    # THE MAIN DATA for Part 2: strings first. sample + hidden + placebo.
+    "fullrun": dict(runs=[(Q7, "strings", D), (Q7, "lists", D)], n_steps=2000, k=16, stages=ALL,
+                    out="/kaggle/working/runs_full"),
+    # reasoning control (sample only). Same 400 steps / seed as the default-prompt pilot, so steps are PAIRED across styles.
+    "reasoningpilot": dict(runs=[(Q7, "code", D), (Q7, "strings", "cot"), (Q7, "lists", "cot"), (Q7, "code", "cot"),
+                                 (L8, "strings", "direct"), (L8, "lists", "direct"), (L8, "code", "direct")],
+                           n_steps=400, k=16, stages=("sample",), out="/kaggle/working/runs_reasoning"),
+    # JOURNAL RUN (a): second model family. Llama-3.1-8B, terse "direct" prompt (cap 96), strings + lists + code,
+    # 2000 steps, K=16, sample + hidden + placebo (hidden states + placebo = the probe analysis in Part 2).
+    "journalrun": dict(runs=[(L8, "strings", "direct"), (L8, "lists", "direct"), (L8, "code", "direct")],
+                       n_steps=2000, k=16, stages=ALL, out="/kaggle/working/runs_journal"),
+    # KNOWLEDGE PILOT: when does chain-of-thought fix unanimous errors? trivia (knowledge/recall) vs gsm8k (execution of a procedure),
+    # 400 fixed seeded items per task, the SAME items under every prompt style (paired). Sample only.
+    # Order: Qwen first (default + cot per task), then Llama (default + cot + direct per task).
+    "knowledgepilot": dict(runs=[(Q7, "trivia", D), (Q7, "trivia", "cot"), (Q7, "gsm8k", D), (Q7, "gsm8k", "cot"),
+                                 (L8, "trivia", D), (L8, "trivia", "cot"), (L8, "trivia", "direct"),
+                                 (L8, "gsm8k", D), (L8, "gsm8k", "cot"), (L8, "gsm8k", "direct")],
+                           n_steps=400, k=16, stages=("sample",), out="/kaggle/working/runs_knowledge"),
+    # KNOWLEDGE FULL: Qwen-7B and Llama-8B on trivia + gsm8k. TERSE style (Qwen default, Llama direct) = sample + hidden + placebo (the probe data);
+    # cot = sample only, on the SAME items (same seed and item count per task), so every item is paired.
+    # gsm8k has only 1319 test items, so it uses ALL of them (seeded permutation); trivia uses a seeded subset of 2000 of the 9960 unique questions.
+    # Terse runs first (they are the probe data), then the cot runs.
+    # Last: Llama-8B cot on code / strings / lists (400 items, the SAME steps as the earlier pilots, sample only) to fill the missing Llama execution cot cell.
+    "knowledgefull": dict(runs=[(Q7, "trivia", D), (Q7, "gsm8k", D), (L8, "trivia", "direct"), (L8, "gsm8k", "direct"),
+                                (Q7, "trivia", "cot"), (Q7, "gsm8k", "cot"), (L8, "trivia", "cot"), (L8, "gsm8k", "cot"),
+                                (L8, "code", "cot"), (L8, "strings", "cot"), (L8, "lists", "cot")],
+                          n_steps=2000, n_steps_by_task={"gsm8k": 1319, "code": 400, "strings": 400, "lists": 400}, k=16, stages=ALL,
+                          run_stages={(Q7, "trivia", "cot"): ("sample",), (Q7, "gsm8k", "cot"): ("sample",),
+                                      (L8, "trivia", "cot"): ("sample",), (L8, "gsm8k", "cot"): ("sample",),
+                                      (L8, "code", "cot"): ("sample",), (L8, "strings", "cot"): ("sample",), (L8, "lists", "cot"): ("sample",)},
+                          # estimated hours per run (all its stages): the loop does not START a run that cannot finish inside TIME_BUDGET_H
+                          est_hours={(Q7, "trivia", D): 0.75, (Q7, "gsm8k", D): 0.35, (L8, "trivia", "direct"): 0.55, (L8, "gsm8k", "direct"): 0.35,
+                                     (Q7, "trivia", "cot"): 0.5, (Q7, "gsm8k", "cot"): 1.0, (L8, "trivia", "cot"): 2.5, (L8, "gsm8k", "cot"): 2.1,
+                                     (L8, "code", "cot"): 0.8, (L8, "strings", "cot"): 0.9, (L8, "lists", "cot"): 1.1},
+                          out="/kaggle/working/runs_knowledgefull"),
+    # TACL PILOT (sample only, 150 items per run, K=16): Phase 1.
+    #  * Qwen2.5-7B `direct` on trivia / gsm8k / code;  * Qwen3-8B thinking OFF (`direct_nothink`) and ON (`direct_think`, cap 2048 tokens incl. the thinking)
+    #    on trivia / gsm8k / code, same one-line `direct` user prompt, the final ANSWER line is parsed AFTER the </think> block;
+    #  * two NEW tasks: cruxeval (CRUXEval-O, graded by executing `f(input) == predicted` in a sandbox) and popqa (alias match, stratified by popularity),
+    #    for Qwen2.5-7B (default + cot) and Llama-8B (direct + cot).  Longest runs (thinking ON) are last.
+    "taclpilot": dict(runs=[(Q7, "trivia", "direct"), (Q7, "gsm8k", "direct"), (Q7, "code", "direct"),
+                            (Q7, "cruxeval", D), (Q7, "cruxeval", "cot"), (Q7, "popqa", D), (Q7, "popqa", "cot"),
+                            (L8, "cruxeval", "direct"), (L8, "cruxeval", "cot"), (L8, "popqa", "direct"), (L8, "popqa", "cot"),
+                            (QW3, "trivia", "direct_nothink"), (QW3, "gsm8k", "direct_nothink"), (QW3, "code", "direct_nothink"),
+                            (QW3, "trivia", "direct_think"), (QW3, "gsm8k", "direct_think"), (QW3, "code", "direct_think")],
+                      n_steps=150, k=16, stages=("sample",),
+                      est_hours={(Q7, "trivia", "direct"): 0.06, (Q7, "gsm8k", "direct"): 0.06, (Q7, "code", "direct"): 0.07,
+                                 (Q7, "cruxeval", D): 0.1, (Q7, "cruxeval", "cot"): 0.25, (Q7, "popqa", D): 0.06, (Q7, "popqa", "cot"): 0.1,
+                                 (L8, "cruxeval", "direct"): 0.07, (L8, "cruxeval", "cot"): 0.3, (L8, "popqa", "direct"): 0.06, (L8, "popqa", "cot"): 0.3,
+                                 (QW3, "trivia", "direct_nothink"): 0.06, (QW3, "gsm8k", "direct_nothink"): 0.06, (QW3, "code", "direct_nothink"): 0.06,
+                                 (QW3, "trivia", "direct_think"): 0.9, (QW3, "gsm8k", "direct_think"): 1.6, (QW3, "code", "direct_think"): 1.5},
+                      out="/kaggle/working/runs_tacl"),
+    # ---------------- PHASE 2 (priority order 2a, 2b, 2c, 2d, 2e) ----------------
+    # 2a: Qwen2.5-7B with the terse `direct` prompt (same style as Llama; removes the prompt-style confound), the SAME item lists as the earlier runs. S + H + P.
+    "phase2a": dict(runs=[(Q7, "trivia", "direct"), (Q7, "gsm8k", "direct"), (Q7, "code", "direct"), (Q7, "strings", "direct"), (Q7, "lists", "direct")],
+                    n_steps=2000, n_steps_by_task={"gsm8k": 1319}, k=16, stages=ALL, out="/kaggle/working/runs_p2a",
+                    est_hours={(Q7, "trivia", "direct"): _est(2000, 0.15, 364, 495), (Q7, "gsm8k", "direct"): _est(1319, 0.12, 284, 420),
+                               (Q7, "code", "direct"): _est(2000, 0.25, 587, 695), (Q7, "strings", "direct"): _est(2000, 0.50, 656, 789),
+                               (Q7, "lists", "direct"): _est(2000, 0.35, 721, 864)}),
+    # 2b: Qwen3-8B thinking OFF vs ON (same weights). Sample only. ON is capped at 2048 tokens. One preset per task. Sizes P2B = the recommendation after taclpilot (full 2a trivia list, all 1319 gsm8k, 800 code).
+    #     Items are the FIRST P2B[task] of the earlier item lists, so they are nested in (paired with) the 2a / earlier Qwen2.5 runs.
+    **{f"phase2b_{t}": dict(runs=[(QW3, t, "direct_nothink"), (QW3, t, "direct_think")], n_steps=P2B[t], n_steps_by_task={t: P2B[t]}, pool_by_task={t: POOL[t]},
+                            k=16, stages=("sample",), out="/kaggle/working/runs_p2b",
+                            est_hours={(QW3, t, "direct_nothink"): _est(P2B[t], 0.15), (QW3, t, "direct_think"): _est(P2B[t], S_THINK[t])}) for t in ("trivia", "gsm8k", "code")},
+    # 2b (optional, if time allows): hidden states for thinking-OFF only. Needs the phase2b sample folders (copy them into /kaggle/working/runs_p2b first).
+    "phase2b_hidden": dict(runs=[(QW3, "trivia", "direct_nothink"), (QW3, "gsm8k", "direct_nothink"), (QW3, "code", "direct_nothink")], n_steps=1000,
+                           n_steps_by_task=dict(P2B), pool_by_task={t: POOL[t] for t in P2B}, k=16, stages=("hidden",), out="/kaggle/working/runs_p2b",
+                           est_hours={(QW3, t, "direct_nothink"): round(1.1 * (100 + 0.3 * P2B[t]) / 3600, 2) for t in P2B}),
+    # 2c: CRUXEval, all 800 items. Terse: S + H + P, cot: sample only. Qwen2.5-7B (default + cot), Llama-8B (direct + cot).
+    "phase2c": dict(runs=[(Q7, "cruxeval", D), (Q7, "cruxeval", "cot"), (L8, "cruxeval", "direct"), (L8, "cruxeval", "cot")], n_steps=800, k=16, stages=ALL,
+                    run_stages={(Q7, "cruxeval", "cot"): ("sample",), (L8, "cruxeval", "cot"): ("sample",)}, out="/kaggle/working/runs_p2c",
+                    est_hours={(Q7, "cruxeval", D): _est(800, 1.44, 340, 450), (Q7, "cruxeval", "cot"): _est(800, 5.2),
+                               (L8, "cruxeval", "direct"): _est(800, 0.5, 380, 490), (L8, "cruxeval", "cot"): _est(800, 9.4)}),
+    # 2d: PopQA, 2000 items stratified by popularity (s_pop kept in the meta). Same models / styles as 2c.
+    "phase2d": dict(runs=[(Q7, "popqa", D), (Q7, "popqa", "cot"), (L8, "popqa", "direct"), (L8, "popqa", "cot")], n_steps=2000, k=16, stages=ALL,
+                    run_stages={(Q7, "popqa", "cot"): ("sample",), (L8, "popqa", "cot"): ("sample",)}, out="/kaggle/working/runs_p2d",
+                    est_hours={(Q7, "popqa", D): _est(2000, 0.09, 360, 495), (Q7, "popqa", "cot"): _est(2000, 0.66),
+                               (L8, "popqa", "direct"): _est(2000, 0.12, 403, 547), (L8, "popqa", "cot"): _est(2000, 3.4)}),
+    # 2e: temperature check, T = 1.0 (the earlier runs used 0.7), 400 items (the FIRST 400 of the earlier lists: paired with 2a), Qwen2.5-7B terse (direct) + cot. Sample only.
+    "phase2e": dict(runs=[(Q7, t, st) for t in ("trivia", "gsm8k", "code") for st in ("direct", "cot")], n_steps=400, pool_by_task={t: POOL[t] for t in ("trivia", "gsm8k", "code")},
+                    k=16, stages=("sample",), temperature=1.0, out="/kaggle/working/runs_p2e",
+                    est_hours={(Q7, "trivia", "direct"): _est(400, 0.15), (Q7, "gsm8k", "direct"): _est(400, 0.12), (Q7, "code", "direct"): _est(400, 0.25),
+                               (Q7, "trivia", "cot"): _est(400, 0.72), (Q7, "gsm8k", "cot"): _est(400, 2.4), (Q7, "code", "cot"): _est(400, 2.6)}),
+    # TACLPILOT FIX: the four runs that were missing from the taclpilot download (Qwen2.5 trivia / code `direct`, Qwen3 gsm8k / code thinking OFF).
+    # Same seeds and the SAME 150 items as taclpilot (n_steps=150, no pool), separate output folder.
+    "taclpilot_fix": dict(runs=[(Q7, "trivia", "direct"), (Q7, "code", "direct"), (QW3, "gsm8k", "direct_nothink"), (QW3, "code", "direct_nothink")],
+                          n_steps=150, k=16, stages=("sample",), out="/kaggle/working/runs_tacl_fix",
+                          est_hours={(Q7, "trivia", "direct"): _est(150, 0.15), (Q7, "code", "direct"): _est(150, 0.25),
+                                     (QW3, "gsm8k", "direct_nothink"): _est(150, 0.15), (QW3, "code", "direct_nothink"): _est(150, 0.15)}),
+    # DONE: the earlier main run
+    "main": dict(runs=[(Q3, "code", D), (Q7, "code", D)], n_steps=2000, k=16, stages=ALL, out="/kaggle/working/runs"),
+}
+# COMBINED MODES (one Kaggle session = several presets, each with its own output folder, items, temperature and estimates).
+#   The three Phase 2 sessions can run AT THE SAME TIME on different Kaggle accounts; each writes ONLY to /kaggle/working/runs_<MODE>/<p2a|p2b|p2c|p2d|p2e>/ (no clashes when merged):
+#   "S1" = phase2a + phase2b_trivia + phase2b_code + phase2e   (guard estimate ~10.4 h incl. 10% margins; the loop will not start a run that cannot finish in the session)
+#   "S2" = phase2b_gsm8k + phase2c                              (~9.7 h)      "S3" = phase2d (~3.3 h)
+PRESETS["S1"] = dict(segments=["phase2a", "phase2b_trivia", "phase2b_code", "phase2e"])
+PRESETS["S2"] = dict(segments=["phase2b_gsm8k", "phase2c"])
+PRESETS["S3"] = dict(segments=["phase2d"])
+SEGMENTS = [{**PRESETS[n], "name": n, "out": f"/kaggle/working/runs_{MODE}/" + os.path.basename(PRESETS[n]["out"]).replace("runs_", "")}
+            for n in PRESETS[MODE]["segments"]] if "segments" in PRESETS[MODE] else None
+if SEGMENTS:
+    PRESETS[MODE] = {**SEGMENTS[0], "runs": [r for sg in SEGMENTS for r in sg["runs"]]}     # the first segment fills the plain config variables below
+OUTS = list(dict.fromkeys(sg["out"] for sg in SEGMENTS)) if SEGMENTS else [PRESETS[MODE]["out"]]
+cfg = PRESETS[MODE]
+RUNS, N_STEPS, K, STAGES, OUT = cfg["runs"], cfg["n_steps"], cfg["k"], cfg["stages"], cfg["out"]
+RUN_STAGES = cfg.get("run_stages", {})      # per-run override of STAGES, keyed by (model, task, style)
+N_STEPS_BY_TASK = cfg.get("n_steps_by_task", {})   # per-task override of N_STEPS (gsm8k has only 1319 test items)
+EST_HOURS = cfg.get("est_hours", {})               # optional per-run time estimates (hours) for the session guard
+POOL_BY_TASK = cfg.get("pool_by_task", {})         # per-task item-list size: the run uses the FIRST n_steps items of that list
+TEMPERATURE = cfg.get("temperature")              # sampling temperature override (default 0.7)
+SEED_MODE = cfg.get("seed_mode")                  # None = engine seed only (all data so far); "request" = own seed per prompt, independent of the canary
+MIN_VALID = math.ceil(0.75 * K)     # 12 of 16 in the real run
+TIME_BUDGET_H = 11.0                # stop cleanly before Kaggle's 12h limit; just re-run to resume
+# Earlier default-prompt results to compare against (folders that contain run folders), e.g. the quick pilot's output.
+# Not needed locally: run `python exp1.py compare --roots <folder1> <folder2>` on your laptop instead.
+COMPARE_ROOTS = []
+# BACKEND = "hf"                    # uncomment to force the HF backend
+import hashlib
+try:
+    print("exp1.py sha256:", hashlib.sha256(open("/kaggle/working/exp1.py", "rb").read()).hexdigest(), "(saved in every sample_config.json; must be identical in S1, S2 and S3)")
+except OSError:
+    pass
+print(dict(MODE=MODE, N_STEPS=N_STEPS, K=K, MIN_VALID=MIN_VALID, STAGES=STAGES, OUT=OUT, BACKEND=BACKEND))
+for sg in (SEGMENTS or [dict(name="", runs=RUNS, run_stages=RUN_STAGES, stages=STAGES, n_steps_by_task=N_STEPS_BY_TASK, n_steps=N_STEPS, est_hours=EST_HOURS)]):
+    if sg["name"]:
+        print(f"segment {sg['name']}: out {sg['out']}, T={sg.get('temperature') or 0.7}, ~{sum(sg.get('est_hours', {}).values()):.2f} h")
+    for r in sg["runs"]:
+        print("  run:", r, sg.get("run_stages", {}).get(r, sg["stages"]), sg.get("n_steps_by_task", {}).get(r[1], sg["n_steps"]), "items", f"~{sg.get('est_hours', {})[r]} h" if r in sg.get("est_hours", {}) else "")
+if SEGMENTS:
+    print(f"TOTAL guard estimate for {MODE}: ~{sum(sum(sg.get('est_hours', {}).values()) for sg in SEGMENTS):.2f} h (budget {TIME_BUDGET_H} h; the judge cell at the end adds ~0.3 h)")
+'''
+
+P1_TOKEN = '''
+# Hugging Face token for the gated Llama models: read from the Kaggle secret HF_TOKEN. Never printed.
+def _get_hf_token():
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret("HF_TOKEN")
+    except Exception:
+        return os.environ.get("HF_TOKEN")
+
+GATED = sorted({r[0] for r in RUNS if r[0].startswith("meta-llama/")})
+if GATED:
+    _tok = _get_hf_token()
+    if not _tok:
+        raise RuntimeError(
+            "HF_TOKEN is missing but this run needs gated models: " + ", ".join(GATED) + ".\\n"
+            "Fix: Add-ons -> Secrets -> Add secret named HF_TOKEN (a READ token from huggingface.co/settings/tokens), "
+            "turn on 'Attached' for this notebook, accept the Llama license(s) on the model page(s) with the same account, "
+            "then re-run this cell. (Or remove the meta-llama runs from the config.)")
+    os.environ["HF_TOKEN"] = _tok       # inherited by the python subprocesses below
+    del _tok
+    print("HF_TOKEN found; gated models:", GATED)
+else:
+    print("No gated models in this run; HF_TOKEN not needed.")
+'''
+
+P1_DATA_CHECK = '''
+# The knowledge tasks load public datasets (Internet ON). Fail early and loudly, and show one prompt per task and style.
+# Checked PER SEGMENT with that segment's own item count and pool size (a combined MODE such as S2 mixes tasks of different sizes: gsm8k 1319, cruxeval 800, ...).
+KNOWLEDGE_TASKS = ("trivia", "gsm8k", "cruxeval", "popqa")
+if any(r[1] in KNOWLEDGE_TASKS for r in RUNS):
+    import re
+    sys.path.insert(0, "/kaggle/working")
+    import exp1
+    _segs = globals().get("SEGMENTS") or [dict(name="", runs=RUNS, n_steps=N_STEPS, n_steps_by_task=N_STEPS_BY_TASK, pool_by_task=POOL_BY_TASK)]
+    _shown = set()
+    for sg in _segs:
+        for t in sorted({r[1] for r in sg["runs"] if r[1] in KNOWLEDGE_TASKS}):
+            n = sg.get("n_steps_by_task", {}).get(t, sg["n_steps"])          # the run's own item count ...
+            pool = sg.get("pool_by_task", {}).get(t, n)                      # ... taken from the FIRST n items of this item list
+            try:
+                st = exp1.build_steps(t, pool, 0)[:n]
+            except Exception as e:
+                if re.search(r"only \\d+ .*asked for|has only \\d+ items", str(e)):
+                    raise SystemExit(f"SIZE problem, not a network problem: segment '{sg.get('name') or MODE}' needs {n} {t} items (item list of {pool}), but {e}. "
+                                     f"Fix n_steps / pool_by_task of this preset (the dataset has fewer items than asked for).")
+                raise SystemExit(f"Could not load the {t} dataset ({type(e).__name__}: {e}). Is Internet ON for this notebook?")
+            print(f"{sg.get('name') or MODE}: {t}: {len(st)} items (list of {pool}), first id {st[0]['id']}, truth {st[0]['truth']!r}")
+            if t in _shown:
+                continue
+            _shown.add(t)
+            for style in ("default", "cot"):
+                print(f"--- {t} / {style} ---")
+                print(exp1.apply_prompt_style(t, st[0], style)["user"])
+'''
+P1_PLACEBO_CHECK = '''
+# (Optional, recommended before `fullrun`) placebo load test for every model > 4B in the run. Cheap: needs only the model CONFIG
+# (no weight download). Builds the random-init model in CPU RAM, splits it over both T4s, runs one 900-token forward pass.
+import subprocess, sys
+for m in sorted({r[0] for r in RUNS if r[0] not in (Q05, Q3, L3)}):
+    r = subprocess.run([sys.executable, "/kaggle/working/exp1.py", "placebo_check", "--model", m], capture_output=True, text=True)
+    print((r.stdout + r.stderr)[-1500:])
+    print("PLACEBO CHECK", m, "->", "OK" if r.returncode == 0 else "FAILED: put this model in SKIP_PLACEBO in the run-loop cell")
+'''
+
+P1_EST = """
+### GPU time estimates (T4 x2), separately
+
+**`journalrun` (Llama-8B `direct`, 2000 steps, sample + hidden + placebo): about 2.4 h central, range 2.0-3.0 h**
+Sampling = 66 s start-up + per-step time x 2000; per-step times from the 400-step reasoning pilot (Llama `direct`: strings 0.81 s, lists 0.47 s, code 0.24 s).
+
+| run | sample | hidden | placebo | total |
+|---|---|---|---|---|
+| Llama-8B strings, `direct` | 66 + 0.81 x 2000 = 1676 s | ~755 s | ~910 s | **~52 min** |
+| Llama-8B lists, `direct` | 66 + 0.47 x 2000 = 996 s | ~830 s | ~995 s | **~47 min** |
+| Llama-8B code, `direct` | 66 + 0.24 x 2000 = 541 s | ~675 s | ~800 s | **~34 min** |
+| | | | | **~2.2 h + 16 GB Llama download (~10 min) = ~2.4 h** |
+
+Hidden / placebo are the Qwen-7B timings (587-721 s / 695-864 s) x 1.15 (8.0B vs 7.6B parameters).
+
+**`knowledgepilot` (400 items, K=16, sample only): about 2.8 h central, range 1.8-4.5 h** (the least certain estimate: no measurement exists for these prompts)
+Throughput measured so far: about 425 tokens/s for 23-token answers and 750-800 tokens/s for 150-300-token answers (T4 x2, tp=2); every run adds ~66 s start-up.
+
+| run | assumed mean answer | per run |
+|---|---|---|
+| Qwen-7B trivia, `default` | ~12 tokens (short names) | ~5 min |
+| Qwen-7B trivia, `cot` | ~150 tokens | ~18 min |
+| Qwen-7B gsm8k, `default` | 10-30 tokens if it obeys "no work"; ~250 if it reasons anyway | ~8 min (5-25) |
+| Qwen-7B gsm8k, `cot` | ~280 tokens (like Qwen lists `cot`: 289 tokens = 29 min) | ~30 min |
+| Llama-8B trivia, `default` / `direct` | ~15 / ~8 tokens | ~6 / ~5 min |
+| Llama-8B trivia, `cot` | ~170 tokens | ~25 min |
+| Llama-8B gsm8k, `default` / `direct` | ~20 / ~8 tokens (default 5-40 min if it reasons) | ~8 / ~5 min |
+| Llama-8B gsm8k, `cot` | ~300 tokens at ~750 tok/s | ~43 min |
+| **Total** | Qwen ~61 min + Llama ~92 min = 2.5 h, + model downloads (Qwen 5 min, Llama 10 min) | **~2.8 h** |
+
+The low end (1.8 h) is terse answers everywhere; the high end (4.5 h) is a default prompt that still triggers long reasoning and `cot` answers of 400+ tokens.
+Mean tokens, truncation and `sampling_seconds` are saved per run and printed by the last cells.
+
+**`knowledgefull`: about 10 h central, range 7.5-13 h, so plan TWO sessions** (the first ~8-9 h, the rest in a second short session; the loop is resumable)
+Per-item times from the knowledge pilot (400 items; its sampling seconds minus the 66 s start-up, divided by 400), scaled to 2000 trivia / 1319 gsm8k items.
+
+| run | stages | sample | hidden | placebo | total |
+|---|---|---|---|---|---|
+| Qwen-7B trivia, `default` | S H P | 66 + 0.79 x 2000 = 1640 s | ~450 s | ~560 s | **~45 min** |
+| Qwen-7B gsm8k, `default` | S H P | 66 + 0.33 x 1319 = 500 s | ~300 s | ~390 s | **~20 min** |
+| Llama-8B trivia, `direct` | S H P | 66 + 0.33 x 2000 = 730 s | ~520 s | ~650 s | **~32 min** |
+| Llama-8B gsm8k, `direct` | S H P | 66 + 0.31 x 1319 = 475 s | ~340 s | ~430 s | **~21 min** |
+| Qwen-7B trivia, `cot` | S | 66 + 0.80 x 2000 = 1670 s (Qwen answers only ~49 tokens) | | | **~28 min** |
+| Qwen-7B gsm8k, `cot` | S | 66 + 2.48 x 1319 = 3340 s | | | **~56 min** |
+| Llama-8B trivia, `cot` | S | 66 + 4.06 x 2000 = 8190 s | | | **~2.3 h** |
+| Llama-8B gsm8k, `cot` | S | 66 + 5.17 x 1319 = 6890 s | | | **~1.9 h** |
+| Llama-8B code, `cot` (400 items) | S | 260 tokens x 6400 samples at ~750 tok/s = 2220 s + 66 s | | | **~38 min** |
+| Llama-8B strings, `cot` (400 items) | S | 290 tokens x 6400 / 750 = 2475 s + 66 s | | | **~42 min** |
+| Llama-8B lists, `cot` (400 items) | S | 375 tokens x 6400 / 750 = 3200 s + 66 s | | | **~54 min** |
+| | | | | | **sampling 8.7 h + hidden/placebo 1.0 h + downloads (Qwen 5 + Llama 10 min) = ~10 h** |
+
+The three Llama execution-`cot` runs are an estimate of Llama being ~1.3x more verbose than Qwen's measured `cot` (197 / 220 / 289 tokens on code / strings / lists) at Llama's
+measured ~750 tokens/s; they add **about 2.2 h** (range 1.5-3.2 h) and are last in the list. Hidden / placebo are scaled from the Llama journalrun timings
+(521-719 s / 657-865 s for 2000 steps with longer prompts); trivia and gsm8k prompts are shorter. The two big Llama `cot` runs (trivia, gsm8k) are 42% of the total.
+Each run has an hour estimate in the preset; **the loop will not start a run that would run past the session limit**, it prints which one is waiting, and you just run the cell
+again in a new session (finished runs are skipped). TIME_BUDGET_H = 11 h.
+
+### `taclpilot` (Phase 1): about 4.4 GPU hours central, range 3.2-5.7 h (sample only, 150 items per run; each run adds ~66 s vLLM start-up)
+
+Per-item times are the measured ones from the earlier runs (sampling seconds minus 66 s start-up, divided by the items); thinking-ON times are derived from a token estimate.
+
+| runs | assumption (per item) | per run | subtotal |
+|---|---|---|---|
+| Qwen2.5-7B `direct` x trivia / gsm8k / code | 0.29 / 0.28 / 0.45 s (trivia, gsm8k default; code between Llama `direct` 0.24 and Qwen default 1.0) | 110 / 107 / 134 s | **6 min** |
+| Qwen2.5-7B cruxeval default / cot | ~1.2 s (like code default 1.0) / ~3.5 s (like strings cot 3.1) | 246 / 591 s | **14 min** |
+| Qwen2.5-7B popqa default / cot | 0.30 s (like trivia) / 0.80 s (Qwen trivia cot, 51 tokens) | 111 / 186 s | **5 min** |
+| Llama-8B cruxeval direct / cot | 0.35 s / ~4.5 s (Llama code cot 3.7, strings cot 5.8) | 118 / 741 s | **14 min** |
+| Llama-8B popqa direct / cot | 0.33 s / 4.06 s (measured Llama trivia cot) | 116 / 675 s | **13 min** |
+| Qwen3-8B thinking OFF x trivia / gsm8k / code | ~0.4 s (terse, like `direct`) | 126 s each | **6 min** |
+| Qwen3-8B thinking ON x trivia | ~700 tokens x 16 samples / 750 tok/s = **14.9 s/item** | 2306 s | 38 min |
+| Qwen3-8B thinking ON x gsm8k | ~1300 tokens = **27.7 s/item** | 4226 s | 70 min |
+| Qwen3-8B thinking ON x code | ~1200 tokens = **25.6 s/item** | 3906 s | 65 min |
+| model downloads (Qwen2.5-7B, Llama-8B, Qwen3-8B, ~16 GB each) | ~10 min each | | **0.5 h** |
+| **Total** | thinking ON is 2.9 h of it | | **~4.4 h** |
+
+The thinking-ON rows are the uncertain ones (no measurement exists): mean thinking length +-35% gives 1.9-3.9 h for the three runs; cap 2048 truncates the longest.
+The loop will not start a run that cannot finish inside the session limit (per-run estimates are in the preset), and it is resumable.
+
+**Cost of the full Phase 2 runs, per 1000 items (measured per-item times of the earlier runs; multiply by the items of each Phase 2 run).**
+The saved Phase 2 plan (2a-2e) was not available to me, so these are unit costs, not a total:
+
+| quantity | Qwen2.5-7B | Llama-3.1-8B |
+|---|---|---|
+| terse sample, trivia / gsm8k | 0.29 / 0.28 s -> **5 min** each | 0.33 / 0.29 s -> **5 min** each |
+| terse sample, code / strings / lists (execution) | 1.0 / 1.0 / 0.75 s -> 17 / 17 / 13 min | 0.24 / 0.8 / 0.47 s -> 4 / 13 / 8 min |
+| cot sample, trivia / gsm8k | 0.8 / 2.5 s -> 13 min / **0.7 h** | 4.1 / 4.9 s -> **1.1 h / 1.4 h** |
+| cot sample, code / strings / lists | 2.6 / 3.1 / 4.2 s -> 0.7 / 0.9 / 1.2 h | 3.7 / 5.8 / 7.9 s -> 1.0 / 1.6 / 2.2 h |
+| hidden states, trivia / gsm8k / code | 0.18 / 0.22 / 0.29 s -> 3 / 4 / 5 min | 0.20 / 0.28 / 0.26 s -> 3 / 5 / 4 min |
+| placebo hidden states, trivia / gsm8k | 0.25 / 0.32 s -> 4 / 5 min | 0.27 / 0.38 s -> 5 / 6 min |
+| **Qwen3-8B thinking ON** (estimated), trivia / gsm8k / code | **4.1 / 7.7 / 7.1 h** per 1000 items (14.9 / 27.7 / 25.6 s) | |
+
+Thinking ON is by far the most expensive style: 1000 items cost about 4-8 GPU hours per task, i.e. 15-40x a Qwen2.5 cot run. Probe-analysis CPU time is separate (about 30-65 min per run).
+
+### `taclpilot_fix`: about 0.3 GPU hours (16-20 min)
+
+Four runs of 150 items each, sample only: Qwen2.5-7B trivia `direct` and code `direct` (~2.5 + ~2.9 min of vLLM start-up and generation), Qwen3-8B gsm8k and code thinking OFF (~2.5 min each),
+plus two model downloads of ~16 GB (Qwen2.5-7B ~4 min, Qwen3-8B ~4 min) in a fresh session. The runs are ordered by model so each model is downloaded once.
+
+### Phase 2 presets: GPU time, RE-COMPUTED from the measured `taclpilot` numbers (central, T4 x2; the per-run guard adds 10%)
+
+**taclpilot measured 2.76 h in total** (estimate was 4.4 h). Measured facts used below: vLLM start-up is ~100 s per run (not 66 s; the first run of each model also contains its download);
+**Qwen3-8B thinking ON** is much shorter than assumed: mean **311 / 397 / 244 tokens** per sample on trivia / gsm8k / code (median 186 / 287 / 235; 1.0% / 2.6% / 0.0% of samples hit the 2048 cap),
+which at 520-770 tok/s is **8.6 / 12.1 / 5.0 s per item** (the estimate was 14.9 / 27.7 / 25.6). Other measured s/item: Qwen2.5 gsm8k direct 0.12, cruxeval default 1.44 / cot 5.2, popqa default 0.09 / cot 0.66;
+Llama popqa direct 0.12 / cot 3.4, cruxeval cot 9.4.
+
+| preset | content | central |
+|---|---|---|
+| `phase2a` | Qwen2.5-7B direct, 5 tasks, S+H+P (sample 0.9 h, hidden 0.7 h, placebo 0.9 h) | **2.5 h** |
+| `phase2b_trivia` | Qwen3-8B off + on, **2000** items (the full 2a trivia list) | **4.9 h** |
+| `phase2b_gsm8k` | Qwen3-8B off + on, **1319** items (all of them) | **4.5 h** |
+| `phase2b_code` | Qwen3-8B off + on, **800** items (first 800 of the 2000-item list) | **1.2 h** |
+| `phase2b_hidden` (optional) | hidden states, thinking OFF | 0.4 h (not in totals) |
+| `phase2c` | CRUXEval 800: Qwen default S+H+P + cot, Llama direct S+H+P + cot | **4.3 h** (Llama cot alone 2.1 h) |
+| `phase2d` | PopQA 2000: same models / styles | **3.0 h** |
+| `phase2e` | T = 1.0, 400 items x 3 tasks, Qwen2.5-7B direct + cot | **0.9 h** |
+| **Phase 2 total** (with the recommended P2B) | | **21.3 h**; with the taclpilot actually used (2.8 h) and ~1 h of downloads: **~25 h** (range ~22-28.5 h at +-30% on the thinking runs) |
+
+With the originally planned `P2B = {trivia: 1000, gsm8k: 1000, code: 400}` the 2b runs cost only 6.6 h (total ~21 h), so the budget allows larger 2b samples; the recommended sizes
+make the thinking-ON items nested-complete with 2a (all 2000 trivia items, all 1319 gsm8k items). 2e stays in.
+
+**Session plan (<= 11 h each, 3 sessions, priority order):** S1 `phase2a` + `phase2b_trivia` + `phase2b_code` + `phase2e` = 9.5 h | S2 `phase2b_gsm8k` + `phase2c` = 8.8 h | S3 `phase2d` = 3.0 h
+(S3 has room for the optional `phase2b_hidden`). The loop will not start a run that cannot finish inside the session and the notebook is resumable.
+
+### Earlier presets (all done): GPU time estimates, for reference
+
+**Measured:** Qwen-7B code 2000 steps (tp=2): `sample` 1274 s (about 66 s start-up + 0.60 s/step), `hidden` 587 s, `placebo` 695 s.
+Quick pilot, 400 steps: Qwen-7B strings 427 s, lists 315 s (answers of 23-35 tokens, about 0.75-1.0 s/step);
+Llama-8B code 888 s, strings 1535 s, lists 1767 s (answers of 112-214 tokens, about 750-870 generated tokens/s).
+
+**`fullrun`** (2000 steps, sample + hidden + placebo; strings first)
+
+| run | sample | hidden | placebo | total |
+|---|---|---|---|---|
+| Qwen-7B strings | (427-66) x5 + 66 = 1870 s = 31 min | ~10 min | ~12 min | **~53 min** |
+| Qwen-7B lists | (315-66) x5 + 66 = 1310 s = 22 min | ~10 min | ~12 min | **~44 min** |
+| **Total** | | | | **~1.6 h** (+ model download, 5-10 min) |
+
+Hidden / placebo are scaled from the Qwen-7B code run (similar prompt length); the 7B placebo is dominated by random-init in CPU RAM.
+
+**`reasoningpilot`** (400 steps, K=16, sample only)
+
+| run | assumption | per run |
+|---|---|---|
+| Qwen-7B x 3 tasks, **cot** (cap 1024) | mean answer 150-400 tokens (central 250) = 1.0-2.6 M generated tokens at ~800 tok/s | **20-53 min each, central ~34** |
+| Llama-8B x 3 tasks, **direct** (cap 96) | answers of 10-40 tokens, behaves like Qwen's short answers | **5-9 min each** |
+| Qwen-7B code, **default** prompt (paired baseline) | measured earlier: 400 steps = 308 s | **~5 min** |
+| **Total** | Qwen cot 1.0-2.7 h (central 1.7 h) + Llama 0.25-0.45 h + 5 min | **about 1.4-3.3 h, central ~2.2 h** (+ downloads 10-20 min) |
+
+If the cot answers turn out as long as Llama's default (mean ~200 tokens), expect the central figure. The mean tokens and `sampling_seconds` of every run
+are saved, and the last cell prints them. Together, `fullrun` + `reasoningpilot` are about **3.9 GPU hours (central)** of your remaining budget.
+"""
+
+P1_LOOP = '''
+# Run loop: each stage is its own `python` process (frees GPU memory). A stage is skipped if its done-marker exists,
+# so the notebook is resumable. Done-markers are the files each stage writes LAST.
+import re, json, time, subprocess, sys
+sys.path.insert(0, "/kaggle/working")
+from exp1 import model_size
+EXP1 = "/kaggle/working/exp1.py"
+SKIP_PLACEBO = []        # model names whose placebo you want to skip (e.g. if the placebo check above failed)
+T_START = time.time()
+DETERMINISTIC_EXIT = 3          # exp1.py exits with this code for errors that retrying cannot fix
+failures = []
+timing, status, TIMING_PATH, STATUS_PATH = {}, {}, "", ""
+# A combined MODE (e.g. "S1") is a list of SEGMENTS (= the presets it is made of), each with its own output folder, items, temperature, stages and estimates.
+# A normal MODE is one segment built from the config variables.
+SEGS = globals().get("SEGMENTS") or [dict(name="", runs=RUNS, out=OUT, n_steps=N_STEPS, k=K, stages=STAGES, run_stages=RUN_STAGES, n_steps_by_task=N_STEPS_BY_TASK,
+                                          est_hours=EST_HOURS, pool_by_task=POOL_BY_TASK, temperature=TEMPERATURE, seed_mode=SEED_MODE)]
+
+
+def use_segment(seg):
+    """Make the config variables (and timing.json / status.json) those of one segment."""
+    g = globals()
+    g.update(RUNS=seg["runs"], OUT=seg["out"], N_STEPS=seg["n_steps"], K=seg.get("k", g.get("K", 16)), STAGES=seg["stages"], RUN_STAGES=seg.get("run_stages", {}),
+             N_STEPS_BY_TASK=seg.get("n_steps_by_task", {}), EST_HOURS=seg.get("est_hours", {}), POOL_BY_TASK=seg.get("pool_by_task", {}),
+             TEMPERATURE=seg.get("temperature"), SEED_MODE=seg.get("seed_mode"))
+    os.makedirs(seg["out"], exist_ok=True)
+    g["TIMING_PATH"], g["STATUS_PATH"] = os.path.join(seg["out"], "timing.json"), os.path.join(seg["out"], "status.json")
+    g["timing"] = json.load(open(g["TIMING_PATH"])) if os.path.exists(g["TIMING_PATH"]) else {}
+    g["status"] = json.load(open(g["STATUS_PATH"])) if os.path.exists(g["STATUS_PATH"]) else {}
+
+
+def save_to_disk():
+    """Everything a finished run wrote is flushed to disk before the next run starts (markers are written atomically, last), so a timeout loses at most the run in progress."""
+    try:
+        os.sync()
+    except Exception:
+        pass
+
+
+def wait_gpu_free(max_s=120, limit_mib=1500):
+    """Wait until the previous stage has released the GPUs: starting vLLM on a still-occupied GPU is a classic way for a run to fail."""
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        try:
+            used = [int(x) for x in subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                                                   capture_output=True, text=True).stdout.split()]
+        except Exception:
+            return
+        if not used or max(used) < limit_mib:
+            return
+        time.sleep(5)
+    print(f"  (GPU memory still occupied after {max_s} s; continuing)", flush=True)
+
+
+def run(label, *args):
+    cmd = [sys.executable, EXP1, *args]
+    print(f"\\n$ {label}\\n  {' '.join(cmd)}", flush=True)   # the HF token is in the environment, never on the command line
+    t0 = time.time()
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in p.stdout:
+        print("  " + line.rstrip(), flush=True)
+    p.wait()
+    timing[label] = round(time.time() - t0, 1)
+    json.dump(timing, open(TIMING_PATH, "w"), indent=1)
+    if p.returncode != 0:
+        print(f"!! FAILED ({p.returncode}): {label}", flush=True)
+    return p.returncode
+
+
+def run_stage(label, marker, *args, retries=1):
+    """A stage counts as done only if the process exits 0 AND its done-marker file exists. Every outcome goes to status.json, so a missing run can never go unnoticed.
+    Retried ONCE (after the GPUs are free again) only for crashes that may be transient (non-zero exit code, e.g. GPU memory still occupied).
+    NOT retried: exit code 3 = deterministic error (bad configuration, canary failure, too few items: the same input fails again) and exit code 0 without a
+    done-marker (the same input gives the same result)."""
+    for attempt in range(retries + 1):
+        wait_gpu_free()
+        code = run(label, *args)
+        if code == 0 and os.path.exists(marker):
+            status[label] = "ok"
+            json.dump(status, open(STATUS_PATH, "w"), indent=1)
+            return True
+        if code == 0:
+            status[label] = "NO OUTPUT (exit code 0 but the done-marker is missing; not retried)"
+        elif code == DETERMINISTIC_EXIT:
+            status[label] = "FAILED (deterministic error, exit code 3; not retried)"
+        else:
+            status[label] = f"FAILED (exit code {code})"
+        json.dump(status, open(STATUS_PATH, "w"), indent=1)
+        retry = code not in (0, DETERMINISTIC_EXIT) and attempt < retries
+        print(f"!! {label}: {status[label]}" + (" - retrying once" if retry else ""), flush=True)
+        if not retry:
+            break
+    failures.append(label)
+    return False
+
+
+def rdir(model, task, style):
+    return os.path.join(OUT, f"{model.split('/')[-1]}__{task}" + ("" if style == "default" else f"__{style}"))
+
+
+out_of_time = False
+for seg in SEGS:
+    if out_of_time:
+        break
+    use_segment(seg)
+    if seg["name"]:
+        print(f"\\n######## segment {seg['name']} ({len(RUNS)} runs, out {OUT}) ########", flush=True)
+    for model, task, style in RUNS:
+        if (time.time() - T_START) / 3600 > TIME_BUDGET_H:
+            out_of_time = True
+            break
+        est_h = EST_HOURS.get((model, task, style), 0)
+        if est_h and (time.time() - T_START) / 3600 + est_h > TIME_BUDGET_H + 0.5 and not os.path.exists(os.path.join(rdir(model, task, style), "sample_config.json")):
+            print(f"SKIP for now: {model.split('/')[-1]}/{task}/{style} needs ~{est_h} h and would not finish inside this session; run this cell again in a new session.")
+            out_of_time = True
+            continue
+        d, sz = rdir(model, task, style), (model_size(model) or 0)
+        stages = RUN_STAGES.get((model, task, style), STAGES)
+        tp = 2 if sz > 4 else 1                                       # 7B / 8B fp16 needs both T4s
+        common = ["--model", model, "--task", task, "--out", OUT, "--prompt_style", style]
+        tag = f"{model.split('/')[-1]}/{task}" + ("" if style == "default" else f"/{style}")
+        if "sample" in stages and not os.path.exists(os.path.join(d, "sample_config.json")):
+            if not run_stage(f"sample {tag}", os.path.join(d, "sample_config.json"), "sample", *common, "--n_steps", str(N_STEPS_BY_TASK.get(task, N_STEPS)), "--k", str(K),
+                       "--min_valid", str(MIN_VALID), "--backend", BACKEND, "--tp", str(tp),
+                       *(["--pool_steps", str(POOL_BY_TASK[task])] if task in POOL_BY_TASK else []),
+                       *(["--temperature", str(TEMPERATURE)] if TEMPERATURE else []),
+                       *(["--seed_mode", SEED_MODE] if SEED_MODE else [])):
+                continue
+        if "hidden" in stages and os.path.exists(os.path.join(d, "sample_config.json")) \\
+                and not os.path.exists(os.path.join(d, "hidden_ids.json")):
+            if not run_stage(f"hidden {tag}", os.path.join(d, "hidden_ids.json"), "hidden", *common):
+                continue
+        # placebo for every size: >3.5B is split over both GPUs (device map). A failed placebo does not stop the rest.
+        if "placebo" in stages and model not in SKIP_PLACEBO and os.path.exists(os.path.join(d, "sample_config.json")) \\
+                and not os.path.exists(os.path.join(d, "placebo_post_ids.json")):
+            run_stage(f"placebo {tag}", os.path.join(d, "placebo_post_ids.json"), "hidden", *common, "--placebo")
+        save_to_disk()
+        print(f"  [{(time.time() - T_START) / 3600:.2f} h elapsed] {os.path.basename(rdir(model, task, style))}: stages saved", flush=True)
+print("\\n" + ("STOPPED: time budget reached; re-run this cell to resume." if out_of_time else "Part 1 run loop finished."))
+if failures:
+    print("FAILED stages (re-run to retry; fix the cause first):", failures)
+print()
+print("RUN SUMMARY (S = sample, H = hidden, P = placebo done; X = expected but MISSING; - = not planned):")
+missing = []
+for seg in SEGS:
+    use_segment(seg)
+    if seg["name"]:
+        print(f"  -- {seg['name']} ({OUT})")
+    for model, task, style in RUNS:
+        d = rdir(model, task, style)
+        stages = RUN_STAGES.get((model, task, style), STAGES)
+        marks = ""
+        for st, mk in (("sample", "sample_config.json"), ("hidden", "hidden_ids.json"), ("placebo", "placebo_post_ids.json")):
+            if st in stages:
+                have = os.path.exists(os.path.join(d, mk))
+                marks += st[0].upper() if have else "X"
+                if not have:
+                    missing.append((model.split("/")[-1], task, style, st) + ((seg["name"],) if seg["name"] else ()))
+            else:
+                marks += "-"
+        print(f"  {os.path.basename(d):52s} {marks}")
+if missing:
+    print("MISSING:", missing)
+    print("Put exactly these runs into a *_fix preset (same seeds, same items) and run it again.")
+else:
+    print("All planned stages are present.")
+use_segment(SEGS[0])                        # later cells: OUT / RUNS refer to the first segment; OUTS lists all output folders
+'''
+
+P1_LOOK = '''
+# Early look / go-no-go (no hidden states needed). Goal for a full run: >= ~5% of steps unanimous-wrong.
+# Kill rule: a full run needs >= 30 unanimous-wrong steps in total, i.e. >= 1.5% of 2000 steps (borderline); 5% gives ~100.
+import glob
+from collections import Counter
+print(f"{'run':40s} {'steps':>5s} {'unan_w':>6s} {'%unan_w':>7s} {'@2000':>6s} {'mixed':>5s} {'lowval%':>7s} {'sample_acc':>10s} "
+      f"{'vote_acc':>8s} {'mean_tok':>8s} {'trunc%':>6s} {'gpu_s':>6s}  verdict    stages")
+for p in sorted(q for o in OUTS for q in glob.glob(os.path.join(o, "*", "samples.jsonl"))):
+    d = os.path.dirname(p)
+    rows = [json.loads(l) for l in open(p)]
+    cfgp = os.path.join(d, "sample_config.json")
+    scfg = json.load(open(cfgp)) if os.path.exists(cfgp) else {}
+    c = Counter(r["label"]["category"] for r in rows)
+    n = len(rows)
+    S = [x for r in rows for x in r["samples"]]
+    use = [r for r in rows if r["label"]["category"] != "low_valid"]
+    sacc = sum(r["label"]["frac_correct"] for r in use) / max(1, len(use))
+    vacc = sum(1 for r in use if r["label"]["majority_correct"]) / max(1, len(use))
+    pct = 100 * c["unan_wrong"] / max(1, n)
+    verdict = "GO" if pct >= 5 else ("borderline" if pct >= 1.5 else "NO")
+    done = "".join(["S" if os.path.exists(cfgp) else "-",
+                    "H" if os.path.exists(os.path.join(d, "hidden_ids.json")) else "-",
+                    "P" if os.path.exists(os.path.join(d, "placebo_post_ids.json")) else "-"])
+    print(f"{os.path.basename(d):40s} {n:5d} {c['unan_wrong']:6d} {pct:6.1f}% {pct * 20:6.0f} {c['mixed']:5d} {100 * c['low_valid'] / max(1, n):6.1f}% "
+          f"{sacc:10.2f} {vacc:8.2f} {sum(x['n_tokens'] for x in S) / max(1, len(S)):8.0f} "
+          f"{100 * sum(1 for x in S if x['finish'] == 'length') / max(1, len(S)):5.1f}% {scfg.get('sampling_seconds', float('nan')):6.0f}  {verdict:10s} {done}")
+    if c["low_valid"] / max(1, n) > 0.3:
+        print(f"   WARNING: {c['low_valid'] / n:.0%} of steps dropped as low_valid (truncated / unparsable answers).")
+    if n < 100:
+        print(f"   NOTE: only {n} steps: percentages are very rough (smoke run?).")
+print("\\nverdict: GO >= 5% unanimous-wrong | borderline 1.5-5% | NO < 1.5%.  trunc% = samples cut off by the token cap (counted invalid).")
+print("\\nmeasured wall time per stage (seconds):")
+for k, v in timing.items():
+    print(f"  {k:50s} {v:8.0f}")
+print("\\nNext: Save Version (Save & Run All) so the output folder becomes this notebook's output.")
+'''
+
+P1_COMPARE = '''
+# Cost vs consensus errors across prompt styles (reads samples.jsonl only). With COMPARE_ROOTS pointing at earlier default-prompt
+# runs on the SAME steps (same seed / n_steps), the PAIRED section shows what happens to each default unanimous-wrong step.
+# compare: strict AND lenient labelling. regress: split-half (regression-to-the-mean) control for the cot effect.
+# concentration: do wrong answers concentrate or disperse under cot? (all three read samples.jsonl only)
+for _o in OUTS:                       # one analysis per output folder (a combined MODE has several; same-named runs of different folders must not be mixed)
+    for cmd in ("compare", "regress", "concentration"):
+        r = subprocess.run([sys.executable, "/kaggle/working/exp1.py", cmd, "--roots", _o, *COMPARE_ROOTS, "--out", _o],
+                           capture_output=True, text=True)
+        print(f"##### {cmd} ({_o})\\n", r.stdout[-9000:], r.stderr[-1500:])
+'''
+
+P1_JUDGE = '''
+# LLM-judge grader for trivia, validated on the 150 hand-labelled audit rows. RUNS AUTOMATICALLY at the end of any MODE when the audit CSV exists (nothing else to switch on).
+#   * AUDIT_CSV = path of the hand-labelled CSV (add it to the notebook as a Kaggle dataset). Leave "" to auto-find /kaggle/input/**/trivia_audit*.csv.
+#   * JUDGE_MODELS = the judge models to validate (default: both, ~5-8 min each incl. start-up). Set JUDGE_MODELS = [] to switch the cell off.
+#   * It judges ONLY the audit rows. Judging all wrong (item, answer) pairs of the trivia runs is a separate, manual step: set PAIRS_RUNS + JUDGE_PAIRS_MODEL.
+# Outputs: /kaggle/working/judge/<model>_audit_judged.csv (hand_label + llm_judge) and /kaggle/working/judge/<model>/judge_eval.json (+ the printed table).
+import glob, os, shutil, subprocess, sys, time
+AUDIT_CSV = ""
+JUDGE_MODELS = ["Qwen/Qwen2.5-7B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"]
+PAIRS_RUNS = ""            # manual, optional: folder with the trivia run folders to judge ALL their distinct wrong answers; "" = skip
+JUDGE_PAIRS_MODEL = ""     # the judge model for PAIRS_RUNS
+JUDGE_LATEST_START_H = 11.4   # do not start a judge later than this many hours after the run loop started (Kaggle stops at 12 h)
+EXP1 = "/kaggle/working/exp1.py"
+_audit = AUDIT_CSV or next(iter(sorted(glob.glob("/kaggle/input/**/trivia_audit*.csv", recursive=True))), "")
+_hours = lambda: (time.time() - T_START) / 3600 if "T_START" in globals() else 0.0
+if not (JUDGE_MODELS and _audit and os.path.isfile(_audit)):
+    print(f"JUDGE CELL SKIPPED: audit CSV '{_audit or AUDIT_CSV}' " + ("not found" if JUDGE_MODELS else "(JUDGE_MODELS is empty)") + ". Add the labelled CSV as a dataset and/or set AUDIT_CSV.")
+else:
+    print(f"judge cell: audit rows from {_audit}; judges {JUDGE_MODELS}")
+    if "wait_gpu_free" in globals():
+        wait_gpu_free()
+    if any(m.startswith("meta-llama/") for m in JUDGE_MODELS + [JUDGE_PAIRS_MODEL]):
+        _t = _get_hf_token() if "_get_hf_token" in globals() else os.environ.get("HF_TOKEN")
+        if _t:
+            os.environ["HF_TOKEN"] = _t
+    os.makedirs("/kaggle/working/judge", exist_ok=True)
+    for jm in JUDGE_MODELS:
+        if _hours() > JUDGE_LATEST_START_H:
+            print(f"skipping judge {jm}: {_hours():.1f} h elapsed (> {JUDGE_LATEST_START_H} h); run this cell alone in the next session")
+            continue
+        tag = jm.split("/")[-1]
+        dst = f"/kaggle/working/judge/{tag}_audit.csv"
+        shutil.copy(_audit, dst)
+        p = subprocess.run([sys.executable, EXP1, "judge_trivia", "--labels", dst, "--model", jm, "--judge_backend", "vllm", "--tp", "2"])
+        if p.returncode != 0:
+            print(f"!! judge {jm} failed (exit {p.returncode}); continuing")
+            continue
+        r = subprocess.run([sys.executable, EXP1, "judge_eval", "--labels", dst.replace(".csv", "_judged.csv"), "--out", f"/kaggle/working/judge/{tag}"], capture_output=True, text=True)
+        print(f"#### judge {jm} on the hand labels")
+        print(r.stdout[-3000:], r.stderr[-800:])
+    if PAIRS_RUNS and JUDGE_PAIRS_MODEL:
+        subprocess.run([sys.executable, EXP1, "judge_trivia", "--roots", PAIRS_RUNS, "--model", JUDGE_PAIRS_MODEL, "--judge_backend", "vllm", "--tp", "2",
+                        "--out", "/kaggle/working/judge/pairs"])
+'''
+
+def p1_cells(mode=None, judge=True, intro=None):
+    """The Part 1 cells. mode: the MODE string is fixed in the config cell (nobody edits cell 7); judge=False sets JUDGE_MODELS = [] (judge cell OFF)."""
+    cfg_src = P1_CONFIG.replace('MODE = "smoke"  ', f'MODE = "{mode}"  ', 1) if mode else P1_CONFIG
+    assert not mode or f'MODE = "{mode}"' in cfg_src
+    judge_src = P1_JUDGE if judge else P1_JUDGE.replace('JUDGE_MODELS = ["Qwen/Qwen2.5-7B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"]', 'JUDGE_MODELS = []', 1)
+    assert judge or "JUDGE_MODELS = []" in judge_src
+    return [
+        md(intro or P1_INTRO), md("## 1. Install"), code(P1_INSTALL),
+        md("## 2. Write the experiment script (self-contained)"), code(P1_WRITE),
+        md("## 3. Config (choose MODE) and Hugging Face token"), code(cfg_src), code(P1_TOKEN),
+        md("## 3b. Dataset check (knowledge tasks)"), code(P1_DATA_CHECK),
+        md("## 4. (Optional) placebo load test for the big models"), code(P1_PLACEBO_CHECK), md(P1_EST),
+        md("## 5. Run (resumable)"), code(P1_LOOP),
+        md("## 6. Early look: unanimous-wrong share, accuracy, answer length, GPU seconds"), code(P1_LOOK),
+        md("## 7. Prompt-style comparison (cost vs consensus errors)"), code(P1_COMPARE),
+        md("## 8. LLM-judge grader for trivia (S1 only: validation on the hand labels)" if judge else "## 8. LLM-judge cell (OFF in this session: it runs in S1 only)"), code(judge_src),
+    ]
+
+
+SESSION_INTRO = {
+    "S1": ("S1", "phase2a (Qwen2.5-7B `direct`, 5 tasks, sample + hidden + placebo) + phase2b_trivia + phase2b_code (Qwen3-8B thinking OFF / ON) + phase2e (T = 1.0)", "~10.4 h", True,
+           "Output: `/kaggle/working/runs_S1/` (p2a, p2b, p2e) and `/kaggle/working/judge/`. Needs Internet ON and the labelled audit CSV as a dataset (the judge cell runs at the end)."),
+    "S2": ("S2", "phase2b_gsm8k (Qwen3-8B thinking OFF / ON, all 1319 items) + phase2c (CRUXEval, all 800 items: Qwen2.5-7B default + cot, Llama-3.1-8B direct + cot)", "~9.7 h", False,
+           "Output: `/kaggle/working/runs_S2/` (p2b, p2c). Needs Internet ON and the HF_TOKEN secret (Llama-3.1-8B licence accepted)."),
+    "S3": ("S3", "phase2d (PopQA, 2000 items stratified by popularity: Qwen2.5-7B default + cot, Llama-3.1-8B direct + cot)", "~3.3 h", False,
+           "Output: `/kaggle/working/runs_S3/` (p2d). Needs Internet ON and the HF_TOKEN secret (Llama-3.1-8B licence accepted)."),
+}
+
+
+def session_intro(k):
+    name, what, est, judge, note = SESSION_INTRO[k]
+    return (f"# Experiment 1, Phase 2, session {name} (GPU T4 x2)\n\n**MODE is already set to `{name}`: do not edit anything.** Contents: {what}. Guard estimate {est} (budget 11 h; "
+            f"the loop does not start a run that cannot finish in the session; the notebook is resumable, just run it again). {note}\n\n"
+            "Sessions S1, S2 and S3 run the SAME `exp1.py` (its SHA-256 is printed in the config cell and saved in every `sample_config.json`), the same seeds and the same item lists; "
+            "each writes only to its own `runs_<session>` folder.\n\n---\n\n" + P1_INTRO)
+
+
+save("exp1_part1_gpu.ipynb", p1_cells())
+for _k in ("S1", "S2", "S3"):
+    save(f"exp1_{_k}.ipynb", p1_cells(mode=_k, judge=SESSION_INTRO[_k][3], intro=session_intro(_k)))
+
+
+
+# ===========================================================================
+# PART 2 (CPU)
+# ===========================================================================
+
+P2_INTRO = """
+# Experiment 1, Part 2 (CPU only): analysis and plot
+
+**The idea, in simple English.** A model answers one step of a task 16 times. Usually the answers disagree and majority voting fixes
+most mistakes. Sometimes **all 16 answers are the same and wrong** (a *unanimous error*); voting cannot catch those. We train a small
+linear probe on the model's hidden states and ask whether it still flags those wrong answers.
+
+* Flagged by the probe -> **Type A** ("knows but does not say").
+* Missed -> **Type B** (relative to *this* model and *this* kind of probe).
+
+**How to read `type_a_vs_size.png`.**
+* One column per task. x-axis: model size (billions of parameters, log scale). **Marker shape = model family** (circle / square).
+* Bottom row: **Type A share, corrected for chance.** **0 = no better than guessing, 1 = catches every unanimous error.**
+  It is a *lower bound* (even a perfect probe misses a few at the 10% false-alarm rate, and Type B rows blur the training labels).
+* Top row: AUROC on the unanimous steps (0.5 = guessing).
+* Thick blue line = headline probe (trained on unanimous steps only); whiskers = its 95% group-bootstrap interval (all other intervals are in `report.csv`).
+* Dashed lines use **no hidden states**: placebo (random-weight model), text-only, and the output-only baseline
+  (answer length + log-prob combined). **The probe must beat these.** The summary table has `beats_output_baseline`, `beats_placebo`
+  and `beats_text` columns: paired bootstrap tests (same resampled groups) of the headline probe against each baseline.
+* A run with fewer than 30 unanimous-wrong steps is **noisy**; the notebook warns.
+
+**Memory:** hidden states are read from disk one layer at a time (float16 memmap), so even 5000-step 8B runs fit in a few GB of RAM.
+
+**This notebook needs no GPU and no torch.** It reads the Part 1 output files. On Kaggle (CPU notebook): add the Part 1 notebook's
+**output** as input data. On a laptop: put the `runs` folder next to the notebook and set `RUNS_IN = "./runs"`.
+"""
+
+P2_INSTALL = '''
+import subprocess, sys
+r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "numpy", "scipy", "scikit-learn", "matplotlib", "pandas", "joblib"],
+                   capture_output=True, text=True)
+print("deps ok" if r.returncode == 0 else r.stderr[-1500:])
+'''
+
+P2_WRITE = "%%writefile exp1.py\n" + src
+
+P2_CONFIG = '''
+# Config. RUNS_IN = where Part 1 saved its files; OUT = writable working copy (Kaggle inputs are read-only).
+import os, glob, json, math, re, shutil, subprocess, sys, time
+RUNS_IN = "/kaggle/input" if os.path.isdir("/kaggle/input") else "./runs"   # laptop: set e.g. r"C:\\projects\\blindspot\\runs"
+OUT = "/kaggle/working/runs_analysis" if os.path.isdir("/kaggle/working") else "./runs_analysis"
+REPEATS, BOOT = 5, 1        # repeated grouped CV, bootstrap CIs. Faster: REPEATS=1, BOOT=0
+N_JOBS = min(os.cpu_count() or 1, 6)   # each worker copies a layer slice (7B: ~25-100 MB); 20 workers ran a 24 GB laptop out of RAM
+LAYER_STRIDE = 1            # 2 = inner layer selection tries every 2nd layer (about 2x faster)
+EXP1 = os.path.abspath("exp1.py")
+print(dict(RUNS_IN=RUNS_IN, OUT=OUT, N_JOBS=N_JOBS))
+'''
+
+P2_COPY = '''
+# Find Part 1 runs (anything with a sample_config.json = finished sampling) and copy them into the writable OUT.
+found = sorted(glob.glob(os.path.join(RUNS_IN, "**", "sample_config.json"), recursive=True))
+found = [os.path.dirname(p) for p in found if "runs_smoke" not in p]   # smoke runs are never analysed
+print(f"found {len(found)} run folders under {RUNS_IN}")
+os.makedirs(OUT, exist_ok=True)
+runs = []
+for src_dir in found:
+    dst = os.path.join(OUT, os.path.basename(src_dir))
+    if not os.path.exists(os.path.join(dst, "sample_config.json")):
+        shutil.copytree(src_dir, dst, dirs_exist_ok=True)
+    cfg = json.load(open(os.path.join(dst, "sample_config.json")))
+    ready = os.path.exists(os.path.join(dst, "hidden_ids.json"))
+    has_placebo = os.path.exists(os.path.join(dst, "placebo_post_ids.json"))
+    print(f"  {os.path.basename(dst):44s} model={cfg['model']} style={cfg.get('prompt_style', 'default')}  hidden={'yes' if ready else 'MISSING'}  placebo={'yes' if has_placebo else 'no'}")
+    if ready:
+        runs.append((dst, cfg))
+if not runs:
+    print("!! No complete runs found. Check RUNS_IN / that Part 1's output was added as input data.")
+'''
+
+P2_LOOP = '''
+# Analyze each run (resumable: skipped if analysis.json exists). Each run is its own process.
+timing = {}
+failures = []
+for dst, cfg in runs:
+    name = os.path.basename(dst)
+    if os.path.exists(os.path.join(dst, "analysis.json")):
+        if "paired_vs_placebo" not in json.load(open(os.path.join(dst, "analysis.json"))):
+            # analysed before the paired tests / saved out-of-fold scores existed: cheap re-score (same seeds, reproduces the numbers)
+            cmd = [sys.executable, EXP1, "rescore", "--model", cfg["model"], "--task", cfg["task"], "--out", OUT,
+                   "--prompt_style", cfg.get("prompt_style", "default"), "--boot", str(BOOT), "--n_jobs", str(N_JOBS),
+                   "--layer_stride", str(LAYER_STRIDE)]
+            print("\\n$ (rescore)", " ".join(cmd), flush=True)
+            subprocess.run(cmd)
+        else:
+            print("skip (done):", name)
+        continue
+    cmd = [sys.executable, EXP1, "analyze", "--model", cfg["model"], "--task", cfg["task"], "--out", OUT,
+           "--min_valid", str(cfg.get("min_valid", 12)), "--prompt_style", cfg.get("prompt_style", "default"),
+           "--repeats", str(REPEATS), "--boot", str(BOOT),
+           "--n_jobs", str(N_JOBS), "--layer_stride", str(LAYER_STRIDE)]
+    print("\\n$", " ".join(cmd), flush=True)
+    t0 = time.time()
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in p.stdout:
+        print("  " + line.rstrip(), flush=True)
+    p.wait()
+    timing[name] = round(time.time() - t0)
+    if p.returncode != 0:
+        failures.append(name)
+        print("!! FAILED:", name)
+print("\\nanalysis wall time (s):", timing)
+if failures:
+    print("FAILED:", failures)
+'''
+
+P2_KILL = '''
+# Kill-rule check: fewer than 30 unanimous-wrong steps => the probe result is noisy.
+print(f"{'run':36s} {'n_steps':>7s} {'unan_wrong':>10s} {'unan_corr':>9s} {'low_valid':>9s}")
+for p in sorted(glob.glob(os.path.join(OUT, "*", "analysis.json"))):
+    a = json.load(open(p))
+    print(f"{os.path.basename(os.path.dirname(p)):36s} {a['n_analysis']:7d} {a['n_unan_wrong']:10d} {a['n_unan_correct']:9d} {a['low_valid_frac']:9.2f}")
+    if a["n_unan_wrong"] < 30:
+        print(f"   WARNING: only {a['n_unan_wrong']} unanimous-wrong steps (< 30). Result is NOISY; do not read the Type A share (kill rule).")
+    if a["low_valid_frac"] > 0.3:
+        print(f"   WARNING: {a['low_valid_frac']:.0%} of steps dropped as low_valid.")
+    if a.get("logprob_rows_missing"):
+        print(f"   WARNING: log-prob missing for {a['logprob_rows_missing']} steps; log-prob and combined baselines skipped.")
+    if not any(pr["probe"].startswith("placebo_") for pr in a.get("probes", [])):
+        print("   NOTE: no placebo results for this run (placebo hidden states missing).")
+'''
+
+P2_REPORT = '''
+r = subprocess.run([sys.executable, EXP1, "report", "--out", OUT], capture_output=True, text=True)
+print(r.stdout[-8000:], r.stderr[-2000:])
+'''
+
+P2_ROUTER = '''
+# "Think only when flagged": accuracy vs GPU cost of routing steps from the terse (default-prompt) answer to the cot answer.
+# Needs, for the same steps: a default-prompt run with hidden states (analysed above) and a cot run (sample only), both under OUT.
+r = subprocess.run([sys.executable, EXP1, "router", "--roots", OUT, "--out", OUT], capture_output=True, text=True)
+print(r.stdout[-9000:], r.stderr[-2000:])
+from IPython.display import Image, display
+if os.path.exists(os.path.join(OUT, "router_curves.png")):
+    display(Image(filename=os.path.join(OUT, "router_curves.png")))
+'''
+
+P2_STYLES = '''
+# Knowledge-vs-execution analyses (terse style vs cot, same items). CPU only. `killer` needs the terse run's oof_scores.npz (written by analyze above):
+# among terse-unanimous-wrong items, does the out-of-fold probe score predict "cot will NOT fix it"? (placebo / text / output controls included)
+for cmd in ("compare", "regress", "concentration", "killer"):
+    r = subprocess.run([sys.executable, EXP1, cmd, "--roots", OUT, "--out", OUT], capture_output=True, text=True)
+    print(f"##### {cmd}\\n", r.stdout[-12000:], r.stderr[-1500:])
+'''
+
+P2_SHOW = '''
+from IPython.display import Image, display
+import pandas as pd
+for f in ("type_a_vs_size.png", "layer_curves.png"):
+    p = os.path.join(OUT, f)
+    if os.path.exists(p):
+        display(Image(filename=p))
+hp = os.path.join(OUT, "headline.csv")
+if os.path.exists(hp):
+    pd.set_option("display.width", 300, "display.max_columns", 40)
+    print("Summary (typeA = chance-corrected Type A share, 95% CI; 0 = chance; lower bound). beats_output_baseline = paired bootstrap vs output len+logprob:")
+    display(pd.read_csv(hp))
+'''
+
+P2_EST = """
+**Rough CPU time for `analyze`.** Measured on a 20-core laptop with the full settings (5 repeats, bootstrap on): **Qwen2.5-3B 38 min** (20 workers),
+**Qwen2.5-7B 73 min** (6 workers), at ~2000 steps. Expect about the same per 3B-8B run; 3 repeats and `LAYER_STRIDE = 2` cut it by roughly half.
+"""
+
+save("exp1_part2_cpu.ipynb", [
+    md(P2_INTRO), md("## 1. Install (CPU libraries only)"), code(P2_INSTALL),
+    md("## 2. Write the script"), code(P2_WRITE),
+    md("## 3. Config and load Part 1 files"), code(P2_CONFIG), code(P2_COPY), md(P2_EST),
+    md("## 4. Analyze (resumable)"), code(P2_LOOP),
+    md("## 5. Kill-rule check"), code(P2_KILL),
+    md("## 6. Report"), code(P2_REPORT), code(P2_SHOW),
+    md("## 7. (Optional, minor) Router: think only when flagged. Needs a default-prompt run with hidden states AND a cot run on the same items"), code(P2_ROUTER),
+    md("## 8. Prompt styles: strict vs lenient table, split-half control for regression to the mean, error concentration, and the killer test (does the probe predict that cot will NOT fix an error?)"), code(P2_STYLES),
+])
+
+# ===========================================================================
+# JUDGE notebook (GPU): LLM-judge every wrong (item, answer) pair of the trivia and PopQA runs. No sampling.
+# ===========================================================================
+
+PJ_INTRO = """
+# Experiment 1: the final LLM-judge job (GPU T4 x2, judge only, no sampling)
+
+**MODE is fixed (`JUDGE`): do not edit anything.** Needs: Internet ON (public datasets for the gold aliases), the HF_TOKEN secret (Llama-3.1-8B licence accepted) and the
+input dataset (see below). Estimated GPU time: about 2.2 h (budget 11 h; a time guard stops the judging cleanly and a re-run resumes from the checkpoint).
+
+**Input dataset.** Create a Kaggle dataset from the zip made by `python pack_judge_input.py` (only `samples.jsonl` + `sample_config.json` of every trivia / PopQA run, about 50 MB)
+and add it to this notebook. The notebook finds it automatically (any `/kaggle/input/*` folder that holds run folders).
+
+**Steps.**
+1. **Main judge: Llama-3.1-8B-Instruct** judges every distinct (item, answer) pair that the v2 grader calls wrong, over ALL trivia and PopQA runs (old and new): `runs_JUDGE/llama/judge_cache.json`.
+2. **Cross-check: Qwen2.5-7B-Instruct** judges the pairs that ONLY Llama runs produced, plus a random calibration sample (3000) of pairs no Llama run produced: `runs_JUDGE/qwen_crosscheck/judge_cache.json`.
+3. `judge_compare` (CPU): the self-bias of the Llama judge = (P(Llama says correct) - P(Qwen says correct)) on Llama's own answers minus the same difference on the calibration answers (difference-in-differences).
+
+**Download at the end:** the whole `runs_JUDGE` folder (the two `judge_cache.json`, `judge_compare.json`, `status.json`; the `judge_partial.jsonl` checkpoints can be deleted).
+Afterwards, on the laptop: `python exp1.py graders --roots <runs> --judge_cache runs_JUDGE/llama/judge_cache.json` gives v2 / v3 / v2+judge side by side for trivia and PopQA.
+"""
+
+PJ_CONFIG = """
+# Config (fixed). The judge pipeline needs vLLM; MODE is fixed so nobody edits this cell.
+import math, os, glob
+MODE = "JUDGE"
+JUDGE_MAIN = "meta-llama/Llama-3.1-8B-Instruct"
+JUDGE_CROSS = "Qwen/Qwen2.5-7B-Instruct"
+N_CALIB = 3000                 # calibration pairs (no Llama answer) added to the cross-check
+CHUNK = 8000                   # pairs per vLLM call; a checkpoint (judge_partial.jsonl) is written after every chunk
+TIME_BUDGET_H = 11.0           # stop cleanly before Kaggle's 12 h limit; just re-run to resume
+OUT = "/kaggle/working/runs_JUDGE"
+S_PER_PAIR = 0.07              # estimated judge seconds per pair on 2 x T4 (13,582 pairs ~ 15 min was the earlier estimate; NOT yet measured)
+EST_LOAD_S = 400               # start-up + model download
+INPUT_ROOT = ""                # "" = auto-detect the Kaggle input dataset that contains run folders
+if not INPUT_ROOT:
+    cands = sorted({os.path.relpath(p, "/kaggle/input").split(os.sep)[0] for p in glob.glob("/kaggle/input/**/sample_config.json", recursive=True)})
+    if len(cands) != 1:
+        raise SystemExit("Expected exactly ONE input dataset with run folders (sample_config.json + samples.jsonl) under /kaggle/input, found: %s. Add the judge-input dataset "
+                         "(zip made by pack_judge_input.py) or set INPUT_ROOT." % (cands or "none"))
+    INPUT_ROOT = os.path.join("/kaggle/input", cands[0])
+n_runs = len(glob.glob(os.path.join(INPUT_ROOT, "**", "sample_config.json"), recursive=True))
+print(dict(MODE=MODE, INPUT_ROOT=INPUT_ROOT, run_folders=n_runs, OUT=OUT, BACKEND=BACKEND))
+if n_runs < 20:
+    raise SystemExit(f"only {n_runs} run folders in {INPUT_ROOT}; expected about 25 (all trivia / PopQA runs, old and new)")
+RUNS = [(JUDGE_MAIN, "judge", "judge"), (JUDGE_CROSS, "judge", "judge")]      # only used by the HF-token cell below (which models are gated)
+import hashlib
+try:
+    print("exp1.py sha256:", hashlib.sha256(open("/kaggle/working/exp1.py", "rb").read()).hexdigest())
+except OSError:
+    pass
+"""
+
+PJ_RUN = """
+# Run the judge steps (each its own process; resumable: a step is skipped when its judge_cache.json exists; the checkpoint inside a step makes a crash cheap).
+import json, subprocess, sys, time
+EXP1 = "/kaggle/working/exp1.py"
+T_START = time.time()
+os.makedirs(OUT, exist_ok=True)
+STATUS_PATH = os.path.join(OUT, "status.json")
+status = json.load(open(STATUS_PATH)) if os.path.exists(STATUS_PATH) else {}
+failures = []
+STEPS = [("llama_main", JUDGE_MAIN, "all", os.path.join(OUT, "llama"), "~71,445 pairs"),
+         ("qwen_crosscheck", JUDGE_CROSS, "crosscheck", os.path.join(OUT, "qwen_crosscheck"), "~25,700 pairs")]
+
+
+def wait_gpu_free(max_s=120, limit_mib=1500):
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        try:
+            used = [int(x) for x in subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split()]
+        except Exception:
+            return
+        if not used or max(used) < limit_mib:
+            return
+        time.sleep(5)
+
+
+def run_step(name, model, subset, out, what):
+    marker = os.path.join(out, "judge_cache.json")
+    if os.path.exists(marker):
+        status[name] = "ok"
+        print(f"skip (done): {name}")
+        return True
+    left_min = TIME_BUDGET_H * 60 - (time.time() - T_START) / 60
+    if left_min < 25:
+        print(f"SKIP for now: {name} ({what}): only {left_min:.0f} min of the session left; run this cell again in a new session (the checkpoint is kept).")
+        status[name] = "NOT STARTED (time budget)"
+        return False
+    for attempt in range(2):
+        wait_gpu_free()
+        cmd = [sys.executable, EXP1, "judge_trivia", "--roots", INPUT_ROOT, "--model", model, "--judge_backend", "vllm", "--tp", "2", "--out", out,
+               "--pair_subset", subset, "--n_calib", str(N_CALIB), "--chunk", str(CHUNK), "--max_minutes", str(max(10, left_min - 10))]
+        print(f"\\n$ {name}: {what}\\n  {' '.join(cmd)}", flush=True)
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for line in p.stdout:
+            print("  " + line.rstrip(), flush=True)
+        p.wait()
+        if os.path.exists(marker):
+            status[name] = "ok"
+            json.dump(status, open(STATUS_PATH, "w"), indent=1)
+            return True
+        status[name] = f"INCOMPLETE (exit {p.returncode}); re-run to resume from judge_partial.jsonl"
+        json.dump(status, open(STATUS_PATH, "w"), indent=1)
+        if p.returncode == 0:
+            break                       # stopped by the time guard (not a crash): no retry
+        print(f"!! {name}: exit {p.returncode}" + (" - retrying once (resumes from the checkpoint)" if attempt == 0 else ""), flush=True)
+    failures.append(name)
+    return False
+
+
+for name, model, subset, out, what in STEPS:
+    if not run_step(name, model, subset, out, what):
+        if name == "llama_main":
+            break                       # the cross-check is only meaningful next to the main judge
+json.dump(status, open(STATUS_PATH, "w"), indent=1)
+print("\\nSTATUS:", status)
+if failures:
+    print("FAILED / incomplete steps (re-run this cell to resume):", failures)
+"""
+
+PJ_COMPARE = """
+# Self-bias of the Llama judge (CPU): needs both judge_cache.json files.
+a, b = os.path.join(OUT, "llama", "judge_cache.json"), os.path.join(OUT, "qwen_crosscheck", "judge_cache.json")
+if os.path.exists(a) and os.path.exists(b):
+    r = subprocess.run([sys.executable, "/kaggle/working/exp1.py", "judge_compare", "--judge_cache", a, "--judge_cache2", b, "--out", OUT], capture_output=True, text=True)
+    print(r.stdout[-6000:], r.stderr[-1500:])
+else:
+    print("judge_compare skipped: both judge_cache.json files are needed (run the cell above again until the status says ok).")
+print("\\nFiles to download:", [os.path.join(dp, f) for dp, _, fs in os.walk(OUT) for f in fs if not f.endswith(".jsonl")])
+"""
+
+save("exp1_JUDGE.ipynb", [
+    md(PJ_INTRO), md("## 1. Install"), code(P1_INSTALL),
+    md("## 2. Write the experiment script (self-contained)"), code(P1_WRITE),
+    md("## 3. Config (fixed) and Hugging Face token"), code(PJ_CONFIG), code(P1_TOKEN),
+    md("## 4. Judge (resumable, time-guarded)"), code(PJ_RUN),
+    md("## 5. Self-bias of the Llama judge"), code(PJ_COMPARE),
+])
+
+
+# ===========================================================================
+# PROMPT notebook (GPU): better "thinking" prompts on the knowledge tasks (recall, stepback) vs a same-session re-run of cot, on the stored UW selections + controls.
+# ===========================================================================
+import os as _os
+_PIP = _os.path.join("runs_combined", "phase2", "prompt_items.json")
+_PI = json.load(open(_PIP)) if _os.path.exists(_PIP) else {}
+PROMPT_ITEMS = {k: {"model": v["model"], "task": v["task"], "n_pool": v["n_pool"], "seed": v["seed"], "ids": v["ids"]} for k, v in _PI.items()}
+PROMPT_STYLES_TEST = ["cot", "recall", "stepback"]
+# seconds per item (16 samples) of the stored full-size cot runs, start-up excluded; recall / stepback assumed up to 2x cot (longer replies); used only by the time guard
+PROMPT_COT_S_PER_ITEM = {("Qwen/Qwen2.5-7B-Instruct", "trivia"): 0.72, ("Qwen/Qwen2.5-7B-Instruct", "popqa"): 0.87,
+                         ("meta-llama/Llama-3.1-8B-Instruct", "trivia"): 4.06, ("meta-llama/Llama-3.1-8B-Instruct", "popqa"): 3.45}
+PROMPT_LOAD_S = 360              # model load + canary per run
+PROMPT_STYLE_FACTOR = {"cot": 1.0, "recall": 2.0, "stepback": 2.0}
+
+PP_INTRO = """
+# Experiment 1: prompt test on the knowledge tasks (GPU T4 x2)
+
+**MODE is fixed (`PROMPT`): do not edit anything.** Question: is the low repair of knowledge errors just our plain CoT prompt? Two structured "thinking" prompts are tested on the
+items that were unanimous-wrong on terse samples 1-8 in the stored runs (plus a random 200-item control per model x task):
+
+* `recall`: "Before answering, write down the key facts you remember about the people, places, dates or things in the question, in 2-5 short lines. Then use those facts to reason to the answer."
+* `stepback` (Step-Back prompting, Zheng et al. 2023): "First ask yourself a more general background question about this topic and answer it. Then use that background to answer the original question."
+* `cot`: the plain cot prompt, **re-run in this session** on the same items (same vLLM version), so the new prompts are compared with cot under identical conditions.
+
+Same system prompt, ANSWER line, K = 16, T = 0.7, seed 0 (seed_mode engine), max_tokens 1024. Models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct; tasks: trivia, PopQA. 12 sampling runs, then the
+Llama-3.1-8B judge (prompt v2) on the NEW wrong (item, answer) pairs only.
+
+**Needs:** Internet ON (datasets and models), the **HF_TOKEN** secret (Llama-3.1-8B: 6 sampling runs and the judge step), GPU T4 x2. **Optional input dataset:** the earlier
+`judge_cache.json` (Llama judge, 71,445 pairs); with it only new pairs are judged, without it all wrong pairs of these runs are judged (slower, same result).
+Estimated time: about 4-6 h (budget 11 h; a time guard skips what would not finish, re-running the notebook resumes). **Download at the end:** the whole `runs_PROMPT` folder.
+"""
+
+PP_CONFIG = '''
+# Config (fixed). Items: the ids are embedded below (made by runs_combined/phase2/prompt_items.py from the stored runs); they are written to prompt_items/ and passed with --ids_file.
+import json, os, glob, hashlib
+MODE = "PROMPT"
+OUT = "/kaggle/working/runs_PROMPT"
+ITEM_DIR = "/kaggle/working/prompt_items"
+K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE = 16, 12, 0.7, 0, "engine"
+TIME_BUDGET_H = 11.0
+JUDGE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
+STYLES = __STYLES__
+ITEMS = __ITEMS__
+COT_S_PER_ITEM = {tuple(k.split("|")): v for k, v in __COTS__.items()}
+STYLE_FACTOR = __FACTOR__
+LOAD_S = __LOAD__
+os.makedirs(ITEM_DIR, exist_ok=True)
+RUNS, IDS_FILE, N_POOL, EST_HOURS = [], {}, {}, {}
+for key, it in ITEMS.items():
+    model, task = it["model"], it["task"]
+    p = os.path.join(ITEM_DIR, f"{model.split('/')[-1]}__{task}.json")
+    json.dump({"ids": it["ids"]}, open(p, "w"))
+    for style in STYLES:
+        RUNS.append((model, task, style))
+        IDS_FILE[(model, task, style)] = p
+        N_POOL[(model, task, style)] = it["n_pool"]
+        EST_HOURS[(model, task, style)] = round((LOAD_S + len(it["ids"]) * COT_S_PER_ITEM[(model, task)] * STYLE_FACTOR[style]) / 3600, 2)
+RUNS.sort(key=lambda r: (r[0].startswith("meta-llama"), r[1], STYLES.index(r[2])))      # cheap Qwen runs first; cot first within a model x task
+PREV = sorted(glob.glob("/kaggle/input/**/judge_cache.json", recursive=True))
+if len(PREV) > 1:
+    raise SystemExit(f"more than one judge_cache.json under /kaggle/input: {PREV}; attach only the Llama judge cache")
+PREV_JUDGE_CACHE = PREV[0] if PREV else ""
+print(dict(MODE=MODE, OUT=OUT, runs=len(RUNS), items={k: len(v["ids"]) for k, v in ITEMS.items()}, est_total_h=round(sum(EST_HOURS.values()), 2),
+           prev_judge_cache=PREV_JUDGE_CACHE or "none (all wrong pairs are judged)"))
+try:
+    print("exp1.py sha256:", hashlib.sha256(open("/kaggle/working/exp1.py", "rb").read()).hexdigest())
+except OSError:
+    pass
+'''.replace("__STYLES__", json.dumps(PROMPT_STYLES_TEST)).replace("__ITEMS__", json.dumps(PROMPT_ITEMS)).replace(
+    "__COTS__", json.dumps({f"{m}|{t}": v for (m, t), v in PROMPT_COT_S_PER_ITEM.items()})).replace("__FACTOR__", json.dumps(PROMPT_STYLE_FACTOR)).replace("__LOAD__", str(PROMPT_LOAD_S))
+
+PP_RUN = r'''
+# Run loop: one `python exp1.py sample` process per run (frees GPU memory); a run is skipped when its sample_config.json (written last) exists; time guard; status.json; RUN SUMMARY.
+import subprocess, sys, time
+EXP1 = "/kaggle/working/exp1.py"
+DETERMINISTIC_EXIT = 3
+T_START = time.time()
+os.makedirs(OUT, exist_ok=True)
+STATUS_PATH = os.path.join(OUT, "status.json")
+status = json.load(open(STATUS_PATH)) if os.path.exists(STATUS_PATH) else {}
+failures = []
+
+
+def wait_gpu_free(max_s=120, limit_mib=1500):
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        try:
+            used = [int(x) for x in subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split()]
+        except Exception:
+            return
+        if not used or max(used) < limit_mib:
+            return
+        time.sleep(5)
+
+
+def rdir(model, task, style):
+    return os.path.join(OUT, f"{model.split('/')[-1]}__{task}__{style}")
+
+
+def run_stage(label, marker, cmd, retries=1):
+    """Done = exit 0 AND marker exists. Retried once only for possibly transient crashes; exit 3 (deterministic, e.g. canary failure or a missing item id) is not retried."""
+    for attempt in range(retries + 1):
+        wait_gpu_free()
+        print(f"\n$ {label}\n  {' '.join(cmd)}", flush=True)
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for line in p.stdout:
+            print("  " + line.rstrip(), flush=True)
+        p.wait()
+        if p.returncode == 0 and os.path.exists(marker):
+            status[label] = "ok"
+            json.dump(status, open(STATUS_PATH, "w"), indent=1)
+            return True
+        status[label] = ("NO OUTPUT (exit 0, marker missing)" if p.returncode == 0 else
+                         "FAILED (deterministic error, exit code 3; not retried)" if p.returncode == DETERMINISTIC_EXIT else f"FAILED (exit code {p.returncode})")
+        json.dump(status, open(STATUS_PATH, "w"), indent=1)
+        if p.returncode in (0, DETERMINISTIC_EXIT) or attempt == retries:
+            break
+        print(f"!! {label}: {status[label]} - retrying once", flush=True)
+    failures.append(label)
+    return False
+
+
+out_of_time = False
+for model, task, style in RUNS:
+    d = rdir(model, task, style)
+    label = f"sample {model.split('/')[-1]}/{task}/{style}"
+    if os.path.exists(os.path.join(d, "sample_config.json")):
+        status[label] = "ok"
+        print("skip (done):", label)
+        continue
+    el = (time.time() - T_START) / 3600
+    if el + EST_HOURS[(model, task, style)] > TIME_BUDGET_H:
+        print(f"SKIP for now: {label} needs ~{EST_HOURS[(model, task, style)]} h, {el:.2f} h used; run this cell again in a new session.")
+        status[label] = "NOT STARTED (time budget)"
+        out_of_time = True
+        continue
+    cmd = [sys.executable, EXP1, "sample", "--model", model, "--task", task, "--out", OUT, "--prompt_style", style, "--n_steps", str(N_POOL[(model, task, style)]),
+           "--ids_file", IDS_FILE[(model, task, style)], "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE), "--seed", str(SEED),
+           "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"]
+    run_stage(label, os.path.join(d, "sample_config.json"), cmd)
+    try:
+        os.sync()
+    except Exception:
+        pass
+    print(f"  [{(time.time() - T_START) / 3600:.2f} h elapsed]", flush=True)
+json.dump(status, open(STATUS_PATH, "w"), indent=1)
+print("\n" + ("STOPPED: time budget reached; re-run this cell to resume." if out_of_time else "Sampling loop finished."))
+print("\nRUN SUMMARY (S = sampled, X = MISSING):")
+missing = []
+for model, task, style in RUNS:
+    have = os.path.exists(os.path.join(rdir(model, task, style), "sample_config.json"))
+    print(f"  {os.path.basename(rdir(model, task, style)):52s} {'S' if have else 'X'}")
+    if not have:
+        missing.append((model.split("/")[-1], task, style))
+print("MISSING:", missing if missing else "none")
+if failures:
+    print("FAILED (re-run this cell to retry):", failures)
+'''
+
+PP_JUDGE = r'''
+# Judge (Llama-3.1-8B, prompt v2) the NEW wrong (item, answer) pairs of the runs above. Needs all 12 runs (otherwise the cache would miss pairs); resumable and time-guarded.
+JUDGE_OUT = os.path.join(OUT, "judge")
+marker = os.path.join(JUDGE_OUT, "judge_cache.json")
+done_runs = [r for r in RUNS if os.path.exists(os.path.join(rdir(*r), "sample_config.json"))]
+left_min = TIME_BUDGET_H * 60 - (time.time() - T_START) / 60
+if os.path.exists(marker):
+    status["judge"] = "ok"
+    print("skip (done): judge")
+elif len(done_runs) < len(RUNS):
+    status["judge"] = f"NOT STARTED ({len(RUNS) - len(done_runs)} sampling runs missing)"
+    print("judge NOT started:", status["judge"], "- run the sampling cell again first.")
+elif left_min < 25:
+    status["judge"] = "NOT STARTED (time budget)"
+    print(f"judge NOT started: only {left_min:.0f} min left; run this cell again in a new session (the checkpoint is kept).")
+else:
+    cmd = [sys.executable, EXP1, "judge_trivia", "--roots", OUT, "--model", JUDGE_MODEL, "--judge_backend", "vllm", "--tp", "2", "--out", JUDGE_OUT,
+           "--pair_subset", "all", "--chunk", "4000", "--max_minutes", str(max(10, left_min - 10))] + (["--prev_judge_cache", PREV_JUDGE_CACHE] if PREV_JUDGE_CACHE else [])
+    run_stage("judge", marker, cmd)
+json.dump(status, open(STATUS_PATH, "w"), indent=1)
+print("\nSTATUS:", json.dumps(status, indent=1))
+print("\nDownload the whole folder:", OUT)
+'''
+
+if PROMPT_ITEMS:
+    save("exp1_PROMPT.ipynb", [
+        md(PP_INTRO), md("## 1. Install"), code(P1_INSTALL),
+        md("## 2. Write the experiment script (self-contained)"), code(P1_WRITE),
+        md("## 3. Config (fixed) and Hugging Face token"), code(PP_CONFIG), code(P1_TOKEN),
+        md("## 4. Sample: cot (re-run), recall, stepback on the stored items (resumable, time-guarded)"), code(PP_RUN),
+        md("## 5. Judge the new wrong pairs (Llama-3.1-8B, prompt v2)"), code(PP_JUDGE),
+    ])
+else:
+    print("exp1_PROMPT.ipynb NOT written: runs_combined/phase2/prompt_items.json is missing (run runs_combined/phase2/prompt_items.py first)")
+
+
+# ===========================================================================
+# MECHANISM notebooks (runs_combined/mechanism/DECISION_RULES.md, PLAN.md): RECOG (recognition test), THIRD_SMOKE, THIRD (staged run).
+# ===========================================================================
+_RIP = _os.path.join("runs_combined", "mechanism", "recognition_items.json")
+_RI = json.load(open(_RIP, encoding="utf-8")) if _os.path.exists(_RIP) else None
+_DR = _os.path.join("runs_combined", "mechanism", "DECISION_RULES.sha256.txt")
+_DR_SHA = next((l.split(":", 1)[1].strip() for l in open(_DR) if l.startswith("sha256:")), "") if _os.path.exists(_DR) else ""
+_AM1 = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_1.sha256.txt")
+_AM1_SHA = next((l.split(":", 1)[1].strip() for l in open(_AM1) if l.startswith("sha256:")), "") if _os.path.exists(_AM1) else ""
+THIRD_MODELS = ["mistralai/Mistral-7B-Instruct-v0.3", "ibm-granite/granite-3.1-8b-instruct"]
+THIRD_TASKS = {"gsm8k": 1319, "cruxeval": 800, "trivia": 2000, "popqa": 2000}          # full item lists (seed 0), as in the Qwen / Llama runs
+# seconds per item (16 samples), start-up excluded, of the stored Llama-3.1-8B runs (the slower family; used as the upper estimate by the time guards)
+THIRD_S_PER_ITEM = {("gsm8k", "direct"): 0.24, ("gsm8k", "cot"): 4.86, ("cruxeval", "direct"): 0.82, ("cruxeval", "cot"): 9.56,
+                    ("trivia", "direct"): 0.30, ("trivia", "cot"): 4.06, ("popqa", "direct"): 0.48, ("popqa", "cot"): 3.45}
+THIRD_LOAD_S = 300
+
+MECH_COMMON = r'''
+# Shared helpers: one subprocess per stage (frees GPU memory); done = exit 0 AND marker file; status.json; exit 3 (deterministic) is not retried.
+import json, os, sys, time, glob, shutil, hashlib, subprocess
+EXP1 = "/kaggle/working/exp1.py"
+DETERMINISTIC_EXIT = 3
+T_START = time.time()
+os.makedirs(OUT, exist_ok=True)
+STATUS_PATH = os.path.join(OUT, "status.json")
+status = json.load(open(STATUS_PATH)) if os.path.exists(STATUS_PATH) else {}
+failures = []
+print("exp1.py sha256:", hashlib.sha256(open(EXP1, "rb").read()).hexdigest())
+print("DECISION_RULES.md sha256 recorded before this notebook was built:", DECISION_RULES_SHA256)
+
+
+def save_status():
+    json.dump(status, open(STATUS_PATH, "w"), indent=1)
+
+
+def wait_gpu_free(max_s=120, limit_mib=1500):
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        try:
+            used = [int(x) for x in subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split()]
+        except Exception:
+            return
+        if not used or max(used) < limit_mib:
+            return
+        time.sleep(5)
+
+
+def run_stage(label, marker, cmd, retries=1):
+    if os.path.exists(marker):
+        status[label] = "ok"
+        save_status()
+        print("skip (done):", label)
+        return True
+    for attempt in range(retries + 1):
+        wait_gpu_free()
+        print(f"\n$ {label}\n  {' '.join(cmd)}", flush=True)
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for line in p.stdout:
+            print("  " + line.rstrip(), flush=True)
+        p.wait()
+        if p.returncode == 0 and os.path.exists(marker):
+            status[label] = "ok"
+            save_status()
+            return True
+        status[label] = ("NO OUTPUT (exit 0, marker missing)" if p.returncode == 0 else
+                         "FAILED (deterministic error, exit code 3; not retried)" if p.returncode == DETERMINISTIC_EXIT else f"FAILED (exit code {p.returncode})")
+        save_status()
+        if p.returncode in (0, DETERMINISTIC_EXIT) or attempt == retries:
+            break
+        print(f"!! {label}: {status[label]} - retrying once", flush=True)
+    failures.append(label)
+    return False
+
+
+def hours_used():
+    return (time.time() - T_START) / 3600
+
+
+def zip_outputs():
+    z = shutil.make_archive(OUT, "zip", OUT)
+    print("zipped:", z, f"({os.path.getsize(z) / 1e6:.1f} MB) - download this file")
+'''
+
+MECH_TOKEN = r'''
+# Hugging Face token (Kaggle secret HF_TOKEN), needed for the gated models listed in GATED. Never printed.
+def _get_hf_token():
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret("HF_TOKEN")
+    except Exception:
+        return os.environ.get("HF_TOKEN")
+
+if GATED:
+    _tok = _get_hf_token()
+    if not _tok:
+        raise RuntimeError("HF_TOKEN is missing but these gated models are needed: " + ", ".join(GATED) + ". Add-ons -> Secrets -> HF_TOKEN (read token), "
+                           "attach it, accept the licence / terms on each model page with the same account, then re-run this cell.")
+    os.environ["HF_TOKEN"] = _tok
+    del _tok
+    print("HF_TOKEN found; gated models:", GATED)
+else:
+    print("no gated models; HF_TOKEN not needed")
+'''
+
+# ---------------- RECOG ----------------
+RC_INTRO = """
+# Mechanism test 1: recognition (GPU T4 x2, HF transformers; no vLLM)
+
+**MODE is fixed (`RECOG`): do not edit anything.** For the selected trivia / PopQA items of the stored runs (and 200 always-correct items per model x task),
+the stored terse chat prompt + `ANSWER:` is continued with the gold answer, a same-type foil (the gold of another item) and the model's own wrong answer;
+each continuation's mean log-prob per token is recorded (teacher forcing, fp16). The decision is made later on CPU by
+`runs_combined/mechanism/recognition_analysis.py` with the rules frozen in `runs_combined/mechanism/DECISION_RULES.md` (sha256 printed below).
+
+**Needs:** GPU T4 x2, Internet ON, the **HF_TOKEN** secret (Llama-3.1-8B). **Estimated time: about 25-40 min** (2 model downloads + ~3,100 forward passes).
+**Download at the end:** `/kaggle/working/runs_RECOG.zip` (or the `runs_RECOG` folder).
+"""
+
+RC_CONFIG = r'''
+# Config (fixed). The items (made by runs_combined/mechanism/make_recognition_items.py) are embedded and written to recognition_items.json.
+import json, os, hashlib
+MODE = "RECOG"
+OUT = "/kaggle/working/runs_RECOG"
+DECISION_RULES_SHA256 = "__DRSHA__"
+DECISION_RULES_AMENDMENT_1_SHA256 = "__AM1SHA__"     # trivia foil = most similar question (TF-IDF); reported-only checks
+print("DECISION_RULES_AMENDMENT_1.md sha256 recorded before this notebook was built:", DECISION_RULES_AMENDMENT_1_SHA256)
+MODELS = ["Qwen/Qwen2.5-7B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"]
+GATED = [m for m in MODELS if m.startswith(("meta-llama/", "mistralai/"))]
+ITEMS_FILE = "/kaggle/working/recognition_items.json"
+_items = json.loads(__ITEMS__)
+json.dump(_items, open(ITEMS_FILE, "w"))
+print(MODE, "items:", len(_items["items"]), {m: sum(it["model"] == m for it in _items["items"]) for m in MODELS},
+      "items sha256:", hashlib.sha256(open(ITEMS_FILE, "rb").read()).hexdigest()[:16])
+import torch, transformers
+print("torch", torch.__version__, "transformers", transformers.__version__, "GPUs", torch.cuda.device_count())
+'''
+
+RC_RUN = r'''
+# Score both models (one process each; resumable: a re-run skips scored items; done = recognition_config.json, which holds versions + exp1 sha256).
+for m in MODELS:
+    tag = m.split("/")[-1]
+    run_stage(f"recognition {tag}", os.path.join(OUT, tag, "recognition_config.json"),
+              [sys.executable, EXP1, "recognition", "--model", m, "--items", ITEMS_FILE, "--out", OUT])
+    print(f"  [{hours_used():.2f} h elapsed]")
+save_status()
+print("\nRUN SUMMARY:")
+for m in MODELS:
+    tag = m.split("/")[-1]
+    cp = os.path.join(OUT, tag, "recognition_config.json")
+    print(f"  {tag:28s}", "DONE" if os.path.exists(cp) else "MISSING", json.load(open(cp)).get("n_items") if os.path.exists(cp) else "")
+print("FAILED:", failures or "none")
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+# ---------------- THIRD SMOKE ----------------
+TS_INTRO = """
+# Third model family: smoke test (GPU T4 x2, vLLM)
+
+**MODE is fixed (`THIRD_SMOKE`): do not edit anything.** 50 items per task (gsm8k, CRUXEval, trivia, PopQA; the first 50 of the seed-0 item list), terse `direct` and `cot`,
+K = 16, T = 0.7, seed 0. Pass rule (frozen in `runs_combined/mechanism/DECISION_RULES.md`): the canary passes in every run and, per task, >= 90% of terse and >= 80% of cot
+samples are valid. Mistral-7B-Instruct-v0.3 is tried first; only if it fails, Granite-3.1-8B-Instruct is tried. If the chat template rejects a system message, the system
+text is put at the start of the user message (logged, `system_in_user` in sample_config.json).
+
+**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Mistral is gated: accept its terms on Hugging Face). **Estimated time: about 35-45 min (Mistral passes) or 1.2-1.5 h
+(Mistral fails, Granite is tried).** **Download at the end:** `/kaggle/working/runs_THIRD_SMOKE.zip`; attach its `smoke_decision.json` to the THIRD notebook.
+"""
+
+TS_CONFIG = r'''
+# Config (fixed)
+import json, os
+MODE = "THIRD_SMOKE"
+OUT = "/kaggle/working/runs_THIRD_SMOKE"
+DECISION_RULES_SHA256 = "__DRSHA__"
+CANDIDATES = __MODELS__
+TASKS = __TASKS__
+N_SMOKE, K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE = 50, 16, 12, 0.7, 0, "engine"
+GATED = [m for m in CANDIDATES if m.startswith(("meta-llama/", "mistralai/"))]
+print(MODE, CANDIDATES, TASKS)
+'''
+
+TS_RUN = r'''
+# Smoke runs for the first candidate; the fallback runs only if the first one fails. smoke_decision.json records the chosen model (or none).
+chosen = None
+for m in CANDIDATES:
+    tag = m.split("/")[-1]
+    mo = os.path.join(OUT, f"smoke_{tag}")
+    for task, n_pool in TASKS.items():
+        for style in ("direct", "cot"):
+            d = os.path.join(mo, f"{tag}__{task}__{style}")
+            run_stage(f"smoke {tag}/{task}/{style}", os.path.join(d, "sample_config.json"),
+                      [sys.executable, EXP1, "sample", "--model", m, "--task", task, "--out", mo, "--prompt_style", style, "--n_steps", str(N_SMOKE),
+                       "--pool_steps", str(n_pool), "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE), "--seed", str(SEED),
+                       "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"])
+    subprocess.run([sys.executable, EXP1, "smoke_check", "--model", m, "--out", mo])
+    dec_p = os.path.join(mo, f"smoke_decision_{tag}.json")
+    dec = json.load(open(dec_p)) if os.path.exists(dec_p) else {"pass": False}
+    status[f"smoke_check {tag}"] = "PASS" if dec.get("pass") else "FAIL"
+    save_status()
+    if dec.get("pass"):
+        chosen = m
+        break
+    print(f"{tag} FAILED the smoke test -> next candidate", flush=True)
+json.dump({"chosen_model": chosen, "candidates_tried": [c for c in CANDIDATES[:CANDIDATES.index(chosen) + 1]] if chosen else CANDIDATES,
+           "rule": "DECISION_RULES.md section 2 (smoke)", "decision_rules_sha256": DECISION_RULES_SHA256}, open(os.path.join(OUT, "smoke_decision.json"), "w"), indent=1)
+print("\nCHOSEN THIRD MODEL:", chosen or "NONE (both candidates failed: no third-family result; report this)")
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+# ---------------- THIRD (staged) ----------------
+TH_INTRO = """
+# Third model family: staged run (GPU T4 x2, vLLM)
+
+**MODE is fixed (`THIRD`): do not edit anything.** Terse `direct` K = 16 on the full item lists (gsm8k 1319, CRUXEval 800, trivia 2000, PopQA 2000; seed 0); then, per task,
+`cot` K = 16 on the items selected as unanimous-wrong on terse samples 1-8 (strict / v2) plus 200 seeded control items; then the Llama-3.1-8B judge (prompt v2) on the
+new wrong trivia / PopQA pairs. Rules frozen in `runs_combined/mechanism/DECISION_RULES.md`.
+
+The model is read from an attached `smoke_decision.json` (output of the THIRD_SMOKE notebook); without it, Mistral-7B-Instruct-v0.3 is used.
+If the chat template rejects a system message, the system text goes at the start of the user message (logged; `system_in_user` in sample_config.json).
+
+**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Mistral if chosen, and the Llama judge). Optional input: the earlier Llama `judge_cache.json` (only new pairs are judged).
+**Estimated time: about 2.5-4 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_THIRD.zip`.
+"""
+
+TH_CONFIG = r'''
+# Config (fixed)
+import json, os, glob
+MODE = "THIRD"
+OUT = "/kaggle/working/runs_THIRD"
+DECISION_RULES_SHA256 = "__DRSHA__"
+DEFAULT_MODEL = __DEFAULT__
+TASKS = __TASKS__
+S_PER_ITEM = {tuple(k.split("|")): v for k, v in __SPI__.items()}
+LOAD_S = __LOAD__
+K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE, N_CONTROL = 16, 12, 0.7, 0, "engine", 200
+TIME_BUDGET_H = 11.0
+JUDGE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
+_dec = sorted(glob.glob("/kaggle/input/**/smoke_decision.json", recursive=True))
+if _dec:
+    THIRD_MODEL = json.load(open(_dec[0])).get("chosen_model")
+    if not THIRD_MODEL:
+        raise SystemExit(f"{_dec[0]}: no candidate passed the smoke test -> no third-family run (report this result).")
+    print("model from", _dec[0], "->", THIRD_MODEL)
+else:
+    THIRD_MODEL = DEFAULT_MODEL
+    print("no smoke_decision.json attached -> default model", THIRD_MODEL)
+TAG = THIRD_MODEL.split("/")[-1]
+PREV = [p for p in sorted(glob.glob("/kaggle/input/**/judge_cache.json", recursive=True))]
+if len(PREV) > 1:
+    raise SystemExit(f"more than one judge_cache.json under /kaggle/input: {PREV}; attach only the Llama judge cache")
+PREV_JUDGE_CACHE = PREV[0] if PREV else ""
+GATED = sorted({m for m in (THIRD_MODEL, JUDGE_MODEL) if m.startswith(("meta-llama/", "mistralai/"))})
+print(dict(MODE=MODE, model=THIRD_MODEL, tasks=TASKS, prev_judge_cache=PREV_JUDGE_CACHE or "none"))
+'''
+
+TH_RUN = r'''
+# 1) terse direct on every item; 2) stage ids (selected on terse 1-8 + 200 controls); 3) cot on those ids. Resumable; time-guarded.
+def rd(task, style):
+    return os.path.join(OUT, f"{TAG}__{task}__{style}")
+
+
+def est_h(task, style, n):
+    return (LOAD_S + n * S_PER_ITEM[(task, style)]) / 3600
+
+
+ID_DIR = os.path.join(OUT, "stage_ids")
+os.makedirs(ID_DIR, exist_ok=True)
+base = [sys.executable, EXP1, "sample", "--model", THIRD_MODEL, "--out", OUT, "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE),
+        "--seed", str(SEED), "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"]
+out_of_time = False
+for task, n in TASKS.items():                                    # stage 1: terse
+    lab = f"terse {TAG}/{task}"
+    if not os.path.exists(os.path.join(rd(task, "direct"), "sample_config.json")) and hours_used() + est_h(task, "direct", n) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"; out_of_time = True; continue
+    run_stage(lab, os.path.join(rd(task, "direct"), "sample_config.json"), base + ["--task", task, "--prompt_style", "direct", "--n_steps", str(n)])
+for task, n in TASKS.items():                                    # stage 2 + 3: ids, then cot
+    if not os.path.exists(os.path.join(rd(task, "direct"), "sample_config.json")):
+        continue
+    idf = os.path.join(ID_DIR, f"{task}.json")
+    run_stage(f"stage_ids {task}", idf, [sys.executable, EXP1, "stage_ids", "--model", THIRD_MODEL, "--task", task, "--prompt_style", "direct", "--out", OUT,
+                                         "--n_control", str(N_CONTROL), "--seed", str(SEED), "--ids_out", idf])
+    if not os.path.exists(idf):
+        continue
+    n_ids = len(json.load(open(idf))["ids"])
+    lab = f"cot {TAG}/{task}"
+    if not os.path.exists(os.path.join(rd(task, "cot"), "sample_config.json")) and hours_used() + est_h(task, "cot", n_ids) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"; out_of_time = True; continue
+    run_stage(lab, os.path.join(rd(task, "cot"), "sample_config.json"), base + ["--task", task, "--prompt_style", "cot", "--n_steps", str(n), "--ids_file", idf])
+    print(f"  [{hours_used():.2f} h elapsed]", flush=True)
+save_status()
+print("\n" + ("STOPPED: time budget reached; re-run this cell to resume." if out_of_time else "Sampling finished."))
+print("RUN SUMMARY:")
+for task, n in TASKS.items():
+    for style in ("direct", "cot"):
+        cp = os.path.join(rd(task, style), "sample_config.json")
+        c = json.load(open(cp)) if os.path.exists(cp) else None
+        print(f"  {TAG}__{task}__{style:7s}", "DONE" if c else "MISSING", (f"n {c['n_steps']} system_in_user {c.get('system_in_user')}" if c else ""))
+print("FAILED:", failures or "none")
+'''
+
+TH_JUDGE = r'''
+# 4) Llama-3.1-8B judge (prompt v2) on the third model's wrong trivia / PopQA pairs (only after all 4 trivia / PopQA runs exist). Resumable, time-guarded.
+JUDGE_OUT = os.path.join(OUT, "judge")
+marker = os.path.join(JUDGE_OUT, "judge_cache.json")
+need = [rd(t, s) for t in ("trivia", "popqa") for s in ("direct", "cot")]
+left_min = TIME_BUDGET_H * 60 - hours_used() * 60
+if not all(os.path.exists(os.path.join(d, "sample_config.json")) for d in need):
+    status["judge"] = "NOT STARTED (trivia / PopQA runs missing)"
+elif left_min < 25 and not os.path.exists(marker):
+    status["judge"] = "NOT STARTED (time budget)"
+else:
+    run_stage("judge", marker, [sys.executable, EXP1, "judge_trivia", "--roots", OUT, "--model", JUDGE_MODEL, "--judge_backend", "vllm", "--tp", "2", "--out", JUDGE_OUT,
+                                "--pair_subset", "all", "--chunk", "4000", "--max_minutes", str(max(10, left_min - 10))]
+              + (["--prev_judge_cache", PREV_JUDGE_CACHE] if PREV_JUDGE_CACHE else []))
+save_status()
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+if _RI is not None and _DR_SHA and _AM1_SHA:
+    _items_lit = repr(json.dumps(_RI))
+    save("exp1_RECOG.ipynb", [
+        md(RC_INTRO),
+        md("## 1. Write the experiment script (self-contained)"), code(P1_WRITE),
+        md("## 2. Config (fixed) and Hugging Face token"), code(RC_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__AM1SHA__", _AM1_SHA).replace("__ITEMS__", _items_lit)), code(MECH_TOKEN),
+        md("## 3. Helpers"), code(MECH_COMMON),
+        md("## 4. Score both models (resumable)"), code(RC_RUN),
+    ])
+else:
+    print("exp1_RECOG.ipynb NOT written: recognition_items.json or DECISION_RULES.sha256.txt missing in runs_combined/mechanism/")
+if _DR_SHA:
+    save("exp1_THIRD_SMOKE.ipynb", [
+        md(TS_INTRO), md("## 1. Install"), code(P1_INSTALL),
+        md("## 2. Write the experiment script (self-contained)"), code(P1_WRITE),
+        md("## 3. Config (fixed) and Hugging Face token"), code(TS_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__MODELS__", json.dumps(THIRD_MODELS)).replace("__TASKS__", json.dumps(THIRD_TASKS))),
+        code(MECH_TOKEN),
+        md("## 4. Helpers"), code(MECH_COMMON),
+        md("## 5. Smoke runs and decision"), code(TS_RUN),
+    ])
+    save("exp1_THIRD.ipynb", [
+        md(TH_INTRO), md("## 1. Install"), code(P1_INSTALL),
+        md("## 2. Write the experiment script (self-contained)"), code(P1_WRITE),
+        md("## 3. Config (fixed) and Hugging Face token"),
+        code(TH_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__DEFAULT__", json.dumps(THIRD_MODELS[0])).replace("__TASKS__", json.dumps(THIRD_TASKS))
+             .replace("__SPI__", json.dumps({f"{t}|{s}": v for (t, s), v in THIRD_S_PER_ITEM.items()})).replace("__LOAD__", str(THIRD_LOAD_S))),
+        code(MECH_TOKEN),
+        md("## 4. Helpers"), code(MECH_COMMON),
+        md("## 5. Terse, stage ids, cot (resumable, time-guarded)"), code(TH_RUN),
+        md("## 6. Judge the new wrong pairs (Llama-3.1-8B, prompt v2)"), code(TH_JUDGE),
+    ])
+else:
+    print("THIRD notebooks NOT written: runs_combined/mechanism/DECISION_RULES.sha256.txt missing")

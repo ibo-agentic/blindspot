@@ -1,0 +1,64 @@
+{
+ "n_common": 25677,
+ "n_llama_only": 22677,
+ "n_calibration": 3000,
+ "Llama-only pairs": {
+  "A_correct": 0.115050491687613,
+  "B_correct": 0.035454425188517,
+  "diff": 0.07959606649909601,
+  "agree": 0.9197865678881686,
+  "confusion": {
+   "A=correct": {
+    "B=correct": 797,
+    "B=incorrect": 1758,
+    "B=ambiguous": 54
+   },
+   "A=incorrect": {
+    "B=correct": 3,
+    "B=incorrect": 19666,
+    "B=ambiguous": 1
+   },
+   "A=ambiguous": {
+    "B=correct": 4,
+    "B=incorrect": 392,
+    "B=ambiguous": 2
+   }
+  }
+ },
+ "calibration pairs (no Llama answer)": {
+  "A_correct": 0.06766666666666667,
+  "B_correct": 0.021,
+  "diff": 0.04666666666666666,
+  "agree": 0.952,
+  "confusion": {
+   "A=correct": {
+    "B=correct": 61,
+    "B=incorrect": 140,
+    "B=ambiguous": 2
+   },
+   "A=incorrect": {
+    "B=correct": 2,
+    "B=incorrect": 2774,
+    "B=ambiguous": 0
+   },
+   "A=ambiguous": {
+    "B=correct": 0,
+    "B=incorrect": 21,
+    "B=ambiguous": 0
+   }
+  }
+ },
+ "self_bias_pp": {
+  "estimate": 3.2929399832429347,
+  "ci": [
+   2.5013498258147018,
+   4.1590406579353525
+  ]
+ },
+ "main_verdicts": {
+  "incorrect": 64093,
+  "correct": 6441,
+  "ambiguous": 909,
+  "": 2
+ }
+}

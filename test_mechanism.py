@@ -1,0 +1,178 @@
+"""Mechanism tests (runs_combined/mechanism): chat-template system fallback, recognition scoring (teacher-forced continuation log-probs with a tiny
+torch model), staged cot item lists, the third-model smoke rule, the recognition decision rule (all branches), the recognition items file, the frozen
+DECISION_RULES.md hash, and the three notebooks (RECOG, THIRD_SMOKE, THIRD)."""
+import hashlib, json, os, random, subprocess, sys
+sys.path.insert(0, ".")
+sys.path.insert(0, os.path.join("runs_combined", "mechanism"))
+import numpy as np
+import exp1
+
+# ---------------- 1. chat_prompt: system message fallback ----------------
+class Tok:
+    """Character-level fake tokenizer with a tiny chat template; reject_system=True mimics a template that raises on a system role."""
+    def __init__(self, reject_system=False):
+        self.reject, self.eos_token = reject_system, "</s>"
+
+    def apply_chat_template(self, msgs, tokenize=False, add_generation_prompt=False, **kw):
+        if self.reject and any(m["role"] == "system" for m in msgs):
+            raise ValueError("Conversation roles must alternate user/assistant/user/assistant/...")
+        s = "".join(f"<{m['role']}>{m['content']}<eot>" for m in msgs)
+        return s + ("<assistant>" if add_generation_prompt else "")
+
+    def __call__(self, text, add_special_tokens=False):
+        return {"input_ids": [ord(c) % 97 for c in text]}
+
+exp1.SYSTEM_IN_USER["used"] = False
+p = exp1.chat_prompt(Tok(), "SYS", "USER")
+assert p == "<system>SYS<eot><user>USER<eot><assistant>" and exp1.SYSTEM_IN_USER["used"] is False
+p2 = exp1.chat_prompt(Tok(reject_system=True), "SYS", "USER")
+assert p2 == "<user>SYS\n\nUSER<eot><assistant>" and exp1.SYSTEM_IN_USER["used"] is True
+exp1.SYSTEM_IN_USER["used"] = False
+
+# ---------------- 2. recognition texts and teacher-forced scoring ----------------
+assert exp1.end_of_turn_text(Tok()) == "<eot>"
+pre, full = exp1.recognition_texts(Tok(), "S", "Q", "Paris")
+assert pre.endswith("<assistant>ANSWER:") and full == pre + " Paris<eot>"
+import torch
+
+
+class LM(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        torch.manual_seed(0)
+        self.emb = torch.nn.Embedding(97, 16)
+        self.out = torch.nn.Linear(16, 97)
+
+    def get_input_embeddings(self):
+        return self.emb
+
+    def forward(self, input_ids):
+        class O:
+            pass
+        o = O()
+        o.logits = self.out(self.emb(input_ids))
+        return o
+
+
+lm, tok = LM(), Tok()
+r = exp1.continuation_logprob(lm, tok, pre, full)
+ids = tok(full)["input_ids"]
+n = len(tok(pre)["input_ids"])
+with torch.no_grad():
+    lp = torch.log_softmax(lm(torch.tensor([ids])).logits[0], -1)
+manual = [float(lp[i - 1, ids[i]]) for i in range(n, len(ids))]
+assert r["boundary_ok"] and r["n_tok"] == len(" Paris<eot>") and abs(r["mean_lp"] - np.mean(manual)) < 1e-5 and abs(r["sum_lp"] - sum(manual)) < 1e-4
+
+# ---------------- 3. staged ids ----------------
+def row(i, keys, truth="t"):
+    return {"id": f"x{i}", "truth": truth, "meta": {}, "samples": [{"text": f"ANSWER: {k}", "finish": "stop"} for k in keys]}
+
+rows = [row(0, [7] * 16, "3"), row(1, [3] * 16, "3"), row(2, [7] * 7 + [8] + [7] * 8, "3")] + [row(i, [3] * 16, "3") for i in range(3, 40)]
+ids, n_sel, n_ctl, ov = exp1.staged_ids(rows, "gsm8k", 5, 0)
+assert n_sel == 1 and "x0" in ids and "x2" not in ids or "x2" in random.Random(0).sample([r["id"] for r in rows], 5)
+assert n_ctl == 5 and len(ids) == len({"x0"} | set(random.Random(0).sample([r["id"] for r in rows], 5)))
+assert ids == [r["id"] for r in rows if r["id"] in set(ids)], "item-list order kept"
+
+# ---------------- 4. smoke rule ----------------
+def cfg(nd=(16, 16, 16)):
+    return {"k": 16, "sampler": {"canary": {"distinct_counts": list(nd), "k": 16}}, "system_in_user": False}
+
+def srows(valid_share, n=50):
+    nv = int(round(valid_share * 16))
+    return [{"samples": [{"key": "a" if j < nv else None} for j in range(16)]} for _ in range(n)]
+
+good = {(t, k): (cfg(), srows(0.95 if k == "terse" else 0.85)) for t in ("gsm8k", "cruxeval", "trivia", "popqa") for k in ("terse", "cot")}
+assert exp1.smoke_decision(good)[0] is True
+bad_cot = dict(good)
+bad_cot[("cruxeval", "cot")] = (cfg(), srows(0.75))
+assert exp1.smoke_decision(bad_cot)[0] is False
+bad_can = dict(good)
+bad_can[("trivia", "terse")] = (cfg((1, 1, 2)), srows(1.0))
+assert exp1.smoke_decision(bad_can)[0] is False
+missing = dict(good)
+missing[("popqa", "cot")] = (None, None)
+assert exp1.smoke_decision(missing)[0] is False
+
+# ---------------- 5. recognition decision rule (all branches) ----------------
+import recognition_analysis as RA
+
+
+def fake(r_ac, r_pu, r_tr, n_ac=400, n_pu=200, n_tr=80, r_ac_pop=None):
+    items, sc = {}, {}
+    def add(set_, task, model, wins, n):
+        for i in range(n):
+            k = f"{model}|{task}|{set_}|{i}"
+            items[k] = {"key": k, "set": set_, "task": task, "model": model, "pop_bin": i % 5}
+            w = i < round(wins * n)
+            sc[k] = {"gold": {"mean_lp": -1.0 if w else -3.0}, "foil": {"mean_lp": -2.0}, "wrong": {"mean_lp": -1.5}}
+    for m in ("A", "B"):
+        add("always_correct", "trivia", m, r_ac, n_ac // 4)
+        add("always_correct", "popqa", m, r_ac if r_ac_pop is None else r_ac_pop, n_ac // 4)
+        add("selected_unrepaired", "popqa", m, r_pu, n_pu // 2)
+        add("selected_repaired", "trivia", m, r_tr, n_tr // 2)
+    return items, sc
+
+assert RA.decide(*fake(0.85, 0.5, 0.9))["verdict"].startswith("NOT INTERPRETED")
+assert RA.decide(*fake(0.95, 0.8, 0.9))["verdict"].startswith("CONTRADICTS")
+assert RA.decide(*fake(0.95, 0.55, 0.9))["verdict"].startswith("SUPPORTS")
+assert RA.decide(*fake(0.95, 0.30, 0.9))["verdict"].startswith("INCONCLUSIVE")              # outside the 50 +- 15 band
+assert RA.decide(*fake(0.95, 0.60, 0.62))["verdict"].startswith("INCONCLUSIVE")            # in the band but no clear gap
+assert RA.win({"gold": {"mean_lp": -1.0}, "foil": {"mean_lp": -1.0}}, "gold", "foil") == 0.5
+dec, md = RA.report(*fake(0.95, 0.55, 0.9))
+assert "gold > own wrong answer (reported only)" in md and dec["n"]["popqa_unrepaired"] == 200
+# amendment 1, reported-only checks: foil difficulty per task and PopQA unrepaired vs always-correct; they never change the verdict
+dec2, md2 = RA.report(*fake(0.98, 0.55, 0.9, r_ac_pop=0.84))     # pooled sanity 0.91 passes; PopQA foils harder than trivia foils
+ro = dec2["reported_only"]
+assert abs(ro["sanity_trivia"]["rate"] - 0.98) < 0.011 and abs(ro["sanity_popqa"]["rate"] - 0.84) < 0.011 and ro["sanity_trivia_minus_popqa"]["ci"][0] > 0
+assert abs(ro["popqa_unrepaired_minus_always_correct"]["diff"] - (0.55 - 0.84)) < 0.02 and ro["popqa_unrepaired_minus_always_correct"]["ci"][1] < 0
+assert "Reported-only checks" in md2 and "foil difficulty" in md2 and dec2["verdict"].startswith("SUPPORTS")
+assert RA.decide(*fake(0.98, 0.55, 0.9, r_ac_pop=0.84))["verdict"] == RA.decide(*fake(0.91, 0.55, 0.9))["verdict"]
+
+# ---------------- 6. recognition items, frozen rules ----------------
+M = os.path.join("runs_combined", "mechanism")
+ri = json.load(open(os.path.join(M, "recognition_items.json"), encoding="utf-8"))["items"]
+assert len({it["key"] for it in ri}) == len(ri)
+assert all(it["candidates"]["gold"] and it["candidates"]["foil"] and exp1.normalize_answer(it["candidates"]["foil"]) != exp1.normalize_answer(it["candidates"]["gold"]) for it in ri)
+assert all((it["candidates"]["wrong"] is None) == (it["set"] == "always_correct") for it in ri)
+assert all((it["foil_question_similarity"] is not None) == (it["task"] == "trivia") and it["foil_item_id"] != it["item_id"] for it in ri)
+assert "amendment 1" in json.load(open(os.path.join(M, "recognition_items.json"), encoding="utf-8"))["trivia_foil"]
+cnt = {}
+for it in ri:
+    cnt[(it["model"].split("/")[-1], it["task"], it["set"])] = cnt.get((it["model"].split("/")[-1], it["task"], it["set"]), 0) + 1
+assert cnt[("Llama-3.1-8B-Instruct", "popqa", "selected_unrepaired")] == 112 and cnt[("Qwen2.5-7B-Instruct", "popqa", "selected_unrepaired")] == 89
+assert all(v == 200 for k, v in cnt.items() if k[2] == "always_correct")
+rec = open(os.path.join(M, "DECISION_RULES.sha256.txt")).read()
+sha = hashlib.sha256(open(os.path.join(M, "DECISION_RULES.md"), "rb").read()).hexdigest()
+assert f"sha256: {sha}" in rec, "DECISION_RULES.md changed after its hash was recorded"
+
+# ---------------- 7. notebooks ----------------
+def nb_code(name):
+    nb = json.load(open(name, encoding="utf-8"))
+    return ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+
+for name in ("exp1_RECOG.ipynb", "exp1_THIRD_SMOKE.ipynb", "exp1_THIRD.ipynb"):
+    cells = nb_code(name)
+    assert any(c.startswith("%%writefile /kaggle/working/exp1.py") and "def cmd_recognition" in c and "def chat_prompt" in c and "SYSTEM_IN_USER" in c for c in cells)
+    for c in cells:
+        if not c.startswith("%%writefile"):
+            compile(c, name, "exec")
+    allc = "\n".join(c for c in cells if not c.startswith("%%writefile"))
+    assert sha in allc and "status.json" in allc and "make_archive" in allc and "exp1.py sha256" in allc
+rc = "\n".join(nb_code("exp1_RECOG.ipynb")[1:])
+assert '"recognition", "--model"' in rc and "Llama-3.1-8B-Instruct" in rc and "Qwen2.5-7B-Instruct" in rc and "recognition_config.json" in rc
+emb = json.loads(eval(rc.split("_items = json.loads(", 1)[1].split(")\njson.dump", 1)[0]))
+assert emb["items"] == ri, "RECOG notebook embeds exactly recognition_items.json"
+ts = "\n".join(nb_code("exp1_THIRD_SMOKE.ipynb")[1:])
+assert '"--n_steps", str(N_SMOKE)' in ts and '"--pool_steps"' in ts and '"smoke_check"' in ts and "mistralai/Mistral-7B-Instruct-v0.3" in ts and "ibm-granite/granite-3.1-8b-instruct" in ts
+assert ts.index("mistralai/Mistral-7B-Instruct-v0.3") < ts.index("ibm-granite/granite-3.1-8b-instruct") and "if dec.get(\"pass\"):" in ts and "break" in ts
+th = "\n".join(nb_code("exp1_THIRD.ipynb")[1:])
+for s in ('"stage_ids"', '"--ids_file", idf', '"--n_control", str(N_CONTROL)', '"judge_trivia"', "smoke_decision.json", '"--prompt_style", "direct"', '"--prompt_style", "cot"'):
+    assert s in th, s
+assert '{"gsm8k": 1319, "cruxeval": 800, "trivia": 2000, "popqa": 2000}' in th and "TIME_BUDGET_H = 11.0" in th
+r = subprocess.run([sys.executable, "exp1.py", "recognition", "--help"], capture_output=True, text=True)
+assert r.returncode == 0 and "--items" in r.stdout and "--ids_out" in r.stdout and "--n_control" in r.stdout
+print("test_mechanism: all checks passed")
+import nbhash
+for name in ("exp1_RECOG.ipynb", "exp1_THIRD_SMOKE.ipynb", "exp1_THIRD.ipynb"):
+    assert nbhash.embedded_sha256(name) == hashlib.sha256(open("exp1.py", "rb").read()).hexdigest(), f"{name} does not embed today's exp1.py"
+print("test_mechanism: new notebooks embed today's exp1.py")

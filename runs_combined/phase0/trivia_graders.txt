@@ -1,0 +1,42 @@
+=== A. ECHOED FORMAT PLACEHOLDER ('ANSWER: <short answer>' etc.): samples whose last ANSWER line is a template, not an answer ===
+  model                    task      style            samples  echoes      %  steps with >=1 echo
+  Qwen2.5-7B-Instruct      cruxeval  default             2400       1   0.04            1 / 150
+  Qwen2.5-7B-Instruct      popqa     cot                 2400       1   0.04            1 / 150
+  Qwen2.5-7B-Instruct      popqa     default             2400      20   0.83           13 / 150
+  Qwen2.5-7B-Instruct      trivia    cot                32000      21   0.07           15 / 2000
+  Qwen2.5-7B-Instruct      trivia    default            32000     501   1.57          128 / 2000
+  Llama-3.1-8B-Instruct    lists     cot                 6400       1   0.02            1 / 400
+  total Llama-3.1-8B-Instruct    all other tasks                  1/66208 samples (0.00%)
+  total Llama-3.1-8B-Instruct    knowledge tasks (trivia / popqa) 0/68800 samples (0.00%)
+  total Qwen2.5-7B-Instruct      all other tasks                  1/49408 samples (0.00%)
+  total Qwen2.5-7B-Instruct      knowledge tasks (trivia / popqa) 543/68800 samples (0.79%)
+  total Qwen3-8B                 all other tasks                  0/4800 samples (0.00%)
+  total Qwen3-8B                 knowledge tasks (trivia / popqa) 0/4800 samples (0.00%)
+
+=== B. TIME-DEPENDENT QUESTIONS (strong = 'current', 'this year', 'today', ...; weak = 'who is (the)') ===
+  Llama-3.1-8B-Instruct    2000 items: strong 28 (1.4%), weak 19 (0.9%), flagged total 47
+  Qwen2.5-7B-Instruct      2000 items: strong 28 (1.4%), weak 19 (0.9%), flagged total 47
+
+=== C. Llama-3.1-8B-Instruct trivia, direct -> cot: main numbers under each grader (items with a cot run: 2000) ===
+  grader parse           items | terse acc  cot acc cot gain |   unan-wrong share (n) |    cot fixes terse-UW [95% CI] |        Type A [95% CI] (AUROC)
+  v1     strict           2000 |     0.681    0.790   +0.109 |        5.5% (110)      |     14.5% [ 9.2,22.3] (16/110)    |        0.14 [0.05,0.27] (0.69)
+  v1     lenient          2000 |     0.686    0.789   +0.104 |        6.0% (120)      |     13.3% [ 8.4,20.6] (16/120)    |                            n/a
+  v2     strict           2000 |     0.690    0.799   +0.109 |        5.2% (104)      |     15.4% [ 9.7,23.5] (16/104)    |        0.12 [0.03,0.24] (0.68)
+  v2 excl.time strict           1953 |     0.692    0.801   +0.109 |        5.0% ( 98)      |     16.3% [10.3,24.9] (16/98)    |                            n/a
+  v2     lenient          2000 |     0.694    0.798   +0.104 |        5.7% (114)      |     14.0% [ 8.8,21.6] (16/114)    |                            n/a
+  v3     strict           2000 |     0.730    0.835   +0.105 |        4.2% ( 84)      |     16.7% [10.2,26.1] (14/84)    |        0.14 [0.03,0.29] (0.64)
+  v3 excl.time strict           1953 |     0.733    0.838   +0.106 |        4.0% ( 78)      |     17.9% [11.0,27.9] (14/78)    |                            n/a
+  v3     lenient          2000 |     0.735    0.835   +0.100 |        4.6% ( 92)      |     15.2% [ 9.3,23.9] (14/92)    |                            n/a
+
+=== C. Qwen2.5-7B-Instruct trivia, default -> cot: main numbers under each grader (items with a cot run: 2000) ===
+  grader parse           items | terse acc  cot acc cot gain |   unan-wrong share (n) |    cot fixes terse-UW [95% CI] |        Type A [95% CI] (AUROC)
+  v1     strict           2000 |     0.539    0.555   +0.016 |        8.3% (166)      |     16.9% [11.9,23.3] (28/166)    |        0.22 [0.14,0.32] (0.67)
+  v1     lenient          2000 |     0.505    0.554   +0.049 |        9.6% (191)      |     17.3% [12.6,23.3] (33/191)    |                            n/a
+  v2     strict           2000 |     0.545    0.563   +0.018 |        8.1% (161)      |     17.4% [12.3,24.0] (28/161)    |        0.22 [0.12,0.31] (0.68)
+  v2 excl.time strict           1953 |     0.548    0.566   +0.018 |        8.0% (157)      |     17.8% [12.6,24.6] (28/157)    |                            n/a
+  v2     lenient          2000 |     0.511    0.562   +0.051 |        9.2% (185)      |     17.8% [13.0,24.0] (33/185)    |                            n/a
+  v3     strict           2000 |     0.577    0.592   +0.015 |        7.2% (145)      |     18.6% [13.1,25.7] (27/145)    |        0.22 [0.13,0.34] (0.71)
+  v3 excl.time strict           1953 |     0.581    0.596   +0.016 |        7.2% (141)      |     19.1% [13.5,26.4] (27/141)    |                            n/a
+  v3     lenient          2000 |     0.545    0.591   +0.047 |        8.3% (166)      |     19.9% [14.5,26.6] (33/166)    |                            n/a
+
+wrote runs_combined/phase0\trivia_graders.csv and .json

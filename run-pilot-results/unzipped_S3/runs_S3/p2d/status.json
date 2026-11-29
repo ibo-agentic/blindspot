@@ -1,0 +1,10 @@
+{
+ "sample Qwen2.5-7B-Instruct/popqa": "ok",
+ "hidden Qwen2.5-7B-Instruct/popqa": "ok",
+ "placebo Qwen2.5-7B-Instruct/popqa": "ok",
+ "sample Qwen2.5-7B-Instruct/popqa/cot": "ok",
+ "sample Llama-3.1-8B-Instruct/popqa/direct": "ok",
+ "hidden Llama-3.1-8B-Instruct/popqa/direct": "ok",
+ "placebo Llama-3.1-8B-Instruct/popqa/direct": "ok",
+ "sample Llama-3.1-8B-Instruct/popqa/cot": "ok"
+}

@@ -1,0 +1,94 @@
+Foil examples (15 random items per task, seed 1). Trivia foil = gold of the most similar other question (TF-IDF cosine); PopQA foil = gold of a random item with the same property.
+
+== trivia ==
+Q: Derailleur systems are the gears on what type of device?
+   gold: BICYCLE   |   foil: Fruit   (sim 0.17; foil's question: A drupe is a type of what?)
+
+Q: What is the common name of the flowering plant Kniphofia?
+   gold: Red Hot Poker   |   foil: Collarbone   (sim 0.25; foil's question: What is the common name of the clavicle?)
+
+Q: The traditional gift for a ninth anniversary should be made from which material?
+   gold: POTTERY   |   foil: Pearl   (sim 0.20; foil's question: What is the symbol for a 30th wedding anniversary?)
+
+Q: Apart from a battle, what did Nelson lose at Tenerife in 1797?
+   gold: His arm   |   foil: The Alamo   (sim 0.35; foil's question: During which battle did Davey Crockett lose his life?)
+
+Q: What is the only country in the southern hemisphere to have won a gold medal in the Winter Olympics?
+   gold: Australia   |   foil: Matthew Pinsent   (sim 0.31; foil's question: Who won his third rowing Olympic gold medal with Steve Redgrave in 2000?)
+
+Q: 1986 film starring Goldie Hawn as a High School football coach.
+   gold: Wildcats   |   foil: The Taking of Pelham One Two Three   (sim 0.17; foil's question: Which 1974 film about a train hijacking starring Walter Matthau and Robert Shaw was remade in 2009 starring John Travolta and Denzel Washington?)
+
+Q: Saint Therese is associated with which town?
+   gold: Lisieux   |   foil: Bolton   (sim 0.20; foil's question: In which town is the Octagon Theatre?)
+
+Q: Project SCORE, the worlds first communications satellite, was launched when?
+   gold: 1958   |   foil: Six   (sim 0.00; foil's question: How many cross-stars feature in the Subaru automotive badge logo?)
+
+Q: In February 1938, Roberto M. Ortiz became President of which South American country?
+   gold: Argentina   |   foil: Liberia   (sim 0.29; foil's question: Which African country's capital is named after an American president?)
+
+Q: IBM Halt is one of nine railway stations in which Clydeside town?
+   gold: Greenock   |   foil: Bolton   (sim 0.15; foil's question: In which town is the Octagon Theatre?)
+
+Q: What cat food “tastes so good, cats ask for it by name”?
+   gold: Meow Mix   |   foil: Holly Golightly   (sim 0.29; foil's question: Which heroine from a 1961 film had a cat called Cat?)
+
+Q: Apart from being warm blooded and giving birth to live young, what do mammals produce to differentiate them from other families of animals?
+   gold: Milk   |   foil: Bats   (sim 0.19; foil's question: Which are the only mammals to have wings?)
+
+Q: Which two countries took part in the short Kargil War in 1999?
+   gold: India and Pakistan   |   foil: France   (sim 0.25; foil's question: The Battle of Vimy Ridge took place in which country during World War l?)
+
+Q: What type of creature is a bufflehead?
+   gold: Duck   |   foil: (Wild) CAT   (sim 0.54; foil's question: What type of creature is a margay ?)
+
+Q: What naturalist’s quest to save Rwandan gorillas from poaching was made into the 1988 Academy Award-nominated film “Gorillas in the Mist”?
+   gold: Dian Fossey   |   foil: Walt Disney   (sim 0.18; foil's question: Which man won a record 26 Academy Award 'Oscars'?)
+
+== popqa ==
+Q: Who was the director of The Man Trap?
+   gold: Marc Daniels   |   foil: Raghava Lawrence   (sim -; foil's question: Who was the director of Style?)
+
+Q: What is the religion of Felix Gmür?
+   gold: Catholic Church   |   foil: Anglicanism   (sim -; foil's question: What is the religion of John Orr?)
+
+Q: What is the religion of Kingdom of England?
+   gold: Catholic Church   |   foil: Islam   (sim -; foil's question: What is the religion of Abdur Rahman bin Awf?)
+
+Q: In what city was Khalid bin Barghash of Zanzibar born?
+   gold: Zanzibar   |   foil: Edinburgh   (sim -; foil's question: In what city was Arthur Thomson born?)
+
+Q: In what country is Erdemir?
+   gold: Turkey   |   foil: United States of America   (sim -; foil's question: In what country is Normal?)
+
+Q: In what country is Aristotle University of Thessaloniki?
+   gold: Greece   |   foil: Belgium   (sim -; foil's question: In what country is Park metro station?)
+
+Q: In what city was Todd Sieben born?
+   gold: Geneseo   |   foil: Tartu   (sim -; foil's question: In what city was Kalevi Kull born?)
+
+Q: In what city was Anton Lui born?
+   gold: Rabaul   |   foil: Bromsgrove   (sim -; foil's question: In what city was Paul Humphries born?)
+
+Q: What is the capital of Ondo State?
+   gold: Akure   |   foil: Papeete   (sim -; foil's question: What is the capital of French Polynesia?)
+
+Q: In what city was Valdemar III of Denmark born?
+   gold: Denmark   |   foil: Paris   (sim -; foil's question: In what city was Fernand Cornez born?)
+
+Q: What is the capital of Malaysia?
+   gold: Kuala Lumpur   |   foil: Luoyang   (sim -; foil's question: What is the capital of Han dynasty?)
+
+Q: What genre is Branded?
+   gold: science fiction film   |   foil: Western film   (sim -; foil's question: What genre is The Marauders?)
+
+Q: What sport does Carlaw Park play?
+   gold: rugby league   |   foil: association football   (sim -; foil's question: What sport does Alexis Carra play?)
+
+Q: What is Robert Florey's occupation?
+   gold: screenwriter   |   foil: film director   (sim -; foil's question: What is Ameer Sultan's occupation?)
+
+Q: What genre is Get Happy with the Randy Weston Trio?
+   gold: jazz   |   foil: third-person shooter   (sim -; foil's question: What genre is Max Payne 3?)
+

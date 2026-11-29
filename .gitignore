@@ -1,0 +1,28 @@
+# Large or regenerable data, excluded by FILE TYPE so the small run metadata stays in
+# (analysis.json, oof_scores.npz, sample_config.json, status.json, timing.json, logs, reports, tables, figures, code, tests, notebooks).
+
+# downloaded / packed archives (the Kaggle result zips: up to 7.8 GB each)
+*.zip
+# hidden-state arrays (pre / post / placebo; GBs per run)
+*.npy
+# raw samples (16 replies per item; regenerable only on GPU, kept outside git)
+samples.jsonl
+# LLM-judge verdict caches
+judge_cache*.json
+# judge checkpoint files: the same verdicts as judge_cache.json, written during the run (resume only)
+judge_partial.jsonl
+
+# Python caches
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# the old pilot results folder
+results/
+
+# model weights (any real checkpoint is GBs); the tiny random test model used by test_tacl.py / test_tasks.py stays in (0.6 MB)
+*.safetensors
+*.bin
+*.pt
+*.gguf
+!tiny/model.safetensors

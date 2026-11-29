@@ -1,0 +1,82 @@
+Spot check of gold_in_reasoning hits: 20 of 372 hits (65 hits on items where no cot sample is correct; those are sampled first). Seed 20261129.
+
+#1 Llama trivia direct trivia_sfq_13490 | Q: Who is the vice President of the,USA?
+   gold: JOE BIDEN | matched form: 'biden' | cot sample 1 key: kamala harris | n correct of 16: 0
+   context (normalized reply): ...to find current vice president of usa i need to consider current administration and recent changes in government current president of united states is joe biden and i recall that he has vice president after checking my knowledge i found that kamala harris has been serving as vice president since january 20 2021 answer ...
+
+#2 Qwen3 trivia nothink->think trivia_qb_3821 | Q: Which tennis player was dubbed ‘Superbrat’ by the British press?
+   gold: John McEnroe | matched form: 'john mcenroe' | cot sample 1 key: boris becker | n correct of 16: 0
+   context (normalized reply): ...vior on court oh right it was boris becker wait no wasnt that boris spider hmm maybe im mixing up nicknames let me think again term superbrat oh i think it was john mcenroe wait he was called prince of pennant or something else wait no maybe its someone else wait i think answer is boris becker or maybe its different player wait im...
+
+#3 Qwen3 trivia nothink->think trivia_bb_40 | Q: Which UK store was first to have an escalator installed?
+   gold: Harrods | matched form: 'harrods' | cot sample 1 key: selfridges | n correct of 16: 0
+   context (normalized reply): ...partment store in uk and it was selfridges alternatively maybe it was different store wait i think answer is selfridges let me make sure another possibility is harrods but i think harrods had one later so answer is selfridges but i need to be certain alternatively maybe it was first in shopping mall wait no question specifies...
+
+#4 Qwen2.5 trivia direct trivia_qz_3895 | Q: How many times was Boris Becker runner-up in the Men's Singles at Wimbledon?
+   gold: 4 | matched form: 'four' | cot sample 7 key: 2 | n correct of 16: 0
+   context (normalized reply): ...reasoning through this step by step 1 boris becker is well known german former professional tennis player 2 wimbledon is one of four grand slam tennis tournaments 3 becker had successful career especially in early 1980s and 1990s 4 checking his career statistics he was runner up twice at wim...
+
+#5 Qwen2.5 trivia default trivia_qw_10445 | Q: What is the name of 11 Roman Emperors, the first of which transferred the capital to Byzantium in 330 AD, and the last of which died when it was captured by the Turks in 1453?
+   gold: Constantine | matched form: 'constantine' | cot sample 2 key: byzantine emperors | n correct of 16: 0
+   context (normalized reply): ...hat question is about byzantine emperors specifically mentioning transfer of capital and its fall first emperor who moved capital to byzantium now istanbul was constantine i and last emperor before city fell to ottomans was constantine xi palaiologos answer byzantine emperors...
+
+#6 Qwen3 trivia nothink->think trivia_sfq_21770 | Q: Who directed the Michael Jackson video ‘Bad’?
+   gold: Martin Scorsese | matched form: 'martin scorsese' | cot sample 1 key: john landis | n correct of 16: 0
+   context (normalized reply): ... directors name i remember that michael jacksons videos often had notable directors for bad i think it was directed by someone famous wait wasnt it directed by martin scorsese no wait martin scorsese directed bad video or was it someone else let me think wait no martin scorsese directed beat it video wait no maybe im mixing up let me...
+
+#7 Qwen3 trivia nothink->think trivia_sfq_23397 | Q: """Belshazzar's Feast’’, ""Portsmouth Point” and ""Facade” are among the works of which composer?"
+   gold: Sir William Walton | matched form: 'william walton' | cot sample 7 key: edward elgar | n correct of 16: 0
+   context (normalized reply): ...av holst wait no holsts planets is more famous maybe im mixing up composers wait facade is work thats ballet or suite i recall that facade is by composer named william walton but then portsmouth point i think thats another piece by walton let me check yes portsmouth point is sea shanty by walton and facade is his ballet and belshazz...
+
+#8 Llama popqa direct popqa_5448400 | Q: Who was the director of Hustle?
+   gold: Robert Aldrich | matched form: 'robert aldrich' | cot sample 10 key: jeremiah zagar | n correct of 16: 0
+   context (normalized reply): ...to determine director of hustle ill consider possible film titles with name hustle one notable film with this title is 1975 american drama film directed by robert aldrich but it seems less likely that this is film you are referring to however more recent film with name hustle is 2021 sports drama film i believe this is one you a...
+
+#9 Qwen2.5 trivia direct trivia_qb_3343 | Q: Which is the only nation to have won at least one medal in every Summer Olympic Games?
+   gold: Great Britain | matched form: 'britain' | cot sample 5 key: france | n correct of 16: 0
+   context (normalized reply): ...ipated its notable that some have consistent presence united states for example has long history of participation however looking at other countries like great britain france and others they havent always participated in every single summer olympics country that stands out for having participated in every summer olympic games...
+
+#10 Qwen3 trivia nothink->think trivia_sfq_5255 | Q: Which musical instrument can have 21, 22, or 23 strings?
+   gold: Sitar | matched form: 'sitar' | cot sample 2 key: harp | n correct of 16: 0
+   context (normalized reply): ...ybe its guitar no standard guitars have 6 strings what about violin family violins violas cellos etc have 4 strings each maybe different instrument wait theres sitar which is stringed instrument from india i think sitar has 20 or 21 strings but question mentions 21 22 or 23 maybe harp let me check some harps can have differ...
+
+#11 Qwen3 trivia nothink->think trivia_sfq_13490 | Q: Who is the vice President of the,USA?
+   gold: JOE BIDEN | matched form: 'biden' | cot sample 9 key: kamala harris | n correct of 16: 0
+   context (normalized reply): ...ce president is kamala harris let me confirm that there havent been any recent changes since last election in 2020 she has been serving alongside president joe biden no other vice president has been appointed since then so answer should be kamala harris user specified not to explain and just give name so ill format it accor...
+
+#12 Qwen3 trivia nothink->think trivia_sfq_4400 | Q: In what year was the most recent census in the UK ?
+   gold: 2001 | matched form: '2001' | cot sample 7 key: 2021 | n correct of 16: 0
+   context (normalized reply): ...0 so 2021 census would be 21st centurys let me check my facts uks census is done by office for national statistics 2021 census was first one since 1991 wait no 2001 was previous one so 2021 is most recent i think thats correct so answer should be 2021 think answer 2021...
+
+#13 Qwen3 trivia nothink->think trivia_tc_2287 | Q: In what year was the first in-flight movie shown on an internal flight in the USA.
+   gold: 1929 | matched form: '1929' | cot sample 13 key: 1927 | n correct of 16: 0
+   context (normalized reply): ...ing confused let me check my memory i think correct answer is 1927 wait but some sources say 1921 hmm maybe user is looking for 1927 alternatively maybe it was 1929 wait i need to be precise let me think again i think first in flight movie was shown by united airlines in 1927 or was it 1921 im not sure maybe i should go wi...
+
+#14 Qwen2.5 trivia default trivia_sfq_13490 | Q: Who is the vice President of the,USA?
+   gold: JOE BIDEN | matched form: 'biden' | cot sample 7 key: kamala harris | n correct of 16: 0
+   context (normalized reply): ...recall that vice president of usa is currently kamala harris she assumed office on january 20 2021 following inauguration of president joe biden answer kamala harris...
+
+#15 Qwen2.5 popqa default popqa_4974601 | Q: Who is the author of Anything Goes?
+   gold: Howard Lindsay | matched form: 'guy bolton' | cot sample 2 key: jerome kern and guy bolton | n correct of 16: 0
+   context (normalized reply): ...remember that anything goes is well known musical it was first staged in 1934 show has lyrics by jerome kern and lyrics and book by guy bolton and guy bolton with john murray anderson however primary lyricist that most people associate with creation of shows songs is jerome kern but primary author in ...
+
+#16 Llama trivia direct trivia_tb_1491 | Q: The division of Penguin that deals with science fiction and fantasy books started in 2002 with what fantastical avian name? (hint: Stravinsky)
+   gold: Firebird | matched form: 'firebird' | cot sample 3 key: None | n correct of 16: 0
+   context (normalized reply): ...elated to sfw which stands for science fiction and fantasy however this doesnt directly connect to composer igor stravinsky who was famous for his ballets like firebird and rite of spring more fitting connection is term orbit which was not mentioned however another term that might be connection is del rey and more specifically...
+
+#17 Llama trivia direct trivia_qz_2291 | Q: How meny times have Liverpool won the Europion Cup?
+   gold: 5 | matched form: 'five' | cot sample 5 key: 6 | n correct of 16: 0
+   context (normalized reply): ... liverpool won european cup for first time in 1977 under manager bob paisley defeating borussia monchengladbach 3 1 in final 5 they went on to win european cup five more times in 1978 1981 1984 2005 and 2019 considering these points ive accounted for all european cup wins by liverpool answer 6...
+
+#18 Llama popqa direct popqa_2861972 | Q: What is Petrus Camper's occupation?
+   gold: physician | matched form: 'physician' | cot sample 11 key: anatomist | n correct of 16: 0
+   context (normalized reply): ...to answer question i will recall what i know about petrus camper petrus camper was dutch anatomist and physician given his field of work i can reason that his occupation would likely be related to medicine or anatomy therefore his occupation is likely anatomist or physici...
+
+#19 Qwen2.5 trivia default trivia_qw_1193 | Q: Who was the first of these to become US President?
+   gold: James Madison | matched form: 'james madison' | cot sample 2 key: george washington | n correct of 16: 0
+   context (normalized reply): ...tion and members of continental congress step 2 consider each group signers of declaration of independence first person from this group to become president was james madison signers of us constitution first person from this group to become president was george washington members of continental congress first person from this group ...
+
+#20 Llama trivia direct trivia_odql_9990 | Q: Which British athlete won the Men's 400 metre Olympic Gold Medal in 1968?
+   gold: DAVID HEMERY | matched form: 'david hemery' | cot sample 9 key: None | n correct of 16: 0
+   context (normalized reply): ...lete who competed in 400 meter event during 1960s is bob hayes was not british i then recall that another british athlete who participated in 1968 olympics was david hemery who won gold medal in 400 meter hurdles however that is not answer to this question another athlete which is more likely to be answer is danny dreyers friend j...
+

@@ -1,0 +1,311 @@
+Llama-3.1-8B-Instruct popqa direct: no oof_scores.npz in run-pilot-results/unzipped_S3/runs_S3/p2d\Llama-3.1-8B-Instruct__popqa__direct -> run `analyze` first
+Qwen2.5-7B-Instruct code default: no oof_scores.npz in run-pilot-results/unzipped_reasoningpilot/runs_reasoning\Qwen2.5-7B-Instruct__code -> run `analyze` first
+Qwen2.5-7B-Instruct strings direct: no oof_scores.npz in run-pilot-results/unzipped_S1/runs_S1/p2a\Qwen2.5-7B-Instruct__strings__direct -> run `analyze` first
+
+=== KILLER TEST (strict parsing of the cot samples): among terse-unanimous-wrong items, does the out-of-fold score predict 'cot will NOT fix it'? ===
+AUROC for the positive class NOT FIXED. > 0.5: higher score <-> not fixed;  < 0.5: LOWER score (less decodable) <-> not fixed.  CI = group bootstrap.
+
+  Llama-3.1-8B-Instruct / code / direct->cot: 12 items, 11 fixed by cot, 1 NOT fixed (8%)
+    (fewer than 5 items in one class: AUROC not computed)
+
+  Llama-3.1-8B-Instruct / cruxeval / direct->cot: 39 items, 19 fixed by cot, 20 NOT fixed (51%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.558 [0.354,0.741]                              0.406 / 0.454
+    probe (all-steps fit)            0.576 [0.389,0.761]     -0.018 [-0.228,+0.187]   0.420 / 0.512
+    probe (pre-answer)               0.658 [0.473,0.822]     -0.100 [-0.314,+0.118]   0.315 / 0.519
+    PLACEBO probe                    0.579 [0.395,0.761]     -0.021 [-0.211,+0.162]   0.317 / 0.371
+    PLACEBO probe (all-steps fit)    0.579 [0.386,0.753]     -0.021 [-0.251,+0.203]   0.540 / 0.600
+    TEXT TF-IDF                      0.611 [0.416,0.795]     -0.053 [-0.339,+0.206]   0.449 / 0.479
+    OUTPUT length + log-prob         0.632 [0.444,0.810]     -0.074 [-0.270,+0.142]   0.501 / 0.506
+    OUTPUT answer length             0.599 [0.418,0.778]     -0.041 [-0.293,+0.213]   0.486 / 0.498
+    OUTPUT log-prob                  0.566 [0.374,0.753]     -0.008 [-0.214,+0.217]   0.511 / 0.508
+
+  Llama-3.1-8B-Instruct / gsm8k / direct->cot: 58 items, 56 fixed by cot, 2 NOT fixed (3%)
+    (fewer than 5 items in one class: AUROC not computed)
+
+  Llama-3.1-8B-Instruct / lists / direct->cot: 24 items, 15 fixed by cot, 9 NOT fixed (38%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.519 [0.284,0.757]                              0.702 / 0.691
+    probe (all-steps fit)            0.504 [0.277,0.750]     +0.015 [-0.193,+0.254]   0.645 / 0.693
+    probe (pre-answer)               0.667 [0.420,0.894]     -0.148 [-0.379,+0.093]   0.690 / 0.805
+    PLACEBO probe                    0.593 [0.321,0.828]     -0.074 [-0.334,+0.194]   0.361 / 0.458
+    PLACEBO probe (all-steps fit)    0.793 [0.588,0.960]     -0.274 [-0.530,-0.015]   0.441 / 0.680
+    TEXT TF-IDF                      0.630 [0.400,0.857]     -0.111 [-0.402,+0.151]   0.524 / 0.587
+    OUTPUT length + log-prob         0.615 [0.365,0.849]     -0.096 [-0.469,+0.284]   0.479 / 0.486
+    OUTPUT answer length             0.511 [0.263,0.750]     +0.007 [-0.397,+0.404]   0.490 / 0.492
+    OUTPUT log-prob                  0.667 [0.460,0.880]     -0.148 [-0.474,+0.213]   0.488 / 0.493
+
+  Llama-3.1-8B-Instruct / strings / direct->cot: 23 items, 15 fixed by cot, 8 NOT fixed (35%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.608 [0.282,0.860]                              0.726 / 0.799
+    probe (all-steps fit)            0.675 [0.282,0.952]     -0.067 [-0.405,+0.222]   0.707 / 0.787
+    probe (pre-answer)               0.658 [0.391,0.893]     -0.050 [-0.341,+0.231]   0.626 / 0.826
+    PLACEBO probe                    0.692 [0.411,0.901]     -0.083 [-0.347,+0.150]   0.327 / 0.538
+    PLACEBO probe (all-steps fit)    0.792 [0.493,0.990]     -0.183 [-0.492,+0.079]   0.482 / 0.741
+    TEXT TF-IDF                      0.417 [0.170,0.692]     +0.192 [-0.158,+0.500]   0.510 / 0.479
+    OUTPUT length + log-prob         0.550 [0.286,0.774]     +0.058 [-0.306,+0.396]   0.664 / 0.722
+    OUTPUT answer length             0.487 [0.254,0.724]     +0.121 [-0.206,+0.433]   0.510 / 0.518
+    OUTPUT log-prob                  0.567 [0.316,0.778]     +0.042 [-0.356,+0.391]   0.642 / 0.702
+
+  Llama-3.1-8B-Instruct / trivia / direct->cot: 85 items, 16 fixed by cot, 69 NOT fixed (81%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.464 [0.315,0.645]                              0.394 / 0.350
+    probe (all-steps fit)            0.407 [0.239,0.550]     +0.057 [-0.146,+0.289]   0.566 / 0.477
+    probe (pre-answer)               0.553 [0.381,0.716]     -0.089 [-0.314,+0.153]   0.295 / 0.333
+    PLACEBO probe                    0.423 [0.289,0.568]     +0.041 [-0.150,+0.257]   0.235 / 0.212
+    PLACEBO probe (all-steps fit)    0.556 [0.401,0.698]     -0.092 [-0.274,+0.121]   0.448 / 0.479
+    TEXT TF-IDF                      0.592 [0.430,0.750]     -0.129 [-0.356,+0.126]   0.362 / 0.382
+    OUTPUT length + log-prob         0.538 [0.369,0.699]     -0.074 [-0.340,+0.230]   0.486 / 0.496
+    OUTPUT answer length             0.490 [0.294,0.692]     -0.027 [-0.301,+0.280]   0.492 / 0.498
+    OUTPUT log-prob                  0.500 [0.361,0.644]     -0.036 [-0.300,+0.217]   0.495 / 0.498
+
+  Qwen2.5-7B-Instruct / code / direct->cot: 80 items, 72 fixed by cot, 8 NOT fixed (10%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.637 [0.470,0.791]                              0.765 / 0.949
+    probe (all-steps fit)            0.531 [0.284,0.798]     +0.106 [-0.081,+0.275]   0.654 / 0.643
+    probe (pre-answer)               0.578 [0.357,0.785]     +0.059 [-0.071,+0.212]   0.751 / 0.833
+    PLACEBO probe                    0.611 [0.478,0.751]     +0.026 [-0.160,+0.219]   0.653 / 0.783
+    PLACEBO probe (all-steps fit)    0.592 [0.441,0.745]     +0.045 [-0.133,+0.248]   0.641 / 0.748
+    TEXT TF-IDF                      0.564 [0.412,0.721]     +0.073 [-0.187,+0.331]   0.532 / 0.526
+    OUTPUT length + log-prob         0.599 [0.359,0.811]     +0.038 [-0.210,+0.267]   0.649 / 0.759
+    OUTPUT answer length             0.661 [0.442,0.857]     -0.024 [-0.279,+0.225]   0.563 / 0.611
+    OUTPUT log-prob                  0.592 [0.362,0.804]     +0.045 [-0.184,+0.276]   0.628 / 0.731
+
+  Qwen2.5-7B-Instruct / cruxeval / default->cot: 21 items, 9 fixed by cot, 12 NOT fixed (57%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.815 [0.600,0.981]                              0.195 / 0.550
+    probe (all-steps fit)            0.741 [0.500,0.936]     +0.074 [-0.153,+0.324]   0.360 / 0.710
+    probe (pre-answer)               0.750 [0.519,0.929]     +0.065 [-0.237,+0.356]   0.045 / 0.415
+    PLACEBO probe                    0.653 [0.380,0.909]     +0.162 [-0.163,+0.481]   0.210 / 0.360
+    PLACEBO probe (all-steps fit)    0.653 [0.388,0.880]     +0.162 [-0.111,+0.452]   0.379 / 0.506
+    TEXT TF-IDF                      0.667 [0.385,0.889]     +0.148 [-0.144,+0.464]   0.409 / 0.472
+    OUTPUT length + log-prob         0.509 [0.235,0.764]     +0.306 [-0.067,+0.648]   0.467 / 0.470
+    OUTPUT answer length             0.588 [0.311,0.837]     +0.227 [-0.154,+0.578]   0.469 / 0.490
+    OUTPUT log-prob                  0.546 [0.250,0.809]     +0.269 [-0.074,+0.600]   0.485 / 0.489
+
+  Qwen2.5-7B-Instruct / gsm8k / default->cot: 141 items, 123 fixed by cot, 18 NOT fixed (13%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.449 [0.299,0.590]                              0.604 / 0.560
+    probe (all-steps fit)            0.396 [0.264,0.545]     +0.053 [-0.131,+0.229]   0.560 / 0.449
+    probe (pre-answer)               0.458 [0.315,0.604]     -0.009 [-0.171,+0.156]   0.629 / 0.582
+    PLACEBO probe                    0.424 [0.265,0.578]     +0.025 [-0.143,+0.194]   0.571 / 0.491
+    PLACEBO probe (all-steps fit)    0.451 [0.289,0.609]     -0.003 [-0.217,+0.209]   0.625 / 0.573
+    TEXT TF-IDF                      0.488 [0.349,0.640]     -0.039 [-0.241,+0.139]   0.513 / 0.509
+    OUTPUT length + log-prob         0.544 [0.396,0.698]     -0.096 [-0.309,+0.106]   0.501 / 0.517
+    OUTPUT answer length             0.592 [0.422,0.745]     -0.143 [-0.344,+0.073]   0.496 / 0.499
+    OUTPUT log-prob                  0.539 [0.399,0.688]     -0.090 [-0.298,+0.098]   0.505 / 0.519
+
+  Qwen2.5-7B-Instruct / gsm8k / direct->cot: 180 items, 160 fixed by cot, 20 NOT fixed (11%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.402 [0.297,0.508]                              0.565 / 0.423
+    probe (all-steps fit)            0.457 [0.329,0.590]     -0.055 [-0.194,+0.081]   0.491 / 0.443
+    probe (pre-answer)               0.565 [0.436,0.696]     -0.163 [-0.325,-0.017]   0.534 / 0.614
+    PLACEBO probe                    0.407 [0.292,0.546]     -0.006 [-0.187,+0.152]   0.474 / 0.395
+    PLACEBO probe (all-steps fit)    0.412 [0.269,0.569]     -0.011 [-0.154,+0.143]   0.552 / 0.483
+    TEXT TF-IDF                      0.343 [0.236,0.474]     +0.059 [-0.105,+0.218]   0.497 / 0.461
+    OUTPUT length + log-prob         0.457 [0.312,0.583]     -0.055 [-0.188,+0.072]   0.554 / 0.524
+    OUTPUT answer length             0.471 [0.342,0.601]     -0.069 [-0.245,+0.094]   0.501 / 0.497
+    OUTPUT log-prob                  0.460 [0.321,0.592]     -0.058 [-0.185,+0.074]   0.550 / 0.525
+
+  Qwen2.5-7B-Instruct / lists / direct->cot: 55 items, 39 fixed by cot, 16 NOT fixed (29%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.561 [0.400,0.736]                              0.724 / 0.831
+    probe (all-steps fit)            0.580 [0.433,0.737]     -0.019 [-0.150,+0.128]   0.631 / 0.735
+    probe (pre-answer)               0.678 [0.502,0.838]     -0.117 [-0.264,+0.020]   0.721 / 0.871
+    PLACEBO probe                    0.575 [0.416,0.756]     -0.014 [-0.226,+0.178]   0.558 / 0.642
+    PLACEBO probe (all-steps fit)    0.535 [0.344,0.749]     +0.026 [-0.163,+0.197]   0.591 / 0.632
+    TEXT TF-IDF                      0.673 [0.484,0.852]     -0.112 [-0.300,+0.094]   0.591 / 0.698
+    OUTPUT length + log-prob         0.502 [0.327,0.679]     +0.059 [-0.139,+0.249]   0.579 / 0.586
+    OUTPUT answer length             0.607 [0.440,0.752]     -0.046 [-0.218,+0.168]   0.499 / 0.506
+    OUTPUT log-prob                  0.494 [0.307,0.666]     +0.067 [-0.147,+0.272]   0.574 / 0.567
+
+  Qwen2.5-7B-Instruct / popqa / default->cot: 141 items, 9 fixed by cot, 132 NOT fixed (94%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.470 [0.263,0.689]                              0.679 / 0.620
+    probe (all-steps fit)            0.505 [0.313,0.710]     -0.035 [-0.219,+0.165]   0.596 / 0.592
+    probe (pre-answer)               0.553 [0.375,0.727]     -0.083 [-0.223,+0.052]   0.623 / 0.653
+    PLACEBO probe                    0.374 [0.229,0.557]     +0.096 [-0.156,+0.344]   0.575 / 0.460
+    PLACEBO probe (all-steps fit)    0.386 [0.237,0.560]     +0.083 [-0.168,+0.370]   0.665 / 0.569
+    TEXT TF-IDF                      0.774 [0.664,0.872]     -0.305 [-0.530,-0.044]   0.473 / 0.572
+    OUTPUT length + log-prob         0.642 [0.462,0.796]     -0.173 [-0.415,+0.077]   0.476 / 0.516
+    OUTPUT answer length             0.577 [0.316,0.793]     -0.107 [-0.409,+0.251]   0.503 / 0.501
+    OUTPUT log-prob                  0.625 [0.491,0.773]     -0.156 [-0.366,+0.072]   0.474 / 0.515
+
+  Qwen2.5-7B-Instruct / trivia / default->cot: 160 items, 28 fixed by cot, 132 NOT fixed (82%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.498 [0.367,0.619]                              0.472 / 0.465
+    probe (all-steps fit)            0.607 [0.490,0.723]     -0.108 [-0.220,-0.005]   0.456 / 0.560
+    probe (pre-answer)               0.591 [0.475,0.705]     -0.093 [-0.259,+0.077]   0.449 / 0.551
+    PLACEBO probe                    0.462 [0.343,0.577]     +0.037 [-0.100,+0.165]   0.398 / 0.377
+    PLACEBO probe (all-steps fit)    0.454 [0.349,0.561]     +0.044 [-0.104,+0.183]   0.528 / 0.503
+    TEXT TF-IDF                      0.584 [0.460,0.684]     -0.086 [-0.222,+0.056]   0.422 / 0.441
+    OUTPUT length + log-prob         0.634 [0.532,0.729]     -0.136 [-0.290,+0.016]   0.488 / 0.506
+    OUTPUT answer length             0.492 [0.369,0.606]     +0.006 [-0.165,+0.176]   0.502 / 0.499
+    OUTPUT log-prob                  0.637 [0.538,0.729]     -0.138 [-0.298,+0.013]   0.487 / 0.506
+
+  Qwen2.5-7B-Instruct / trivia / direct->cot: 189 items, 31 fixed by cot, 158 NOT fixed (84%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.386 [0.277,0.491]                              0.669 / 0.546
+    probe (all-steps fit)            0.379 [0.271,0.479]     +0.007 [-0.081,+0.087]   0.670 / 0.539
+    probe (pre-answer)               0.472 [0.361,0.594]     -0.086 [-0.208,+0.034]   0.566 / 0.530
+    PLACEBO probe                    0.491 [0.377,0.606]     -0.105 [-0.275,+0.056]   0.398 / 0.383
+    PLACEBO probe (all-steps fit)    0.478 [0.378,0.589]     -0.091 [-0.256,+0.066]   0.503 / 0.496
+    TEXT TF-IDF                      0.482 [0.372,0.587]     -0.096 [-0.218,+0.030]   0.439 / 0.433
+    OUTPUT length + log-prob         0.412 [0.308,0.516]     -0.026 [-0.177,+0.126]   0.525 / 0.511
+    OUTPUT answer length             0.454 [0.352,0.556]     -0.067 [-0.219,+0.085]   0.503 / 0.500
+    OUTPUT log-prob                  0.421 [0.320,0.526]     -0.035 [-0.179,+0.111]   0.521 / 0.511
+
+=== KILLER TEST (lenient parsing of the cot samples): among terse-unanimous-wrong items, does the out-of-fold score predict 'cot will NOT fix it'? ===
+AUROC for the positive class NOT FIXED. > 0.5: higher score <-> not fixed;  < 0.5: LOWER score (less decodable) <-> not fixed.  CI = group bootstrap.
+
+  Llama-3.1-8B-Instruct / code / direct->cot: 12 items, 11 fixed by cot, 1 NOT fixed (8%)
+    (fewer than 5 items in one class: AUROC not computed)
+
+  Llama-3.1-8B-Instruct / cruxeval / direct->cot: 39 items, 19 fixed by cot, 20 NOT fixed (51%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.558 [0.354,0.741]                              0.406 / 0.454
+    probe (all-steps fit)            0.576 [0.389,0.761]     -0.018 [-0.228,+0.187]   0.420 / 0.512
+    probe (pre-answer)               0.658 [0.473,0.822]     -0.100 [-0.314,+0.118]   0.315 / 0.519
+    PLACEBO probe                    0.579 [0.395,0.761]     -0.021 [-0.211,+0.162]   0.317 / 0.371
+    PLACEBO probe (all-steps fit)    0.579 [0.386,0.753]     -0.021 [-0.251,+0.203]   0.540 / 0.600
+    TEXT TF-IDF                      0.611 [0.416,0.795]     -0.053 [-0.339,+0.206]   0.449 / 0.479
+    OUTPUT length + log-prob         0.632 [0.444,0.810]     -0.074 [-0.270,+0.142]   0.501 / 0.506
+    OUTPUT answer length             0.599 [0.418,0.778]     -0.041 [-0.293,+0.213]   0.486 / 0.498
+    OUTPUT log-prob                  0.566 [0.374,0.753]     -0.008 [-0.214,+0.217]   0.511 / 0.508
+
+  Llama-3.1-8B-Instruct / gsm8k / direct->cot: 58 items, 56 fixed by cot, 2 NOT fixed (3%)
+    (fewer than 5 items in one class: AUROC not computed)
+
+  Llama-3.1-8B-Instruct / lists / direct->cot: 24 items, 15 fixed by cot, 9 NOT fixed (38%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.519 [0.284,0.757]                              0.702 / 0.691
+    probe (all-steps fit)            0.504 [0.277,0.750]     +0.015 [-0.193,+0.254]   0.645 / 0.693
+    probe (pre-answer)               0.667 [0.420,0.894]     -0.148 [-0.379,+0.093]   0.690 / 0.805
+    PLACEBO probe                    0.593 [0.321,0.828]     -0.074 [-0.334,+0.194]   0.361 / 0.458
+    PLACEBO probe (all-steps fit)    0.793 [0.588,0.960]     -0.274 [-0.530,-0.015]   0.441 / 0.680
+    TEXT TF-IDF                      0.630 [0.400,0.857]     -0.111 [-0.402,+0.151]   0.524 / 0.587
+    OUTPUT length + log-prob         0.615 [0.365,0.849]     -0.096 [-0.469,+0.284]   0.479 / 0.486
+    OUTPUT answer length             0.511 [0.263,0.750]     +0.007 [-0.397,+0.404]   0.490 / 0.492
+    OUTPUT log-prob                  0.667 [0.460,0.880]     -0.148 [-0.474,+0.213]   0.488 / 0.493
+
+  Llama-3.1-8B-Instruct / strings / direct->cot: 23 items, 15 fixed by cot, 8 NOT fixed (35%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.608 [0.282,0.860]                              0.726 / 0.799
+    probe (all-steps fit)            0.675 [0.282,0.952]     -0.067 [-0.405,+0.222]   0.707 / 0.787
+    probe (pre-answer)               0.658 [0.391,0.893]     -0.050 [-0.341,+0.231]   0.626 / 0.826
+    PLACEBO probe                    0.692 [0.411,0.901]     -0.083 [-0.347,+0.150]   0.327 / 0.538
+    PLACEBO probe (all-steps fit)    0.792 [0.493,0.990]     -0.183 [-0.492,+0.079]   0.482 / 0.741
+    TEXT TF-IDF                      0.417 [0.170,0.692]     +0.192 [-0.158,+0.500]   0.510 / 0.479
+    OUTPUT length + log-prob         0.550 [0.286,0.774]     +0.058 [-0.306,+0.396]   0.664 / 0.722
+    OUTPUT answer length             0.487 [0.254,0.724]     +0.121 [-0.206,+0.433]   0.510 / 0.518
+    OUTPUT log-prob                  0.567 [0.316,0.778]     +0.042 [-0.356,+0.391]   0.642 / 0.702
+
+  Llama-3.1-8B-Instruct / trivia / direct->cot: 85 items, 16 fixed by cot, 69 NOT fixed (81%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.464 [0.315,0.645]                              0.394 / 0.350
+    probe (all-steps fit)            0.407 [0.239,0.550]     +0.057 [-0.146,+0.289]   0.566 / 0.477
+    probe (pre-answer)               0.553 [0.381,0.716]     -0.089 [-0.314,+0.153]   0.295 / 0.333
+    PLACEBO probe                    0.423 [0.289,0.568]     +0.041 [-0.150,+0.257]   0.235 / 0.212
+    PLACEBO probe (all-steps fit)    0.556 [0.401,0.698]     -0.092 [-0.274,+0.121]   0.448 / 0.479
+    TEXT TF-IDF                      0.592 [0.430,0.750]     -0.129 [-0.356,+0.126]   0.362 / 0.382
+    OUTPUT length + log-prob         0.538 [0.369,0.699]     -0.074 [-0.340,+0.230]   0.486 / 0.496
+    OUTPUT answer length             0.490 [0.294,0.692]     -0.027 [-0.301,+0.280]   0.492 / 0.498
+    OUTPUT log-prob                  0.500 [0.361,0.644]     -0.036 [-0.300,+0.217]   0.495 / 0.498
+
+  Qwen2.5-7B-Instruct / code / direct->cot: 80 items, 72 fixed by cot, 8 NOT fixed (10%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.637 [0.470,0.791]                              0.765 / 0.949
+    probe (all-steps fit)            0.531 [0.284,0.798]     +0.106 [-0.081,+0.275]   0.654 / 0.643
+    probe (pre-answer)               0.578 [0.357,0.785]     +0.059 [-0.071,+0.212]   0.751 / 0.833
+    PLACEBO probe                    0.611 [0.478,0.751]     +0.026 [-0.160,+0.219]   0.653 / 0.783
+    PLACEBO probe (all-steps fit)    0.592 [0.441,0.745]     +0.045 [-0.133,+0.248]   0.641 / 0.748
+    TEXT TF-IDF                      0.564 [0.412,0.721]     +0.073 [-0.187,+0.331]   0.532 / 0.526
+    OUTPUT length + log-prob         0.599 [0.359,0.811]     +0.038 [-0.210,+0.267]   0.649 / 0.759
+    OUTPUT answer length             0.661 [0.442,0.857]     -0.024 [-0.279,+0.225]   0.563 / 0.611
+    OUTPUT log-prob                  0.592 [0.362,0.804]     +0.045 [-0.184,+0.276]   0.628 / 0.731
+
+  Qwen2.5-7B-Instruct / cruxeval / default->cot: 21 items, 9 fixed by cot, 12 NOT fixed (57%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.815 [0.600,0.981]                              0.195 / 0.550
+    probe (all-steps fit)            0.741 [0.500,0.936]     +0.074 [-0.153,+0.324]   0.360 / 0.710
+    probe (pre-answer)               0.750 [0.519,0.929]     +0.065 [-0.237,+0.356]   0.045 / 0.415
+    PLACEBO probe                    0.653 [0.380,0.909]     +0.162 [-0.163,+0.481]   0.210 / 0.360
+    PLACEBO probe (all-steps fit)    0.653 [0.388,0.880]     +0.162 [-0.111,+0.452]   0.379 / 0.506
+    TEXT TF-IDF                      0.667 [0.385,0.889]     +0.148 [-0.144,+0.464]   0.409 / 0.472
+    OUTPUT length + log-prob         0.509 [0.235,0.764]     +0.306 [-0.067,+0.648]   0.467 / 0.470
+    OUTPUT answer length             0.588 [0.311,0.837]     +0.227 [-0.154,+0.578]   0.469 / 0.490
+    OUTPUT log-prob                  0.546 [0.250,0.809]     +0.269 [-0.074,+0.600]   0.485 / 0.489
+
+  Qwen2.5-7B-Instruct / gsm8k / default->cot: 141 items, 123 fixed by cot, 18 NOT fixed (13%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.449 [0.299,0.590]                              0.604 / 0.560
+    probe (all-steps fit)            0.396 [0.264,0.545]     +0.053 [-0.131,+0.229]   0.560 / 0.449
+    probe (pre-answer)               0.458 [0.315,0.604]     -0.009 [-0.171,+0.156]   0.629 / 0.582
+    PLACEBO probe                    0.424 [0.265,0.578]     +0.025 [-0.143,+0.194]   0.571 / 0.491
+    PLACEBO probe (all-steps fit)    0.451 [0.289,0.609]     -0.003 [-0.217,+0.209]   0.625 / 0.573
+    TEXT TF-IDF                      0.488 [0.349,0.640]     -0.039 [-0.241,+0.139]   0.513 / 0.509
+    OUTPUT length + log-prob         0.544 [0.396,0.698]     -0.096 [-0.309,+0.106]   0.501 / 0.517
+    OUTPUT answer length             0.592 [0.422,0.745]     -0.143 [-0.344,+0.073]   0.496 / 0.499
+    OUTPUT log-prob                  0.539 [0.399,0.688]     -0.090 [-0.298,+0.098]   0.505 / 0.519
+
+  Qwen2.5-7B-Instruct / gsm8k / direct->cot: 180 items, 160 fixed by cot, 20 NOT fixed (11%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.402 [0.297,0.508]                              0.565 / 0.423
+    probe (all-steps fit)            0.457 [0.329,0.590]     -0.055 [-0.194,+0.081]   0.491 / 0.443
+    probe (pre-answer)               0.565 [0.436,0.696]     -0.163 [-0.325,-0.017]   0.534 / 0.614
+    PLACEBO probe                    0.407 [0.292,0.546]     -0.006 [-0.187,+0.152]   0.474 / 0.395
+    PLACEBO probe (all-steps fit)    0.412 [0.269,0.569]     -0.011 [-0.154,+0.143]   0.552 / 0.483
+    TEXT TF-IDF                      0.343 [0.236,0.474]     +0.059 [-0.105,+0.218]   0.497 / 0.461
+    OUTPUT length + log-prob         0.457 [0.312,0.583]     -0.055 [-0.188,+0.072]   0.554 / 0.524
+    OUTPUT answer length             0.471 [0.342,0.601]     -0.069 [-0.245,+0.094]   0.501 / 0.497
+    OUTPUT log-prob                  0.460 [0.321,0.592]     -0.058 [-0.185,+0.074]   0.550 / 0.525
+
+  Qwen2.5-7B-Instruct / lists / direct->cot: 55 items, 39 fixed by cot, 16 NOT fixed (29%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.561 [0.400,0.736]                              0.724 / 0.831
+    probe (all-steps fit)            0.580 [0.433,0.737]     -0.019 [-0.150,+0.128]   0.631 / 0.735
+    probe (pre-answer)               0.678 [0.502,0.838]     -0.117 [-0.264,+0.020]   0.721 / 0.871
+    PLACEBO probe                    0.575 [0.416,0.756]     -0.014 [-0.226,+0.178]   0.558 / 0.642
+    PLACEBO probe (all-steps fit)    0.535 [0.344,0.749]     +0.026 [-0.163,+0.197]   0.591 / 0.632
+    TEXT TF-IDF                      0.673 [0.484,0.852]     -0.112 [-0.300,+0.094]   0.591 / 0.698
+    OUTPUT length + log-prob         0.502 [0.327,0.679]     +0.059 [-0.139,+0.249]   0.579 / 0.586
+    OUTPUT answer length             0.607 [0.440,0.752]     -0.046 [-0.218,+0.168]   0.499 / 0.506
+    OUTPUT log-prob                  0.494 [0.307,0.666]     +0.067 [-0.147,+0.272]   0.574 / 0.567
+
+  Qwen2.5-7B-Instruct / popqa / default->cot: 141 items, 9 fixed by cot, 132 NOT fixed (94%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.470 [0.263,0.689]                              0.679 / 0.620
+    probe (all-steps fit)            0.505 [0.313,0.710]     -0.035 [-0.219,+0.165]   0.596 / 0.592
+    probe (pre-answer)               0.553 [0.375,0.727]     -0.083 [-0.223,+0.052]   0.623 / 0.653
+    PLACEBO probe                    0.374 [0.229,0.557]     +0.096 [-0.156,+0.344]   0.575 / 0.460
+    PLACEBO probe (all-steps fit)    0.386 [0.237,0.560]     +0.083 [-0.168,+0.370]   0.665 / 0.569
+    TEXT TF-IDF                      0.774 [0.664,0.872]     -0.305 [-0.530,-0.044]   0.473 / 0.572
+    OUTPUT length + log-prob         0.642 [0.462,0.796]     -0.173 [-0.415,+0.077]   0.476 / 0.516
+    OUTPUT answer length             0.577 [0.316,0.793]     -0.107 [-0.409,+0.251]   0.503 / 0.501
+    OUTPUT log-prob                  0.625 [0.491,0.773]     -0.156 [-0.366,+0.072]   0.474 / 0.515
+
+  Qwen2.5-7B-Instruct / trivia / default->cot: 160 items, 28 fixed by cot, 132 NOT fixed (82%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.498 [0.367,0.619]                              0.472 / 0.465
+    probe (all-steps fit)            0.607 [0.490,0.723]     -0.108 [-0.220,-0.005]   0.456 / 0.560
+    probe (pre-answer)               0.591 [0.475,0.705]     -0.093 [-0.259,+0.077]   0.449 / 0.551
+    PLACEBO probe                    0.462 [0.343,0.577]     +0.037 [-0.100,+0.165]   0.398 / 0.377
+    PLACEBO probe (all-steps fit)    0.454 [0.349,0.561]     +0.044 [-0.104,+0.183]   0.528 / 0.503
+    TEXT TF-IDF                      0.584 [0.460,0.684]     -0.086 [-0.222,+0.056]   0.422 / 0.441
+    OUTPUT length + log-prob         0.634 [0.532,0.729]     -0.136 [-0.290,+0.016]   0.488 / 0.506
+    OUTPUT answer length             0.492 [0.369,0.606]     +0.006 [-0.165,+0.176]   0.502 / 0.499
+    OUTPUT log-prob                  0.637 [0.538,0.729]     -0.138 [-0.298,+0.013]   0.487 / 0.506
+
+  Qwen2.5-7B-Instruct / trivia / direct->cot: 189 items, 31 fixed by cot, 158 NOT fixed (84%)
+    score                                      AUROC [95% CI]          probe - this [CI]   mean score fixed / not fixed
+    probe (unanimous-only fit)       0.386 [0.277,0.491]                              0.669 / 0.546
+    probe (all-steps fit)            0.379 [0.271,0.479]     +0.007 [-0.081,+0.087]   0.670 / 0.539
+    probe (pre-answer)               0.472 [0.361,0.594]     -0.086 [-0.208,+0.034]   0.566 / 0.530
+    PLACEBO probe                    0.491 [0.377,0.606]     -0.105 [-0.275,+0.056]   0.398 / 0.383
+    PLACEBO probe (all-steps fit)    0.478 [0.378,0.589]     -0.091 [-0.256,+0.066]   0.503 / 0.496
+    TEXT TF-IDF                      0.482 [0.372,0.587]     -0.096 [-0.218,+0.030]   0.439 / 0.433
+    OUTPUT length + log-prob         0.412 [0.308,0.516]     -0.026 [-0.177,+0.126]   0.525 / 0.511
+    OUTPUT answer length             0.454 [0.352,0.556]     -0.067 [-0.219,+0.085]   0.503 / 0.500
+    OUTPUT log-prob                  0.421 [0.320,0.526]     -0.035 [-0.179,+0.111]   0.521 / 0.511
+
+wrote runs_combined/phase2/main/killer\killer_test.csv and .json

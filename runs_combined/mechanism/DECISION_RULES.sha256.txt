@@ -1,0 +1,6 @@
+file: runs_combined/mechanism/DECISION_RULES.md
+sha256: 66c61c9419fe27ea803c5f857bbf558c1220973c866effcff9a2842fae48f6af
+size_bytes: 6749
+modified (local, +05:30): 2026-11-29 05:28:43.210999300 +0530
+recorded: 2026-11-29 05:28:43 +0530 (before any GPU run of the recognition test or the third-family runs; the notebooks were built after this record)
+check: sha256sum runs_combined/mechanism/DECISION_RULES.md

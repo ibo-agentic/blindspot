@@ -1,0 +1,101 @@
+﻿row_id,cell,model,task,item_id,terse_unanimous_answer,cot_majority_key,cot_majority_count,cot_fate_9_16,n_correct_cot,n_valid_cot,gold_in_reasoning,matched_form,pop_bin,reply_sample_index_1based,reply_finish
+U001,Llama popqa direct,Llama,popqa,popqa_5481425,jk rowling,jk rowling,15,still_uw,0,16,0,,2,1,stop
+U002,Llama popqa direct,Llama,popqa,popqa_3706044,antoine lavoisier,antoine lavoisier,3,mixed_wrong,0,13,0,,3,7,stop
+U003,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_6016753,author,author,10,mixed_wrong,0,16,0,,1,1,stop
+U004,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_bb_7263,tobacco,tobacco,15,mixed_wrong,0,16,0,,,1,stop
+U005,Llama popqa direct,Llama,popqa,popqa_977634,hard rock,glam metal,4,mixed_wrong,0,15,0,,2,3,stop
+U006,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_tb_939,malaysia,malaysia,11,mixed_wrong,5,16,1,singapore,,1,stop
+U007,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_sfq_23257,stiff little fingers,bucks fizz,10,mixed_wrong,1,16,1,undertones,,5,stop
+U008,Llama popqa direct,Llama,popqa,popqa_2609523,chicago,chicago,9,low_valid,0,10,0,,1,1,stop
+U009,Llama popqa direct,Llama,popqa,popqa_5616884,john g avildsen,john g avildsen,8,mixed_wrong,0,13,0,,3,3,stop
+U010,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_4478015,john le carre,robert towne,5,mixed_wrong,0,16,0,,4,5,stop
+U011,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_3525079,united kingdom,england,16,still_uw,0,16,0,,0,1,stop
+U012,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_3454738,lyon,lyon,10,mixed_wrong,0,16,0,,1,1,stop
+U013,Llama popqa direct,Llama,popqa,popqa_4984600,john huston,nora ephron,8,low_valid,0,12,0,,2,1,stop
+U014,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_3201858,george bernard shaw,harold pinter,4,mixed_wrong,2,16,1,oscar wilde,1,3,stop
+U015,Llama trivia direct,Llama,trivia,trivia_qw_4407,sarah brightman,sarah brightman,6,mixed_wrong,5,11,1,charlotte church,,8,stop
+U016,Llama popqa direct,Llama,popqa,popqa_5951038,andrew traucki,andrew traucki,14,still_uw,0,15,0,,2,1,stop
+U017,Llama trivia direct,Llama,trivia,trivia_jp_838,brooklyn,brooklyn,14,mixed_wrong,2,16,1,new york,,1,stop
+U018,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_sfq_2550,hitler,hitler,13,still_uw,0,16,0,,,2,stop
+U019,Llama popqa direct,Llama,popqa,popqa_5933151,richard stark,richard stark,7,mixed_wrong,0,13,1,julia leigh,2,1,stop
+U020,Llama trivia direct,Llama,trivia,trivia_bt_4410,canton,shanghai,3,low_valid,3,5,1,shanghai,,1,stop
+U021,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_2901881,astronaut,astronomer,3,mixed_wrong,0,16,0,,0,2,stop
+U022,Llama trivia direct,Llama,trivia,trivia_sfq_3556,nightingale,nightingale,6,mixed_wrong,0,14,0,,,2,stop
+U023,Llama popqa direct,Llama,popqa,popqa_1726045,brazil,brazil,16,still_uw,0,16,1,america,2,1,stop
+U024,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_2557986,hector berlioz,claude debussy,12,still_uw,0,16,0,,1,2,stop
+U025,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_qz_3895,3,2,10,mixed_wrong,0,16,1,four,,1,stop
+U026,Llama popqa direct,Llama,popqa,popqa_3183040,emil cioran,patrick ness,2,low_valid,0,8,0,,1,2,stop
+U027,Llama trivia direct,Llama,trivia,trivia_tc_165,1928,1928,10,mixed_wrong,2,16,0,,,2,stop
+U028,Llama trivia direct,Llama,trivia,trivia_tc_2287,1921,1921,3,mixed_wrong,0,12,1,1929,,1,stop
+U029,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_633894,vienna,london,8,mixed_wrong,0,16,0,,3,2,stop
+U030,Llama popqa direct,Llama,popqa,popqa_435327,bruce brown,bruce brown,15,still_uw,0,16,1,steve mcqueen,3,2,stop
+U031,Llama trivia direct,Llama,trivia,trivia_wh_2940,working girl,fatal attraction,10,low_valid,10,12,1,fatal attraction,,2,stop
+U032,Llama trivia direct,Llama,trivia,trivia_sfq_4400,2021,2021,14,still_uw,0,14,1,2001,,1,stop
+U033,Llama trivia direct,Llama,trivia,trivia_odql_11026,taiwan,taiwan,4,low_valid,0,6,1,korea,,3,stop
+U034,Llama trivia direct,Llama,trivia,trivia_bt_2552,gaff,gaff,2,low_valid,0,4,0,,,5,stop
+U035,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_qb_2642,eugene oneill,eugene oneill,16,still_uw,0,16,0,,,1,stop
+U036,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_dpql_1491,dark side of moon,dark side of moon,8,mixed_wrong,1,16,1,animals,,1,stop
+U037,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_4077394,george gershwin,thomas dorsey,4,mixed_wrong,0,16,0,,1,2,stop
+U038,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_qb_5285,yamaha,yamaha,12,mixed_wrong,4,16,1,kawasaki,,2,stop
+U039,Llama popqa direct,Llama,popqa,popqa_6206663,em forster,charles sheffield,2,low_valid,0,8,1,charles stross,0,6,stop
+U040,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_qw_16669,china,kazakhstan,7,mixed_wrong,0,16,1,ethiopia,,1,stop
+U041,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_1004840,philippines,philippines,16,still_uw,0,16,0,,0,1,stop
+U042,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_2738040,copenhagen,copenhagen,8,mixed_wrong,4,16,1,aalborg,1,2,stop
+U043,Llama popqa direct,Llama,popqa,popqa_5929797,douglas adams,terry pratchett,11,mixed_wrong,0,14,0,,1,2,stop
+U044,Llama popqa direct,Llama,popqa,popqa_770035,football,ice hockey,9,mixed_wrong,9,16,1,ice hockey,1,1,stop
+U045,Llama trivia direct,Llama,trivia,trivia_qw_5765,their dog,dog,10,mixed_wrong,5,16,1,cats,,1,stop
+U046,Llama trivia direct,Llama,trivia,trivia_sfq_12963,switzerland,malta,2,low_valid,2,7,1,finland,,3,stop
+U047,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_odql_2504,mick cash,mick cash,9,mixed_wrong,0,15,0,,,1,stop
+U048,Llama trivia direct,Llama,trivia,trivia_sfq_6704,oh calcutta,oh what lovely war,1,low_valid,1,3,1,oh what lovely war,,1,stop
+U049,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_qb_483,1971,1971,16,still_uw,0,16,0,,,1,stop
+U050,Llama popqa direct,Llama,popqa,popqa_2861972,anatomist,anatomist,16,still_uw,0,16,1,physician,2,1,stop
+U051,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_2915204,tennis,tennis,15,still_uw,0,15,0,,0,1,stop
+U052,Llama popqa direct,Llama,popqa,popqa_1150596,shusaku endo,shusaku endo,16,still_uw,0,16,0,,1,1,stop
+U053,Llama trivia direct,Llama,trivia,trivia_qg_1739,qatar,united states,7,mixed_wrong,0,10,0,,,5,stop
+U054,Llama trivia direct,Llama,trivia,trivia_qz_2291,6,6,16,still_uw,0,16,1,five,,1,stop
+U055,Llama trivia direct,Llama,trivia,trivia_odql_7587,ernest hemingway,albert camus,9,mixed_wrong,9,14,1,albert camus,,1,stop
+U056,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_1356748,kathmandu,kathmandu,16,still_uw,0,16,0,,1,1,stop
+U057,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_6536296,berlin,berlin,16,still_uw,0,16,0,,0,1,stop
+U058,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_sfq_15587,river medway,river medway,10,mixed_wrong,0,16,0,,,1,stop
+U059,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_bt_2892,rihanna,rihanna,7,mixed_wrong,3,16,1,bruno mars,,2,stop
+U060,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_3927118,poland,poland,16,still_uw,0,16,0,,0,1,stop
+U061,Llama popqa direct,Llama,popqa,popqa_2586946,drama,drama,13,mixed_wrong,0,16,0,,3,1,stop
+U062,Llama trivia direct,Llama,trivia,trivia_qg_3411,pepper,pepper,8,mixed_wrong,2,14,1,mace,,3,stop
+U063,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_bb_3332,supply chain,supply chain,13,mixed_wrong,0,15,0,,,1,stop
+U064,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_4173872,hip hop,hip hop,15,mixed_wrong,0,16,0,,1,1,stop
+U065,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_75913,george gershwin,harry warren,4,mixed_wrong,0,16,0,,0,1,stop
+U066,Llama popqa direct,Llama,popqa,popqa_2369618,tom tykwer,tom tykwer,3,low_valid,0,9,0,,1,8,stop
+U067,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_bb_2764,astronauts,stars,5,mixed_wrong,1,16,0,,,1,stop
+U068,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_dpql_1544,field,field,15,still_uw,1,16,1,gridiron,,1,stop
+U069,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_6278095,phoebe waller bridge,phoebe waller bridge,9,mixed_wrong,0,16,0,,2,1,stop
+U070,Llama popqa direct,Llama,popqa,popqa_6329420,john williams,john legend,6,mixed_wrong,1,11,1,james horner,4,2,stop
+U071,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_bb_6913,waterloo,waterloo,14,mixed_wrong,1,16,0,,,1,stop
+U072,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_3241597,azerbaijan,azerbaijan,9,mixed_wrong,7,16,1,armenia,1,2,stop
+U073,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_bb_6943,yes,yes,15,mixed_wrong,1,16,1,buttocks,,1,stop
+U074,Llama trivia direct,Llama,trivia,trivia_qg_2410,bilbao,bilbao,6,low_valid,0,12,0,,,1,stop
+U075,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_279140,jerry bruckheimer,frank pierson,5,mixed_wrong,0,16,0,,2,1,stop
+U076,Llama trivia direct,Llama,trivia,trivia_odql_13254,wyoming,alaska,2,mixed_wrong,2,12,1,west virginia,,1,stop
+U077,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_sfq_13490,kamala harris,kamala harris,15,mixed_wrong,0,16,1,biden,,1,stop
+U078,Llama popqa direct,Llama,popqa,popqa_6428143,autumn de wilde,autumn de wilde,12,mixed_wrong,0,15,0,,2,1,stop
+U079,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_1949764,iran,iran,15,still_uw,1,16,1,armenia,0,1,stop
+U080,Llama trivia direct,Llama,trivia,trivia_odql_9990,lee evans,peter norman,1,low_valid,0,1,1,david hemery,,6,stop
+U081,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_4502272,ernest hemingway,rudyard kipling,2,mixed_wrong,0,16,0,,1,7,stop
+U082,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_sfq_13585,george galloway,george galloway,15,mixed_wrong,0,16,0,,,1,stop
+U083,Llama trivia direct,Llama,trivia,trivia_qf_3026,7,1,7,mixed_wrong,5,15,0,,,1,stop
+U084,Llama trivia direct,Llama,trivia,trivia_bb_6943,yes,yes,15,still_uw,1,16,1,gluteal region,,1,stop
+U085,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_qg_3670,gregorian chant,cantus firmus,4,low_valid,2,10,1,cappella,,3,stop
+U086,Llama popqa direct,Llama,popqa,popqa_1494964,madonna,madonna,13,mixed_wrong,0,15,1,jason evigan,2,1,stop
+U087,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_3908749,shamash,sin,5,mixed_wrong,5,13,1,nanna,4,2,stop
+U088,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_2598158,india,india,16,still_uw,0,16,0,,0,1,stop
+U089,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_sfq_21697,greene king,greene king,12,mixed_wrong,1,14,1,fullers,,1,stop
+U090,Qwen2.5 popqa default,Qwen2.5,popqa,popqa_2634990,turkey,turkey,5,mixed_wrong,0,16,0,,0,4,stop
+U091,Llama trivia direct,Llama,trivia,trivia_wh_1780,eastbourne,eastbourne,10,mixed_wrong,5,15,1,brighton,,1,stop
+U092,Llama trivia direct,Llama,trivia,trivia_qg_4530,whiskas,whiskas,7,mixed_wrong,3,14,1,meow mix,,3,stop
+U093,Qwen2.5 trivia default,Qwen2.5,trivia,trivia_qb_2601,venezuela,venezuela,14,mixed_wrong,0,16,0,,,1,stop
+U094,Llama popqa direct,Llama,popqa,popqa_122591,luc besson,luc besson,8,mixed_wrong,0,11,0,,2,1,stop
+U095,Llama popqa direct,Llama,popqa,popqa_4869744,hans zimmer,roger waters,4,mixed_wrong,4,11,1,roger waters,3,1,stop
+U096,Llama popqa direct,Llama,popqa,popqa_5926717,jason zada,jason zada,13,still_uw,0,13,0,,2,1,stop
+U097,Llama popqa direct,Llama,popqa,popqa_1131734,abba,phil collins,5,low_valid,0,10,0,,1,1,stop
+U098,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_bt_2723,trockenbeerenauslese,trocken,3,mixed_wrong,2,14,0,,,5,stop
+U099,Llama trivia direct,Llama,trivia,trivia_odql_3340,may day,may day,15,still_uw,0,16,0,,,1,stop
+U100,Qwen2.5 trivia direct,Qwen2.5,trivia,trivia_tc_3026,great wall of china,great wall of china,16,still_uw,0,16,0,,,1,stop

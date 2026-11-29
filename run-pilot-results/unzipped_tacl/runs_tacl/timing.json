@@ -1,0 +1,19 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia/direct": 284.2,
+ "sample Qwen2.5-7B-Instruct/gsm8k/direct": 133.8,
+ "sample Qwen2.5-7B-Instruct/code/direct": 116.6,
+ "sample Qwen2.5-7B-Instruct/cruxeval": 393.5,
+ "sample Qwen2.5-7B-Instruct/cruxeval/cot": 945.3,
+ "sample Qwen2.5-7B-Instruct/popqa": 128.7,
+ "sample Qwen2.5-7B-Instruct/popqa/cot": 213.8,
+ "sample Llama-3.1-8B-Instruct/cruxeval/direct": 414.1,
+ "sample Llama-3.1-8B-Instruct/cruxeval/cot": 1592.5,
+ "sample Llama-3.1-8B-Instruct/popqa/direct": 137.1,
+ "sample Llama-3.1-8B-Instruct/popqa/cot": 637.1,
+ "sample Qwen3-8B/trivia/direct_nothink": 401.1,
+ "sample Qwen3-8B/gsm8k/direct_nothink": 135.6,
+ "sample Qwen3-8B/code/direct_nothink": 160.4,
+ "sample Qwen3-8B/trivia/direct_think": 1419.1,
+ "sample Qwen3-8B/gsm8k/direct_think": 1937.5,
+ "sample Qwen3-8B/code/direct_think": 875.4
+}

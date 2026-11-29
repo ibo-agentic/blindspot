@@ -1,0 +1,8 @@
+{
+ "sample Qwen2.5-7B-Instruct/trivia/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/trivia/cot": "ok",
+ "sample Qwen2.5-7B-Instruct/gsm8k/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/gsm8k/cot": "ok",
+ "sample Qwen2.5-7B-Instruct/code/direct": "ok",
+ "sample Qwen2.5-7B-Instruct/code/cot": "ok"
+}

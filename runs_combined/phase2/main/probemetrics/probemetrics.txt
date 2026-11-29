@@ -1,0 +1,15 @@
+  Qwen2.5-7B-Instruct__code__direct                headline AUROC 0.891  TPR@5% 0.57  @10% 0.64  @20% 0.82
+  Qwen2.5-7B-Instruct__gsm8k__direct               headline AUROC 0.654  TPR@5% 0.13  @10% 0.27  @20% 0.36
+  Qwen2.5-7B-Instruct__lists__direct               headline AUROC 0.914  TPR@5% 0.62  @10% 0.76  @20% 0.88
+  Qwen2.5-7B-Instruct__trivia__direct              headline AUROC 0.794  TPR@5% 0.27  @10% 0.44  @20% 0.62
+  Llama-3.1-8B-Instruct__cruxeval__direct          headline AUROC 0.702  TPR@5% 0.17  @10% 0.35  @20% 0.50
+  Qwen2.5-7B-Instruct__cruxeval                    headline AUROC 0.778  TPR@5% 0.38  @10% 0.43  @20% 0.62
+  Qwen2.5-7B-Instruct__popqa                       headline AUROC 0.743  TPR@5% 0.19  @10% 0.35  @20% 0.56
+  Llama-3.1-8B-Instruct__code__direct              headline AUROC 0.773  TPR@5% 0.37  @10% 0.50  @20% 0.61
+  Llama-3.1-8B-Instruct__lists__direct             headline AUROC 0.933  TPR@5% 0.67  @10% 0.78  @20% 0.92
+  Llama-3.1-8B-Instruct__strings__direct           headline AUROC 0.901  TPR@5% 0.62  @10% 0.75  @20% 0.84
+  Llama-3.1-8B-Instruct__gsm8k__direct             headline AUROC 0.632  TPR@5% 0.09  @10% 0.14  @20% 0.22
+  Llama-3.1-8B-Instruct__trivia__direct            headline AUROC 0.659  TPR@5% 0.15  @10% 0.24  @20% 0.39
+  Qwen2.5-7B-Instruct__gsm8k                       headline AUROC 0.627  TPR@5% 0.11  @10% 0.18  @20% 0.33
+  Qwen2.5-7B-Instruct__trivia                      headline AUROC 0.672  TPR@5% 0.20  @10% 0.30  @20% 0.48
+probe_metrics.json written for 14 runs
