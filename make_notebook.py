@@ -1308,23 +1308,115 @@ else:
 
 # ===========================================================================
 # MECHANISM notebooks (runs_combined/mechanism/DECISION_RULES.md, PLAN.md): RECOG (recognition test), THIRD_SMOKE, THIRD (staged run).
+# They embed NO big file (Kaggle: "kernel source must be less than 1 megabytes"): exp1.py and recognition_items.json are copied into
+# kaggle_upload/blindspot-mech/ (+ MANIFEST.txt) for a Kaggle dataset; each notebook's first code cell finds them under /kaggle/input/**,
+# checks their sha256 against the values written into the notebook, and stops if any differs or is missing.
 # ===========================================================================
+import hashlib as _hl
+import shutil as _sh
 _RIP = _os.path.join("runs_combined", "mechanism", "recognition_items.json")
-_RI = json.load(open(_RIP, encoding="utf-8")) if _os.path.exists(_RIP) else None
-_DR = _os.path.join("runs_combined", "mechanism", "DECISION_RULES.sha256.txt")
-_DR_SHA = next((l.split(":", 1)[1].strip() for l in open(_DR) if l.startswith("sha256:")), "") if _os.path.exists(_DR) else ""
-_AM1 = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_1.sha256.txt")
-_AM1_SHA = next((l.split(":", 1)[1].strip() for l in open(_AM1) if l.startswith("sha256:")), "") if _os.path.exists(_AM1) else ""
-_AM2 = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_2.sha256.txt")
-_AM2_SHA = next((l.split(":", 1)[1].strip() for l in open(_AM2) if l.startswith("sha256:")), "") if _os.path.exists(_AM2) else ""
-_AM3 = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_3.sha256.txt")
-_AM3_SHA = next((l.split(":", 1)[1].strip() for l in open(_AM3) if l.startswith("sha256:")), "") if _os.path.exists(_AM3) else ""
+_RI_OK = _os.path.exists(_RIP)
+
+
+def _rule_sha(fname):
+    p = _os.path.join("runs_combined", "mechanism", fname)
+    return next((l.split(":", 1)[1].strip() for l in open(p) if l.startswith("sha256:")), "") if _os.path.exists(p) else ""
+
+
+RULE_HASHES = {"DECISION_RULES.md": _rule_sha("DECISION_RULES.sha256.txt"),
+               "DECISION_RULES_AMENDMENT_1.md": _rule_sha("DECISION_RULES_AMENDMENT_1.sha256.txt"),
+               "DECISION_RULES_AMENDMENT_2.md": _rule_sha("DECISION_RULES_AMENDMENT_2.sha256.txt"),
+               "DECISION_RULES_AMENDMENT_3.md": _rule_sha("DECISION_RULES_AMENDMENT_3.sha256.txt")}
+_RULES_OK = all(RULE_HASHES.values())
+UPLOAD_DIR = _os.path.join("kaggle_upload", "blindspot-mech")
+UPLOAD_SOURCES = {"exp1.py": "exp1.py", "recognition_items.json": _RIP}       # every file the three notebooks need from the dataset
 THIRD_MODELS = ["mistralai/Mistral-7B-Instruct-v0.3", "ibm-granite/granite-3.1-8b-instruct"]
 THIRD_TASKS = {"gsm8k": 1319, "cruxeval": 800, "trivia": 2000, "popqa": 2000}          # full item lists (seed 0), as in the Qwen / Llama runs
 # seconds per item (16 samples), start-up excluded, of the stored Llama-3.1-8B runs (the slower family; used as the upper estimate by the time guards)
 THIRD_S_PER_ITEM = {("gsm8k", "direct"): 0.24, ("gsm8k", "cot"): 4.86, ("cruxeval", "direct"): 0.82, ("cruxeval", "cot"): 9.56,
                     ("trivia", "direct"): 0.30, ("trivia", "cot"): 4.06, ("popqa", "direct"): 0.48, ("popqa", "cot"): 3.45}
 THIRD_LOAD_S = 300
+MECH_NOTEBOOKS = ("exp1_RECOG.ipynb", "exp1_THIRD_SMOKE.ipynb", "exp1_THIRD.ipynb")
+
+
+def _file_sha(p):
+    return _hl.sha256(open(p, "rb").read()).hexdigest()
+
+
+def write_upload_dir():
+    """Copy the dataset files (byte-exact) into kaggle_upload/blindspot-mech/ and write MANIFEST.txt; returns {name: sha256}."""
+    _os.makedirs(UPLOAD_DIR, exist_ok=True)
+    for f in _os.listdir(UPLOAD_DIR):                      # nothing stale may stay in the dataset folder
+        if f not in UPLOAD_SOURCES and f != "MANIFEST.txt":
+            _os.remove(_os.path.join(UPLOAD_DIR, f))
+    shas = {}
+    for name, src in UPLOAD_SOURCES.items():
+        _sh.copyfile(src, _os.path.join(UPLOAD_DIR, name))
+        shas[name] = _file_sha(_os.path.join(UPLOAD_DIR, name))
+        assert shas[name] == _file_sha(src)
+    lines = ["Files for the Kaggle dataset used by exp1_RECOG.ipynb, exp1_THIRD_SMOKE.ipynb and exp1_THIRD.ipynb (written by make_notebook.py).",
+             "Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.", "",
+             "sha256                                                            size_bytes  file"]
+    lines += [f"{shas[n]}  {_os.path.getsize(_os.path.join(UPLOAD_DIR, n)):>10}  {n}" for n in UPLOAD_SOURCES]
+    lines += ["", "rule hashes printed by the notebooks (the rule files themselves are in runs_combined/mechanism/):"] + [f"{v}  {k}" for k, v in RULE_HASHES.items()]
+    open(_os.path.join(UPLOAD_DIR, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+    return shas
+
+
+MECH_FETCH = r'''
+# INPUT CHECK (first cell). The files come from the attached Kaggle dataset (any dataset name: they are found with a glob under /kaggle/input).
+# Each must match the sha256 written below (= kaggle_upload/blindspot-mech/MANIFEST.txt); otherwise this cell STOPS the notebook.
+import glob, hashlib, json, os, shutil
+EXPECTED = __EXPECTED__
+RULE_HASHES = __RULES__
+NEED_SMOKE_DECISION = __SMOKE__
+
+
+def _sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+_problems, FOUND = [], {}
+for _name, _want in EXPECTED.items():
+    _cands = sorted(glob.glob(os.path.join("/kaggle/input", "**", _name), recursive=True))
+    _shas = {p: _sha256(p) for p in _cands}
+    print(f"{_name}: expected sha256 {_want}")
+    for p, s in _shas.items():
+        print(f"   found {p}  sha256 {s}  {'OK' if s == _want else 'DOES NOT MATCH'}")
+    _good = [p for p in _cands if _shas[p] == _want]
+    if _good:
+        FOUND[_name] = _good[0]
+    else:
+        _problems.append(f"{_name}: " + ("not found under /kaggle/input" if not _cands else f"{len(_cands)} file(s) found, none with the expected sha256"))
+SMOKE_DECISION_PATH = ""
+if NEED_SMOKE_DECISION:
+    _sd = sorted(glob.glob(os.path.join("/kaggle/input", "**", "smoke_decision.json"), recursive=True))
+    if not _sd:
+        _problems.append("smoke_decision.json: not found under /kaggle/input (attach runs_THIRD_SMOKE/smoke_decision.json, the output of exp1_THIRD_SMOKE)")
+    elif len(_sd) > 1:
+        _problems.append(f"smoke_decision.json: {len(_sd)} copies found under /kaggle/input ({_sd}); attach exactly one")
+    else:
+        SMOKE_DECISION_PATH = _sd[0]
+        print("smoke_decision.json:", SMOKE_DECISION_PATH, "sha256", _sha256(SMOKE_DECISION_PATH))
+        print(open(SMOKE_DECISION_PATH).read())
+if _problems:
+    raise RuntimeError("STOP - input check failed:\n  " + "\n  ".join(_problems) +
+                       "\nUpload the files of kaggle_upload/blindspot-mech/ (see MANIFEST.txt) as a Kaggle dataset, attach it to this notebook and run again.")
+for _name, p in FOUND.items():
+    _dst = os.path.join("/kaggle/working", _name)
+    shutil.copyfile(p, _dst)
+    if _sha256(_dst) != EXPECTED[_name]:
+        raise RuntimeError(f"STOP - the copy of {_name} in /kaggle/working does not match its sha256")
+    print("copied", p, "->", _dst)
+for _k, _v in RULE_HASHES.items():
+    print(f"{_k} sha256 recorded before this notebook was built: {_v}")
+DECISION_RULES_SHA256 = RULE_HASHES["DECISION_RULES.md"]
+print("INPUT CHECK PASSED")
+'''
 
 MECH_COMMON = r'''
 # Shared helpers: one subprocess per stage (frees GPU memory); done = exit 0 AND marker file; status.json; exit 3 (deterministic) is not retried.
@@ -1413,6 +1505,9 @@ else:
     print("no gated models; HF_TOKEN not needed")
 '''
 
+_INPUT_NOTE = ("**Input dataset (required):** upload the files of `kaggle_upload/blindspot-mech/` (`exp1.py`, `recognition_items.json`; see `MANIFEST.txt`) as a Kaggle "
+               "dataset and attach it (any name). The first cell finds them under `/kaggle/input`, checks their sha256 and stops if anything is missing or different.")
+
 # ---------------- RECOG ----------------
 RC_INTRO = """
 # Mechanism test 1: recognition (GPU T4 x2, HF transformers; no vLLM)
@@ -1420,29 +1515,23 @@ RC_INTRO = """
 **MODE is fixed (`RECOG`): do not edit anything.** For the selected trivia / PopQA items of the stored runs (and 200 always-correct items per model x task),
 the stored terse chat prompt + `ANSWER:` is continued with the gold answer, a same-type foil (the gold of another item) and the model's own wrong answer;
 each continuation's mean log-prob per token is recorded (teacher forcing, fp16). The decision is made later on CPU by
-`runs_combined/mechanism/recognition_analysis.py` with the rules frozen in `runs_combined/mechanism/DECISION_RULES.md` (sha256 printed below).
+`runs_combined/mechanism/recognition_analysis.py` with the rules frozen in `runs_combined/mechanism/DECISION_RULES.md` and its amendments 1-3 (hashes printed below).
+
+""" + _INPUT_NOTE + """
 
 **Needs:** GPU T4 x2, Internet ON, the **HF_TOKEN** secret (Llama-3.1-8B). **Estimated time: about 25-40 min** (2 model downloads + ~3,100 forward passes).
 **Download at the end:** `/kaggle/working/runs_RECOG.zip` (or the `runs_RECOG` folder).
 """
 
 RC_CONFIG = r'''
-# Config (fixed). The items (made by runs_combined/mechanism/make_recognition_items.py) are embedded and written to recognition_items.json.
+# Config (fixed). The items (runs_combined/mechanism/make_recognition_items.py) were copied and sha256-checked by the first cell.
 import json, os, hashlib
 MODE = "RECOG"
 OUT = "/kaggle/working/runs_RECOG"
-DECISION_RULES_SHA256 = "__DRSHA__"
-DECISION_RULES_AMENDMENT_1_SHA256 = "__AM1SHA__"     # trivia foil = most similar question (TF-IDF); reported-only checks
-print("DECISION_RULES_AMENDMENT_1.md sha256 recorded before this notebook was built:", DECISION_RULES_AMENDMENT_1_SHA256)
-DECISION_RULES_AMENDMENT_2_SHA256 = "__AM2SHA__"     # trivia foil of the same answer type (spaCy NER)
-print("DECISION_RULES_AMENDMENT_2.md sha256 recorded before this notebook was built:", DECISION_RULES_AMENDMENT_2_SHA256)
-DECISION_RULES_AMENDMENT_3_SHA256 = "__AM3SHA__"     # interpretation rule: foil-difficulty confound -> within-PopQA contrast is the main evidence
-print("DECISION_RULES_AMENDMENT_3.md sha256 recorded before this notebook was built:", DECISION_RULES_AMENDMENT_3_SHA256)
 MODELS = ["Qwen/Qwen2.5-7B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"]
 GATED = [m for m in MODELS if m.startswith(("meta-llama/", "mistralai/"))]
 ITEMS_FILE = "/kaggle/working/recognition_items.json"
-_items = json.loads(__ITEMS__)
-json.dump(_items, open(ITEMS_FILE, "w"))
+_items = json.load(open(ITEMS_FILE, encoding="utf-8"))
 print(MODE, "items:", len(_items["items"]), {m: sum(it["model"] == m for it in _items["items"]) for m in MODELS},
       "items sha256:", hashlib.sha256(open(ITEMS_FILE, "rb").read()).hexdigest()[:16])
 import torch, transformers
@@ -1476,8 +1565,10 @@ K = 16, T = 0.7, seed 0. Pass rule (frozen in `runs_combined/mechanism/DECISION_
 samples are valid. Mistral-7B-Instruct-v0.3 is tried first; only if it fails, Granite-3.1-8B-Instruct is tried. If the chat template rejects a system message, the system
 text is put at the start of the user message (logged, `system_in_user` in sample_config.json).
 
+""" + _INPUT_NOTE + """
+
 **Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Mistral is gated: accept its terms on Hugging Face). **Estimated time: about 35-45 min (Mistral passes) or 1.2-1.5 h
-(Mistral fails, Granite is tried).** **Download at the end:** `/kaggle/working/runs_THIRD_SMOKE.zip`; attach its `smoke_decision.json` to the THIRD notebook.
+(Mistral fails, Granite is tried).** **Download at the end:** `/kaggle/working/runs_THIRD_SMOKE.zip`; its `smoke_decision.json` is a required input of the THIRD notebook.
 """
 
 TS_CONFIG = r'''
@@ -1485,7 +1576,6 @@ TS_CONFIG = r'''
 import json, os
 MODE = "THIRD_SMOKE"
 OUT = "/kaggle/working/runs_THIRD_SMOKE"
-DECISION_RULES_SHA256 = "__DRSHA__"
 CANDIDATES = __MODELS__
 TASKS = __TASKS__
 N_SMOKE, K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE = 50, 16, 12, 0.7, 0, "engine"
@@ -1530,7 +1620,7 @@ TH_INTRO = """
 `cot` K = 16 on the items selected as unanimous-wrong on terse samples 1-8 (strict / v2) plus 200 seeded control items; then the Llama-3.1-8B judge (prompt v2) on the
 new wrong trivia / PopQA pairs. Rules frozen in `runs_combined/mechanism/DECISION_RULES.md`.
 
-The model is read from an attached `smoke_decision.json` (output of the THIRD_SMOKE notebook); without it, Mistral-7B-Instruct-v0.3 is used.
+""" + _INPUT_NOTE + """ **Also required:** `smoke_decision.json` from the THIRD_SMOKE run (in the same or another attached dataset); the notebook stops without it.
 If the chat template rejects a system message, the system text goes at the start of the user message (logged; `system_in_user` in sample_config.json).
 
 **Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Mistral if chosen, and the Llama judge). Optional input: the earlier Llama `judge_cache.json` (only new pairs are judged).
@@ -1538,31 +1628,24 @@ If the chat template rejects a system message, the system text goes at the start
 """
 
 TH_CONFIG = r'''
-# Config (fixed)
+# Config (fixed). The model comes from smoke_decision.json (found and printed by the first cell; required).
 import json, os, glob
 MODE = "THIRD"
 OUT = "/kaggle/working/runs_THIRD"
-DECISION_RULES_SHA256 = "__DRSHA__"
-DEFAULT_MODEL = __DEFAULT__
 TASKS = __TASKS__
 S_PER_ITEM = {tuple(k.split("|")): v for k, v in __SPI__.items()}
 LOAD_S = __LOAD__
 K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE, N_CONTROL = 16, 12, 0.7, 0, "engine", 200
 TIME_BUDGET_H = 11.0
 JUDGE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
-_dec = sorted(glob.glob("/kaggle/input/**/smoke_decision.json", recursive=True))
-if _dec:
-    THIRD_MODEL = json.load(open(_dec[0])).get("chosen_model")
-    if not THIRD_MODEL:
-        raise SystemExit(f"{_dec[0]}: no candidate passed the smoke test -> no third-family run (report this result).")
-    print("model from", _dec[0], "->", THIRD_MODEL)
-else:
-    THIRD_MODEL = DEFAULT_MODEL
-    print("no smoke_decision.json attached -> default model", THIRD_MODEL)
+THIRD_MODEL = json.load(open(SMOKE_DECISION_PATH)).get("chosen_model")
+if THIRD_MODEL not in __MODELS__:
+    raise RuntimeError(f"STOP - {SMOKE_DECISION_PATH}: chosen_model = {THIRD_MODEL!r}; no candidate passed the smoke test -> no third-family run (report this result).")
+print("model from", SMOKE_DECISION_PATH, "->", THIRD_MODEL)
 TAG = THIRD_MODEL.split("/")[-1]
 PREV = [p for p in sorted(glob.glob("/kaggle/input/**/judge_cache.json", recursive=True))]
 if len(PREV) > 1:
-    raise SystemExit(f"more than one judge_cache.json under /kaggle/input: {PREV}; attach only the Llama judge cache")
+    raise RuntimeError(f"STOP - more than one judge_cache.json under /kaggle/input: {PREV}; attach only the Llama judge cache")
 PREV_JUDGE_CACHE = PREV[0] if PREV else ""
 GATED = sorted({m for m in (THIRD_MODEL, JUDGE_MODEL) if m.startswith(("meta-llama/", "mistralai/"))})
 print(dict(MODE=MODE, model=THIRD_MODEL, tasks=TASKS, prev_judge_cache=PREV_JUDGE_CACHE or "none"))
@@ -1632,36 +1715,43 @@ print("STATUS:", json.dumps(status, indent=1))
 zip_outputs()
 '''
 
-if _RI is not None and _DR_SHA and _AM1_SHA and _AM2_SHA and _AM3_SHA:
-    _items_lit = repr(json.dumps(_RI))
+
+def _fetch_cell(names, smoke):
+    return (MECH_FETCH.replace("__EXPECTED__", json.dumps({n: _UP[n] for n in names}, indent=1)).replace("__RULES__", json.dumps(RULE_HASHES, indent=1))
+            .replace("__SMOKE__", "True" if smoke else "False"))
+
+
+_only = [x.strip() for x in _os.environ.get("NB_ONLY", "").split(",") if x.strip()]
+if _RI_OK and _RULES_OK and (not _only or any(n in _only for n in MECH_NOTEBOOKS)):
+    _UP = write_upload_dir()
+    print("wrote", UPLOAD_DIR, {n: s[:12] for n, s in _UP.items()})
     save("exp1_RECOG.ipynb", [
         md(RC_INTRO),
-        md("## 1. Write the experiment script (self-contained)"), code(P1_WRITE),
-        md("## 2. Config (fixed) and Hugging Face token"), code(RC_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__AM1SHA__", _AM1_SHA).replace("__AM2SHA__", _AM2_SHA).replace("__AM3SHA__", _AM3_SHA).replace("__ITEMS__", _items_lit)), code(MECH_TOKEN),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_fetch_cell(["exp1.py", "recognition_items.json"], False)),
+        md("## 2. Config (fixed) and Hugging Face token"), code(RC_CONFIG), code(MECH_TOKEN),
         md("## 3. Helpers"), code(MECH_COMMON),
         md("## 4. Score both models (resumable)"), code(RC_RUN),
     ])
-else:
-    print("exp1_RECOG.ipynb NOT written: recognition_items.json or DECISION_RULES.sha256.txt missing in runs_combined/mechanism/")
-if _DR_SHA:
     save("exp1_THIRD_SMOKE.ipynb", [
-        md(TS_INTRO), md("## 1. Install"), code(P1_INSTALL),
-        md("## 2. Write the experiment script (self-contained)"), code(P1_WRITE),
-        md("## 3. Config (fixed) and Hugging Face token"), code(TS_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__MODELS__", json.dumps(THIRD_MODELS)).replace("__TASKS__", json.dumps(THIRD_TASKS))),
+        md(TS_INTRO),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_fetch_cell(["exp1.py"], False)),
+        md("## 2. Install"), code(P1_INSTALL),
+        md("## 3. Config (fixed) and Hugging Face token"), code(TS_CONFIG.replace("__MODELS__", json.dumps(THIRD_MODELS)).replace("__TASKS__", json.dumps(THIRD_TASKS))),
         code(MECH_TOKEN),
         md("## 4. Helpers"), code(MECH_COMMON),
         md("## 5. Smoke runs and decision"), code(TS_RUN),
     ])
     save("exp1_THIRD.ipynb", [
-        md(TH_INTRO), md("## 1. Install"), code(P1_INSTALL),
-        md("## 2. Write the experiment script (self-contained)"), code(P1_WRITE),
+        md(TH_INTRO),
+        md("## 1. Input check: dataset files (sha256) and smoke_decision.json; copy to /kaggle/working (stops on any problem)"), code(_fetch_cell(["exp1.py"], True)),
+        md("## 2. Install"), code(P1_INSTALL),
         md("## 3. Config (fixed) and Hugging Face token"),
-        code(TH_CONFIG.replace("__DRSHA__", _DR_SHA).replace("__DEFAULT__", json.dumps(THIRD_MODELS[0])).replace("__TASKS__", json.dumps(THIRD_TASKS))
+        code(TH_CONFIG.replace("__MODELS__", json.dumps(THIRD_MODELS)).replace("__TASKS__", json.dumps(THIRD_TASKS))
              .replace("__SPI__", json.dumps({f"{t}|{s}": v for (t, s), v in THIRD_S_PER_ITEM.items()})).replace("__LOAD__", str(THIRD_LOAD_S))),
         code(MECH_TOKEN),
         md("## 4. Helpers"), code(MECH_COMMON),
         md("## 5. Terse, stage ids, cot (resumable, time-guarded)"), code(TH_RUN),
         md("## 6. Judge the new wrong pairs (Llama-3.1-8B, prompt v2)"), code(TH_JUDGE),
     ])
-else:
-    print("THIRD notebooks NOT written: runs_combined/mechanism/DECISION_RULES.sha256.txt missing")
+elif not (_RI_OK and _RULES_OK):
+    print("MECHANISM notebooks NOT written: recognition_items.json or a DECISION_RULES*.sha256.txt file is missing in runs_combined/mechanism/")

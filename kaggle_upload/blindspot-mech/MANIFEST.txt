@@ -1,0 +1,12 @@
+Files for the Kaggle dataset used by exp1_RECOG.ipynb, exp1_THIRD_SMOKE.ipynb and exp1_THIRD.ipynb (written by make_notebook.py).
+Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.
+
+sha256                                                            size_bytes  file
+4c490f41e6a3260260da55255726ba261f268b071af9b2c8c980b3fb24ced078      275872  exp1.py
+3f9bd50ec2e9dd670ecd17f0382a8961a9ecb7c8f968bf37b5ac5dd2521f5628     1185211  recognition_items.json
+
+rule hashes printed by the notebooks (the rule files themselves are in runs_combined/mechanism/):
+66c61c9419fe27ea803c5f857bbf558c1220973c866effcff9a2842fae48f6af  DECISION_RULES.md
+08272bbabfd9eeb7c61727cf108a640953d34720509ebd25c56715fda9622823  DECISION_RULES_AMENDMENT_1.md
+53adb79934e2a05e645aca8bc8087727fb803086f6834ec9421342be0f1616c0  DECISION_RULES_AMENDMENT_2.md
+178bf1f1c8ac0aff934f31c1f70d4311ff7bae07939608ae8f7959b1e652b750  DECISION_RULES_AMENDMENT_3.md

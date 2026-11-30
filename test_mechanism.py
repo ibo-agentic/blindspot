@@ -156,37 +156,115 @@ rec = open(os.path.join(M, "DECISION_RULES.sha256.txt")).read()
 sha = hashlib.sha256(open(os.path.join(M, "DECISION_RULES.md"), "rb").read()).hexdigest()
 assert f"sha256: {sha}" in rec, "DECISION_RULES.md changed after its hash was recorded"
 
-# ---------------- 7. notebooks ----------------
+# ---------------- 7. notebooks: no embedded files, < 200 KB, inputs from a Kaggle dataset checked by sha256 ----------------
+import re, shutil, tempfile
+MECH_NB = ("exp1_RECOG.ipynb", "exp1_THIRD_SMOKE.ipynb", "exp1_THIRD.ipynb")
+UP = os.path.join("kaggle_upload", "blindspot-mech")
+
+
 def nb_code(name):
     nb = json.load(open(name, encoding="utf-8"))
     return ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
 
-for name in ("exp1_RECOG.ipynb", "exp1_THIRD_SMOKE.ipynb", "exp1_THIRD.ipynb"):
+
+def fsha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+TODAY = {"exp1.py": fsha("exp1.py"), "recognition_items.json": fsha(os.path.join(M, "recognition_items.json"))}
+RULES = {f"{n}.md": open(os.path.join(M, f"{n}.sha256.txt")).read().split("sha256: ", 1)[1].split()[0]
+         for n in ("DECISION_RULES", "DECISION_RULES_AMENDMENT_1", "DECISION_RULES_AMENDMENT_2", "DECISION_RULES_AMENDMENT_3")}
+# the upload folder holds byte-exact copies of today's files, and MANIFEST.txt lists their sha256 and size
+assert sorted(os.listdir(UP)) == ["MANIFEST.txt", "exp1.py", "recognition_items.json"], os.listdir(UP)
+man = open(os.path.join(UP, "MANIFEST.txt"), encoding="utf-8").read()
+for n, h in TODAY.items():
+    assert fsha(os.path.join(UP, n)) == h, f"kaggle_upload copy of {n} differs from the project file"
+    assert re.search(rf"^{h}\s+{os.path.getsize(os.path.join(UP, n))}\s+{re.escape(n)}$", man, re.M), f"MANIFEST.txt line for {n}"
+for n, h in RULES.items():
+    assert f"{h}  {n}" in man
+
+
+def fetch_parts(cell):
+    exp = json.loads(cell.split("EXPECTED = ", 1)[1].split("\nRULE_HASHES = ", 1)[0])
+    rules = json.loads(cell.split("RULE_HASHES = ", 1)[1].split("\nNEED_SMOKE_DECISION = ", 1)[0])
+    smoke = cell.split("NEED_SMOKE_DECISION = ", 1)[1].split("\n", 1)[0].strip() == "True"
+    return exp, rules, smoke
+
+
+for name, need, smoke_want in (("exp1_RECOG.ipynb", {"exp1.py", "recognition_items.json"}, False), ("exp1_THIRD_SMOKE.ipynb", {"exp1.py"}, False),
+                               ("exp1_THIRD.ipynb", {"exp1.py"}, True)):
+    assert os.path.getsize(name) < 200_000, f"{name} is {os.path.getsize(name)} bytes (limit 200 KB; Kaggle rejects kernels over 1 MB)"
     cells = nb_code(name)
-    assert any(c.startswith("%%writefile /kaggle/working/exp1.py") and "def cmd_recognition" in c and "def chat_prompt" in c and "SYSTEM_IN_USER" in c for c in cells)
+    assert not any("%%writefile" in c for c in cells), f"{name} must not embed exp1.py"
+    assert "INPUT CHECK (first cell)" in cells[0], f"{name}: the first code cell must be the input check"
     for c in cells:
-        if not c.startswith("%%writefile"):
-            compile(c, name, "exec")
-    allc = "\n".join(c for c in cells if not c.startswith("%%writefile"))
-    assert sha in allc and "status.json" in allc and "make_archive" in allc and "exp1.py sha256" in allc
+        compile(c, name, "exec")
+    exp, rules, smoke = fetch_parts(cells[0])
+    assert set(exp) == need and all(exp[n] == TODAY[n] for n in need), f"{name}: pinned input hashes are not today's files"
+    assert rules == RULES and smoke is smoke_want
+    allc = "\n".join(cells)
+    assert "status.json" in allc and "make_archive" in allc and "exp1.py sha256" in allc and 'EXP1 = "/kaggle/working/exp1.py"' in allc
 rc = "\n".join(nb_code("exp1_RECOG.ipynb")[1:])
 assert '"recognition", "--model"' in rc and "Llama-3.1-8B-Instruct" in rc and "Qwen2.5-7B-Instruct" in rc and "recognition_config.json" in rc
-emb = json.loads(eval(rc.split("_items = json.loads(", 1)[1].split(")\njson.dump", 1)[0]))
-assert emb["items"] == ri, "RECOG notebook embeds exactly recognition_items.json"
+assert 'ITEMS_FILE = "/kaggle/working/recognition_items.json"' in rc and "json.loads(" not in rc, "RECOG reads the checked items file, embeds nothing"
 ts = "\n".join(nb_code("exp1_THIRD_SMOKE.ipynb")[1:])
 assert '"--n_steps", str(N_SMOKE)' in ts and '"--pool_steps"' in ts and '"smoke_check"' in ts and "mistralai/Mistral-7B-Instruct-v0.3" in ts and "ibm-granite/granite-3.1-8b-instruct" in ts
 assert ts.index("mistralai/Mistral-7B-Instruct-v0.3") < ts.index("ibm-granite/granite-3.1-8b-instruct") and "if dec.get(\"pass\"):" in ts and "break" in ts
 th = "\n".join(nb_code("exp1_THIRD.ipynb")[1:])
-for s in ('"stage_ids"', '"--ids_file", idf', '"--n_control", str(N_CONTROL)', '"judge_trivia"', "smoke_decision.json", '"--prompt_style", "direct"', '"--prompt_style", "cot"'):
-    assert s in th, s
-assert '{"gsm8k": 1319, "cruxeval": 800, "trivia": 2000, "popqa": 2000}' in th and "TIME_BUDGET_H = 11.0" in th
+for s_ in ('"stage_ids"', '"--ids_file", idf', '"--n_control", str(N_CONTROL)', '"judge_trivia"', "SMOKE_DECISION_PATH", '"--prompt_style", "direct"', '"--prompt_style", "cot"'):
+    assert s_ in th, s_
+assert '{"gsm8k": 1319, "cruxeval": 800, "trivia": 2000, "popqa": 2000}' in th and "TIME_BUDGET_H = 11.0" in th and "DEFAULT_MODEL" not in th
+
+
+def run_fetch(name, layout, smoke_files=()):
+    """Execute the notebook's first cell with /kaggle/input and /kaggle/working redirected to a temp dir. layout: {relative path under input: source file or bytes}."""
+    td = tempfile.mkdtemp().replace(chr(92), "/")
+    try:
+        for rel, src in layout.items():
+            p = os.path.join(td, "input", rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "wb").write(src if isinstance(src, bytes) else open(src, "rb").read())
+        for rel in smoke_files:
+            p = os.path.join(td, "input", rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            json.dump({"chosen_model": "mistralai/Mistral-7B-Instruct-v0.3"}, open(p, "w"))
+        os.makedirs(os.path.join(td, "work"))
+        cell = nb_code(name)[0].replace("/kaggle/input", td + "/input").replace("/kaggle/working", td + "/work")
+        g = {}
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            try:
+                exec(cell, g)
+                err = None
+            except RuntimeError as e:
+                err = str(e)
+        copied = {n: fsha(os.path.join(td, "work", n)) for n in os.listdir(os.path.join(td, "work"))}
+        return err, g, copied, out.getvalue()
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+
+ok_layout = {"any-dataset-name/exp1.py": os.path.join(UP, "exp1.py"), "any-dataset-name/recognition_items.json": os.path.join(UP, "recognition_items.json")}
+err, g, copied, out = run_fetch("exp1_RECOG.ipynb", ok_layout)
+assert err is None and copied == TODAY and "INPUT CHECK PASSED" in out and g["DECISION_RULES_SHA256"] == RULES["DECISION_RULES.md"]
+assert all(f"{n} sha256 recorded before this notebook was built: {h}" in out for n, h in RULES.items()), "the four rule hashes are printed"
+err, *_ = run_fetch("exp1_RECOG.ipynb", {"d/exp1.py": os.path.join(UP, "exp1.py")})
+assert err and "STOP" in err and "recognition_items.json: not found" in err
+err, *_ = run_fetch("exp1_RECOG.ipynb", {**ok_layout, "any-dataset-name/exp1.py": open("exp1.py", "rb").read() + b"\n# changed\n"})
+assert err and "exp1.py: 1 file(s) found, none with the expected sha256" in err
+err, g, copied, out = run_fetch("exp1_RECOG.ipynb", {**ok_layout, "old-dataset/exp1.py": b"print('old version')\n"})      # a decoy copy elsewhere is ignored
+assert err is None and copied == TODAY and "DOES NOT MATCH" in out
+err, *_ = run_fetch("exp1_THIRD.ipynb", {"d/exp1.py": os.path.join(UP, "exp1.py")})
+assert err and "smoke_decision.json: not found" in err
+err, g, copied, _ = run_fetch("exp1_THIRD.ipynb", {"d/exp1.py": os.path.join(UP, "exp1.py")}, smoke_files=("smoke-out/runs_THIRD_SMOKE/smoke_decision.json",))
+assert err is None and g["SMOKE_DECISION_PATH"].endswith("smoke_decision.json") and copied == {"exp1.py": TODAY["exp1.py"]}
+err, *_ = run_fetch("exp1_THIRD.ipynb", {"d/exp1.py": os.path.join(UP, "exp1.py")}, smoke_files=("a/smoke_decision.json", "b/smoke_decision.json"))
+assert err and "2 copies found" in err
+err, g, copied, _ = run_fetch("exp1_THIRD_SMOKE.ipynb", {"d/exp1.py": os.path.join(UP, "exp1.py")})
+assert err is None and copied == {"exp1.py": TODAY["exp1.py"]}
 r = subprocess.run([sys.executable, "exp1.py", "recognition", "--help"], capture_output=True, text=True)
 assert r.returncode == 0 and "--items" in r.stdout and "--ids_out" in r.stdout and "--n_control" in r.stdout
-print("test_mechanism: all checks passed")
-import nbhash
-for name in ("exp1_RECOG.ipynb", "exp1_THIRD_SMOKE.ipynb", "exp1_THIRD.ipynb"):
-    assert nbhash.embedded_sha256(name) == hashlib.sha256(open("exp1.py", "rb").read()).hexdigest(), f"{name} does not embed today's exp1.py"
-print("test_mechanism: new notebooks embed today's exp1.py")
+print("test_mechanism: all checks passed (notebooks < 200 KB, inputs pinned by sha256, input check stops on missing / changed files)")
 
 # ---------------- amendment 3: foil-difficulty interpretation line (the section-1 decision is printed unchanged) ----------------
 for args, kw, want in (((0.98, 0.55, 0.9), {"r_ac_pop": 0.84}, True),        # trivia sanity 98% vs PopQA 84%: +14 pp, CI above 0 -> confounded
