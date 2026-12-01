@@ -1,0 +1,12 @@
+{
+ "smoke granite-3.1-8b-instruct/gsm8k/direct": "ok",
+ "smoke granite-3.1-8b-instruct/gsm8k/cot": "ok",
+ "smoke granite-3.1-8b-instruct/cruxeval/direct": "ok",
+ "smoke granite-3.1-8b-instruct/cruxeval/cot": "ok",
+ "smoke granite-3.1-8b-instruct/trivia/direct": "ok",
+ "smoke granite-3.1-8b-instruct/trivia/cot": "ok",
+ "smoke granite-3.1-8b-instruct/popqa/direct": "ok",
+ "smoke granite-3.1-8b-instruct/popqa/cot": "ok",
+ "validity granite-3.1-8b-instruct": "FAIL",
+ "reasoning granite-3.1-8b-instruct": "FAIL"
+}

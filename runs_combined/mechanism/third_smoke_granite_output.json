@@ -1,0 +1,319 @@
+{
+ "smoke_section": {
+  "candidates": {
+   "Mistral-7B-Instruct-v0.3": {
+    "ran": false
+   },
+   "granite-3.1-8b-instruct": {
+    "ran": true,
+    "pass": false,
+    "per_run": {
+     "cruxeval|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9762,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "cruxeval|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9875,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     },
+     "gsm8k|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9975,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "gsm8k|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.8363,
+      "need": 0.9,
+      "pass": false,
+      "system_in_user": false
+     },
+     "popqa|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 1.0,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "popqa|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.99,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     },
+     "trivia|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 1.0,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "trivia|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9988,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     }
+    },
+    "notebook_says": false,
+    "consistent": true
+   }
+  },
+  "chosen_model": null,
+  "notebook_chosen_model": null,
+  "consistent": true
+ },
+ "reasoning_section": {
+  "candidates": {
+   "Mistral-7B-Instruct-v0.3": {
+    "ran": false,
+    "eligible": false
+   },
+   "granite-3.1-8b-instruct": {
+    "ran": true,
+    "eligible": true,
+    "validity_pass": false,
+    "reasoning_pass": false,
+    "pass_both": false,
+    "validity_per_run": {
+     "cruxeval|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9762,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "cruxeval|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9875,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     },
+     "gsm8k|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9975,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "gsm8k|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.8363,
+      "need": 0.9,
+      "pass": false,
+      "system_in_user": false
+     },
+     "popqa|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 1.0,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "popqa|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.99,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     },
+     "trivia|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 1.0,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "trivia|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       16,
+       13,
+       16
+      ],
+      "valid_share": 0.9988,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     }
+    },
+    "reasoning_per_task": {
+     "gsm8k": {
+      "n_replies": 800,
+      "median_tokens": 203.0,
+      "share_ge40_before_answer": 1.0,
+      "share_answer_only": 0.0,
+      "pass": true
+     },
+     "cruxeval": {
+      "n_replies": 800,
+      "median_tokens": 313.0,
+      "share_ge40_before_answer": 1.0,
+      "share_answer_only": 0.0,
+      "pass": true
+     },
+     "trivia": {
+      "n_replies": 800,
+      "median_tokens": 39.0,
+      "share_ge40_before_answer": 0.3137,
+      "share_answer_only": 0.0288,
+      "pass": false
+     },
+     "popqa": {
+      "n_replies": 800,
+      "median_tokens": 38.0,
+      "share_ge40_before_answer": 0.2875,
+      "share_answer_only": 0.0262,
+      "pass": false
+     }
+    }
+   }
+  },
+  "chosen_model": null,
+  "notebook_decision": {
+   "chosen_model": null,
+   "validity_pass": false,
+   "reasoning_pass": false,
+   "reasoning_per_task": {
+    "gsm8k": {
+     "n_replies": 800,
+     "median_tokens": 203.0,
+     "share_ge40_before_answer": 1.0,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "cruxeval": {
+     "n_replies": 800,
+     "median_tokens": 313.0,
+     "share_ge40_before_answer": 1.0,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "trivia": {
+     "n_replies": 800,
+     "median_tokens": 39.0,
+     "share_ge40_before_answer": 0.3137,
+     "share_answer_only": 0.0288,
+     "pass": false
+    },
+    "popqa": {
+     "n_replies": 800,
+     "median_tokens": 38.0,
+     "share_ge40_before_answer": 0.2875,
+     "share_answer_only": 0.0262,
+     "pass": false
+    }
+   },
+   "candidates_tried": [
+    "ibm-granite/granite-3.1-8b-instruct"
+   ],
+   "amendment": 4,
+   "rule": "DECISION_RULES.md section 2 (validity) + DECISION_RULES_AMENDMENT_4.md (reasoning)",
+   "decision_rules_sha256": "66c61c9419fe27ea803c5f857bbf558c1220973c866effcff9a2842fae48f6af",
+   "amendment_4_sha256": "c7f8e491c8504bb5a293fdaa2b9c44db95b4c7a1e158150809772f30645255dc"
+  },
+  "consistent": true
+ }
+}

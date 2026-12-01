@@ -1,0 +1,111 @@
+{
+ "model": "ibm-granite/granite-3.1-8b-instruct",
+ "pass": false,
+ "rule": "canary passes in every run; per task >= 90% valid terse and >= 80% valid cot samples (DECISION_RULES.md section 2)",
+ "per_run": {
+  "cruxeval|cot": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 0.9762,
+   "need": 0.8,
+   "pass": true,
+   "system_in_user": false
+  },
+  "cruxeval|terse": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 0.9875,
+   "need": 0.9,
+   "pass": true,
+   "system_in_user": false
+  },
+  "gsm8k|cot": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 0.9975,
+   "need": 0.8,
+   "pass": true,
+   "system_in_user": false
+  },
+  "gsm8k|terse": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 0.8363,
+   "need": 0.9,
+   "pass": false,
+   "system_in_user": false
+  },
+  "popqa|cot": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 1.0,
+   "need": 0.8,
+   "pass": true,
+   "system_in_user": false
+  },
+  "popqa|terse": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 0.99,
+   "need": 0.9,
+   "pass": true,
+   "system_in_user": false
+  },
+  "trivia|cot": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 1.0,
+   "need": 0.8,
+   "pass": true,
+   "system_in_user": false
+  },
+  "trivia|terse": {
+   "ran": true,
+   "canary_ok": true,
+   "canary": [
+    16,
+    13,
+    16
+   ],
+   "valid_share": 0.9988,
+   "need": 0.9,
+   "pass": true,
+   "system_in_user": false
+  }
+ }
+}
