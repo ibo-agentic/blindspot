@@ -172,15 +172,17 @@ def fsha(p):
 
 
 TODAY = {"exp1.py": fsha("exp1.py"), "recognition_items.json": fsha(os.path.join(M, "recognition_items.json"))}
-RULES = {f"{n}.md": open(os.path.join(M, f"{n}.sha256.txt")).read().split("sha256: ", 1)[1].split()[0]
-         for n in ("DECISION_RULES", "DECISION_RULES_AMENDMENT_1", "DECISION_RULES_AMENDMENT_2", "DECISION_RULES_AMENDMENT_3")}
+RULES5 = {f"{n}.md": open(os.path.join(M, f"{n}.sha256.txt")).read().split("sha256: ", 1)[1].split()[0]
+          for n in ("DECISION_RULES", "DECISION_RULES_AMENDMENT_1", "DECISION_RULES_AMENDMENT_2", "DECISION_RULES_AMENDMENT_3", "DECISION_RULES_AMENDMENT_4")}
+RULES = {k: v for k, v in RULES5.items() if "AMENDMENT_4" not in k}        # exp1_RECOG.ipynb (built before amendment 4, not regenerated) prints these four
+RULES_OF = {"exp1_RECOG.ipynb": RULES, "exp1_THIRD_SMOKE.ipynb": RULES5, "exp1_THIRD.ipynb": RULES5}
 # the upload folder holds byte-exact copies of today's files, and MANIFEST.txt lists their sha256 and size
 assert sorted(os.listdir(UP)) == ["MANIFEST.txt", "exp1.py", "recognition_items.json"], os.listdir(UP)
 man = open(os.path.join(UP, "MANIFEST.txt"), encoding="utf-8").read()
 for n, h in TODAY.items():
     assert fsha(os.path.join(UP, n)) == h, f"kaggle_upload copy of {n} differs from the project file"
     assert re.search(rf"^{h}\s+{os.path.getsize(os.path.join(UP, n))}\s+{re.escape(n)}$", man, re.M), f"MANIFEST.txt line for {n}"
-for n, h in RULES.items():
+for n, h in RULES5.items():
     assert f"{h}  {n}" in man
 
 
@@ -201,15 +203,16 @@ for name, need, smoke_want in (("exp1_RECOG.ipynb", {"exp1.py", "recognition_ite
         compile(c, name, "exec")
     exp, rules, smoke = fetch_parts(cells[0])
     assert set(exp) == need and all(exp[n] == TODAY[n] for n in need), f"{name}: pinned input hashes are not today's files"
-    assert rules == RULES and smoke is smoke_want
+    assert rules == RULES_OF[name] and smoke is smoke_want
     allc = "\n".join(cells)
     assert "status.json" in allc and "make_archive" in allc and "exp1.py sha256" in allc and 'EXP1 = "/kaggle/working/exp1.py"' in allc
 rc = "\n".join(nb_code("exp1_RECOG.ipynb")[1:])
 assert '"recognition", "--model"' in rc and "Llama-3.1-8B-Instruct" in rc and "Qwen2.5-7B-Instruct" in rc and "recognition_config.json" in rc
 assert 'ITEMS_FILE = "/kaggle/working/recognition_items.json"' in rc and "json.loads(" not in rc, "RECOG reads the checked items file, embeds nothing"
 ts = "\n".join(nb_code("exp1_THIRD_SMOKE.ipynb")[1:])
-assert '"--n_steps", str(N_SMOKE)' in ts and '"--pool_steps"' in ts and '"smoke_check"' in ts and "mistralai/Mistral-7B-Instruct-v0.3" in ts and "ibm-granite/granite-3.1-8b-instruct" in ts
-assert ts.index("mistralai/Mistral-7B-Instruct-v0.3") < ts.index("ibm-granite/granite-3.1-8b-instruct") and "if dec.get(\"pass\"):" in ts and "break" in ts
+assert '"--n_steps", str(N_SMOKE)' in ts and '"--pool_steps"' in ts and '"smoke_check"' in ts and 'CANDIDATES = ["ibm-granite/granite-3.1-8b-instruct"]' in ts
+assert "mistralai/Mistral-7B-Instruct-v0.3" not in ts, "amendment 4: Mistral is no longer a smoke candidate"
+assert "reasoning_check(" in ts and "output_health(" in ts and '"amendment": 4' in ts and '"reasoning_pass"' in ts and '"validity_pass"' in ts
 th = "\n".join(nb_code("exp1_THIRD.ipynb")[1:])
 for s_ in ('"stage_ids"', '"--ids_file", idf', '"--n_control", str(N_CONTROL)', '"judge_trivia"', "SMOKE_DECISION_PATH", '"--prompt_style", "direct"', '"--prompt_style", "cot"'):
     assert s_ in th, s_
@@ -285,3 +288,51 @@ assert RA.amendment3(ro)[0] is True and "-30.0 pp [-40.0, -20.0]" in RA.amendmen
 h3 = hashlib.sha256(open(os.path.join(M, "DECISION_RULES_AMENDMENT_3.md"), "rb").read()).hexdigest()
 assert f"sha256: {h3}" in open(os.path.join(M, "DECISION_RULES_AMENDMENT_3.sha256.txt")).read(), "DECISION_RULES_AMENDMENT_3.md changed after its hash was recorded"
 print("test_mechanism: amendment 3 checks passed")
+
+# ---------------- amendment 4: Granite-only smoke notebook (reasoning + fp16 health), THIRD gate ----------------
+import third_family_analysis as TF
+reason_cell = next(c for c in nb_code("exp1_THIRD_SMOKE.ipynb") if "def output_health" in c)
+gR = {"json": json, "os": os}
+exec(reason_cell, gR)
+def mk(texts_ntoks, lp=-0.5):
+    return [{"samples": [{"text": t, "n_tokens": n, "mean_logprob": lp} for t, n in texts_ntoks]}]
+cases = {"one-liners": mk([(" ANSWER: Paris", 4)] * 16),
+         "reasoned": mk([("Let me think about the capital and recall facts. " * 6 + "\nANSWER: Paris", 90)] * 16),
+         "mixed": mk([(" ANSWER: Paris", 4)] * 9 + [("Step by step reasoning text here, " * 10 + "\nANSWER: Rome", 80)] * 7),
+         "no answer line": mk([("long text without the final line " * 10, 70)] * 16)}
+for name, rows in cases.items():
+    assert gR["reasoning_check"](rows) == TF.reasoning_check(rows), f"notebook and analysis reasoning checks differ on {name}"
+assert TF.reasoning_check(cases["one-liners"])["pass"] is False and TF.reasoning_check(cases["reasoned"])["pass"] is True
+assert TF.reasoning_check(cases["mixed"])["pass"] is False and TF.reasoning_check(cases["one-liners"])["share_answer_only"] == 1.0
+assert gR["output_health"](cases["reasoned"])["ok"] is True
+assert gR["output_health"](mk([("", 0)] * 16))["ok"] is False, "empty fp16 outputs must stop the notebook"
+assert gR["output_health"](mk([("ANSWER: x", 3)] * 16, lp=float("nan")))["ok"] is False, "NaN log-probs must stop the notebook"
+ts_all = "\n".join(nb_code("exp1_THIRD_SMOKE.ipynb"))
+assert 'raise RuntimeError(f"STOP - fp16 output failure' in ts_all and "WARNING:" in ts_all and "if validity and reasoning_ok:" in ts_all
+cfg_cell = next(c for c in nb_code("exp1_THIRD.ipynb") if 'MODE = "THIRD"' in c)
+td = tempfile.mkdtemp().replace(chr(92), "/")
+def gate(dec):
+    p = os.path.join(td, "smoke_decision.json")
+    json.dump(dec, open(p, "w"))
+    g = {"SMOKE_DECISION_PATH": p}
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        try:
+            exec(cfg_cell.replace("/kaggle/input", td + "/input"), g)
+            return g.get("THIRD_MODEL"), None
+        except RuntimeError as e:
+            return None, str(e)
+G = "ibm-granite/granite-3.1-8b-instruct"
+ok_dec = {"chosen_model": G, "validity_pass": True, "reasoning_pass": True, "amendment": 4}
+assert gate(ok_dec) == (G, None)
+m_, err = gate({"chosen_model": "mistralai/Mistral-7B-Instruct-v0.3", "candidates_tried": ["mistralai/Mistral-7B-Instruct-v0.3"]})   # the real old decision
+assert m_ is None and "amendment != 4" in err and "not an eligible model" in err
+assert "reasoning_pass is not true" in gate({**ok_dec, "reasoning_pass": False})[1]
+assert "validity_pass is not true" in gate({**ok_dec, "validity_pass": False})[1]
+assert gate({**ok_dec, "chosen_model": None})[1] is not None
+old_real = json.load(open(os.path.join("run-pilot-results", "unzipped_THIRD_SMOKE", "runs_THIRD_SMOKE", "smoke_decision.json")))
+assert gate(old_real)[0] is None, "the actual Mistral smoke decision must be refused"
+shutil.rmtree(td, ignore_errors=True)
+h4 = hashlib.sha256(open(os.path.join(M, "DECISION_RULES_AMENDMENT_4.md"), "rb").read()).hexdigest()
+assert f"sha256: {h4}" in open(os.path.join(M, "DECISION_RULES_AMENDMENT_4.sha256.txt")).read(), "DECISION_RULES_AMENDMENT_4.md changed after its hash was recorded"
+print("test_mechanism: amendment 4 checks passed")

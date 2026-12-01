@@ -110,3 +110,42 @@ assert "**Outcome (DECISION_RULES.md section 2, main grader v2+judge): REPLICATE
 shutil.rmtree(d, ignore_errors=True)
 shutil.rmtree(sm, ignore_errors=True)
 print("test_third_family: all checks passed")
+
+# ---------------- amendment 4: reasoning_section (validity + reasoning; Granite only eligible) ----------------
+def smoke_tree(root, tag, cot_text, cot_ntok, valid=16):
+    mo = os.path.join(root, f"smoke_{tag}")
+    for t in TF.TASKS:
+        for style in ("direct", "cot"):
+            d = os.path.join(mo, f"{tag}__{t}__{style}")
+            os.makedirs(d, exist_ok=True)
+            txt, nt = (cot_text(t), cot_ntok(t)) if style == "cot" else (" ANSWER: x", 4)
+            with open(os.path.join(d, "samples.jsonl"), "w") as f:
+                for i in range(50):
+                    f.write(json.dumps({"samples": [{"key": "a" if j < valid else None, "text": txt, "n_tokens": nt} for j in range(16)]}) + "\n")
+            json.dump({"k": 16, "sampler": {"canary": {"distinct_counts": [16, 16, 16], "k": 16}}}, open(os.path.join(d, "sample_config.json"), "w"))
+
+LONG = "Let me reason about this step by step and recall the relevant facts carefully. " * 4 + "\nANSWER: x"
+know_short = lambda t: " ANSWER: x" if t in ("trivia", "popqa") else LONG
+sm = tempfile.mkdtemp()
+smoke_tree(sm, "Mistral-7B-Instruct-v0.3", know_short, lambda t: 8 if t in ("trivia", "popqa") else 200)      # the observed Mistral pattern
+smoke_tree(sm, "granite-3.1-8b-instruct", lambda t: LONG, lambda t: 120)
+json.dump({"chosen_model": "ibm-granite/granite-3.1-8b-instruct", "validity_pass": True, "reasoning_pass": True, "amendment": 4}, open(os.path.join(sm, "smoke_decision.json"), "w"))
+r4 = TF.reasoning_section(sm)
+mis, gra = r4["candidates"]["Mistral-7B-Instruct-v0.3"], r4["candidates"]["granite-3.1-8b-instruct"]
+assert mis["validity_pass"] and not mis["reasoning_pass"] and not mis["eligible"]
+assert not mis["reasoning_per_task"]["trivia"]["pass"] and mis["reasoning_per_task"]["gsm8k"]["pass"]
+assert gra["pass_both"] and r4["chosen_model"] == "ibm-granite/granite-3.1-8b-instruct" and r4["consistent"]
+assert TF.smoke_section(sm)["chosen_model"] == "mistralai/Mistral-7B-Instruct-v0.3", "the original smoke_section outcome is unchanged"
+shutil.rmtree(sm, ignore_errors=True)
+sm = tempfile.mkdtemp()                                                     # Granite reasons too little on PopQA -> no third-family result
+smoke_tree(sm, "granite-3.1-8b-instruct", lambda t: " ANSWER: x" if t == "popqa" else LONG, lambda t: 10 if t == "popqa" else 120)
+r4 = TF.reasoning_section(sm)
+assert r4["chosen_model"] is None and r4["consistent"] and not r4["candidates"]["granite-3.1-8b-instruct"]["reasoning_pass"]
+shutil.rmtree(sm, ignore_errors=True)
+sm = tempfile.mkdtemp()                                                     # Granite fails validity (cot 70% valid) -> none
+smoke_tree(sm, "granite-3.1-8b-instruct", lambda t: LONG, lambda t: 120, valid=11)
+assert TF.reasoning_section(sm)["chosen_model"] is None
+shutil.rmtree(sm, ignore_errors=True)
+real = TF.reasoning_section(os.path.join("run-pilot-results", "unzipped_THIRD_SMOKE", "runs_THIRD_SMOKE"))
+assert real["chosen_model"] is None and not real["candidates"]["Mistral-7B-Instruct-v0.3"]["reasoning_pass"] and real["consistent"] is False
+print("test_third_family: amendment 4 checks passed (real Mistral run fails the reasoning check; its old smoke_decision.json is flagged inconsistent)")

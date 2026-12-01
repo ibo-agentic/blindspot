@@ -173,6 +173,79 @@ def to_md(smoke, main, v2):
     return "\n".join(L) + "\n"
 
 
+# ---------------- AMENDMENT 4 (DECISION_RULES_AMENDMENT_4.md): reasoning check of the smoke runs; the functions above are unchanged ----------------
+import re as _re
+REASON_MIN_MEDIAN_TOKENS, REASON_MIN_TOKENS_BEFORE, REASON_MIN_SHARE = 40, 40, 0.50
+AMENDMENT4_CANDIDATES = ["ibm-granite/granite-3.1-8b-instruct"]          # Mistral-7B-Instruct-v0.3 failed the reasoning check (amendment 4)
+_ANSWER_RE = _re.compile(r"(?i)ANSWER\s*:")
+
+
+def tokens_before_answer(sample):
+    """Estimated tokens before the LAST 'ANSWER:' of a reply: n_tokens x (characters before it / characters of the reply), rounded down;
+    a reply without an ANSWER line counts all its n_tokens."""
+    t = sample.get("text") or ""
+    n = int(sample.get("n_tokens") or 0)
+    m = list(_ANSWER_RE.finditer(t))
+    return n if not m else int(n * m[-1].start() / max(1, len(t)))
+
+
+def answer_only(sample):
+    lines = [l for l in (sample.get("text") or "").strip().splitlines() if l.strip()]
+    return len(lines) == 1 and bool(_ANSWER_RE.match(lines[0].strip().strip("*`")))
+
+
+def reasoning_check(rows):
+    """Amendment-4 reasoning check of ONE cot run (all samples of all items): pass iff median n_tokens >= 40 AND >= 50% of the replies have
+    >= 40 tokens before the ANSWER line."""
+    s = [x for r in rows for x in r["samples"]]
+    if not s:
+        return {"n_replies": 0, "pass": False}
+    med = float(np.median([int(x.get("n_tokens") or 0) for x in s]))
+    share = float(np.mean([tokens_before_answer(x) >= REASON_MIN_TOKENS_BEFORE for x in s]))
+    return {"n_replies": len(s), "median_tokens": med, "share_ge40_before_answer": round(share, 4), "share_answer_only": round(float(np.mean([answer_only(x) for x in s])), 4),
+            "pass": bool(med >= REASON_MIN_MEDIAN_TOKENS and share >= REASON_MIN_SHARE)}
+
+
+def reasoning_section(smoke_root, candidates=None):
+    """Amendment 4: per smoke candidate, the validity check (exp1.smoke_decision, unchanged) AND the reasoning check on the cot run of every task.
+    Eligible candidates: AMENDMENT4_CANDIDATES (Granite); other smoke folders found (Mistral) are reported for the record. chosen = the first eligible
+    candidate that passes both; None = no third-family result."""
+    candidates = AMENDMENT4_CANDIDATES if candidates is None else candidates
+    res, chosen = {}, None
+    for m in CANDIDATES + [c for c in candidates if c not in CANDIDATES]:
+        tag = exp1.model_tag(m)
+        mo = os.path.join(smoke_root, f"smoke_{tag}")
+        if not os.path.isdir(mo):
+            res[tag] = {"ran": False, "eligible": m in candidates}
+            continue
+        rc = {(t, kind): load_run(os.path.join(mo, f"{tag}__{t}__{style}")) for t in TASKS for kind, style in (("terse", "direct"), ("cot", "cot"))}
+        val_ok, val_per = exp1.smoke_decision(rc)
+        reas = {t: (reasoning_check(rc[(t, "cot")][1]) if rc[(t, "cot")][1] is not None else {"n_replies": 0, "pass": False}) for t in TASKS}
+        reas_ok = all(v["pass"] for v in reas.values())
+        res[tag] = {"ran": True, "eligible": m in candidates, "validity_pass": val_ok, "reasoning_pass": reas_ok, "pass_both": val_ok and reas_ok,
+                    "validity_per_run": val_per, "reasoning_per_task": reas}
+        if chosen is None and m in candidates and val_ok and reas_ok:
+            chosen = m
+    sd = os.path.join(smoke_root, "smoke_decision.json")
+    nb = json.load(open(sd)) if os.path.exists(sd) else {}
+    nb_ok = nb.get("chosen_model") == chosen and bool(nb.get("validity_pass")) == (chosen is not None) and bool(nb.get("reasoning_pass")) == (chosen is not None)
+    return {"candidates": res, "chosen_model": chosen, "notebook_decision": nb or "(no smoke_decision.json)", "consistent": (not nb and chosen is None) or nb_ok}
+
+
+def reasoning_md(r):
+    L = ["## Amendment 4: validity + reasoning check of the smoke runs", "",
+         f"chosen model (amendment 4): {r['chosen_model'] or 'NONE - no third-family result'}; consistent with smoke_decision.json: {r['consistent']}", "",
+         "| model | eligible | task | cot median tokens | share >= 40 tokens before ANSWER | share ANSWER-only | reasoning | validity (model) |", "|---|---|---|---|---|---|---|---|"]
+    for tag, x in r["candidates"].items():
+        if not x.get("ran"):
+            L.append(f"| {tag} | {x['eligible']} | – | not run | | | | |")
+            continue
+        for t, v in x["reasoning_per_task"].items():
+            L.append(f"| {tag} | {x['eligible']} | {t} | {v.get('median_tokens', float('nan')):.0f} | {100 * v.get('share_ge40_before_answer', 0):.1f}% | "
+                     f"{100 * v.get('share_answer_only', 0):.1f}% | {'pass' if v['pass'] else 'FAIL'} | {'pass' if x['validity_pass'] else 'FAIL'} |")
+    return "\n".join(L) + "\n"
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--third_root", required=True)
@@ -188,6 +261,8 @@ if __name__ == "__main__":
     main = analyse(a.third_root, tag, jm, "v2+judge", a.boot)
     v2 = analyse(a.third_root, tag, jm, "v2", a.boot)
     md = to_md(smoke, main, v2)
+    if a.smoke_root:                     # amendment 4: reasoning check (added; the outcome above is computed exactly as before)
+        md += "\n" + reasoning_md(reasoning_section(a.smoke_root))
     open(a.out_md, "w", encoding="utf-8").write(md)
     json.dump({"smoke": smoke, "main": main, "v2": v2, "model_tag": tag}, open(a.out_md.replace(".md", ".json"), "w"), indent=1, default=str)
     print(md)

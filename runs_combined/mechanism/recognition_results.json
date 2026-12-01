@@ -1,0 +1,58 @@
+{
+ "verdict": "INCONCLUSIVE (reported as is)",
+ "always_correct": 0.975,
+ "popqa_unrepaired": 0.6567164179104478,
+ "trivia_repaired": 0.9324324324324325,
+ "gap": 0.2757160145219847,
+ "gap_ci": [
+  0.1861637757160145,
+  0.36103267446551035
+ ],
+ "n": {
+  "always_correct": 800,
+  "popqa_unrepaired": 201,
+  "trivia_repaired": 74
+ },
+ "reported_only": {
+  "sanity_trivia": {
+   "rate": 0.9875,
+   "ci": [
+    0.975,
+    0.9975
+   ],
+   "n": 400
+  },
+  "sanity_popqa": {
+   "rate": 0.9625,
+   "ci": [
+    0.9425,
+    0.98
+   ],
+   "n": 400
+  },
+  "popqa_unrepaired": {
+   "rate": 0.6567164179104478,
+   "ci": [
+    0.5870646766169154,
+    0.7213930348258707
+   ],
+   "n": 201
+  },
+  "sanity_trivia_minus_popqa": {
+   "diff": 0.025000000000000022,
+   "ci": [
+    0.0025000000000000577,
+    0.04749999999999999
+   ]
+  },
+  "popqa_unrepaired_minus_always_correct": {
+   "diff": -0.30578358208955225,
+   "ci": [
+    -0.3729850746268657,
+    -0.2385317164179104
+   ]
+  }
+ },
+ "amendment3_confounded": false,
+ "amendment3_line": "AMENDMENT 3: no foil-difficulty confound (foil difficulty trivia - PopQA (always-correct) +2.5 pp [+0.3, +4.7]; needs > 10 pp with CI above 0); the section-1 decision stands as the main result (within-PopQA contrast unrepaired - always-correct -30.6 pp [-37.3, -23.9], reported)"
+}

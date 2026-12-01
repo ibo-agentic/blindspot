@@ -1,0 +1,19 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "items_file": "/kaggle/working/recognition_items.json",
+ "n_items": 708,
+ "n_scored_this_run": 708,
+ "n_boundary_merged": 0,
+ "end_of_turn": "<|im_end|>",
+ "dtype": "torch.float16",
+ "system_in_user": false,
+ "seconds": 180.75024795532227,
+ "versions": {
+  "python": "3.13.16",
+  "vllm": null,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "numpy": "2.1.3"
+ },
+ "exp1_sha256": "4c490f41e6a3260260da55255726ba261f268b071af9b2c8c980b3fb24ced078"
+}

@@ -1326,7 +1326,9 @@ def _rule_sha(fname):
 RULE_HASHES = {"DECISION_RULES.md": _rule_sha("DECISION_RULES.sha256.txt"),
                "DECISION_RULES_AMENDMENT_1.md": _rule_sha("DECISION_RULES_AMENDMENT_1.sha256.txt"),
                "DECISION_RULES_AMENDMENT_2.md": _rule_sha("DECISION_RULES_AMENDMENT_2.sha256.txt"),
-               "DECISION_RULES_AMENDMENT_3.md": _rule_sha("DECISION_RULES_AMENDMENT_3.sha256.txt")}
+               "DECISION_RULES_AMENDMENT_3.md": _rule_sha("DECISION_RULES_AMENDMENT_3.sha256.txt"),
+               "DECISION_RULES_AMENDMENT_4.md": _rule_sha("DECISION_RULES_AMENDMENT_4.sha256.txt")}
+THIRD_ELIGIBLE = ["ibm-granite/granite-3.1-8b-instruct"]      # amendment 4: Mistral failed the reasoning check; Granite is the only eligible third-family model
 _RULES_OK = all(RULE_HASHES.values())
 UPLOAD_DIR = _os.path.join("kaggle_upload", "blindspot-mech")
 UPLOAD_SOURCES = {"exp1.py": "exp1.py", "recognition_items.json": _RIP}       # every file the three notebooks need from the dataset
@@ -1558,21 +1560,27 @@ zip_outputs()
 
 # ---------------- THIRD SMOKE ----------------
 TS_INTRO = """
-# Third model family: smoke test (GPU T4 x2, vLLM)
+# Third model family: smoke test, Granite-3.1-8B-Instruct (GPU T4 x2, vLLM)
 
-**MODE is fixed (`THIRD_SMOKE`): do not edit anything.** 50 items per task (gsm8k, CRUXEval, trivia, PopQA; the first 50 of the seed-0 item list), terse `direct` and `cot`,
-K = 16, T = 0.7, seed 0. Pass rule (frozen in `runs_combined/mechanism/DECISION_RULES.md`): the canary passes in every run and, per task, >= 90% of terse and >= 80% of cot
-samples are valid. Mistral-7B-Instruct-v0.3 is tried first; only if it fails, Granite-3.1-8B-Instruct is tried. If the chat template rejects a system message, the system
-text is put at the start of the user message (logged, `system_in_user` in sample_config.json).
+**MODE is fixed (`THIRD_SMOKE`): do not edit anything.** Amendment 4 (`runs_combined/mechanism/DECISION_RULES_AMENDMENT_4.md`): Mistral-7B-Instruct-v0.3 passed the validity
+smoke test but answered ~86% of trivia / PopQA cot prompts with a single ANSWER line, so the only eligible third-family model is now **Granite-3.1-8B-Instruct**.
+50 items per task (gsm8k, CRUXEval, trivia, PopQA; the first 50 of the seed-0 item list), terse `direct` and `cot`, K = 16, T = 0.7, seed 0.
+
+Two checks, both required (written in `smoke_decision.json`):
+* **validity** (DECISION_RULES.md section 2): the canary passes in every run and, per task, >= 90% of terse and >= 80% of cot samples are valid;
+* **reasoning** (amendment 4): per task, median cot reply >= 40 tokens AND >= 50% of cot replies with >= 40 tokens before the ANSWER line.
+
+Granite runs in **fp16 on T4** (no bf16 on T4). After every run the notebook checks the outputs and **STOPS with a clear warning** if the replies are empty or the
+log-probabilities are NaN (an fp16 numerical failure). If the chat template rejects a system message, the system text is put at the start of the user message (logged).
 
 """ + _INPUT_NOTE + """
 
-**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Mistral is gated: accept its terms on Hugging Face). **Estimated time: about 35-45 min (Mistral passes) or 1.2-1.5 h
-(Mistral fails, Granite is tried).** **Download at the end:** `/kaggle/working/runs_THIRD_SMOKE.zip`; its `smoke_decision.json` is a required input of the THIRD notebook.
+**Needs:** GPU T4 x2, Internet ON (Granite is not gated; the HF_TOKEN cell is harmless). **Estimated time: about 30-45 min.**
+**Download at the end:** `/kaggle/working/runs_THIRD_SMOKE.zip`; its `smoke_decision.json` is a required input of the THIRD notebook.
 """
 
 TS_CONFIG = r'''
-# Config (fixed)
+# Config (fixed). Amendment 4: Granite-3.1-8B-Instruct is the only eligible third-family model.
 import json, os
 MODE = "THIRD_SMOKE"
 OUT = "/kaggle/working/runs_THIRD_SMOKE"
@@ -1583,9 +1591,54 @@ GATED = [m for m in CANDIDATES if m.startswith(("meta-llama/", "mistralai/"))]
 print(MODE, CANDIDATES, TASKS)
 '''
 
+MECH_REASON = r'''
+# Amendment 4 reasoning check and fp16 output-health check. The reasoning functions are IDENTICAL in definition to
+# runs_combined/mechanism/third_family_analysis.py (tokens_before_answer, answer_only, reasoning_check); a test checks that both give the same result.
+import re, math
+import numpy as np
+REASON_MIN_MEDIAN_TOKENS, REASON_MIN_TOKENS_BEFORE, REASON_MIN_SHARE = 40, 40, 0.50
+_ANSWER_RE = re.compile(r"(?i)ANSWER\s*:")
+
+
+def tokens_before_answer(sample):
+    t = sample.get("text") or ""
+    n = int(sample.get("n_tokens") or 0)
+    m = list(_ANSWER_RE.finditer(t))
+    return n if not m else int(n * m[-1].start() / max(1, len(t)))
+
+
+def answer_only(sample):
+    lines = [l for l in (sample.get("text") or "").strip().splitlines() if l.strip()]
+    return len(lines) == 1 and bool(_ANSWER_RE.match(lines[0].strip().strip("*`")))
+
+
+def reasoning_check(rows):
+    s = [x for r in rows for x in r["samples"]]
+    if not s:
+        return {"n_replies": 0, "pass": False}
+    med = float(np.median([int(x.get("n_tokens") or 0) for x in s]))
+    share = float(np.mean([tokens_before_answer(x) >= REASON_MIN_TOKENS_BEFORE for x in s]))
+    return {"n_replies": len(s), "median_tokens": med, "share_ge40_before_answer": round(share, 4), "share_answer_only": round(float(np.mean([answer_only(x) for x in s])), 4),
+            "pass": bool(med >= REASON_MIN_MEDIAN_TOKENS and share >= REASON_MIN_SHARE)}
+
+
+def output_health(rows):
+    """fp16 failure check: share of empty replies and share of samples whose mean log-prob is NaN / inf."""
+    s = [x for r in rows for x in r["samples"]]
+    n = max(1, len(s))
+    empty = sum(not (x.get("text") or "").strip() for x in s) / n
+    bad_lp = sum(isinstance(x.get("mean_logprob"), float) and not math.isfinite(x["mean_logprob"]) for x in s) / n
+    return {"n_samples": len(s), "empty_share": round(empty, 4), "nan_logprob_share": round(bad_lp, 4), "ok": empty <= 0.5 and bad_lp <= 0.01}
+
+
+def load_rows(d):
+    return [json.loads(l) for l in open(os.path.join(d, "samples.jsonl"), encoding="utf-8")]
+'''
+
 TS_RUN = r'''
-# Smoke runs for the first candidate; the fallback runs only if the first one fails. smoke_decision.json records the chosen model (or none).
-chosen = None
+# Granite smoke runs -> fp16 health check after every run (STOP on empty / NaN outputs) -> validity check (exp1.py smoke_check) -> reasoning check (amendment 4)
+# -> smoke_decision.json (chosen_model only if BOTH checks pass).
+chosen, decision = None, {}
 for m in CANDIDATES:
     tag = m.split("/")[-1]
     mo = os.path.join(OUT, f"smoke_{tag}")
@@ -1596,18 +1649,37 @@ for m in CANDIDATES:
                       [sys.executable, EXP1, "sample", "--model", m, "--task", task, "--out", mo, "--prompt_style", style, "--n_steps", str(N_SMOKE),
                        "--pool_steps", str(n_pool), "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE), "--seed", str(SEED),
                        "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"])
+            if os.path.exists(os.path.join(d, "samples.jsonl")):
+                h = output_health(load_rows(d))
+                print(f"  output health {tag}/{task}/{style}: {h}", flush=True)
+                if not h["ok"]:
+                    status[f"health {tag}/{task}/{style}"] = f"STOPPED: fp16 output failure {h}"
+                    save_status()
+                    print("!" * 80 + f"\nWARNING: {m} produced EMPTY replies or NaN log-probabilities in fp16 on T4 ({task}/{style}): {h}.\n"
+                          "The model is not usable in fp16 on this hardware -> no third-family result under amendment 4. The notebook stops here.\n" + "!" * 80, flush=True)
+                    zip_outputs()
+                    raise RuntimeError(f"STOP - fp16 output failure for {m} on {task}/{style}: {h}")
     subprocess.run([sys.executable, EXP1, "smoke_check", "--model", m, "--out", mo])
     dec_p = os.path.join(mo, f"smoke_decision_{tag}.json")
-    dec = json.load(open(dec_p)) if os.path.exists(dec_p) else {"pass": False}
-    status[f"smoke_check {tag}"] = "PASS" if dec.get("pass") else "FAIL"
+    validity = bool(json.load(open(dec_p)).get("pass")) if os.path.exists(dec_p) else False
+    reasoning = {t: reasoning_check(load_rows(os.path.join(mo, f"{tag}__{t}__cot"))) if os.path.exists(os.path.join(mo, f"{tag}__{t}__cot", "samples.jsonl"))
+                 else {"n_replies": 0, "pass": False} for t in TASKS}
+    reasoning_ok = all(v["pass"] for v in reasoning.values())
+    for t, v in reasoning.items():
+        print(f"  reasoning {tag}/{t}: {v}")
+    status[f"validity {tag}"] = "PASS" if validity else "FAIL"
+    status[f"reasoning {tag}"] = "PASS" if reasoning_ok else "FAIL"
     save_status()
-    if dec.get("pass"):
+    decision = {"model": m, "validity_pass": validity, "reasoning_pass": reasoning_ok, "reasoning_per_task": reasoning}
+    if validity and reasoning_ok:
         chosen = m
         break
-    print(f"{tag} FAILED the smoke test -> next candidate", flush=True)
-json.dump({"chosen_model": chosen, "candidates_tried": [c for c in CANDIDATES[:CANDIDATES.index(chosen) + 1]] if chosen else CANDIDATES,
-           "rule": "DECISION_RULES.md section 2 (smoke)", "decision_rules_sha256": DECISION_RULES_SHA256}, open(os.path.join(OUT, "smoke_decision.json"), "w"), indent=1)
-print("\nCHOSEN THIRD MODEL:", chosen or "NONE (both candidates failed: no third-family result; report this)")
+json.dump({"chosen_model": chosen, "validity_pass": bool(decision.get("validity_pass")), "reasoning_pass": bool(decision.get("reasoning_pass")),
+           "reasoning_per_task": decision.get("reasoning_per_task"), "candidates_tried": CANDIDATES, "amendment": 4,
+           "rule": "DECISION_RULES.md section 2 (validity) + DECISION_RULES_AMENDMENT_4.md (reasoning)",
+           "decision_rules_sha256": DECISION_RULES_SHA256, "amendment_4_sha256": RULE_HASHES["DECISION_RULES_AMENDMENT_4.md"]},
+          open(os.path.join(OUT, "smoke_decision.json"), "w"), indent=1)
+print("\nCHOSEN THIRD MODEL:", chosen or "NONE (Granite failed the validity or the reasoning check: no third-family result; report this)")
 print("STATUS:", json.dumps(status, indent=1))
 zip_outputs()
 '''
@@ -1618,17 +1690,18 @@ TH_INTRO = """
 
 **MODE is fixed (`THIRD`): do not edit anything.** Terse `direct` K = 16 on the full item lists (gsm8k 1319, CRUXEval 800, trivia 2000, PopQA 2000; seed 0); then, per task,
 `cot` K = 16 on the items selected as unanimous-wrong on terse samples 1-8 (strict / v2) plus 200 seeded control items; then the Llama-3.1-8B judge (prompt v2) on the
-new wrong trivia / PopQA pairs. Rules frozen in `runs_combined/mechanism/DECISION_RULES.md`.
+new wrong trivia / PopQA pairs. Rules frozen in `runs_combined/mechanism/DECISION_RULES.md` and its amendments (amendment 4: Granite-3.1-8B-Instruct only).
 
-""" + _INPUT_NOTE + """ **Also required:** `smoke_decision.json` from the THIRD_SMOKE run (in the same or another attached dataset); the notebook stops without it.
+""" + _INPUT_NOTE + """ **Also required:** `smoke_decision.json` from the Granite THIRD_SMOKE run (amendment 4) in the same or another attached dataset. The notebook
+**refuses to start** unless it names Granite-3.1-8B-Instruct and records `validity_pass: true` AND `reasoning_pass: true` (the old Mistral decision is rejected).
 If the chat template rejects a system message, the system text goes at the start of the user message (logged; `system_in_user` in sample_config.json).
 
-**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Mistral if chosen, and the Llama judge). Optional input: the earlier Llama `judge_cache.json` (only new pairs are judged).
-**Estimated time: about 2.5-4 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_THIRD.zip`.
+**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (the Llama judge). Optional input: the earlier Llama `judge_cache.json` (only new pairs are judged).
+**Estimated time: about 2-4 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_THIRD.zip`.
 """
 
 TH_CONFIG = r'''
-# Config (fixed). The model comes from smoke_decision.json (found and printed by the first cell; required).
+# Config (fixed). The model comes from smoke_decision.json (found and printed by the first cell); amendment 4: it must be Granite and pass BOTH checks.
 import json, os, glob
 MODE = "THIRD"
 OUT = "/kaggle/working/runs_THIRD"
@@ -1638,10 +1711,17 @@ LOAD_S = __LOAD__
 K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE, N_CONTROL = 16, 12, 0.7, 0, "engine", 200
 TIME_BUDGET_H = 11.0
 JUDGE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
-THIRD_MODEL = json.load(open(SMOKE_DECISION_PATH)).get("chosen_model")
-if THIRD_MODEL not in __MODELS__:
-    raise RuntimeError(f"STOP - {SMOKE_DECISION_PATH}: chosen_model = {THIRD_MODEL!r}; no candidate passed the smoke test -> no third-family run (report this result).")
-print("model from", SMOKE_DECISION_PATH, "->", THIRD_MODEL)
+ELIGIBLE = __ELIGIBLE__
+_sd = json.load(open(SMOKE_DECISION_PATH))
+THIRD_MODEL = _sd.get("chosen_model")
+_why = [w for w, bad in (("amendment != 4 (an old decision, e.g. the Mistral smoke run)", _sd.get("amendment") != 4),
+                         (f"chosen_model {THIRD_MODEL!r} is not an eligible model {ELIGIBLE}", THIRD_MODEL not in ELIGIBLE),
+                         ("validity_pass is not true", _sd.get("validity_pass") is not True),
+                         ("reasoning_pass is not true", _sd.get("reasoning_pass") is not True)) if bad]
+if _why:
+    raise RuntimeError(f"STOP - {SMOKE_DECISION_PATH} does not allow a third-family run under amendment 4: " + "; ".join(_why) +
+                       ". If Granite failed a check, there is no third-family result (report this).")
+print("model from", SMOKE_DECISION_PATH, "->", THIRD_MODEL, "(validity and reasoning checks passed)")
 TAG = THIRD_MODEL.split("/")[-1]
 PREV = [p for p in sorted(glob.glob("/kaggle/input/**/judge_cache.json", recursive=True))]
 if len(PREV) > 1:
@@ -1736,17 +1816,18 @@ if _RI_OK and _RULES_OK and (not _only or any(n in _only for n in MECH_NOTEBOOKS
         md(TS_INTRO),
         md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_fetch_cell(["exp1.py"], False)),
         md("## 2. Install"), code(P1_INSTALL),
-        md("## 3. Config (fixed) and Hugging Face token"), code(TS_CONFIG.replace("__MODELS__", json.dumps(THIRD_MODELS)).replace("__TASKS__", json.dumps(THIRD_TASKS))),
+        md("## 3. Config (fixed) and Hugging Face token"), code(TS_CONFIG.replace("__MODELS__", json.dumps(THIRD_ELIGIBLE)).replace("__TASKS__", json.dumps(THIRD_TASKS))),
         code(MECH_TOKEN),
         md("## 4. Helpers"), code(MECH_COMMON),
-        md("## 5. Smoke runs and decision"), code(TS_RUN),
+        md("## 5. Amendment 4 checks (reasoning, fp16 output health)"), code(MECH_REASON),
+        md("## 6. Smoke runs and decision (validity + reasoning)"), code(TS_RUN),
     ])
     save("exp1_THIRD.ipynb", [
         md(TH_INTRO),
         md("## 1. Input check: dataset files (sha256) and smoke_decision.json; copy to /kaggle/working (stops on any problem)"), code(_fetch_cell(["exp1.py"], True)),
         md("## 2. Install"), code(P1_INSTALL),
         md("## 3. Config (fixed) and Hugging Face token"),
-        code(TH_CONFIG.replace("__MODELS__", json.dumps(THIRD_MODELS)).replace("__TASKS__", json.dumps(THIRD_TASKS))
+        code(TH_CONFIG.replace("__ELIGIBLE__", json.dumps(THIRD_ELIGIBLE)).replace("__TASKS__", json.dumps(THIRD_TASKS))
              .replace("__SPI__", json.dumps({f"{t}|{s}": v for (t, s), v in THIRD_S_PER_ITEM.items()})).replace("__LOAD__", str(THIRD_LOAD_S))),
         code(MECH_TOKEN),
         md("## 4. Helpers"), code(MECH_COMMON),

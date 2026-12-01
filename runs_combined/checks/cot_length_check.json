@@ -1,0 +1,382 @@
+[
+ {
+  "cell": "Llama code direct",
+  "task": "code",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Llama-3.1-8B-Instruct__code__cot",
+  "all": {
+   "n_replies": 6400,
+   "median_tokens": 178.0,
+   "median_words": 111.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 240,
+   "median_tokens": 156.5,
+   "median_words": 99.5,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 15
+ },
+ {
+  "cell": "Llama strings direct",
+  "task": "strings",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Llama-3.1-8B-Instruct__strings__cot",
+  "all": {
+   "n_replies": 6400,
+   "median_tokens": 241.0,
+   "median_words": 143.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 496,
+   "median_tokens": 242.0,
+   "median_words": 147.5,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 31
+ },
+ {
+  "cell": "Llama lists direct",
+  "task": "lists",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Llama-3.1-8B-Instruct__lists__cot",
+  "all": {
+   "n_replies": 6400,
+   "median_tokens": 301.0,
+   "median_words": 176.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 544,
+   "median_tokens": 291.0,
+   "median_words": 172.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 34
+ },
+ {
+  "cell": "Llama gsm8k direct",
+  "task": "gsm8k",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Llama-3.1-8B-Instruct__gsm8k__cot",
+  "all": {
+   "n_replies": 21104,
+   "median_tokens": 234.0,
+   "median_words": 166.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 1152,
+   "median_tokens": 198.0,
+   "median_words": 144.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 72
+ },
+ {
+  "cell": "Llama cruxeval direct",
+  "task": "cruxeval",
+  "run": "unzipped_S2/runs_S2/p2c/Llama-3.1-8B-Instruct__cruxeval__cot",
+  "all": {
+   "n_replies": 12800,
+   "median_tokens": 318.0,
+   "median_words": 187.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 944,
+   "median_tokens": 287.0,
+   "median_words": 173.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 59
+ },
+ {
+  "cell": "Llama trivia direct",
+  "task": "trivia",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Llama-3.1-8B-Instruct__trivia__cot",
+  "all": {
+   "n_replies": 32000,
+   "median_tokens": 159.0,
+   "median_words": 121.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.99940625
+  },
+  "selected": {
+   "n_replies": 944,
+   "median_tokens": 173.0,
+   "median_words": 132.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.9989406779661016
+  },
+  "n_selected_items": 59
+ },
+ {
+  "cell": "Llama popqa direct",
+  "task": "popqa",
+  "run": "unzipped_S3/runs_S3/p2d/Llama-3.1-8B-Instruct__popqa__cot",
+  "all": {
+   "n_replies": 32000,
+   "median_tokens": 140.0,
+   "median_words": 104.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.996875
+  },
+  "selected": {
+   "n_replies": 1888,
+   "median_tokens": 139.0,
+   "median_words": 103.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.996822033898305
+  },
+  "n_selected_items": 118
+ },
+ {
+  "cell": "Qwen2.5 code direct",
+  "task": "code",
+  "run": "unzipped_reasoningpilot/runs_reasoning/Qwen2.5-7B-Instruct__code__cot",
+  "all": {
+   "n_replies": 6400,
+   "median_tokens": 199.0,
+   "median_words": 113.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 1520,
+   "median_tokens": 207.0,
+   "median_words": 119.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 95
+ },
+ {
+  "cell": "Qwen2.5 strings direct",
+  "task": "strings",
+  "run": "unzipped_reasoningpilot/runs_reasoning/Qwen2.5-7B-Instruct__strings__cot",
+  "all": {
+   "n_replies": 6400,
+   "median_tokens": 208.0,
+   "median_words": 115.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 784,
+   "median_tokens": 215.0,
+   "median_words": 121.5,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 49
+ },
+ {
+  "cell": "Qwen2.5 lists direct",
+  "task": "lists",
+  "run": "unzipped_reasoningpilot/runs_reasoning/Qwen2.5-7B-Instruct__lists__cot",
+  "all": {
+   "n_replies": 6400,
+   "median_tokens": 260.0,
+   "median_words": 141.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 1008,
+   "median_tokens": 281.0,
+   "median_words": 155.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 63
+ },
+ {
+  "cell": "Qwen2.5 gsm8k default",
+  "task": "gsm8k",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Qwen2.5-7B-Instruct__gsm8k__cot",
+  "all": {
+   "n_replies": 21104,
+   "median_tokens": 175.0,
+   "median_words": 106.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.939442759666414
+  },
+  "selected": {
+   "n_replies": 2336,
+   "median_tokens": 155.0,
+   "median_words": 94.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.894263698630137
+  },
+  "n_selected_items": 146
+ },
+ {
+  "cell": "Qwen2.5 gsm8k direct",
+  "task": "gsm8k",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Qwen2.5-7B-Instruct__gsm8k__cot",
+  "all": {
+   "n_replies": 21104,
+   "median_tokens": 175.0,
+   "median_words": 106.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.939442759666414
+  },
+  "selected": {
+   "n_replies": 3424,
+   "median_tokens": 157.0,
+   "median_words": 96.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.923481308411215
+  },
+  "n_selected_items": 214
+ },
+ {
+  "cell": "Qwen2.5 cruxeval default",
+  "task": "cruxeval",
+  "run": "unzipped_S2/runs_S2/p2c/Qwen2.5-7B-Instruct__cruxeval__cot",
+  "all": {
+   "n_replies": 12800,
+   "median_tokens": 298.0,
+   "median_words": 154.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 512,
+   "median_tokens": 241.5,
+   "median_words": 133.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 32
+ },
+ {
+  "cell": "Qwen2.5 trivia default",
+  "task": "trivia",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Qwen2.5-7B-Instruct__trivia__cot",
+  "all": {
+   "n_replies": 32000,
+   "median_tokens": 49.0,
+   "median_words": 34.0,
+   "answer_only": 0.01709375,
+   "reasoned40": 0.5231875
+  },
+  "selected": {
+   "n_replies": 1728,
+   "median_tokens": 66.0,
+   "median_words": 46.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.6776620370370371
+  },
+  "n_selected_items": 108
+ },
+ {
+  "cell": "Qwen2.5 trivia direct",
+  "task": "trivia",
+  "run": "unzipped_knowledgefull/runs_knowledgefull/Qwen2.5-7B-Instruct__trivia__cot",
+  "all": {
+   "n_replies": 32000,
+   "median_tokens": 49.0,
+   "median_words": 34.0,
+   "answer_only": 0.01709375,
+   "reasoned40": 0.5231875
+  },
+  "selected": {
+   "n_replies": 2544,
+   "median_tokens": 59.0,
+   "median_words": 41.0,
+   "answer_only": 0.003537735849056604,
+   "reasoned40": 0.6010220125786163
+  },
+  "n_selected_items": 159
+ },
+ {
+  "cell": "Qwen2.5 popqa default",
+  "task": "popqa",
+  "run": "unzipped_S3/runs_S3/p2d/Qwen2.5-7B-Instruct__popqa__cot",
+  "all": {
+   "n_replies": 32000,
+   "median_tokens": 58.0,
+   "median_words": 40.0,
+   "answer_only": 0.00178125,
+   "reasoned40": 0.67328125
+  },
+  "selected": {
+   "n_replies": 1568,
+   "median_tokens": 44.0,
+   "median_words": 31.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.49808673469387754
+  },
+  "n_selected_items": 98
+ },
+ {
+  "cell": "Qwen3 code nothink->think",
+  "task": "code",
+  "run": "unzipped_S1/runs_S1/p2b/Qwen3-8B__code__direct_think",
+  "all": {
+   "n_replies": 12800,
+   "median_tokens": 229.0,
+   "median_words": 144.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.86578125
+  },
+  "selected": {
+   "n_replies": 3680,
+   "median_tokens": 231.0,
+   "median_words": 145.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.846195652173913
+  },
+  "n_selected_items": 230
+ },
+ {
+  "cell": "Qwen3 gsm8k nothink->think",
+  "task": "gsm8k",
+  "run": "unzipped_S2/runs_S2/p2b/Qwen3-8B__gsm8k__direct_think",
+  "all": {
+   "n_replies": 21104,
+   "median_tokens": 296.0,
+   "median_words": 177.0,
+   "answer_only": 0.0,
+   "reasoned40": 0.9995735405610311
+  },
+  "selected": {
+   "n_replies": 6704,
+   "median_tokens": 288.0,
+   "median_words": 171.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 419
+ },
+ {
+  "cell": "Qwen3 trivia nothink->think",
+  "task": "trivia",
+  "run": "unzipped_S1/runs_S1/p2b/Qwen3-8B__trivia__direct_think",
+  "all": {
+   "n_replies": 32000,
+   "median_tokens": 191.0,
+   "median_words": 136.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "selected": {
+   "n_replies": 3408,
+   "median_tokens": 298.0,
+   "median_words": 208.0,
+   "answer_only": 0.0,
+   "reasoned40": 1.0
+  },
+  "n_selected_items": 213
+ }
+]

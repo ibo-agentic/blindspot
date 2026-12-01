@@ -1,0 +1,11 @@
+{
+ "smoke Mistral-7B-Instruct-v0.3/gsm8k/direct": "ok",
+ "smoke Mistral-7B-Instruct-v0.3/gsm8k/cot": "ok",
+ "smoke Mistral-7B-Instruct-v0.3/cruxeval/direct": "ok",
+ "smoke Mistral-7B-Instruct-v0.3/cruxeval/cot": "ok",
+ "smoke Mistral-7B-Instruct-v0.3/trivia/direct": "ok",
+ "smoke Mistral-7B-Instruct-v0.3/trivia/cot": "ok",
+ "smoke Mistral-7B-Instruct-v0.3/popqa/direct": "ok",
+ "smoke Mistral-7B-Instruct-v0.3/popqa/cot": "ok",
+ "smoke_check Mistral-7B-Instruct-v0.3": "PASS"
+}

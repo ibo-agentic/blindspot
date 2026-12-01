@@ -1,0 +1,8 @@
+{
+ "chosen_model": "mistralai/Mistral-7B-Instruct-v0.3",
+ "candidates_tried": [
+  "mistralai/Mistral-7B-Instruct-v0.3"
+ ],
+ "rule": "DECISION_RULES.md section 2 (smoke)",
+ "decision_rules_sha256": "66c61c9419fe27ea803c5f857bbf558c1220973c866effcff9a2842fae48f6af"
+}
