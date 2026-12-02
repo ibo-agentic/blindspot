@@ -171,7 +171,11 @@ def fsha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 
-TODAY = {"exp1.py": fsha("exp1.py"), "recognition_items.json": fsha(os.path.join(M, "recognition_items.json"))}
+# The mechanism notebooks (RECOG, THIRD_SMOKE, THIRD) and their Kaggle dataset were built, and RECOG / THIRD_SMOKE were run, with this exp1.py. exp1.py has since gained the
+# `mixed` / `mixedhop` tasks (amendment 5 draft); the old artifacts are NOT regenerated, so the dataset copy is pinned to the hash it was built from (as notebook_exp1_hashes.json
+# does for the older notebooks) instead of to today's file. The mixed dataset (kaggle_upload/blindspot-mixed) is checked by test_mixed_notebooks.py.
+MECH_EXP1_SHA256 = "4c490f41e6a3260260da55255726ba261f268b071af9b2c8c980b3fb24ced078"
+TODAY = {"exp1.py": MECH_EXP1_SHA256, "recognition_items.json": fsha(os.path.join(M, "recognition_items.json"))}
 RULES5 = {f"{n}.md": open(os.path.join(M, f"{n}.sha256.txt")).read().split("sha256: ", 1)[1].split()[0]
           for n in ("DECISION_RULES", "DECISION_RULES_AMENDMENT_1", "DECISION_RULES_AMENDMENT_2", "DECISION_RULES_AMENDMENT_3", "DECISION_RULES_AMENDMENT_4")}
 RULES = {k: v for k, v in RULES5.items() if "AMENDMENT_4" not in k}        # exp1_RECOG.ipynb (built before amendment 4, not regenerated) prints these four

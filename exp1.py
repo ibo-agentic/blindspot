@@ -49,7 +49,7 @@ MODEL_SIZES_B = {
 GATED_PREFIXES = ("meta-llama/", "mistralai/")
 CHAT_DATE = "26 Jul 2024"  # pinned: the Llama-3.2 chat template otherwise inserts TODAY's date into every prompt
 
-MAX_TOKENS = {"hanoi": 768, "mult": 384, "code": 384, "strings": 384, "lists": 384, "trivia": 384, "gsm8k": 384, "cruxeval": 384, "popqa": 384}  # MAKER red-flag cutoff was 750
+MAX_TOKENS = {"hanoi": 768, "mult": 384, "code": 384, "strings": 384, "lists": 384, "trivia": 384, "gsm8k": 384, "cruxeval": 384, "popqa": 384, "mixed": 384, "mixedhop": 384}  # MAKER red-flag cutoff was 750
 
 
 DETERMINISTIC_EXIT = 3
@@ -542,7 +542,8 @@ def build_lists(n_steps, seed, n_lines=8):
 def build_steps(task, n_steps, seed):
     return {"hanoi": build_hanoi, "mult": build_mult, "code": build_code,
             "strings": build_strings, "lists": build_lists, "trivia": build_trivia,
-            "gsm8k": build_gsm8k, "cruxeval": build_cruxeval, "popqa": build_popqa}[task](n_steps, seed)
+            "gsm8k": build_gsm8k, "cruxeval": build_cruxeval, "popqa": build_popqa,
+            "mixed": lambda n, sd: build_mixed(n, sd), "mixedhop": lambda n, sd: build_mixedhop(n, sd)}[task](n_steps, seed)
 
 
 def parse_answer(task, text, step, lenient=False):
@@ -558,6 +559,8 @@ def parse_answer(task, text, step, lenient=False):
         return literal_parse(text)
     if task in ("trivia", "popqa"):
         return trivia_parse(text, step)
+    if task in ("mixed", "mixedhop"):
+        return mixed_parse(text, step)
     if task == "cruxeval":
         return cruxeval_parse(text, step)
     if task == "gsm8k":
@@ -954,6 +957,260 @@ def build_popqa(n_steps, seed):
 _DATASET_LOADERS.update({"cruxeval": _load_cruxeval_items, "popqa": _load_popqa_items})
 _KNOW_MARK["popqa"] = _TRIVIA_MARK
 _KNOW_COT["popqa"] = _KNOW_COT["trivia"]
+
+
+# ---------------------------------------------------------------------------
+# Tasks "mixed" and "mixedhop" (DECISION_RULES_AMENDMENT_5.md): 2WikiMultihopQA dev, compositional + inference questions (recall two facts AND combine them).
+#   mixed    : the full two-hop question, graded like trivia / PopQA (v2 alias set, optional Llama judge); a date gold is graded by `date_accepts`.
+#   mixedhop : the two SINGLE-hop questions of the same items, built from the item's two fact triples with fixed templates (no LLM): hop 1 asks the first
+#              fact, hop 2 asks the second fact about the GOLD bridge entity, so each fact is tested alone. Used only to tag an item as "both facts known" or not.
+# The items come from a frozen pool file (mixed_pool.json, built by runs_combined/mechanism/mixed_build_pool.py from the official release; its sha256 is recorded
+# in sample_config.json): the draw of n items is `_pick` (seed), as for trivia. Nothing here changes any other task.
+# ---------------------------------------------------------------------------
+MIXED_HOP1_TEMPLATES = {          # relation of the FIRST fact -> question about its subject {s}   (16 relations of the dev compositional + inference items)
+    "father": "Who is the father of {s}?", "director": "Who directed the film {s}?", "spouse": "Who is the spouse of {s}?",
+    "mother": "Who is the mother of {s}?", "performer": "Who is the performer of {s}?", "composer": "Who is the composer of {s}?",
+    "founded by": "Who founded {s}?", "child": "Who is a child of {s}?", "publisher": "Which company published {s}?",
+    "sibling": "Who is a sibling of {s}?", "creator": "Who created {s}?", "has part": "Name one member of {s}.",
+    "editor": "Who is the editor of {s}?", "presenter": "Who is the presenter of {s}?", "manufacturer": "Which company manufactured {s}?",
+    "doctoral advisor": "Who was the doctoral advisor of {s}?"}
+MIXED_HOP2_TEMPLATES = {          # relation of the SECOND fact -> question about the bridge entity {s}   (20 relations)
+    "place of birth": "Where was {s} born?", "place of death": "Where did {s} die?", "father": "Who is the father of {s}?",
+    "country of citizenship": "What is the country of citizenship of {s}?", "mother": "Who is the mother of {s}?", "date of death": "When did {s} die?",
+    "spouse": "Who is the spouse of {s}?", "date of birth": "When was {s} born?", "educated at": "Where did {s} study?",
+    "place of burial": "Where was {s} buried?", "employer": "Where does {s} work?", "award received": "Name an award received by {s}.",
+    "cause of death": "What was the cause of death of {s}?", "sibling": "Who is a sibling of {s}?", "child": "Who is a child of {s}?",
+    "inception": "When was {s} founded?", "country": "Which country is {s} from?", "founded by": "Who founded {s}?",
+    "student of": "Who was the teacher of {s}?", "place of detention": "Where was {s} detained?"}
+MIXED_DATE_RELATIONS = frozenset({"date of birth", "date of death", "inception"})      # the gold of these hop-2 relations is a date
+MIXED_MULTIVALUED = frozenset({"child", "sibling", "has part", "educated at", "award received", "employer", "spouse"})   # several true answers exist: the gold is one of them
+
+
+def clean_subject(subject):
+    """Entity name for a question: whitespace folded, an UNBALANCED double quote removed (the release has names like '"Fine by Me'), ' ' ' -> "'"."""
+    t = " ".join(str(subject).replace(" ' ", "'").split())
+    return t.replace('"', "").strip() if t.count('"') % 2 else t
+
+
+def mixed_disambiguator(question, subject):
+    """The '(...)' that the item's QUESTION puts right after the entity name (e.g. 'Taras Bulba (1924 Film)' -> '1924 Film'); None if there is none. The fact triples carry
+    only the bare title, so this is the only place the disambiguator survives."""
+    s = " ".join(str(subject).split())
+    q = " ".join(str(question).split())
+    i = q.casefold().find(s.casefold()) if s else -1
+    if i < 0:
+        return None
+    m = re.match(r"\s*\(([^()]*)\)", q[i + len(s):])
+    return m.group(1).strip() or None if m else None
+
+
+_DIS_WORK = frozenset({"magazine", "band", "serial", "journal", "tv series", "talk show", "english band", "newspaper", "novel", "album"})          # "the <noun> X"
+_DIS_ROLE = frozenset({"poet", "bishop", "singer", "writer", "mp", "architect", "astrologer", "philosopher", "lawyer", "ironmaster", "computer scientist", "cricketer"})   # "the <noun> X"
+_DIS_TITLE = frozenset({"princess", "empress", "saint", "emperor", "noble"})                                                                       # "X (<noun>)"
+_DIS_CASE = {"mp": "MP", "tv": "TV", "english": "English"}
+
+
+def _dis_words(x):
+    return " ".join(_DIS_CASE.get(w, w) for w in x.lower().split())
+
+
+def _dis_leaks(dis, avoid):
+    """True iff the disambiguator text contains the hop's gold (or an alias) as whole words, i.e. it would give the answer away ('John Lennon Song' for the performer of 'God')."""
+    d = f" {normalize_answer(dis)} "
+    return any(len(a) >= 3 and f" {a} " in d for a in (normalize_answer(x) for x in avoid))
+
+
+def _disambiguated_np(s, dis, avoid):
+    """(noun phrase for the entity with its disambiguator in natural words, status). status: 'applied' (disambiguator kept), 'generic_only' (qualifier dropped because it would
+    leak the answer, generic noun kept), 'dropped_leak' (nothing kept, the bare title as before)."""
+    d = " ".join(dis.split())
+    low = d.lower()
+    leak = _dis_leaks(d, avoid)
+    m = re.match(r"^(?:(\d{3,4})\s+)?(?:(.+?)\s+)?film$", low)
+    if m:                                                                      # "(1924 Film)", "(Film)", "(1998 American Film)": the 1924 film X
+        mid = re.sub(r"(?<=-)\w", lambda t: t.group(0).lower(), d[len(m.group(1) or "") :].strip()[: -len("film")].strip()) if m.group(2) else ""
+        if leak:
+            return f"the film {s}", "generic_only"
+        return "the " + " ".join(x for x in (m.group(1), mid, "film") if x) + f" {s}", "applied"
+    m = re.match(r"^(?:(.+?)\s+)?song$", low)
+    if m:                                                                      # "(Song)", "(1927 Song)", "(Tina Turner Song)"
+        q = d[: -len("song")].strip()
+        if not q:
+            return f"the song {s}", "applied"
+        if re.fullmatch(r"\d{3,4}", q):
+            return f"the {q} song {s}", "applied"
+        return (f"the song {s}", "generic_only") if leak else (f"the song {s} by {q}", "applied")
+    if leak:
+        return s, "dropped_leak"
+    m = re.fullmatch(r"(\d{3,4})\s*[–-]\s*(\d{3,4})", low)
+    if m:
+        return f"{s} (born {m.group(1)}, died {m.group(2)})", "applied"
+    m = re.fullmatch(r"(born|died)\s+(\d{1,4})", low)
+    if m:
+        return f"{s} ({m.group(1)} {m.group(2)})", "applied"
+    m = re.fullmatch(r"(?:(\d{3,4})\s+)?(.+)", low)
+    noun = m.group(2)
+    if noun in _DIS_WORK or noun in _DIS_ROLE:
+        return "the " + " ".join(x for x in (m.group(1), _dis_words(noun)) if x) + f" {s}", "applied"
+    if noun in _DIS_TITLE and not m.group(1):
+        return f"{s} ({noun})", "applied"
+    d = re.sub(r"^(Son|Daughter|Wife|Husband|Sister|Brother)\s+Of\b", lambda t: t.group(0).lower(), d)
+    return f"{s} ({d})", "applied"
+
+
+def sub_question_ex(hop, relation, subject, disambiguator=None, avoid=()):
+    """(question, status). Without a disambiguator the text is exactly the template (status 'none'); with one, the entity is written as 'the 1924 film X' / 'the magazine X' /
+    'the song X by Y' / 'X (born 1259, died 1321)' etc. (see `_disambiguated_np`); a disambiguator that contains the hop's gold or an alias (`avoid`) is never shown."""
+    table = {1: MIXED_HOP1_TEMPLATES, 2: MIXED_HOP2_TEMPLATES}[hop]
+    if relation not in table:
+        raise ValueError(f"no hop-{hop} template for relation {relation!r}")
+    s = clean_subject(subject)
+    if not disambiguator:
+        return table[relation].format(s=s), "none"
+    np_, status = _disambiguated_np(s, disambiguator, avoid)
+    if np_ == s:
+        return table[relation].format(s=s), status
+    if relation == "performer" and np_.startswith("the song "):
+        return f"Who sang {np_}?", status
+    t = table[relation]
+    t = t.replace("the film {s}", "{np}") if "the film {s}" in t else t.replace("{s}", "{np}")
+    return t.format(np=np_), status
+
+
+def sub_question(hop, relation, subject, disambiguator=None, avoid=()):
+    """The single-hop question text for hop 1 or 2. An unknown relation is an error (ValueError), never a guess."""
+    return sub_question_ex(hop, relation, subject, disambiguator, avoid)[0]
+
+
+_MONTHS = {"january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+           "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12}
+_MON = "|".join(sorted(_MONTHS, key=len, reverse=True))
+_D_ISO = re.compile(r"(?<!\d)(\d{3,4})[-/](\d{1,2})[-/](\d{1,2})(?!\d)")
+_D_DMY = re.compile(rf"(?<!\d)(\d{{1,2}})\s+(?:of\s+)?({_MON})\s+(\d{{3,4}})(?!\d)")
+_D_MDY = re.compile(rf"\b({_MON})\s+(\d{{1,2}})\s+(\d{{3,4}})(?!\d)")
+_D_MY = re.compile(rf"\b({_MON})\s+(?:of\s+)?(\d{{3,4}})(?!\d)")
+_D_Y = re.compile(r"(?<!\d)(\d{3,4})(?!\d)")
+
+
+def parse_date_parts(text):
+    """(year, month, day) of the ONE date written in `text` (month / day None when absent), or None if there is none or it is ambiguous (two different years,
+    a range). Handles '3 August 979', 'August 3, 979', '3rd of August 979', 'Aug. 3 979', '979-08-03', 'August 979', '1080'; a 'BC' / 'BCE' marker negates the year."""
+    t = " ".join(re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", str(text).lower()).replace(",", " ").replace(".", " ").split())
+    bc = bool(re.search(r"\b(bc|bce|b c)\b", t))
+    for rx, order in ((_D_ISO, "ymd"), (_D_DMY, "dmy"), (_D_MDY, "mdy"), (_D_MY, "my")):
+        m = rx.search(t)
+        if m:
+            g = m.groups()
+            mo = lambda s: int(s) if s.isdigit() else _MONTHS[s]
+            if order == "ymd":
+                y, mon, day = g[0], mo(g[1]), g[2]
+            elif order == "dmy":
+                y, mon, day = g[2], mo(g[1]), g[0]
+            elif order == "mdy":
+                y, mon, day = g[2], mo(g[0]), g[1]
+            else:
+                y, mon, day = g[1], mo(g[0]), None
+            rest = t[:m.start()] + " " + t[m.end():]
+            if _D_Y.search(rest):
+                return None
+            day = None if day is None else int(day)
+            if not 1 <= mon <= 12 or (day is not None and not 1 <= day <= 31):
+                return None
+            return (-int(y) if bc else int(y), mon, day)
+    ys = _D_Y.findall(t)
+    return (-int(ys[0]) if bc else int(ys[0]), None, None) if len(set(ys)) == 1 else None
+
+
+def date_accepts(answer, gold):
+    """True iff the date in `answer` has the gold's year and every part the gold states (month, day); a year-only gold accepts any date of that year; an answer that
+    is LESS precise than the gold (year only for a full-date gold) is rejected."""
+    p = parse_date_parts(answer)
+    g = tuple(gold)
+    return p is not None and p[0] == g[0] and (g[1] is None or p[1] == g[1]) and (g[2] is None or p[2] == g[2])
+
+
+_MIXED_POOL_SHA = []
+
+
+def _mixed_pool_path():
+    for p in (os.environ.get("MIXED_POOL", ""), "mixed_pool.json", os.path.join(os.path.dirname(os.path.abspath(__file__)), "mixed_pool.json")):
+        if p and os.path.exists(p):
+            return p
+    raise ValueError("mixed_pool.json not found (set MIXED_POOL or put it beside exp1.py)")
+
+
+def _load_mixed_items():
+    import hashlib as _hl
+    p = _mixed_pool_path()
+    raw = open(p, "rb").read()
+    _MIXED_POOL_SHA[:] = [_hl.sha256(raw).hexdigest()]
+    return json.loads(raw.decode("utf-8"))["items"]
+
+
+_DATASET_LOADERS["mixed"] = _load_mixed_items
+_DATASET_LOADERS["mixedhop"] = _load_mixed_items
+for _t in ("mixed", "mixedhop"):
+    _KNOW_MARK[_t] = _TRIVIA_MARK
+    _KNOW_COT[_t] = _KNOW_COT["trivia"]        # the cot sentence trivia and PopQA use, unchanged
+KNOWLEDGE_TASKS = ("trivia", "popqa", "mixed", "mixedhop")      # tasks graded by alias match (+ judge); the order of the first two is the historical one
+
+
+def _mixed_meta(it, kind, value, aliases, qid, **extra):
+    gold = parse_date_parts(value) if kind == "date" else None
+    if kind == "date" and gold is None:
+        raise ValueError(f"date gold {value!r} of item {qid} does not parse")
+    return {"qid": qid, "value": value, "aliases_norm": trivia_alias_set(value, aliases), "alias_rule": ALIAS_RULE, "answer_kind": kind,
+            "date_gold": list(gold) if gold else None, "type": it["type"], "hop1_relation": it["h1"]["rel"], "hop2_relation": it["h2"]["rel"], **extra}
+
+
+def _mixed_usable():
+    out = []
+    for it in _DATASET_LOADERS["mixed"]():
+        if normalize_answer(it["answer"]) and len(it["question"]) <= 600:
+            out.append(it)
+    return out
+
+
+def build_mixed(n_steps, seed):
+    out = []
+    for it in _pick(_mixed_usable(), n_steps, seed, "mixed"):
+        sid = f"mixed_{it['id']}"
+        out.append({"id": sid, "group": sid, "group_n": sid, "system": TRIVIA_SYSTEM, "user": TRIVIA_USER.format(q=it["question"].strip()),
+                    "truth": normalize_answer(it["answer"]), "meta": _mixed_meta(it, it["answer_kind"], it["answer"], it["aliases"], it["id"])})
+    return out
+
+
+def build_mixedhop(n_steps, seed):
+    """n_steps single-hop questions = the two hops of the first n_steps // 2 items of the seed-`seed` draw of the `mixed` list (hop 1 then hop 2 of each item)."""
+    by_id = {it["id"]: it for it in _mixed_usable()}
+    out = []
+    for st in build_mixed(n_steps // 2, seed):
+        it = by_id[st["meta"]["qid"]]
+        h1, h2 = it["h1"], it["h2"]
+        subj1 = clean_subject(h1["subj"])
+        ok = subj1.casefold() in " ".join(it["question"].split()).casefold()      # the first fact's subject really is the entity the question names
+        for hop, rel, subj, val, als, kind in ((1, h1["rel"], subj1, h1["obj"], h1["obj_aliases"], "entity"),
+                                               (2, h2["rel"], h1["obj"], it["answer"], it["aliases"], "date" if h2["rel"] in MIXED_DATE_RELATIONS else "entity")):
+            sid = f"mixedhop_{it['id']}_h{hop}"
+            # hop 1 keeps the disambiguator the item's question gives the entity ("the 1924 film X", "the magazine X"); hop 2 asks about the gold bridge entity, whose title carries none
+            dis = mixed_disambiguator(it["question"], subj) if hop == 1 and ok else None
+            q, dstatus = sub_question_ex(hop, rel, subj, dis, [val, *als])
+            out.append({"id": sid, "group": st["id"], "group_n": st["id"], "system": TRIVIA_SYSTEM, "user": TRIVIA_USER.format(q=q), "truth": normalize_answer(val),
+                        "meta": _mixed_meta(it, kind, val, als, f"{it['id']}_h{hop}", parent=st["id"], hop=hop, relation=rel, template_ok=bool(ok or hop == 2),
+                                            multivalued=rel in MIXED_MULTIVALUED, disambiguator=dis or "", disambiguator_status=dstatus)})
+    return out
+
+
+def mixed_parse(text, step):
+    """trivia_parse, except that a DATE gold is accepted by `date_accepts` (year, and month / day when the gold has them), whatever the written format."""
+    meta = step["meta"]
+    if meta.get("answer_kind") == "date":
+        v = _answer_line(text)
+        if v is None or len(v) > 200:
+            return None
+        if date_accepts(v, meta["date_gold"]):
+            return step["truth"]
+    return trivia_parse(text, step)
 # Structured "thinking" prompts for the KNOWLEDGE tasks only (prompt test): they replace the same instruction sentence as cot; system prompt, question and ANSWER format are unchanged.
 _KNOW_STYLE_TEXT = {
     "recall": "Before answering, write down the key facts you remember about the people, places, dates or things in the question, in 2-5 short lines. "
@@ -1308,7 +1565,8 @@ def cmd_sample(args):
     cfg_tmp = os.path.join(d, "sample_config.json.tmp")
     with open(cfg_tmp, "w") as f:
         json.dump({**vars(args), "sampling_seconds": secs, "n_samples_without_logprob": n_nolp, "sampler": sampler_info,
-                   "versions": lib_versions(), "exp1_sha256": code_hash(), "system_in_user": SYSTEM_IN_USER["used"]}, f, indent=2)
+                   "versions": lib_versions(), "exp1_sha256": code_hash(), "system_in_user": SYSTEM_IN_USER["used"],
+                   **({"mixed_pool_sha256": _MIXED_POOL_SHA[0]} if _MIXED_POOL_SHA and args.task in ("mixed", "mixedhop") else {})}, f, indent=2)
     os.replace(cfg_tmp, os.path.join(d, "sample_config.json"))  # written last = done-marker
     low = cat["low_valid"] / max(1, sum(cat.values()))
     print(f"[{model_tag(args.model)} / {args.task}] categories: {dict(cat)}  low_valid fraction: {low:.2f}")
@@ -2354,7 +2612,7 @@ def _trivia_info_map(rule, items=None):
 def _knowledge_key(task, meta):
     """Key of an item in alias maps and in the judge cache: the TriviaQA question id, or 'popqa:<id>' (ids of the two datasets must never collide)."""
     q = meta.get("qid")
-    return None if q is None else (str(q) if task == "trivia" else f"popqa:{q}")
+    return None if q is None else (str(q) if task == "trivia" else f"{task}:{q}")
 
 
 def _keys_for(rows, task, lenient, alias_map, rule=None, judge=None):
@@ -2364,13 +2622,13 @@ def _keys_for(rows, task, lenient, alias_map, rule=None, judge=None):
     for r in rows:
         step = r
         meta = r.get("meta", {})
-        info = alias_map.get(_knowledge_key(task, meta)) if (task in ("trivia", "popqa") and alias_map) else None
+        info = alias_map.get(_knowledge_key(task, meta)) if (task in ("trivia", "popqa") and alias_map) else None   # (mixed tasks store their v2 alias sets in meta)
         if info is not None and (rule in ("v1", "v3") or meta.get("alias_rule") != ALIAS_RULE):
             al = info["aliases_norm"] if isinstance(info, dict) else info
             rg = info.get("year_ranges", []) if isinstance(info, dict) else []
             step = {**r, "meta": {**meta, "aliases_norm": al, "year_ranges": rg, "grader_rule": rule or "v2"}}
         jk = _knowledge_key(task, meta)
-        if judge and task in ("trivia", "popqa") and jk is not None and judge.get(jk):      # answers an LLM judge accepted for this item (see judge_trivia)
+        if judge and task in KNOWLEDGE_TASKS and jk is not None and judge.get(jk):      # answers an LLM judge accepted for this item (see judge_trivia)
             step = {**step, "meta": {**step["meta"], "judge_ok": frozenset(judge[jk])}}
         out[r["id"]] = [None if x["finish"] == "length" else parse_answer(task, x["text"], step, lenient) for x in r["samples"]]
     return out
@@ -3238,7 +3496,7 @@ def judge_pairs(loaded, items, subset="all", n_calib=3000, seed=0):
     seen, out = {}, []
     for root, d, cfg, rows in loaded:
         t = cfg["task"]
-        if t not in ("trivia", "popqa"):
+        if t not in KNOWLEDGE_TASKS:
             continue
         fam = _answer_family(cfg["model"])
         keys = _keys_for(rows, t, False, alias_map)
@@ -3293,7 +3551,21 @@ def _judge_items(loaded):
                     items[f"popqa:{it['id']}"] = {"value": it["possible_answers"][0], "aliases": it["possible_answers"]}
         except Exception as e:
             print(f"WARNING: popqa dataset not available ({type(e).__name__}); using the values stored in the runs")
+    if tasks & {"mixed", "mixedhop"}:        # the gold values and aliases are stored in every run row (meta), which judge_pairs falls back to: nothing to load
+        pass
     return items
+
+
+def restrict_mixed_rows(loaded, spec):
+    """judge_trivia --restrict_ids: keep, in the mixed / mixedhop runs only, the rows whose id is in the union of the comma-separated id files ('ids' of a
+    stage_ids file, or a plain list). Other tasks are untouched."""
+    keep = set()
+    for p_ in spec.split(","):
+        w_ = json.load(open(p_))
+        keep |= set(w_["ids"] if isinstance(w_, dict) else w_)
+    out = [(root, d, cfg, [r for r in rows if r["id"] in keep] if cfg["task"] in ("mixed", "mixedhop") else rows) for root, d, cfg, rows in loaded]
+    print(f"--restrict_ids: {len(keep)} item ids; mixed / mixedhop rows kept: {sum(len(rows) for _, _, c, rows in out if c['task'] in ('mixed', 'mixedhop'))}")
+    return out
 
 
 def cmd_judge_trivia(args):
@@ -3319,6 +3591,8 @@ def cmd_judge_trivia(args):
         print("wrote", out_path)
         return
     loaded = _discover_runs(args.roots or [args.out])
+    if getattr(args, "restrict_ids", ""):
+        loaded = restrict_mixed_rows(loaded, args.restrict_ids)
     subset = getattr(args, "pair_subset", "all")
     pairs = judge_pairs(loaded, _judge_items(loaded), subset=subset, n_calib=getattr(args, "n_calib", 3000), seed=getattr(args, "seed", 0))
     prev = getattr(args, "prev_judge_cache", "")
@@ -3331,7 +3605,7 @@ def cmd_judge_trivia(args):
         pairs = [p for p in pairs if (p["qid"], p["answer_norm"]) not in known]
         print(f"--prev_judge_cache: {n0 - len(pairs)} of {n0} pairs already judged there; {len(pairs)} new pairs")
     fc = Counter("+".join(p["fams"]) for p in pairs)
-    print(f"{len(pairs)} distinct (item, answer) pairs to judge (subset '{subset}'; trivia {sum(p['task'] == 'trivia' for p in pairs)}, popqa {sum(p['task'] == 'popqa' for p in pairs)}); "
+    print(f"{len(pairs)} distinct (item, answer) pairs to judge (subset '{subset}'; trivia {sum(p['task'] == 'trivia' for p in pairs)}, popqa {sum(p['task'] == 'popqa' for p in pairs)}, mixed {sum(p['task'] == 'mixed' for p in pairs)}, mixedhop {sum(p['task'] == 'mixedhop' for p in pairs)}); "
           f"answering families: {dict(fc)}")
     os.makedirs(args.out, exist_ok=True)
     part_path = os.path.join(args.out, "judge_partial.jsonl")               # checkpoint: one line per judged pair, appended after every chunk (resume after a crash / timeout)
@@ -4490,6 +4764,15 @@ def cmd_stage_ids(args):
         raise SystemExit(f"{d}: terse run not finished (no sample_config.json)")
     ids, n_sel, n_ctl, ov = staged_ids(load_samples(d), args.task, args.n_control, args.seed)
     json.dump({"ids": ids, "n_selected": n_sel, "n_control": n_ctl, "overlap": ov, "terse_run": d, "seed": args.seed}, open(args.ids_out, "w"), indent=1)
+    if getattr(args, "hop_ids_out", ""):
+        if args.task != "mixed":
+            raise SystemExit("--hop_ids_out is only defined for --task mixed")
+        rows_ = load_samples(d)
+        keys_ = _keys_for(rows_, "mixed", False, None)
+        sel_ids = [r["id"] for r in rows_ if _selected(keys_[r["id"]][:8], r["truth"])]
+        hop_ids = [f"mixedhop_{i[len('mixed_'):]}_h{h}" for i in sel_ids for h in (1, 2)]
+        json.dump({"ids": hop_ids, "n_items": len(sel_ids), "from": args.ids_out}, open(args.hop_ids_out, "w"), indent=1)
+        print(f"stage_ids: {len(sel_ids)} selected items -> {len(hop_ids)} single-hop ids -> {args.hop_ids_out}")
     print(f"stage_ids {model_tag(args.model)} {args.task}: {n_sel} selected (terse 1-8, strict/v2) + {n_ctl} controls ({ov} overlap) = {len(ids)} items -> {args.ids_out}")
 
 
@@ -4538,7 +4821,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["sample", "hidden", "analyze", "rescore", "report", "placebo_check", "compare", "router", "regress", "concentration", "killer", "audit_trivia", "grader_sensitivity", "judge_trivia", "abstain", "ksens", "taxonomy", "probemetrics", "power", "trivia_proxy", "graders", "judge_eval", "judge_compare", "recognition", "stage_ids", "smoke_check"])
     ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
-    ap.add_argument("--task", choices=["hanoi", "mult", "code", "strings", "lists", "trivia", "gsm8k", "cruxeval", "popqa"], default="mult")
+    ap.add_argument("--task", choices=["hanoi", "mult", "code", "strings", "lists", "trivia", "gsm8k", "cruxeval", "popqa", "mixed", "mixedhop"], default="mult")
     ap.add_argument("--out", default="runs")
     ap.add_argument("--n_steps", type=int, default=800)
     ap.add_argument("--k", type=int, default=16)
@@ -4585,6 +4868,8 @@ def main():
     ap.add_argument("--items", default="", help="recognition: JSON list of items with candidates (runs_combined/mechanism/recognition_items.json)")
     ap.add_argument("--n_control", type=int, default=200, help="stage_ids: random control items added to the selected items")
     ap.add_argument("--ids_out", default="", help="stage_ids: output ids file for `sample --ids_file`")
+    ap.add_argument("--hop_ids_out", default="", help="stage_ids (task mixed): also write the ids of the two single-hop questions (task mixedhop) of the SELECTED items (no controls)")
+    ap.add_argument("--restrict_ids", default="", help="judge_trivia: comma-separated id files; judge only the answers of these items (mixed / mixedhop runs)")
     args = ap.parse_args()
     import sys
     try:

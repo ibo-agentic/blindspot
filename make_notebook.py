@@ -1836,3 +1836,310 @@ if _RI_OK and _RULES_OK and (not _only or any(n in _only for n in MECH_NOTEBOOKS
     ])
 elif not (_RI_OK and _RULES_OK):
     print("MECHANISM notebooks NOT written: recognition_items.json or a DECISION_RULES*.sha256.txt file is missing in runs_combined/mechanism/")
+
+
+# ===========================================================================
+# MIXED notebooks (runs_combined/mechanism/DECISION_RULES_AMENDMENT_5.md, DRAFT until frozen): exp1_MIXED_PILOT.ipynb and exp1_MIXED.ipynb.
+# Dataset-input style like RECOG / THIRD: no big file is embedded (Kaggle: kernel source < 1 MB). The dataset folder kaggle_upload/blindspot-mixed/ holds exp1.py,
+# mixed_pool.json (built by runs_combined/mechanism/mixed_build_pool.py from the official 2WikiMultihopQA release) and, once the amendment is frozen,
+# DECISION_RULES_AMENDMENT_5.md + DECISION_RULES_AMENDMENT_5.sha256.txt. Every notebook checks the sha256 of each file in its first cell and stops on any difference.
+#   exp1_MIXED_PILOT : 100 items per model, terse + cot; reports ONLY valid %, the unanimous-wrong selection rate and the reasoning check. No fate, broken or repaired.
+#   exp1_MIXED       : refuses to run unless the amendment is frozen (its .sha256.txt exists, equals the file's sha256, equals the hash embedded at build time) and
+#                      the full-run sample size N is fixed in the amendment ("FULL_RUN_N: <integer>").
+# ===========================================================================
+import re as _re
+MIXED_DIR = _os.path.join("kaggle_upload", "blindspot-mixed")
+MIXED_NOTEBOOKS = ("exp1_MIXED_PILOT.ipynb", "exp1_MIXED.ipynb")
+MIXED_MODELS = ["Qwen/Qwen2.5-7B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"]
+MIXED_AMD = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_5.md")
+MIXED_AMD_SHA = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_5.sha256.txt")
+MIXED_S_PER_ITEM = {"terse": 0.5, "cot": 6.0, "hop": 0.5}       # seconds per item (16 samples), start-up excluded: the stored Llama-3.1-8B figures rounded UP
+MIXED_LOAD_S = 300
+
+
+def mixed_frozen():
+    """(sha256 recorded in the hash file, N from the amendment) -- '' / None while the amendment is a draft."""
+    sha = ""
+    if _os.path.exists(MIXED_AMD_SHA) and _os.path.exists(MIXED_AMD):
+        sha = next((l.split(":", 1)[1].strip() for l in open(MIXED_AMD_SHA) if l.startswith("sha256:")), "")
+        if sha != _file_sha(MIXED_AMD):
+            raise SystemExit(f"STOP: {MIXED_AMD} does not match the sha256 recorded in {MIXED_AMD_SHA}")
+    n = None
+    if _os.path.exists(MIXED_AMD):
+        m = _re.search(r"(?m)^FULL_RUN_N:\s*(\d+)\s*$", open(MIXED_AMD, encoding="utf-8").read())
+        n = int(m.group(1)) if m else None
+    return sha, n
+
+
+def write_mixed_upload_dir(frozen_sha):
+    """kaggle_upload/blindspot-mixed/: exp1.py (copied), mixed_pool.json (must already be there), the amendment + its hash file when frozen; MANIFEST.txt. -> {name: sha256}"""
+    _os.makedirs(MIXED_DIR, exist_ok=True)
+    pool = _os.path.join(MIXED_DIR, "mixed_pool.json")
+    if not _os.path.exists(pool):
+        raise SystemExit("STOP: kaggle_upload/blindspot-mixed/mixed_pool.json is missing (python runs_combined/mechanism/mixed_build_pool.py ...)")
+    srcs = {"exp1.py": "exp1.py"}
+    if frozen_sha:
+        srcs["DECISION_RULES_AMENDMENT_5.md"] = MIXED_AMD
+        srcs["DECISION_RULES_AMENDMENT_5.sha256.txt"] = MIXED_AMD_SHA
+    keep = set(srcs) | {"mixed_pool.json", "MANIFEST.txt"}
+    for f in _os.listdir(MIXED_DIR):
+        if f not in keep:
+            _os.remove(_os.path.join(MIXED_DIR, f))
+    shas = {}
+    for name, src in srcs.items():
+        _sh.copyfile(src, _os.path.join(MIXED_DIR, name))
+        shas[name] = _file_sha(_os.path.join(MIXED_DIR, name))
+    shas["mixed_pool.json"] = _file_sha(pool)
+    lines = ["Files for the Kaggle dataset used by exp1_MIXED_PILOT.ipynb and exp1_MIXED.ipynb (written by make_notebook.py).",
+             "Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.", "",
+             "sha256                                                            size_bytes  file"]
+    lines += [f"{shas[n]}  {_os.path.getsize(_os.path.join(MIXED_DIR, n)):>10}  {n}" for n in sorted(shas)]
+    lines += ["", "exp1_MIXED_PILOT.ipynb needs: exp1.py, mixed_pool.json.",
+              "exp1_MIXED.ipynb needs: exp1.py, mixed_pool.json" + (", DECISION_RULES_AMENDMENT_5.md, DECISION_RULES_AMENDMENT_5.sha256.txt." if frozen_sha else
+                                                                    ". It ALSO needs the frozen amendment (DECISION_RULES_AMENDMENT_5.md + .sha256.txt), which do not exist yet: the notebook refuses to run."),
+              f"amendment 5 sha256 recorded: {frozen_sha or '(none: amendment 5 is a draft)'}"]
+    open(_os.path.join(MIXED_DIR, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+    return shas
+
+
+MIXED_NOTE = ("**Input dataset (required):** upload the files of `kaggle_upload/blindspot-mixed/` (see `MANIFEST.txt`) as a Kaggle dataset and attach it (any name). "
+              "The first cell finds them under `/kaggle/input`, checks their sha256 and stops if anything is missing or different.")
+
+MP_INTRO = """
+# Mixed task: PILOT (GPU T4 x2, vLLM)
+
+**MODE is fixed (`MIXED_PILOT`): do not edit anything.** 2WikiMultihopQA dev, compositional + inference questions (`runs_combined/mechanism/DECISION_RULES_AMENDMENT_5.md`, a draft).
+100 items per model (the first 100 of the seed-0 list of 2000), terse `direct` and `cot`, K = 16, T = 0.7, seed 0.
+
+**It reports ONLY:** valid % (terse, cot), the share of items unanimous-wrong on terse samples 1-8 (strict / v2 grader, no judge: an upper bound of the final selection rate), and the
+amendment-4 reasoning check on the cot replies. **It never computes a fate, "broken" or "repaired".** The numbers are used to fix the full-run sample size in the amendment before it is frozen.
+
+""" + MIXED_NOTE + """
+
+**Needs:** GPU T4 x2, Internet ON, the **HF_TOKEN** secret (Llama-3.1-8B). **Estimated time: about 25-35 min.** **Download at the end:** `/kaggle/working/runs_MIXED_PILOT.zip` (`pilot_report.json`).
+"""
+
+MP_CONFIG = r'''
+# Config (fixed). The first 100 items of the 2000-item seed-0 list (--pool_steps), the same for both models and both styles.
+import json, os
+MODE = "MIXED_PILOT"
+OUT = "/kaggle/working/runs_MIXED_PILOT"
+MODELS = __MODELS__
+N_PILOT, POOL_STEPS, K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE = 100, 2000, 16, 12, 0.7, 0, "engine"
+GATED = [m for m in MODELS if m.startswith(("meta-llama/", "mistralai/"))]
+os.environ["MIXED_POOL"] = "/kaggle/working/mixed_pool.json"
+print(MODE, MODELS, "items", N_PILOT, "of", POOL_STEPS)
+'''
+
+MP_RUN = r'''
+# Pilot runs (resumable; one subprocess each), fp16 output-health check after each run, then the report (valid %, unanimous-wrong rate, reasoning check ONLY).
+import sys
+sys.path.insert(0, "/kaggle/working")
+for m in MODELS:
+    tag = m.split("/")[-1]
+    for style in ("direct", "cot"):
+        d = os.path.join(OUT, f"{tag}__mixed__{style}")
+        run_stage(f"pilot {tag}/{style}", os.path.join(d, "sample_config.json"),
+                  [sys.executable, EXP1, "sample", "--model", m, "--task", "mixed", "--out", OUT, "--prompt_style", style, "--n_steps", str(N_PILOT), "--pool_steps", str(POOL_STEPS),
+                   "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE), "--seed", str(SEED), "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"])
+        if os.path.exists(os.path.join(d, "samples.jsonl")):
+            h = output_health(load_rows(d))
+            print(f"  output health {tag}/{style}: {h}", flush=True)
+            if not h["ok"]:
+                status[f"health {tag}/{style}"] = f"STOPPED: fp16 output failure {h}"
+                save_status()
+                zip_outputs()
+                raise RuntimeError(f"STOP - empty replies or NaN log-probabilities for {m} ({style}): {h}")
+import exp1
+report = {}
+for m in MODELS:
+    tag = m.split("/")[-1]
+    dt, dc = (os.path.join(OUT, f"{tag}__mixed__{s}") for s in ("direct", "cot"))
+    if not (os.path.exists(os.path.join(dt, "sample_config.json")) and os.path.exists(os.path.join(dc, "sample_config.json"))):
+        report[tag] = {"ran": False}
+        continue
+    ct, rt, rc = json.load(open(os.path.join(dt, "sample_config.json"))), load_rows(dt), load_rows(dc)
+    kt, kc = exp1._keys_for(rt, "mixed", False, None), exp1._keys_for(rc, "mixed", False, None)
+    n_t, n_c = sum(len(v) for v in kt.values()), sum(len(v) for v in kc.values())
+    uw = [r["id"] for r in rt if exp1._selected(kt[r["id"]][:8], r["truth"])]
+    report[tag] = {"ran": True, "n_items": len(rt), "k": ct.get("k"), "valid_terse": round(sum(x is not None for v in kt.values() for x in v) / max(1, n_t), 4),
+                   "valid_cot": round(sum(x is not None for v in kc.values() for x in v) / max(1, n_c), 4), "n_unanimous_wrong_terse_1_8_strict": len(uw),
+                   "unanimous_wrong_rate_strict": round(len(uw) / max(1, len(rt)), 4), "reasoning_check": reasoning_check(rc), "canary": (ct.get("sampler") or {}).get("canary"),
+                   "mixed_pool_sha256": ct.get("mixed_pool_sha256"), "exp1_sha256": ct.get("exp1_sha256")}
+json.dump(report, open(os.path.join(OUT, "pilot_report.json"), "w"), indent=1)
+print("\nPILOT REPORT (only valid %, unanimous-wrong rate, reasoning check; no broken / repaired):")
+for tag, v in report.items():
+    print(f"  {tag}: " + (f"valid terse {100 * v['valid_terse']:.1f}%, valid cot {100 * v['valid_cot']:.1f}%, unanimous-wrong (terse 1-8, strict) {v['n_unanimous_wrong_terse_1_8_strict']} of {v['n_items']} "
+                           f"({100 * v['unanimous_wrong_rate_strict']:.1f}%), reasoning check {v['reasoning_check']}" if v.get("ran") else "NOT RUN"))
+save_status()
+print("FAILED:", failures or "none")
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+MX_INTRO = """
+# Mixed task: full staged run (GPU T4 x2, vLLM)
+
+**MODE is fixed (`MIXED`): do not edit anything.** Rules frozen in `runs_combined/mechanism/DECISION_RULES_AMENDMENT_5.md`. **This notebook refuses to run unless the amendment is frozen**
+(its `.sha256.txt` exists, equals the file's sha256 and the hash embedded in this notebook when it was built) **and the full-run sample size N is fixed in the amendment.**
+
+Per model (Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct): terse `direct` K = 16 on the N-item seed-0 list of 2WikiMultihopQA dev compositional + inference questions; the unanimous-wrong items on terse
+samples 1-8 (strict / v2) plus 200 seeded controls get `cot` K = 16; the selected items' two single-hop questions get terse `direct` K = 16 (`mixedhop`); then the Llama-3.1-8B judge (prompt v2)
+judges the wrong answers of those items only (`--restrict_ids`).
+
+""" + MIXED_NOTE + """ **Also required in the dataset:** `DECISION_RULES_AMENDMENT_5.md` and `DECISION_RULES_AMENDMENT_5.sha256.txt`.
+
+**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Llama). **Estimated time: about 2-4 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_MIXED.zip`.
+"""
+
+MX_AMENDMENT_CHECK = r'''
+# AMENDMENT CHECK (before anything is installed or run): the frozen amendment 5 must be attached, its recorded hash must equal its content and the hash embedded at build time,
+# and the full-run sample size N must be fixed. Otherwise this cell STOPS the notebook.
+import glob, hashlib, os, re
+AMENDMENT5_SHA256_EMBEDDED = "__AMD__"
+FULL_RUN_N = __N__
+KAGGLE_INPUT = "/kaggle/input"
+_problems = []
+if not AMENDMENT5_SHA256_EMBEDDED or FULL_RUN_N is None:
+    _problems.append("this notebook was built while amendment 5 was still a draft (no hash file and / or no FULL_RUN_N line in the amendment): rebuild it after the amendment is frozen")
+_md = sorted(glob.glob(os.path.join(KAGGLE_INPUT, "**", "DECISION_RULES_AMENDMENT_5.md"), recursive=True))
+_tx = sorted(glob.glob(os.path.join(KAGGLE_INPUT, "**", "DECISION_RULES_AMENDMENT_5.sha256.txt"), recursive=True))
+if len(_md) != 1 or len(_tx) != 1:
+    _problems.append(f"amendment 5 is not frozen in the attached dataset: found {len(_md)} DECISION_RULES_AMENDMENT_5.md and {len(_tx)} DECISION_RULES_AMENDMENT_5.sha256.txt (need exactly one of each)")
+else:
+    _actual = hashlib.sha256(open(_md[0], "rb").read()).hexdigest()
+    _recorded = next((l.split(":", 1)[1].strip() for l in open(_tx[0], encoding="utf-8") if l.startswith("sha256:")), "")
+    print("amendment 5 sha256: content", _actual, "| recorded", _recorded, "| embedded in this notebook", AMENDMENT5_SHA256_EMBEDDED)
+    if not (_actual == _recorded == AMENDMENT5_SHA256_EMBEDDED):
+        _problems.append("amendment 5 sha256 mismatch (content / recorded / embedded differ)")
+    _n = re.search(r"(?m)^FULL_RUN_N:\s*(\d+)\s*$", open(_md[0], encoding="utf-8").read())
+    if not _n or int(_n.group(1)) != FULL_RUN_N:
+        _problems.append(f"FULL_RUN_N in the attached amendment ({_n.group(1) if _n else 'missing'}) differs from the N embedded in this notebook ({FULL_RUN_N})")
+if _problems:
+    raise RuntimeError("STOP - amendment 5 check failed:\n  " + "\n  ".join(_problems))
+print("AMENDMENT CHECK PASSED: amendment 5 frozen, N =", FULL_RUN_N)
+'''
+
+MX_CONFIG = r'''
+# Config (fixed). N comes from the frozen amendment (checked by the previous cell).
+import json, os
+MODE = "MIXED"
+OUT = "/kaggle/working/runs_MIXED"
+MODELS = __MODELS__
+N = FULL_RUN_N
+S_PER_ITEM = __SPI__
+LOAD_S = __LOAD__
+K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE, N_CONTROL = 16, 12, 0.7, 0, "engine", 200
+TIME_BUDGET_H = 11.0
+JUDGE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
+GATED = sorted({m for m in MODELS + [JUDGE_MODEL] if m.startswith(("meta-llama/", "mistralai/"))})
+os.environ["MIXED_POOL"] = "/kaggle/working/mixed_pool.json"
+print(dict(MODE=MODE, models=MODELS, N=N))
+'''
+
+MX_RUN = r'''
+# Per model: 1) terse direct on all N items; 2) stage ids (selected + 200 controls; + the single-hop ids of the selected items); 3) cot on the staged ids; 4) terse single-hop questions
+# (task mixedhop, 2N-item list, only the selected items' hops). Resumable; time-guarded (an estimate from the stored Llama-3.1-8B seconds per item, rounded up).
+def est_h(kind, n):
+    return (LOAD_S + n * S_PER_ITEM[kind]) / 3600
+
+
+ID_DIR = os.path.join(OUT, "stage_ids")
+os.makedirs(ID_DIR, exist_ok=True)
+out_of_time = False
+IDF, HOPF = {}, {}
+for m in MODELS:
+    tag = m.split("/")[-1]
+    rd = lambda task, style: os.path.join(OUT, f"{tag}__{task}__{style}")
+    base = [sys.executable, EXP1, "sample", "--model", m, "--out", OUT, "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE), "--seed", str(SEED),
+            "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"]
+    lab = f"terse {tag}/mixed"
+    if not os.path.exists(os.path.join(rd("mixed", "direct"), "sample_config.json")) and hours_used() + est_h("terse", N) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"; out_of_time = True; continue
+    run_stage(lab, os.path.join(rd("mixed", "direct"), "sample_config.json"), base + ["--task", "mixed", "--prompt_style", "direct", "--n_steps", str(N)])
+    if not os.path.exists(os.path.join(rd("mixed", "direct"), "sample_config.json")):
+        continue
+    h = output_health(load_rows(rd("mixed", "direct")))
+    print(f"  output health {tag}/mixed/direct: {h}", flush=True)
+    if not h["ok"]:
+        status[f"health {tag}"] = f"STOPPED: {h}"; save_status(); zip_outputs()
+        raise RuntimeError(f"STOP - empty replies or NaN log-probabilities for {m}: {h}")
+    IDF[tag], HOPF[tag] = os.path.join(ID_DIR, f"mixed_{tag}.json"), os.path.join(ID_DIR, f"mixedhop_{tag}.json")
+    run_stage(f"stage_ids {tag}", HOPF[tag], [sys.executable, EXP1, "stage_ids", "--model", m, "--task", "mixed", "--prompt_style", "direct", "--out", OUT, "--n_control", str(N_CONTROL),
+                                               "--seed", str(SEED), "--ids_out", IDF[tag], "--hop_ids_out", HOPF[tag]])
+    if not os.path.exists(HOPF[tag]):
+        continue
+    n_ids, n_hop = len(json.load(open(IDF[tag]))["ids"]), len(json.load(open(HOPF[tag]))["ids"])
+    lab = f"cot {tag}/mixed"
+    if not os.path.exists(os.path.join(rd("mixed", "cot"), "sample_config.json")) and hours_used() + est_h("cot", n_ids) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"; out_of_time = True; continue
+    run_stage(lab, os.path.join(rd("mixed", "cot"), "sample_config.json"), base + ["--task", "mixed", "--prompt_style", "cot", "--n_steps", str(N), "--ids_file", IDF[tag]])
+    lab = f"hops {tag}/mixedhop"
+    if not os.path.exists(os.path.join(rd("mixedhop", "direct"), "sample_config.json")) and hours_used() + est_h("hop", n_hop) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"; out_of_time = True; continue
+    run_stage(lab, os.path.join(rd("mixedhop", "direct"), "sample_config.json"), base + ["--task", "mixedhop", "--prompt_style", "direct", "--n_steps", str(2 * N), "--ids_file", HOPF[tag]])
+    print(f"  [{hours_used():.2f} h elapsed]", flush=True)
+save_status()
+print("\n" + ("STOPPED: time budget reached; re-run this cell to resume." if out_of_time else "Sampling finished."))
+print("RUN SUMMARY:")
+for m in MODELS:
+    tag = m.split("/")[-1]
+    for task, style in (("mixed", "direct"), ("mixed", "cot"), ("mixedhop", "direct")):
+        cp = os.path.join(OUT, f"{tag}__{task}__{style}", "sample_config.json")
+        c = json.load(open(cp)) if os.path.exists(cp) else None
+        print(f"  {tag}__{task}__{style:7s}", "DONE" if c else "MISSING", (f"n {c['n_steps']} pool sha {str(c.get('mixed_pool_sha256'))[:12]}" if c else ""))
+print("FAILED:", failures or "none")
+'''
+
+MX_JUDGE = r'''
+# 5) Llama-3.1-8B judge (prompt v2) on the wrong answers of the staged mixed items and of the single-hop questions (--restrict_ids), after all runs exist. Resumable, time-guarded.
+JUDGE_OUT = os.path.join(OUT, "judge")
+marker = os.path.join(JUDGE_OUT, "judge_cache.json")
+need = [os.path.join(OUT, f"{m.split('/')[-1]}__{t}__{s}", "sample_config.json") for m in MODELS for t, s in (("mixed", "direct"), ("mixed", "cot"), ("mixedhop", "direct"))]
+left_min = TIME_BUDGET_H * 60 - hours_used() * 60
+if not all(os.path.exists(p) for p in need):
+    status["judge"] = "NOT STARTED (a run is missing)"
+elif left_min < 25 and not os.path.exists(marker):
+    status["judge"] = "NOT STARTED (time budget)"
+else:
+    restrict = ",".join(sorted(IDF.values()) + sorted(HOPF.values()))
+    run_stage("judge", marker, [sys.executable, EXP1, "judge_trivia", "--roots", OUT, "--model", JUDGE_MODEL, "--judge_backend", "vllm", "--tp", "2", "--out", JUDGE_OUT,
+                                "--pair_subset", "all", "--chunk", "4000", "--max_minutes", str(max(10, left_min - 10)), "--restrict_ids", restrict])
+save_status()
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+
+def _mixed_fetch(shas):
+    return (MECH_FETCH.replace("__EXPECTED__", json.dumps({n: shas[n] for n in ("exp1.py", "mixed_pool.json")}, indent=1)).replace("__RULES__", json.dumps(RULE_HASHES, indent=1))
+            .replace("__SMOKE__", "False"))
+
+
+_only = [x.strip() for x in _os.environ.get("NB_ONLY", "").split(",") if x.strip()]
+if _RULES_OK and (not _only or any(n in _only for n in MIXED_NOTEBOOKS)):
+    _amd_sha, _full_n = mixed_frozen()
+    _MS = write_mixed_upload_dir(_amd_sha)
+    print("wrote", MIXED_DIR, {n: s[:12] for n, s in _MS.items()}, "| amendment 5:", _amd_sha[:12] or "DRAFT (not frozen)", "| N:", _full_n)
+    save("exp1_MIXED_PILOT.ipynb", [
+        md(MP_INTRO),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_mixed_fetch(_MS)),
+        md("## 2. Install"), code(P1_INSTALL),
+        md("## 3. Config (fixed) and Hugging Face token"), code(MP_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS))), code(MECH_TOKEN),
+        md("## 4. Helpers"), code(MECH_COMMON),
+        md("## 5. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
+        md("## 6. Pilot runs and report (valid %, unanimous-wrong rate, reasoning check only)"), code(MP_RUN),
+    ])
+    save("exp1_MIXED.ipynb", [
+        md(MX_INTRO),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_mixed_fetch(_MS)),
+        md("## 2. Amendment check: amendment 5 must be frozen and N fixed (stops otherwise)"),
+        code(MX_AMENDMENT_CHECK.replace("__AMD__", _amd_sha).replace("__N__", repr(_full_n))),
+        md("## 3. Install"), code(P1_INSTALL),
+        md("## 4. Config (fixed) and Hugging Face token"),
+        code(MX_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS)).replace("__SPI__", json.dumps(MIXED_S_PER_ITEM)).replace("__LOAD__", str(MIXED_LOAD_S))), code(MECH_TOKEN),
+        md("## 5. Helpers"), code(MECH_COMMON),
+        md("## 6. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
+        md("## 7. Terse, stage ids, cot, single-hop questions (resumable, time-guarded)"), code(MX_RUN),
+        md("## 8. Judge the wrong answers of the staged items (Llama-3.1-8B, prompt v2)"), code(MX_JUDGE),
+    ])

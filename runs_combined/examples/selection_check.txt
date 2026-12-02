@@ -1,0 +1,29 @@
+Qwen2.5  code      direct   my n_sel=  95  master n_sel=95  OK
+Qwen2.5  strings   direct   my n_sel=  49  master n_sel=49  OK
+Qwen2.5  lists     direct   my n_sel=  63  master n_sel=63  OK
+Qwen2.5  gsm8k     direct   my n_sel= 214  master n_sel=214  OK
+Qwen2.5  cruxeval  default  my n_sel=  32  master n_sel=32  OK
+Qwen2.5  trivia    direct   my n_sel= 159  master n_sel=159  OK
+Qwen2.5  popqa     default  my n_sel=  98  master n_sel=98  OK
+Llama    code      direct   my n_sel=  15  master n_sel=15  OK
+Llama    strings   direct   my n_sel=  31  master n_sel=31  OK
+Llama    lists     direct   my n_sel=  34  master n_sel=34  OK
+Llama    gsm8k     direct   my n_sel=  72  master n_sel=72  OK
+Llama    cruxeval  direct   my n_sel=  59  master n_sel=59  OK
+Llama    trivia    direct   my n_sel=  59  master n_sel=59  OK
+Llama    popqa     direct   my n_sel= 118  master n_sel=118  OK
+Qwen3     code      nothink  my n_sel= 230  master n_sel=230  OK
+Qwen3     gsm8k     nothink  my n_sel= 419  master n_sel=419  OK
+Qwen3     trivia    nothink  my n_sel= 213  master n_sel=213  OK
+
+audit-question hits among selected items (matched on question text):
+  ('Llama', 'popqa', 'popqa_blind_audit'): 28
+  ('Llama', 'popqa', 'unrepaired_audit'): 26
+  ('Llama', 'trivia', 'outdated_gold_check'): 11
+  ('Llama', 'trivia', 'unrepaired_audit'): 28
+  ('Qwen2.5', 'popqa', 'popqa_blind_audit'): 28
+  ('Qwen2.5', 'popqa', 'unrepaired_audit'): 29
+  ('Qwen2.5', 'trivia', 'outdated_gold_check'): 33
+  ('Qwen2.5', 'trivia', 'unrepaired_audit'): 26
+
+audit questions loaded: 212

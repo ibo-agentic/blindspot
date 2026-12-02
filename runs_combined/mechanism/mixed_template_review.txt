@@ -1,0 +1,173 @@
+== 1. How many questions change ==
+
+whole pool: 6778 items -> 6778 hop-1 and 6778 hop-2 questions
+  hop-1 questions whose text CHANGES: 879 (13.0%)    hop-2 questions that change: 0
+  items whose question gives the hop-1 entity a disambiguator: 1190; by kind: {'film': 715, 'song': 207, 'other (free text)': 134, 'birth-death years': 65, 'other (work / role / title noun)': 55, 'born / died year': 14}
+  status of those: {'applied': 1040, 'generic_only': 125, 'dropped_leak': 25}  (applied = shown in natural words; generic_only = qualifier would leak the answer, only the noun kept; dropped_leak = disambiguator not shown)
+  disambiguator present but the text is unchanged: 311 (e.g. '(Film)' for the director template already says 'the film'; leak-dropped ones)
+
+N = 2,000 draw (seed 0): 2000 items -> 2000 hop-1 and 2000 hop-2 questions
+  hop-1 questions whose text CHANGES: 265 (13.2%)    hop-2 questions that change: 0
+  items whose question gives the hop-1 entity a disambiguator: 348; by kind: {'film': 216, 'song': 64, 'other (free text)': 34, 'birth-death years': 16, 'other (work / role / title noun)': 15, 'born / died year': 3}
+  status of those: {'applied': 301, 'generic_only': 40, 'dropped_leak': 7}  (applied = shown in natural words; generic_only = qualifier would leak the answer, only the noun kept; dropped_leak = disambiguator not shown)
+  disambiguator present but the text is unchanged: 83 (e.g. '(Film)' for the director template already says 'the film'; leak-dropped ones)
+
+  hop 2 asks about the gold bridge entity by its bare title; no bridge entity in the pool carries a '(...)', so hop-2 questions never change.
+
+== 2. The 20 review items of the earlier review (same seed 20261202) ==
+
+ 1. [inference; father -> mother; disambiguator: - (none)]
+    ITEM : Who is the paternal grandmother of King Kang Of Zhou?   -> Yi Jiang
+    HOP 1: Who is the father of King Kang of Zhou?   -> King Cheng of Zhou
+    HOP 2: Who is the mother of King Cheng of Zhou?   -> Yi Jiang
+ 2. [compositional; director -> educated at; disambiguator: - (none)]
+    ITEM : Where did the director of film Little Door Gods study?   -> Johns Hopkins
+    HOP 1: Who directed the film Little Door Gods?   -> Gary Wang
+    HOP 2: Where did Gary Wang study?   -> Johns Hopkins
+ 3. [compositional; performer -> place of death; disambiguator: Song (applied)]
+    ITEM : Where was the place of death of the performer of song The Village Of St. Bernadette (Song)?   -> Branson, Missouri
+    HOP 1: Who sang the song The Village of St. Bernadette?   -> Andy Williams
+    HOP 2: Where did Andy Williams die?   -> Branson, Missouri
+ 4. [compositional; father -> date of birth; disambiguator: - (none)]
+    ITEM : What is the date of birth of Princess Maria Luisa Of Bourbon-Two Sicilies's father?   -> 12 January 1810
+    HOP 1: Who is the father of Princess Maria Luisa of Bourbon-Two Sicilies?   -> Ferdinand II of the Two Sicilies
+    HOP 2: When was Ferdinand II of the Two Sicilies born?   -> 12 January 1810
+ 5. [compositional; director -> employer; disambiguator: - (none)]
+    ITEM : Where does the director of film Snowtime! work at?   -> National Film Board
+    HOP 1: Who directed the film Snowtime!?   -> Jean-François Pouliot
+    HOP 2: Where does Jean-François Pouliot work?   -> National Film Board
+ 6. [inference; father -> father; disambiguator: - (none)]
+    ITEM : Who is George Louis I, Count Of Erbach-Erbach's paternal grandfather?   -> George III, Count of Erbach-Breuberg
+    HOP 1: Who is the father of George Louis I, Count of Erbach-Erbach?   -> George Albert I, Count of Erbach-Schönberg
+    HOP 2: Who is the father of George Albert I, Count of Erbach-Schönberg?   -> George III, Count of Erbach-Breuberg
+ 7. [compositional; father -> date of death; disambiguator: - (none)]
+    ITEM : When did Mary Basset's father die?   -> 4 January 1578
+    HOP 1: Who is the father of Mary Basset?   -> William Roper
+    HOP 2: When did William Roper die?   -> 4 January 1578
+ 8. [compositional; spouse -> date of death; disambiguator: - (none)]
+    ITEM : When did Florentine Rost Van Tonningen's husband die?   -> 6 June 1945
+    HOP 1: Who is the spouse of Florentine Sophie Rost van Tonningen?   -> Meinoud Rost van Tonningen
+    HOP 2: When did Meinoud Rost van Tonningen die?   -> 6 June 1945
+ 9. [compositional; performer -> place of birth; disambiguator: - (none)]
+    ITEM : Where was the performer of song Ballade Pour Adeline born?   -> Paris
+    HOP 1: Who is the performer of Ballade pour Adeline?   -> Richard Clayderman
+    HOP 2: Where was Richard Clayderman born?   -> Paris
+10. [compositional; father -> cause of death; disambiguator: - (none)]
+    ITEM : What is the cause of death of Alex Matthiessen's father?   -> leukemia
+    HOP 1: Who is the father of Alex Matthiessen?   -> Peter Matthiessen
+    HOP 2: What was the cause of death of Peter Matthiessen?   -> leukemia
+11. [inference; spouse -> mother; disambiguator: - (none)]
+    ITEM : Who is the mother-in-law of Maria Of Aragon, Lady Of Cameros?   -> María de Molina
+    HOP 1: Who is the spouse of Maria of Aragon, Lady of Cameros?   -> Peter of Castile, Lord of Cameros
+    HOP 2: Who is the mother of Peter of Castile, Lord of Cameros?   -> María de Molina
+12. [compositional; spouse -> place of birth; disambiguator: Wonjong (dropped_leak)]
+    ITEM : What is the place of birth of Queen Jeongsun (Wonjong)'s husband?   -> Korea
+    HOP 1: Who is the spouse of Queen Jeongsun?   -> Wonjong
+    HOP 2: Where was Wonjong born?   -> Korea
+13. [inference; spouse -> mother; disambiguator: - (none)]
+    ITEM : Who is the mother-in-law of Queen Sindeok?   -> Queen Uihye
+    HOP 1: Who is the spouse of Queen Sindeok?   -> Taejo of Joseon
+    HOP 2: Who is the mother of Taejo of Joseon?   -> Queen Uihye
+14. [compositional; director -> place of death; disambiguator: - (none)]
+    ITEM : Where did the director of film I Live On Danger die?   -> Encino
+    HOP 1: Who directed the film I Live on Danger?   -> Sam White
+    HOP 2: Where did Sam White die?   -> Encino
+15. [compositional; director -> father; disambiguator: - (none)]
+    ITEM : Who is the father of the director of film Les Truands?   -> Marius Richard
+    HOP 1: Who directed the film Les Truands?   -> Carlo Rim
+    HOP 2: Who is the father of Carlo Rim?   -> Marius Richard
+16. [inference; mother -> father; disambiguator: - (none)]
+    ITEM : Who is Princess Marie Of Waldeck And Pyrmont's maternal grandfather?   -> William, Duke of Nassau
+    HOP 1: Who is the mother of Princess Marie of Waldeck and Pyrmont?   -> Princess Helena of Nassau
+    HOP 2: Who is the father of Princess Helena of Nassau?   -> William, Duke of Nassau
+17. [compositional; father -> place of death; disambiguator: - (none)]
+    ITEM : Where was the place of death of Nathan Phelps's father?   -> Topeka, Kansas
+    HOP 1: Who is the father of Nathan "Nate" Phelps?   -> Fred Phelps
+    HOP 2: Where did Fred Phelps die?   -> Topeka, Kansas
+18. [compositional; editor -> place of birth; disambiguator: Magazine (applied)]
+    ITEM : What is the place of birth of the editor of magazine Love (Magazine)?   -> Leeds
+    HOP 1: Who is the editor of the magazine Love?   -> Katie Grand
+    HOP 2: Where was Katie Grand born?   -> Leeds
+19. [compositional; father -> place of birth; disambiguator: - (none)]
+    ITEM : What is the place of birth of Hind Bint Hamad Bin Khalifa Al-Thani's father?   -> Doha
+    HOP 1: Who is the father of Sheikha Hind bint Hamad Al-Thani?   -> Hamad bin Khalifa Al Thani
+    HOP 2: Where was Hamad bin Khalifa Al Thani born?   -> Doha
+20. [compositional; director -> place of birth; disambiguator: 1924 Film (applied)]
+    ITEM : Where was the director of film Taras Bulba (1924 Film) born?   -> Moscow
+    HOP 1: Who directed the 1924 film Taras Bulba?   -> Joseph N. Ermolieff
+    HOP 2: Where was Joseph N. Ermolieff born?   -> Moscow
+
+== 3. 10 random items of the N = 2,000 draw whose question names a disambiguator (seed 20261203): old vs new hop-1 question ==
+
+ 1. [compositional; director -> child; disambiguator 'Film' -> applied]
+    ITEM : Who is the child of the director of film Deadlines (Film)?   -> Julia Levy-Boeken
+    HOP 1 old: Who directed the film Deadlines?
+    HOP 1 new: Who directed the film Deadlines?   -> Ludi Boeken
+    HOP 2    : Who is a child of Ludi Boeken?   -> Julia Levy-Boeken
+ 2. [compositional; director -> place of birth; disambiguator '2001 Film' -> applied]
+    ITEM : Where was the director of film Jan Dara (2001 Film) born?   -> Nonthaburi Province
+    HOP 1 old: Who directed the film Jan Dara?
+    HOP 1 new: Who directed the 2001 film Jan Dara?   -> Nonzee Nimibutr
+    HOP 2    : Where was Nonzee Nimibutr born?   -> Nonthaburi Province
+ 3. [compositional; director -> employer; disambiguator '1921 Film' -> applied]
+    ITEM : Where does the director of film Laughter And Tears (1921 Film) work at?   -> Hollandia
+    HOP 1 old: Who directed the film Laughter and Tears?
+    HOP 1 new: Who directed the 1921 film Laughter and Tears?   -> B. E. Doxat-Pratt
+    HOP 2    : Where does B. E. Doxat-Pratt work?   -> Hollandia
+ 4. [compositional; director -> country of citizenship; disambiguator 'Film' -> applied]
+    ITEM : Which country the director of film Heatseeker (Film) is from?   -> America
+    HOP 1 old: Who directed the film Heatseeker?
+    HOP 1 new: Who directed the film Heatseeker?   -> Albert Pyun
+    HOP 2    : What is the country of citizenship of Albert Pyun?   -> America
+ 5. [compositional; director -> award received; disambiguator '1953 Film' -> applied]
+    ITEM : What is the award that the director of film Armaan (1953 Film) got?   -> Filmfare Award
+    HOP 1 old: Who directed the film Armaan?
+    HOP 1 new: Who directed the 1953 film Armaan?   -> Fali Mistry
+    HOP 2    : Name an award received by Fali Mistry.   -> Filmfare Award
+ 6. [compositional; performer -> spouse; disambiguator 'Robin Thicke Song' -> generic_only]
+    ITEM : Who is the spouse of the performer of song Dreamworld (Robin Thicke Song)?   -> Paula Patton
+    HOP 1 old: Who is the performer of Dreamworld?
+    HOP 1 new: Who sang the song Dreamworld?   -> Robin Thicke
+    HOP 2    : Who is the spouse of Robin Thicke?   -> Paula Patton
+ 7. [compositional; director -> date of birth; disambiguator '1953 Film' -> applied]
+    ITEM : What is the date of birth of the director of film Caribbean (1953 Film)?   -> 17 August 1906
+    HOP 1 old: Who directed the film Caribbean?
+    HOP 1 new: Who directed the 1953 film Caribbean?   -> José Baviera
+    HOP 2    : When was José Baviera born?   -> 17 August 1906
+ 8. [compositional; performer -> place of birth; disambiguator 'Ola Song' -> generic_only]
+    ITEM : What is the place of birth of the performer of song S.O.S. (Ola Song)?   -> Lund
+    HOP 1 old: Who is the performer of S.O.S.?
+    HOP 1 new: Who sang the song S.O.S.?   -> Ola Svensson
+    HOP 2    : Where was Ola Svensson born?   -> Lund
+ 9. [compositional; father -> place of death; disambiguator 'Princess' -> applied]
+    ITEM : Where did Setepenre (Princess)'s father die?   -> Akhetaten
+    HOP 1 old: Who is the father of Setepenre?
+    HOP 1 new: Who is the father of Setepenre (princess)?   -> Akhenaten
+    HOP 2    : Where did Akhenaten die?   -> Akhetaten
+10. [compositional; director -> employer; disambiguator 'Film' -> applied]
+    ITEM : Where does the director of film Working Woman (Film) work at?   -> Tel Aviv University
+    HOP 1 old: Who directed the film Working Woman?
+    HOP 1 new: Who directed the film Working Woman?   -> Michal Aviad
+    HOP 2    : Where does Michal Aviad work?   -> Tel Aviv University
+
+== 4. Leak-guard cases (all in the pool; the disambiguator names the hop-1 answer, so it is NOT shown) ==
+
+150 items in the pool; 6 random ones (seed 20261203):
+1. disambiguator 'Donna Summer Song' (generic_only); hop-1 gold: Donna Summer
+    old: Who is the performer of Breakaway?
+    new: Who sang the song Breakaway?
+2. disambiguator 'Robin Thicke Song' (generic_only); hop-1 gold: Robin Thicke
+    old: Who is the performer of Feel Good?
+    new: Who sang the song Feel Good?
+3. disambiguator 'Pandora Song' (generic_only); hop-1 gold: Pandora
+    old: Who is the performer of Trust Me?
+    new: Who sang the song Trust Me?
+4. disambiguator 'Wonjong' (dropped_leak); hop-1 gold: Wonjong
+    old: Who is the spouse of Queen Jeongsun?
+    new: Who is the spouse of Queen Jeongsun?
+5. disambiguator 'Charles Ives Song' (generic_only); hop-1 gold: Charles Ives
+    old: Who is the composer of Songs My Mother Taught Me?
+    new: Who is the composer of the song Songs My Mother Taught Me?
+6. disambiguator 'Whitney Houston Song' (generic_only); hop-1 gold: Whitney Houston
+    old: Who is the performer of I Didn't Know My Own Strength?
+    new: Who sang the song I Didn't Know My Own Strength?

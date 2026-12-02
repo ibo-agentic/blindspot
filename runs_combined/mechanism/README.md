@@ -77,3 +77,11 @@ Sampled first from hits on items where no cot sample is correct (65 such hits of
   * `cot_reply` = one full cot reply ending in that answer.
   * If no cot sample was valid, the answer says so and the reply is the first sample.
 * **Labels:** failure_type ∈ {confident_wrong_fact, gold_mentioned_not_chosen, grader_miss, refusal_or_unsure, other}; precedence rule in the README.
+
+## Re-running the tests and checks: Python version (added 2026-12-03)
+
+* **Use `py -3.14`** (the Windows launcher), from the repo root, **without `-I`**: `py -3.14 -W ignore test_mixed.py`, and likewise every `test_*.py` and `py -3.14 runs_combined/checks/v2judge_repro.py`. This interpreter has numpy, scipy, scikit-learn, statsmodels, matplotlib, torch (2.11.0+cpu) and transformers (5.17.0), which the tests and the reproduction check need.
+* **Why not `-I`:** `-I` hides the user-site packages. `v2judge_repro.py` then stops with `No module named 'statsmodels'`, and `test_analysis.py` fails because its `exp1.py hidden` subprocess does not inherit `-I`. `-I` also ignores `PYTHONIOENCODING`; use `-X utf8` for scripts that print non-ASCII text (e.g. `py -3.14 -X utf8 runs_combined/mechanism/mixed_template_review.py`).
+* **Other interpreters on this machine:** `python` in Git Bash is a different 3.14 without numpy; `py -3.13` has numpy and torch but **no statsmodels**, so the repro check and the ordering / popularity code do not run there. (`runs_combined/examples/make_examples.py` and `runs_combined/checks/difficulty_check.py` were run with `py -3.13 -I`; they need only numpy and pyarrow.)
+* **Run time (this machine, CPU):** all 22 test files together take about 22 minutes (`test_tacl.py` 5.5 min, `test_analysis.py` and `test_knowledge.py` 4.5 min each); `v2judge_repro.py` a few minutes. Tests regenerate `runs_syn/tiny__mult/*` (tracked); a passing run leaves `git status` clean there.
+* **Rebuild the mixed notebooks and the Kaggle folder:** `NB_ONLY=exp1_MIXED_PILOT.ipynb,exp1_MIXED.ipynb py -3.14 make_notebook.py` (copies `exp1.py` into `kaggle_upload/blindspot-mixed/`, rewrites `MANIFEST.txt` and the sha256 checks in both notebooks; the other notebooks are skipped).

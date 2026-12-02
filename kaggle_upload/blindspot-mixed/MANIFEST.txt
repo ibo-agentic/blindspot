@@ -1,0 +1,10 @@
+Files for the Kaggle dataset used by exp1_MIXED_PILOT.ipynb and exp1_MIXED.ipynb (written by make_notebook.py).
+Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.
+
+sha256                                                            size_bytes  file
+455d3982cfddfa1a21940c58f4aded0ade3a182027ac78d6597986cd1910c492      293991  exp1.py
+a9d4e01adbdcf46203397d27b486075c4703e4e59d425dbb931e585d6f8be119     3221183  mixed_pool.json
+
+exp1_MIXED_PILOT.ipynb needs: exp1.py, mixed_pool.json.
+exp1_MIXED.ipynb needs: exp1.py, mixed_pool.json. It ALSO needs the frozen amendment (DECISION_RULES_AMENDMENT_5.md + .sha256.txt), which do not exist yet: the notebook refuses to run.
+amendment 5 sha256 recorded: (none: amendment 5 is a draft)
