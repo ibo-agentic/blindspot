@@ -1,20 +1,19 @@
-"""LiveCodeBench code execution (DECISION_RULES_AMENDMENT_6.md, DRAFT until frozen): applies the amendment's rules mechanically. Written before any LiveCodeBench model result exists.
+"""LiveCodeBench code execution (DECISION_RULES_AMENDMENT_6.md, frozen 2026-12-05): applies the amendment's rules mechanically. Written before any LiveCodeBench full-run result.
 
   pilot  : `pilot_section` -- per model, ONLY: valid % (terse, cot), the share of items unanimous-wrong on terse samples 1-8 (strict grader: the selection rate), and the amendment-4
            reasoning check on the cot replies. It never computes broken, repaired, or anything from the cot fates (a test checks the output has no such field).
-  gates  : G1 reasoning check (amendment 4: median cot reply >= 40 tokens and >= 50% of replies with >= 40 tokens before the ANSWER line) per model on the LiveCodeBench cot run;
+  model  : the full run is Qwen2.5-7B-Instruct ONLY (Llama had 1 of 100 selected in the pilot).
+  gates  : G1 reasoning check (amendment 4: median cot reply >= 40 tokens and >= 50% of replies with >= 40 tokens before the ANSWER line) on the LiveCodeBench cot run;
            G2 gold outputs: the grader accepted 100% of the 479 gold outputs and rejected the shuffled-wrong control (exp1.lcb_gold_check, saved as lcb_gold_check.json);
-           G3 >= 30 selected items per model. G1 or G2 failing -> NOT INTERPRETED (the numbers are still reported). G3 failing -> the outcome carries the label UNDERPOWERED.
-  H3     : the pooled repaired of LiveCodeBench code execution minus each model's OWN stored trivia repaired (v2+judge, terse `direct` cell). Per model G_m = repaired(LCB) -
-           repaired(trivia); pooled gap = mean of the two models. repaired = share of selected items (unanimous-wrong on terse samples 1-8, strict) whose cot samples 9-16 are
-           majority-correct (exp1._fate) minus the same share for terse samples 9-16 (the control). CI: unpaired bootstrap as the ordering test of paper_analysis.py: LiveCodeBench
-           PROBLEMS (question_id) and trivia items are resampled independently in each draw, the SAME problems for both models, the selection re-applied, 2000 draws, seed 0,
-           percentile. SUPPORTS: pooled gap CI lower bound > 0 AND gap > 0 in each model. PARTIAL: pooled gap > 0 but the CI crosses 0, or at least one model's gap <= 0.
-           FAILS: pooled gap <= 0. (FAILS is decided first, then SUPPORTS, else PARTIAL.)
-  interpretation (fixed in the amendment, applied only when G1 and G2 pass and G3 does not flag UNDERPOWERED): FAILS -> "slip vs missing capability (fact or skill), not computing vs
-           facts" (worded "does not repair above trivia" instead if the pooled-gap CI upper bound is > 0); SUPPORTS -> "computing vs facts"; PARTIAL -> neither sentence.
-  exploratory (no outcome label, not used by any rule): repaired by source difficulty (easy vs medium; HARD IS COUNTS ONLY, no repaired value), LiveCodeBench vs CRUXEval per model,
-           the H3 gap without bool-valued answers, finished-only repair.
+           G3 >= 30 selected items. G1 or G2 failing -> NOT INTERPRETED. G3 failing -> UNDERPOWERED (replaces the outcome). The numbers are always reported.
+  H3     : gap = repaired(LiveCodeBench) - repaired(own stored trivia, v2+judge, terse `direct` cell). repaired = share of selected items (unanimous-wrong on terse samples 1-8,
+           strict) whose cot samples 9-16 are majority-correct (exp1._fate) minus the same share for terse samples 9-16 (the control). CI: unpaired bootstrap as the ordering test of
+           paper_analysis.py: LiveCodeBench PROBLEMS (question_id) and trivia items resampled independently, the selection re-applied, 2000 draws, seed 0, percentile.
+           FAILS: gap <= 0. PARTIAL (single-model): CI lower bound > 0. INCONCLUSIVE: gap > 0 and CI lower bound <= 0. Never SUPPORTS.
+  sensitivity (pre-specified): finished-only repaired = selected items whose cot fate is not low_valid, control on the same items (amendment 5 / main paper), LiveCodeBench and trivia.
+  interpretation (fixed in the amendment; only when G1, G2, G3 pass): PARTIAL (single-model) -> "single-model evidence consistent with computing vs facts"; FAILS -> "slip vs missing
+           capability (fact or skill)"; otherwise neither.
+  exploratory (no outcome label): repaired by source difficulty (easy vs medium; HARD IS COUNTS ONLY), LiveCodeBench vs CRUXEval, the gap without bool-valued answers.
 usage: python runs_combined/mechanism/lcb_analysis.py --lcb_root <unzipped runs_LCB> --gold_check <lcb_gold_check.json> [--stored_judge_cache <Llama judge_cache.json>] [--out_md lcb_results.md]
        python runs_combined/mechanism/lcb_analysis.py --pilot_root <unzipped runs_LCB_PILOT> [--out_md lcb_pilot.md]"""
 import argparse, json, os, sys
@@ -27,15 +26,15 @@ sys.path.insert(0, HERE)
 import exp1  # noqa: E402
 import third_family_analysis as TF  # noqa: E402   (read-only, frozen: its load_run / judge_map / reasoning_check are the amendment-4 definitions)
 
-MODELS = ("Qwen2.5-7B-Instruct", "Llama-3.1-8B-Instruct")
+MODELS = ("Qwen2.5-7B-Instruct", "Llama-3.1-8B-Instruct")          # the pilot ran both
+MODEL = "Qwen2.5-7B-Instruct"                                     # the full run and H3: this model only
 MIN_SEL, BOOT, SEED = 30, 2000, 0
 N_ITEMS = 479
 MC = exp1.FATES.index("maj_correct")
 STORED_STYLES = {"Qwen2.5": {"cruxeval": "default", "trivia": "direct"}, "Llama": {"cruxeval": "direct", "trivia": "direct"}}
 FAM = {"Qwen2.5-7B-Instruct": "Qwen2.5", "Llama-3.1-8B-Instruct": "Llama"}
-SENT_FAILS = "If LiveCodeBench execution repairs at or below the trivia level, we interpret the ladder as slip vs missing capability (fact or skill), not computing vs facts."
-SENT_FAILS_SOFT = "LiveCodeBench execution does not repair above the trivia level (the pooled-gap CI upper bound is above 0, so 'at or below' is not claimed); we interpret the ladder as slip vs missing capability (fact or skill), not computing vs facts."
-SENT_SUPPORTS = "If LiveCodeBench execution repairs clearly above the trivia level, we interpret the ladder as computing vs facts."
+SENT_PARTIAL = "single-model evidence consistent with computing vs facts"
+SENT_FAILS = "slip vs missing capability (fact or skill)"
 
 
 def load_run(d):
@@ -101,7 +100,7 @@ def arrays_lcb(root, tag):
     sel, ctrl, cot = exp1.split_half_arrays(kt, kc, truth, ids, "b")
     return {"ids": ids, "sel": sel.astype(float), "ctrl": ctrl, "cot": cot, "group": [byt[i]["group"] for i in ids],
             "difficulty": np.array([byt[i]["meta"]["difficulty"] for i in ids]), "is_bool": np.array([byt[i]["meta"].get("answer_type") == "bool" for i in ids]),
-            "finished": np.array([all(x["finish"] != "length" for x in byc[i]["samples"][8:16]) for i in ids]), "n_terse": len(rt), "n_cot": len(rc),
+            "n_terse": len(rt), "n_cot": len(rc),
             "cot_rows": rc, "lcb_pool_sha256": ct.get("lcb_pool_sha256"), "system_in_user": bool(ct.get("system_in_user") or cc.get("system_in_user"))}
 
 
@@ -135,74 +134,79 @@ def masked(a, mask):
 
 
 # ------------------------------------------------------------------ H3
+def finished_only(a):
+    """The definition of amendment 5 and the main paper: keep the selected items whose cot fate is not low_valid; the terse control is then read on the same items."""
+    return {**a, "sel": a["sel"] * (a["cot"] != exp1.FATES.index("low_valid"))}
+
+
 def h3_analysis(L, T, boot=BOOT, seed=SEED):
-    """L: {model: LiveCodeBench arrays (with gidx)}; T: {model: stored trivia arrays (v2+judge, `direct`)}. Returns the gap numbers and the outcome (before the gates)."""
+    """L: LiveCodeBench arrays of the one model (with gidx); T: its stored trivia arrays (v2+judge, `direct`). Returns the gap, its CI and the outcome (before the gates)."""
     rng = np.random.default_rng(seed)
-    models = [m for m in L if L[m] is not None]
-    G = int(max(a["gidx"].max() for a in L.values() if a is not None)) + 1
+    G = int(L["gidx"].max()) + 1
     one = lambda a: np.ones(len(a["sel"]))
-    pt = {}
-    for m in models:
-        rl, rt = repaired(L[m], one(L[m])), repaired(T[m], one(T[m]))
-        pt[m] = {"lcb": rl, "trivia": rt, "gap": rl - rt, "n_selected": int(L[m]["sel"].sum())}
-    draws = {m: [] for m in models}
+    rl, rt = repaired(L, one(L)), repaired(T, one(T))
+    draws = []
     for _ in range(boot):
         counts = np.bincount(rng.integers(0, G, G), minlength=G)
-        for m in models:
-            draws[m].append(repaired(L[m], lcb_w(L[m], counts)) - repaired(T[m], boot_w(T[m], rng)))
-    pooled = float(np.mean([pt[m]["gap"] for m in models]))
-    ci = ci_of(np.mean([np.array(draws[m]) for m in models], axis=0))
-    if np.isnan(pooled):
-        outcome = "NOT EVALUABLE (a model has no selected items)"
-    elif pooled <= 0:
-        outcome = "FAILS (pooled gap <= 0)"
-    elif ci[0] > 0 and all(pt[m]["gap"] > 0 for m in models):
-        outcome = "SUPPORTS"
+        draws.append(repaired(L, lcb_w(L, counts)) - repaired(T, boot_w(T, rng)))
+    gap = float(rl - rt)
+    ci = ci_of(draws)
+    if np.isnan(gap):
+        outcome = "NOT EVALUABLE (no selected items)"
+    elif gap <= 0:
+        outcome = "FAILS (gap <= 0)"
+    elif ci[0] > 0:
+        outcome = "PARTIAL (single-model)"
     else:
-        why = (["the CI crosses 0"] if ci[0] <= 0 else []) + (["a model's gap is <= 0: " + ", ".join(m for m in models if not pt[m]["gap"] > 0)] if not all(pt[m]["gap"] > 0 for m in models) else [])
-        outcome = "PARTIAL (pooled gap > 0; " + "; ".join(why) + ")"
-    return {"outcome": outcome, "gap_pooled": pooled, "gap_ci": ci, "per_model": pt,
-            "pooled": {"lcb": float(np.mean([pt[m]["lcb"] for m in models])), "trivia": float(np.mean([pt[m]["trivia"] for m in models]))}}
+        outcome = "INCONCLUSIVE (gap > 0 but the CI crosses 0)"
+    return {"outcome": outcome, "gap": gap, "gap_ci": ci, "lcb": rl, "trivia": rt, "n_selected": int(L["sel"].sum()), "n_selected_trivia": int(T["sel"].sum())}
 
 
-def interpretation(outcome, gap_ci):
-    """The sentence fixed in the amendment for this outcome ('' when none applies)."""
+def apply_gates(raw, gt):
+    """The verdict from a raw outcome under the gates: G2, then G1, then G3 (< 30 selected replaces the outcome)."""
+    if not gt["G2_pass"]:
+        return f"NOT INTERPRETED (G2 failed: {gt['G2_note']})"
+    if not gt["G1_pass"]:
+        return "NOT INTERPRETED (reasoning check failed)"
+    if gt["G3_underpowered"]:
+        return f"UNDERPOWERED ({gt['G3_selected']} < {MIN_SEL} selected)"
+    return raw
+
+
+def interpretation(outcome):
+    """The phrase fixed in the amendment for this verdict ('' when none applies)."""
     if outcome.startswith("FAILS"):
-        return SENT_FAILS_SOFT if gap_ci[1] > 0 else SENT_FAILS
-    if outcome == "SUPPORTS":
-        return SENT_SUPPORTS
+        return SENT_FAILS
+    if outcome == "PARTIAL (single-model)":
+        return SENT_PARTIAL
     return ""
 
 
 # ------------------------------------------------------------------ exploratory (no outcome labels)
 def explore(L, C, T, boot=BOOT, seed=SEED):
     rng = np.random.default_rng(seed)
-    models = [m for m in L if L[m] is not None]
-    G = int(max(a["gidx"].max() for a in L.values() if a is not None)) + 1
-    out = {"difficulty": {"counts": {}, "rows": {}}, "vs_cruxeval": {}, "no_bool_gap": None, "finished_only": {}}
+    G = int(L["gidx"].max()) + 1
+    out = {"difficulty": {"counts": {}, "rows": {}}}
     for d in ("easy", "medium", "hard"):                                              # counts for all three; repaired for easy and medium ONLY
-        out["difficulty"]["counts"][d] = {m: {"items": int((L[m]["difficulty"] == d).sum()), "problems": len({g for g, x in zip(L[m]["group"], L[m]["difficulty"]) if x == d}),
-                                              "selected": int((L[m]["sel"] * (L[m]["difficulty"] == d)).sum())} for m in models}
-    masks = {m: {d: (L[m]["difficulty"] == d).astype(float) for d in ("easy", "medium")} for m in models}
-    pt = {m: {d: repaired(L[m], np.ones(len(L[m]["sel"])), masks[m][d]) for d in ("easy", "medium")} for m in models}
-    dr = {m: {"easy": [], "medium": []} for m in models}
-    cr = {m: [] for m in models}
+        m_ = L["difficulty"] == d
+        out["difficulty"]["counts"][d] = {"items": int(m_.sum()), "problems": len({g for g, x in zip(L["group"], m_) if x}), "selected": int((L["sel"] * m_).sum())}
+    masks = {d: (L["difficulty"] == d).astype(float) for d in ("easy", "medium")}
+    one = np.ones(len(L["sel"]))
+    pt = {d: repaired(L, one, masks[d]) for d in masks}
+    dr = {d: [] for d in masks}
+    cr = []
     for _ in range(boot):
-        counts = np.bincount(rng.integers(0, G, G), minlength=G)
-        for m in models:
-            w = lcb_w(L[m], counts)
-            for d in ("easy", "medium"):
-                dr[m][d].append(repaired(L[m], w, masks[m][d]))
-            cr[m].append(repaired(L[m], w) - repaired(C[m], boot_w(C[m], rng)))
-    for m in models:
-        out["difficulty"]["rows"][m] = {d: {"repaired": pt[m][d], "ci": ci_of(dr[m][d])} for d in ("easy", "medium")}
-        rl, rc_ = repaired(L[m], np.ones(len(L[m]["sel"]))), repaired(C[m], np.ones(len(C[m]["sel"])))
-        out["vs_cruxeval"][m] = {"lcb": rl, "cruxeval": rc_, "gap": rl - rc_, "gap_ci": ci_of(cr[m])}
-    diff = np.mean([np.array(dr[m]["easy"]) - np.array(dr[m]["medium"]) for m in models], axis=0)
-    out["difficulty"]["easy_minus_medium_pooled"] = {"value": float(np.mean([pt[m]["easy"] - pt[m]["medium"] for m in models])), "ci": ci_of(diff)}
-    nb = {m: masked(L[m], (~L[m]["is_bool"]).astype(float)) for m in models}
-    out["no_bool_gap"] = h3_analysis(nb, T, boot, seed)
-    out["finished_only"] = {m: repaired(L[m], np.ones(len(L[m]["sel"])), L[m]["finished"].astype(float)) for m in models}
+        w = lcb_w(L, np.bincount(rng.integers(0, G, G), minlength=G))
+        for d in masks:
+            dr[d].append(repaired(L, w, masks[d]))
+        cr.append(repaired(L, w) - repaired(C, boot_w(C, rng)))
+    out["difficulty"]["rows"] = {d: {"repaired": pt[d], "ci": ci_of(dr[d])} for d in masks}
+    out["difficulty"]["easy_minus_medium"] = {"value": float(pt["easy"] - pt["medium"]), "ci": ci_of(np.array(dr["easy"]) - np.array(dr["medium"]))}
+    rc_ = repaired(C, np.ones(len(C["sel"])))
+    out["vs_cruxeval"] = {"lcb": repaired(L, one), "cruxeval": rc_, "gap": repaired(L, one) - rc_, "gap_ci": ci_of(cr)}
+    nb = h3_analysis(masked(L, (~L["is_bool"]).astype(float)), T, boot, seed)
+    nb.pop("outcome")                                                                 # exploratory: numbers only
+    out["no_bool_gap"] = nb
     return out
 
 
@@ -232,14 +236,10 @@ def stored_arrays(roots, jm):
 
 
 # ------------------------------------------------------------------ gates and the full analysis
-def gates(A, gold_check):
-    g = {"G1_reasoning": {}, "G3_selected": {}}
-    for m in MODELS:
-        a = A.get(m)
-        g["G1_reasoning"][m] = TF.reasoning_check(a["cot_rows"]) if a is not None else {"pass": False, "n_replies": 0}
-        g["G3_selected"][m] = int(a["sel"].sum()) if a is not None else 0
-    g["G1_pass"] = all(v.get("pass") for v in g["G1_reasoning"].values())
-    g["G3_underpowered_models"] = [m for m, n in g["G3_selected"].items() if n < MIN_SEL]
+def gates(a, gold_check):
+    g = {"G1_reasoning": TF.reasoning_check(a["cot_rows"]) if a is not None else {"pass": False, "n_replies": 0}, "G3_selected": int(a["sel"].sum()) if a is not None else 0}
+    g["G1_pass"] = bool(g["G1_reasoning"].get("pass"))
+    g["G3_underpowered"] = g["G3_selected"] < MIN_SEL
     gc = gold_check or {}
     g["G2_pass"] = bool(gc.get("passed")) and gc.get("gold_accepted") == gc.get("n_items") == N_ITEMS and not gc.get("control_accepted") and gc.get("control_n") == N_ITEMS
     g["G2_note"] = ("no gold-check result given" if not gold_check else
@@ -248,61 +248,53 @@ def gates(A, gold_check):
 
 
 def analyse(lcb_root, gold_check, stored_loader, boot=BOOT, seed=SEED):
-    """stored_loader() -> stored_arrays() result."""
-    A = {m: arrays_lcb(lcb_root, m) for m in MODELS}
-    gt = gates(A, gold_check)
-    res = {"gates": gt, "n_selected": {m: gt["G3_selected"][m] for m in MODELS}}
-    if not all(A[m] is not None for m in MODELS):
-        res["h3"] = {"outcome": "NOT EVALUABLE (runs missing)"}
-        res["outcome"] = "NOT EVALUABLE (runs missing)"
-        res["interpretation"] = ""
+    """stored_loader() -> stored_arrays() result. Only MODEL is read; any other model's runs under lcb_root are ignored."""
+    a = arrays_lcb(lcb_root, MODEL)
+    gt = gates(a, gold_check)
+    res = {"model": MODEL, "gates": gt}
+    if a is None:
+        res.update(h3={"outcome": "NOT EVALUABLE (runs missing)"}, outcome="NOT EVALUABLE (runs missing)", interpretation="")
         return res
-    assign_problem_index(A)
-    S = stored_loader()
-    T = {m: S[m][0] for m in MODELS}
-    C = {m: S[m][1] for m in MODELS}
-    res["h3"] = h3_analysis(A, T, boot, seed)
-    res["exploratory"] = explore(A, C, T, boot, seed)
-    o = res["h3"]["outcome"]
-    if not gt["G2_pass"]:
-        o = f"NOT INTERPRETED (G2 failed: {gt['G2_note']})"
-    elif not gt["G1_pass"]:
-        o = "NOT INTERPRETED (reasoning check failed: " + ", ".join(m for m, v in gt["G1_reasoning"].items() if not v.get("pass")) + ")"
-    elif gt["G3_underpowered_models"]:
-        o += f" - UNDERPOWERED (< {MIN_SEL} selected: {', '.join(gt['G3_underpowered_models'])})"
-    res["outcome"] = o
-    res["interpretation"] = interpretation(o, res["h3"]["gap_ci"]) if gt["G2_pass"] and gt["G1_pass"] and not gt["G3_underpowered_models"] else ""
-    res["items"] = {m: {"n_terse": A[m]["n_terse"], "n_cot": A[m]["n_cot"], "pool_sha256": A[m]["lcb_pool_sha256"], "system_in_user": A[m]["system_in_user"]} for m in MODELS}
+    assign_problem_index({MODEL: a})
+    T, C = stored_loader()[MODEL]
+    res["h3"] = h3_analysis(a, T, boot, seed)
+    res["outcome"] = apply_gates(res["h3"]["outcome"], gt)
+    res["interpretation"] = interpretation(res["outcome"])
+    fin = h3_analysis(finished_only(a), finished_only(T), boot, seed)
+    fin["verdict"] = apply_gates(fin["outcome"], gt)
+    res["finished_only"] = fin
+    res["exploratory"] = explore(a, C, T, boot, seed)
+    res["items"] = {"n_terse": a["n_terse"], "n_cot": a["n_cot"], "pool_sha256": a["lcb_pool_sha256"], "system_in_user": a["system_in_user"]}
     return res
 
 
 def to_md(r):
     p = lambda x: "nan" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{100 * x:+.1f}"
+    ci = lambda c: f"[{p(c[0])}, {p(c[1])}]"
     gt = r["gates"]
-    L = ["# LiveCodeBench code execution: results (amendment 6)", "", f"* **H3: {r['outcome']}**", f"* Interpretation sentence: {r['interpretation'] or '(none applies)'}", "",
-         "## Gates", f"* G1 reasoning check (amendment 4): {'PASS' if gt['G1_pass'] else 'FAIL'}"]
-    L += [f"  * {m}: {v}" for m, v in gt["G1_reasoning"].items()]
-    L += [f"* G2 gold outputs: {'PASS' if gt['G2_pass'] else 'FAIL'} ({gt['G2_note']})",
-          f"* G3 selected items per model: {gt['G3_selected']}" + (f" -> UNDERPOWERED: {gt['G3_underpowered_models']}" if gt["G3_underpowered_models"] else "")]
+    L = ["# LiveCodeBench code execution: results (amendment 6)", "", f"* **H3 ({r['model']} only): {r['outcome']}**", f"* Interpretation: {r['interpretation'] or '(none applies)'}", "",
+         "## Gates", f"* G1 reasoning check (amendment 4): {'PASS' if gt['G1_pass'] else 'FAIL'} {gt['G1_reasoning']}",
+         f"* G2 gold outputs: {'PASS' if gt['G2_pass'] else 'FAIL'} ({gt['G2_note']})",
+         f"* G3 selected items: {gt['G3_selected']}" + (" -> UNDERPOWERED" if gt["G3_underpowered"] else "")]
     h = r.get("h3", {})
-    if "gap_pooled" in h:
-        L += ["", "## H3 numbers", f"* pooled gap (LiveCodeBench minus own stored trivia, v2+judge, `direct`): {p(h['gap_pooled'])} pp [{p(h['gap_ci'][0])}, {p(h['gap_ci'][1])}]",
-              f"* pooled repaired: LiveCodeBench {p(h['pooled']['lcb'])}, trivia {p(h['pooled']['trivia'])} pp"]
-        L += [f"  * {m}: LiveCodeBench {p(x['lcb'])}, trivia {p(x['trivia'])}, gap {p(x['gap'])} pp (selected {x['n_selected']})" for m, x in h["per_model"].items()]
+    if "gap" in h:
+        L += ["", "## H3 numbers", f"* gap (LiveCodeBench minus own stored trivia, v2+judge, `direct`): {p(h['gap'])} pp {ci(h['gap_ci'])}",
+              f"* repaired: LiveCodeBench {p(h['lcb'])} pp (selected {h['n_selected']}), trivia {p(h['trivia'])} pp (selected {h['n_selected_trivia']})"]
+    f = r.get("finished_only")
+    if f:
+        L += ["", "## Sensitivity: finished-only repaired (selected items whose cot fate is not low_valid; control on the same items)",
+              f"* verdict after the gates: {f['verdict']}", f"* gap {p(f['gap'])} pp {ci(f['gap_ci'])}; LiveCodeBench {p(f['lcb'])} (selected {f['n_selected']}), trivia {p(f['trivia'])} (selected {f['n_selected_trivia']})"]
     e = r.get("exploratory")
     if e:
         L += ["", "## Exploratory only (no outcome label; not used by any rule)", "", "**By source difficulty** (hard: counts only)", "",
-              "| difficulty | model | items | problems | selected | repaired [95% CI] |", "|---|---|---:|---:|---:|---|"]
+              "| difficulty | items | problems | selected | repaired [95% CI] |", "|---|---:|---:|---:|---|"]
         for d in ("easy", "medium", "hard"):
-            for m, c in e["difficulty"]["counts"][d].items():
-                row = e["difficulty"]["rows"].get(m, {}).get(d)
-                L.append(f"| {d} | {m} | {c['items']} | {c['problems']} | {c['selected']} | " + (f"{p(row['repaired'])} [{p(row['ci'][0])}, {p(row['ci'][1])}]" if row else "(counts only)") + " |")
-        em = e["difficulty"]["easy_minus_medium_pooled"]
-        L += ["", f"* easy minus medium, pooled: {p(em['value'])} pp [{p(em['ci'][0])}, {p(em['ci'][1])}]", "", "**LiveCodeBench vs CRUXEval (stored, strict)**"]
-        L += [f"* {m}: LiveCodeBench {p(x['lcb'])}, CRUXEval {p(x['cruxeval'])}, gap {p(x['gap'])} pp [{p(x['gap_ci'][0])}, {p(x['gap_ci'][1])}]" for m, x in e["vs_cruxeval"].items()]
-        nb = e["no_bool_gap"]
-        L += ["", f"**H3 gap without bool-valued answers:** {nb['outcome']}; pooled gap {p(nb['gap_pooled'])} pp [{p(nb['gap_ci'][0])}, {p(nb['gap_ci'][1])}]",
-              "", "**Finished-only repair** (cot samples 9-16 all finished): " + "; ".join(f"{m} {p(v)} pp" for m, v in e["finished_only"].items())]
+            c, row = e["difficulty"]["counts"][d], e["difficulty"]["rows"].get(d)
+            L.append(f"| {d} | {c['items']} | {c['problems']} | {c['selected']} | " + (f"{p(row['repaired'])} {ci(row['ci'])}" if row else "(counts only)") + " |")
+        em, x, nb = e["difficulty"]["easy_minus_medium"], e["vs_cruxeval"], e["no_bool_gap"]
+        L += ["", f"* easy minus medium: {p(em['value'])} pp {ci(em['ci'])}",
+              f"* LiveCodeBench vs CRUXEval (stored, strict): {p(x['lcb'])} vs {p(x['cruxeval'])}, gap {p(x['gap'])} pp {ci(x['gap_ci'])}",
+              f"* gap without bool-valued answers: {p(nb['gap'])} pp {ci(nb['gap_ci'])}"]
     L += ["", "## Items", json.dumps(r.get("items"), indent=1)]
     return "\n".join(L) + "\n"
 

@@ -1,0 +1,59 @@
+{
+ "weighted_false_accept": 0.09685989784933922,
+ "precision": 0.16041294421282512,
+ "false_reject": 0.0,
+ "kappa": 0.2530849514753694,
+ "false_accept_ci95": [
+  0.08328799988840999,
+  0.10677799473562603
+ ],
+ "n_labelled": {
+  "Llama|I": 15,
+  "Qwen2.5|C": 15,
+  "Llama|C": 15,
+  "Qwen2.5|I": 15
+ },
+ "false_reject_ci95": [
+  0.0,
+  0.0
+ ],
+ "precision_ci95": [
+  0.06416517768513003,
+  0.28874329958308514
+ ],
+ "kappa_ci95": [
+  0.1084138908656142,
+  0.41859035305369163
+ ],
+ "weights_population_per_labelled_row": {
+  "Qwen2.5|C": 58.06666666666667,
+  "Qwen2.5|I": 510.6666666666667,
+  "Llama|C": 53.86666666666667,
+  "Llama|I": 365.6
+ },
+ "population": {
+  "Qwen2.5|C": 871,
+  "Qwen2.5|I": 7660,
+  "Llama|C": 808,
+  "Llama|I": 5484
+ },
+ "ambiguous_counted_correct": {
+  "weighted_false_accept": 0.08618571991379109,
+  "precision": 0.2616636887035934,
+  "false_reject": 0.0,
+  "kappa": 0.3859409195642936,
+  "n_labelled": {
+   "Llama|I": 15,
+   "Qwen2.5|C": 15,
+   "Llama|C": 15,
+   "Qwen2.5|I": 15
+  }
+ },
+ "hand_labels": {
+  "correct": 5,
+  "incorrect": 52,
+  "ambiguous": 3
+ },
+ "gate_false_accept_max": 0.1,
+ "main_grader": "v2+judge"
+}

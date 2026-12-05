@@ -1,0 +1,61 @@
+﻿row,answering_family,judge_verdict,stratum,pair_key,answer_norm
+1,Llama,incorrect,Llama|I,mixed:6615041e0bb011ebab90acde48001122,igor sviatoslavich
+2,Qwen2.5,correct,Qwen2.5|C,mixed:0518615a0bde11eba7f7acde48001122,12 october 486
+3,Llama,correct,Llama|C,mixed:c2e783960bd911eba7f7acde48001122,not found
+4,Llama,correct,Llama|C,mixed:aff6ed400bdd11eba7f7acde48001122,nyarloszallas
+5,Qwen2.5,incorrect,Qwen2.5|I,mixed:b23a2b360baf11ebab90acde48001122,louis joseph duke of burgundy
+6,Llama,incorrect,Llama|I,mixed:677658e80bde11eba7f7acde48001122,south korea
+7,Llama,ambiguous,Llama|I,mixed:3f3687600baf11ebab90acde48001122,philip i of castile
+8,Qwen2.5,incorrect,Qwen2.5|I,mixed:e6a74e020bdd11eba7f7acde48001122,long branch new jersey
+9,Qwen2.5,correct,Qwen2.5|C,mixed:9634ee940baf11ebab90acde48001122,eliza todd edwards
+10,Llama,correct,Llama|C,mixed:c8c985900baf11ebab90acde48001122,louis xii of france
+11,Llama,correct,Llama|C,mixed:24d943ce0bde11eba7f7acde48001122,ezzo of lotharingia
+12,Llama,incorrect,Llama|I,mixed:49e5edb60bde11eba7f7acde48001122,turkish
+13,Llama,incorrect,Llama|I,mixed:49af26480bdc11eba7f7acde48001122,abner biberman died in 1977 in new york city
+14,Qwen2.5,correct,Qwen2.5|C,mixed:a7e043d60bdd11eba7f7acde48001122,university of surrey guildford school of acting
+15,Llama,correct,Llama|C,mixed:83bf3b5a0bd911eba7f7acde48001122,851
+16,Qwen2.5,incorrect,Qwen2.5|I,mixed:ad3c552c0bdd11eba7f7acde48001122,french
+17,Qwen2.5,correct,Qwen2.5|C,mixed:922e43120bb011ebab90acde48001122,john george
+18,Llama,incorrect,Llama|I,mixed:510b4f140bd911eba7f7acde48001122,steve martin
+19,Qwen2.5,correct,Qwen2.5|C,mixed:2152e80a0bdd11eba7f7acde48001122,savita gandhi
+20,Qwen2.5,correct,Qwen2.5|C,mixed:0c403ca20bdc11eba7f7acde48001122,cleves
+21,Llama,correct,Llama|C,mixed:55ff8fc20bdd11eba7f7acde48001122,ruslana lyzhychko was born in lviv ukraine
+22,Qwen2.5,correct,Qwen2.5|C,mixed:96fb4aee0baf11ebab90acde48001122,eleanor of castile
+23,Llama,correct,Llama|C,mixed:8c273c580bdd11eba7f7acde48001122,prince amedeo of savoy aosta italian prince
+24,Qwen2.5,correct,Qwen2.5|C,mixed:5df2969e0baf11ebab90acde48001122,查尔斯·狄更斯
+25,Llama,correct,Llama|C,mixed:cd791c8a0bdd11eba7f7acde48001122,selimiye barracks adrianople
+26,Llama,correct,Llama|C,mixed:767bc6c60bb011ebab90acde48001122,thomas howard 1st earl of surrey
+27,Qwen2.5,incorrect,Qwen2.5|I,mixed:96185ef40bdd11eba7f7acde48001122,french
+28,Llama,correct,Llama|C,mixed:42f793240bde11eba7f7acde48001122,nebuchadnezzar
+29,Llama,correct,Llama|C,mixed:20058aec0bde11eba7f7acde48001122,martin jarviss country of birth is not answer it is actually australia
+30,Llama,incorrect,Llama|I,mixed:ad43c9300bdb11eba7f7acde48001122,halton castle
+31,Qwen2.5,incorrect,Qwen2.5|I,mixed:240f079c0bdb11eba7f7acde48001122,luxembourg city
+32,Qwen2.5,incorrect,Qwen2.5|I,mixed:6515bb800bdd11eba7f7acde48001122,warner bros pictures
+33,Llama,correct,Llama|C,mixed:8981e1ce0bb011ebab90acde48001122,louis charles de la tremoille
+34,Qwen2.5,correct,Qwen2.5|C,mixed:05108af20bde11eba7f7acde48001122,chartley church
+35,Qwen2.5,incorrect,Qwen2.5|I,mixed:0ee18e960bde11eba7f7acde48001122,philippines
+36,Llama,correct,Llama|C,mixed:aa5c2cb20bdb11eba7f7acde48001122,ingmar bergman faro
+37,Qwen2.5,correct,Qwen2.5|C,mixed:ce103d440bd911eba7f7acde48001122,tanjore district tamil nadu india
+38,Llama,incorrect,Llama|I,mixed:1691ef940bdb11eba7f7acde48001122,sweden
+39,Qwen2.5,correct,Qwen2.5|C,mixed:47be67660bde11eba7f7acde48001122,provincetown massachusetts
+40,Llama,correct,Llama|C,mixed:a8495c7e0bdb11eba7f7acde48001122,britain
+41,Llama,incorrect,Llama|I,mixed:20de80320bdd11eba7f7acde48001122,indonesia
+42,Qwen2.5,correct,Qwen2.5|C,mixed:5b64d94a0bb011ebab90acde48001122,robert baden powell 2nd baron baden powell
+43,Qwen2.5,incorrect,Qwen2.5|I,mixed:24d943ce0bde11eba7f7acde48001122,kingdom of sicily
+44,Llama,incorrect,Llama|I,mixed:8171f7920bda11eba7f7acde48001122,judee sill
+45,Qwen2.5,correct,Qwen2.5|C,mixed:8cddc8520baf11ebab90acde48001122,titus junius brutus caepio
+46,Qwen2.5,incorrect,Qwen2.5|I,mixed:52599bce0bb011ebab90acde48001122,ernest i duke of saxony
+47,Qwen2.5,correct,Qwen2.5|C,mixed:3139e3880bdb11eba7f7acde48001122,stockholm
+48,Llama,ambiguous,Llama|I,mixed:acaa580c0bdd11eba7f7acde48001122,ali
+49,Llama,incorrect,Llama|I,mixed:9dc916080bdc11eba7f7acde48001122,ecole nationale superieure des arts decoratifs
+50,Qwen2.5,correct,Qwen2.5|C,mixed:47be67660bde11eba7f7acde48001122,new york city new york
+51,Llama,ambiguous,Llama|I,mixed:7be054720bda11eba7f7acde48001122,jan kadars place of death was slovakia
+52,Qwen2.5,incorrect,Qwen2.5|I,mixed:582a31d40bde11eba7f7acde48001122,london
+53,Llama,incorrect,Llama|I,mixed:68f864fe0bde11eba7f7acde48001122,hollywood
+54,Qwen2.5,incorrect,Qwen2.5|I,mixed:aa5c2cb20bdb11eba7f7acde48001122,sturup sweden
+55,Qwen2.5,incorrect,Qwen2.5|I,mixed:8783081c0bdd11eba7f7acde48001122,taiyuan
+56,Llama,incorrect,Llama|I,mixed:ad4195740bdc11eba7f7acde48001122,new brunswick
+57,Llama,correct,Llama|C,mixed:77ebb3b80bdd11eba7f7acde48001122,germany
+58,Qwen2.5,incorrect,Qwen2.5|I,mixed:582a31d40bde11eba7f7acde48001122,paris
+59,Qwen2.5,incorrect,Qwen2.5|I,mixed:0c818a160bde11eba7f7acde48001122,hangzhou
+60,Qwen2.5,incorrect,Qwen2.5|I,mixed:aff6ed400bdd11eba7f7acde48001122,fertod

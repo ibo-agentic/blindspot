@@ -1,6 +1,6 @@
-"""lcb_analysis.py (H3, gates G1-G3, pilot, exploratory rows) on fake data: every outcome of H3 (supports, partial by CI, partial by a reversed model, fails, fails at exactly 0), the
-interpretation sentence of each outcome, the gates (reasoning check -> NOT INTERPRETED, gold check -> NOT INTERPRETED, < 30 selected -> UNDERPOWERED, runs missing), the exploratory
-rows (easy vs medium; HARD IS COUNTS ONLY), the pilot (no broken / repaired), and the CLI. The sandbox is replaced by a stub here (it is tested in test_lcb.py)."""
+"""lcb_analysis.py (amendment 6: H3 on Qwen only, gates G1-G3, finished-only, pilot, exploratory rows) on fake data: every outcome (PARTIAL single-model, INCONCLUSIVE, FAILS, FAILS at
+exactly 0, UNDERPOWERED, NOT INTERPRETED for G1 and G2, runs missing, never SUPPORTS), the interpretation of each, finished-only, the exploratory rows (HARD IS COUNTS ONLY), the pilot
+(no broken / repaired), and the CLI. The sandbox is replaced by a stub here (it is tested in test_lcb.py)."""
 import json, os, subprocess, sys, tempfile
 import numpy as np
 sys.path.insert(0, ".")
@@ -31,7 +31,7 @@ def arr_lcb(n_sel, n_rep, n_other=40, per_problem=5, hard=0):
     if hard:
         diff[-hard:] = "hard"
     return {"ids": [f"lcbexec_sample_{i}" for i in range(n)], "sel": sel, "ctrl": np.full(n, SU), "cot": cot, "group": grp, "difficulty": diff,
-            "is_bool": np.zeros(n, bool), "finished": np.ones(n, bool)}
+            "is_bool": np.zeros(n, bool)}
 
 
 def arr_triv(n, rep, other=20):
@@ -40,38 +40,41 @@ def arr_triv(n, rep, other=20):
     return {"ids": [f"t{i}" for i in range(n + other)], "sel": sel, "ctrl": np.full(n + other, SU), "cot": cot, "g": np.arange(n + other)}
 
 
-def h3(q, l, trivia=(100, 26)):
-    """q, l = (n selected, n repaired) of LiveCodeBench per model; trivia = (n, repaired) for both models."""
-    A = {Q: arr_lcb(*q), L: arr_lcb(*l)}
-    LA.assign_problem_index(A)
-    return LA.h3_analysis(A, {Q: arr_triv(*trivia), L: arr_triv(*trivia)}, boot=BOOT)
+def h3(q, trivia=(100, 26)):
+    """q = (n selected, n repaired) of LiveCodeBench; trivia = (n, repaired)."""
+    a = arr_lcb(*q)
+    LA.assign_problem_index({Q: a})
+    return LA.h3_analysis(a, arr_triv(*trivia), boot=BOOT)
 
 
-r = h3((100, 70), (100, 75))                                                   # LiveCodeBench far above trivia (+26): gaps ~ +44 / +49
-assert r["outcome"] == "SUPPORTS" and r["gap_pooled"] > 0.4 and r["gap_ci"][0] > 0 and all(v["gap"] > 0 for v in r["per_model"].values()), r
-assert LA.interpretation(r["outcome"], r["gap_ci"]) == LA.SENT_SUPPORTS
-r = h3((12, 4), (12, 4))                                                       # pooled gap ~ +7 but only 12 selected items per model: the CI crosses 0
-assert r["outcome"].startswith("PARTIAL") and "the CI crosses 0" in r["outcome"] and r["gap_pooled"] > 0 and r["gap_ci"][0] <= 0, r
-assert LA.interpretation(r["outcome"], r["gap_ci"]) == ""
-r = h3((100, 60), (100, 10))                                                   # Llama below trivia, Qwen far above: pooled > 0, one model reversed
-assert r["outcome"].startswith("PARTIAL") and f"a model's gap is <= 0: {L}" in r["outcome"] and r["gap_pooled"] > 0 and r["per_model"][L]["gap"] < 0, r
-r = h3((100, 10), (100, 15))                                                   # below trivia in both
-assert r["outcome"].startswith("FAILS") and r["gap_pooled"] < 0
-assert LA.interpretation(r["outcome"], r["gap_ci"]) == LA.SENT_FAILS                       # CI upper bound < 0: "at or below" is claimed
-r = h3((100, 26), (100, 26))                                                   # pooled exactly 0 -> FAILS ("<= 0")
-assert r["outcome"].startswith("FAILS") and r["gap_pooled"] == 0
-assert LA.interpretation(r["outcome"], r["gap_ci"]) == LA.SENT_FAILS_SOFT and "does not repair above" in LA.SENT_FAILS_SOFT       # CI upper bound > 0: softened wording
-r = h3((100, 60), (100, 5))                                                    # pooled = (+34 + -21)/2 > 0, one model reversed -> still PARTIAL, not SUPPORTS
-assert r["outcome"].startswith("PARTIAL")
-# a model without selected items: NaN pooled -> not evaluable
-A = {Q: arr_lcb(0, 0), L: arr_lcb(10, 5)}
-LA.assign_problem_index(A)
-assert LA.h3_analysis(A, {Q: arr_triv(100, 26), L: arr_triv(100, 26)}, boot=50)["outcome"].startswith("NOT EVALUABLE")
-# the bootstrap resamples PROBLEMS, the same ones for both models: 5 items of one problem always move together
-A = {Q: arr_lcb(100, 70), L: arr_lcb(100, 75)}
-G = LA.assign_problem_index(A)
-assert G == len({g for a in A.values() for g in a["group"]}) and (A[Q]["gidx"] == A[L]["gidx"]).all()
-print("H3 outcomes ok")
+r = h3((100, 70))                                                              # far above trivia (+26): CI lower > 0
+assert r["outcome"] == "PARTIAL (single-model)" and r["gap"] > 0.4 and r["gap_ci"][0] > 0, r
+assert LA.interpretation(r["outcome"]) == "single-model evidence consistent with computing vs facts"
+r = h3((12, 4))                                                                # gap ~ +7 on 12 items: the CI crosses 0
+assert r["outcome"].startswith("INCONCLUSIVE") and r["gap"] > 0 and r["gap_ci"][0] <= 0 and LA.interpretation(r["outcome"]) == "", r
+r = h3((100, 10))                                                              # below trivia
+assert r["outcome"].startswith("FAILS") and r["gap"] < 0 and LA.interpretation(r["outcome"]) == "slip vs missing capability (fact or skill)"
+r = h3((100, 26))                                                              # exactly 0 -> FAILS ("<= 0"), same phrase whatever the CI upper bound
+assert r["outcome"].startswith("FAILS") and r["gap"] == 0 and r["gap_ci"][1] > 0 and LA.interpretation(r["outcome"]) == LA.SENT_FAILS
+assert h3((0, 0))["outcome"].startswith("NOT EVALUABLE")
+assert not any(h3(q)["outcome"].startswith("SUPPORTS") for q in ((100, 100), (100, 70), (12, 4), (100, 10))), "never SUPPORTS"
+# gates over a raw outcome: G2 first, then G1, then < 30 selected (which also replaces FAILS)
+GT = {"G1_pass": True, "G2_pass": True, "G2_note": "n", "G3_underpowered": False, "G3_selected": 40}
+for raw in ("PARTIAL (single-model)", "FAILS (gap <= 0)", "INCONCLUSIVE (x)"):
+    assert LA.apply_gates(raw, GT) == raw
+    u = LA.apply_gates(raw, {**GT, "G3_underpowered": True, "G3_selected": 29})
+    assert u == "UNDERPOWERED (29 < 30 selected)" and LA.interpretation(u) == ""
+    for gt_, start in (({**GT, "G1_pass": False}, "NOT INTERPRETED (reasoning"), ({**GT, "G2_pass": False, "G1_pass": False}, "NOT INTERPRETED (G2 failed")):
+        v = LA.apply_gates(raw, gt_)
+        assert v.startswith(start) and LA.interpretation(v) == "", v
+# finished-only: selected items whose cot fate is low_valid are dropped, control read on the same items
+LV = exp1.FATES.index("low_valid")
+a = arr_lcb(10, 5, n_other=0)
+a["cot"][[i for i in range(10) if a["cot"][i] != MC][:3]] = LV
+a["ctrl"][[i for i in range(10) if a["cot"][i] == LV]] = MC                    # their control values must leave with them
+f = LA.finished_only(a)
+assert f["sel"].sum() == 7 and abs(LA.repaired(f, np.ones(10)) - 5 / 7) < 1e-12 and abs(LA.repaired(a, np.ones(10)) - 0.2) < 1e-12
+print("H3 outcomes, gates and finished-only ok")
 
 
 # ------------------------------------------------------------------ fake runs (pipeline: gates, exploratory, pilot)
@@ -119,61 +122,71 @@ def stored_fake(trivia=(100, 26), crux=(100, 50)):
 GOLD_OK = {"n_items": 479, "gold_accepted": 479, "gold_rejected": [], "control_n": 479, "control_rejected": 479, "control_accepted": [], "passed": True}
 td = tempfile.mkdtemp()
 root = os.path.join(td, "runs_LCB")
-for tag in (Q, L):
-    fake_model(root, tag, n_sel=40, n_rep=32, n_hard_sel=3, n_bool_sel=4)
+fake_model(root, Q, n_sel=40, n_rep=32, n_hard_sel=3, n_bool_sel=4)           # the full run has Qwen only
 res = LA.analyse(root, GOLD_OK, stored_fake(), boot=BOOT)
-assert res["gates"]["G1_pass"] and res["gates"]["G2_pass"] and res["gates"]["G3_underpowered_models"] == [] and res["gates"]["G3_selected"] == {Q: 40, L: 40}
-assert res["outcome"] == "SUPPORTS" and res["interpretation"] == LA.SENT_SUPPORTS, res["outcome"]
+assert res["model"] == Q and res["gates"]["G1_pass"] and res["gates"]["G2_pass"] and not res["gates"]["G3_underpowered"] and res["gates"]["G3_selected"] == 40
+assert res["outcome"] == "PARTIAL (single-model)" and res["interpretation"] == LA.SENT_PARTIAL, res["outcome"]
 h = res["h3"]
-assert abs(h["per_model"][Q]["lcb"] - 0.8) < 1e-9 and abs(h["per_model"][Q]["trivia"] - 0.26) < 1e-9 and abs(h["gap_pooled"] - 0.54) < 1e-9
-# exploratory: easy vs medium with CIs; HARD IS COUNTS ONLY
+assert abs(h["lcb"] - 0.8) < 1e-9 and abs(h["trivia"] - 0.26) < 1e-9 and abs(h["gap"] - 0.54) < 1e-9
+assert res["finished_only"]["verdict"] == "PARTIAL (single-model)" and res["finished_only"]["gap"] == h["gap"]
 ex = res["exploratory"]
-assert set(ex["difficulty"]["rows"][Q]) == {"easy", "medium"}, "no repaired value for hard"
-assert ex["difficulty"]["counts"]["hard"][Q] == {"items": 3, "problems": 1, "selected": 3} and ex["difficulty"]["counts"]["easy"][Q]["selected"] > 0
-assert ex["difficulty"]["easy_minus_medium_pooled"]["ci"][0] <= ex["difficulty"]["easy_minus_medium_pooled"]["value"] <= ex["difficulty"]["easy_minus_medium_pooled"]["ci"][1]
-assert ex["vs_cruxeval"][Q]["cruxeval"] == 0.5 and abs(ex["vs_cruxeval"][Q]["gap"] - 0.3) < 1e-9
-assert ex["no_bool_gap"]["outcome"] == "SUPPORTS" and ex["finished_only"][Q] == h["per_model"][Q]["lcb"]
+assert set(ex["difficulty"]["rows"]) == {"easy", "medium"}, "no repaired value for hard"
+assert ex["difficulty"]["counts"]["hard"] == {"items": 3, "problems": 1, "selected": 3} and ex["difficulty"]["counts"]["easy"]["selected"] > 0
+em = ex["difficulty"]["easy_minus_medium"]
+assert em["ci"][0] <= em["value"] <= em["ci"][1]
+assert ex["vs_cruxeval"]["cruxeval"] == 0.5 and abs(ex["vs_cruxeval"]["gap"] - 0.3) < 1e-9
+assert "outcome" not in ex["no_bool_gap"], "exploratory rows carry no outcome label"
 md = LA.to_md(res)
-assert "H3: SUPPORTS" in md and "(counts only)" in md and "| hard | " in md and "Exploratory only" in md and "computing vs facts" in md
+assert "H3 (Qwen2.5-7B-Instruct only): PARTIAL (single-model)" in md and "(counts only)" in md and "finished-only" in md and "Exploratory only" in md and LA.SENT_PARTIAL in md
+assert "SUPPORTS" not in md and "Llama" not in md
 hard_rows = [l for l in md.splitlines() if l.startswith("| hard |")]
-assert len(hard_rows) == 2 and all("(counts only)" in l for l in hard_rows)
-print("pipeline SUPPORTS and exploratory ok")
+assert len(hard_rows) == 1 and "(counts only)" in hard_rows[0]
+fake_model(root, L, n_sel=40, n_rep=0)                                         # Llama runs present are ignored
+assert LA.analyse(root, GOLD_OK, stored_fake(), boot=BOOT)["h3"] == h
+print("pipeline PARTIAL and exploratory ok")
 
-# a FAILS outcome through the pipeline, with its sentence
 res_f = LA.analyse(root, GOLD_OK, stored_fake(trivia=(100, 90)), boot=BOOT)
-assert res_f["outcome"].startswith("FAILS") and res_f["interpretation"] == LA.SENT_FAILS and "slip vs missing capability" in res_f["interpretation"]
-res_p = LA.analyse(root, GOLD_OK, stored_fake(trivia=(100, 76)), boot=BOOT)                      # LiveCodeBench 80% vs trivia 76%: positive but inside noise
-assert res_p["outcome"].startswith("PARTIAL") and res_p["interpretation"] == "", res_p["outcome"]
+assert res_f["outcome"].startswith("FAILS") and res_f["interpretation"] == LA.SENT_FAILS
+res_i = LA.analyse(root, GOLD_OK, stored_fake(trivia=(100, 76)), boot=BOOT)     # 80% vs 76%: positive but inside noise
+assert res_i["outcome"].startswith("INCONCLUSIVE") and res_i["interpretation"] == "", res_i["outcome"]
 
-# gate G2: the gold check must be complete and clean
 for bad in (None, {**GOLD_OK, "passed": False, "gold_accepted": 478, "gold_rejected": [["lcbexec_sample_3", "ImportError"]]}, {**GOLD_OK, "control_accepted": ["lcbexec_sample_9"]},
             {**GOLD_OK, "n_items": 400, "gold_accepted": 400}):
     r2 = LA.analyse(root, bad, stored_fake(), boot=BOOT)
-    assert not r2["gates"]["G2_pass"] and r2["outcome"].startswith("NOT INTERPRETED (G2 failed") and r2["interpretation"] == "" and "gap_pooled" in r2["h3"], bad
-# gate G1: replies that do not reason -> NOT INTERPRETED, numbers still reported
+    assert not r2["gates"]["G2_pass"] and r2["outcome"].startswith("NOT INTERPRETED (G2 failed") and r2["interpretation"] == "" and "gap" in r2["h3"], bad
+    assert r2["finished_only"]["verdict"].startswith("NOT INTERPRETED")
 root1 = os.path.join(td, "runs_short")
 fake_model(root1, Q, long_cot=False)
-fake_model(root1, L)
 r1 = LA.analyse(root1, GOLD_OK, stored_fake(), boot=BOOT)
-assert not r1["gates"]["G1_pass"] and r1["outcome"].startswith("NOT INTERPRETED (reasoning check failed") and Q in r1["outcome"] and r1["interpretation"] == "" and "gap_pooled" in r1["h3"]
-# gate G3: fewer than 30 selected in a model -> UNDERPOWERED label, no sentence
+assert not r1["gates"]["G1_pass"] and r1["outcome"].startswith("NOT INTERPRETED (reasoning check failed") and r1["interpretation"] == "" and "gap" in r1["h3"]
 root3 = os.path.join(td, "runs_few")
-fake_model(root3, Q, n_sel=25, n_rep=20)
-fake_model(root3, L)
+fake_model(root3, Q, n_sel=29, n_rep=25)
 r3 = LA.analyse(root3, GOLD_OK, stored_fake(), boot=BOOT)
-assert r3["gates"]["G3_underpowered_models"] == [Q] and r3["outcome"].endswith(f"UNDERPOWERED (< 30 selected: {Q})") and r3["interpretation"] == "", r3["outcome"]
-# runs missing
+assert r3["gates"]["G3_underpowered"] and r3["outcome"] == "UNDERPOWERED (29 < 30 selected)" and r3["interpretation"] == "" and "gap" in r3["h3"], r3["outcome"]
+root30 = os.path.join(td, "runs_30")
+fake_model(root30, Q, n_sel=30, n_rep=26)
+assert LA.analyse(root30, GOLD_OK, stored_fake(), boot=BOOT)["outcome"] == "PARTIAL (single-model)"
 root4 = os.path.join(td, "runs_missing")
-fake_model(root4, Q)
+fake_model(root4, L)                                                           # only the model that is not used
 r4 = LA.analyse(root4, GOLD_OK, stored_fake(), boot=BOOT)
-assert r4["outcome"].startswith("NOT EVALUABLE") and r4["interpretation"] == ""
-# the sensitivity row without bool answers can change the outcome of the exploratory gap but never the main outcome
+assert r4["outcome"].startswith("NOT EVALUABLE") and r4["interpretation"] == "" and "UNDERPOWERED" not in LA.to_md(r4).split("## Gates")[0]
 rootb = os.path.join(td, "runs_bool")
-for tag in (Q, L):
-    fake_model(rootb, tag, n_sel=40, n_rep=20, bool_unrepaired=True)                # the 20 bool items are exactly the unrepaired ones
+fake_model(rootb, Q, n_sel=40, n_rep=20, bool_unrepaired=True)                  # the 20 bool items are exactly the unrepaired ones
 rb = LA.analyse(rootb, GOLD_OK, stored_fake(), boot=BOOT)
-assert abs(rb["h3"]["per_model"][Q]["lcb"] - 0.5) < 1e-9 and abs(rb["exploratory"]["no_bool_gap"]["per_model"][Q]["lcb"] - 1.0) < 1e-9 and rb["outcome"] == "SUPPORTS"
-print("gates ok")
+assert abs(rb["h3"]["lcb"] - 0.5) < 1e-9 and abs(rb["exploratory"]["no_bool_gap"]["lcb"] - 1.0) < 1e-9
+# finished-only through the pipeline: 5 selected items with no parsable cot answer
+rootv = os.path.join(td, "runs_lowvalid")
+fake_model(rootv, Q, n_sel=40, n_rep=32)
+dc = os.path.join(rootv, f"{Q}__lcbexec__cot", "samples.jsonl")
+rows_ = [json.loads(l) for l in open(dc)]
+unrep = [r_ for r_ in rows_ if r_["id"].startswith("lcbexec_s") and r_["samples"][0]["text"].endswith("ANSWER: 7")][:5]
+for r_ in unrep:
+    for x in r_["samples"]:
+        x["text"] = "no answer line " * 30
+open(dc, "w").write("".join(json.dumps(r_) + chr(10) for r_ in rows_))
+rv = LA.analyse(rootv, GOLD_OK, stored_fake(), boot=BOOT)
+assert rv["h3"]["n_selected"] == 40 and rv["finished_only"]["n_selected"] == 35 and abs(rv["finished_only"]["lcb"] - 32 / 35) < 1e-9 and abs(rv["h3"]["lcb"] - 0.8) < 1e-9
+print("gates and finished-only pipeline ok")
 
 # ------------------------------------------------------------------ pilot: valid %, selection rate, reasoning check ONLY
 pr = os.path.join(td, "runs_LCB_PILOT")

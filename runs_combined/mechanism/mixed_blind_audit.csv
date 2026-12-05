@@ -1,0 +1,61 @@
+row,question,gold_value,gold_aliases,model_answer,hand_label
+1,Who is the paternal grandfather of Volodar Of Peremyshl?,Vladimir of Novgorod,vladimir of novgorod | vladimir yaroslavich,Igor Sviatoslavich,incorrect
+2,What is the date of death of Papianilla (Wife Of Sidonius Apollinaris)'s husband?,489,489,12 October 486,incorrect
+3,Where was the director of film The Blue Moth born?,Leipzig,leipzig | leipziger,Not Found,incorrect
+4,Where was the father of Dániel Esterházy born?,Galanta,galanta,Nyárlószállás,incorrect
+5,Who is Sophie Of France (1786-1787)'s maternal grandfather?,"Francis I, Holy Roman Emperor",empereur germanique francois i | emperor of germany franz i | francis i holy roman emperor | franz anton stephan von lothringen bar | franz stephan von lothringen | holy roman emperor francis i | holy roman emperor francis stephen | holy roman emperor franz i stephan,"Louis Joseph, Duke of Burgundy",incorrect
+6,Which country the composer of song Seconds (Song) is from?,Irish,chill factor | eire | hibernia | ie | ireland | ireland republic of | irish | irishman,South Korea,incorrect
+7,"Who is Catherine Of Austria, Lady Of Coucy's paternal grandfather?",Albert I of Germany,albert i of germany | albrecht i,Philip I of Castile,incorrect
+8,What is the place of birth of the director of film Martial Law (1991 Film)?,Memphis,memphian | memphis | memphis tennessee,"Long Branch, New Jersey",incorrect
+9,Who is Mamie Lincoln Isham's paternal grandmother?,Mary Todd Lincoln,mary todd lincoln,Eliza Todd Edwards,incorrect
+10,"Who is Joan Of Valois, Duchess Of Alençon's paternal grandfather?","Louis I, Duke of Orléans",louis i duke of orleans | louis of france | louis of valois,Louis XII of France,incorrect
+11,"What is the place of birth of Henry Iii, Holy Roman Emperor's father?",Speyer,speyer,Ezzo of Lotharingia,incorrect
+12,What nationality is the director of film Beauty No. 1?,American,america | american | united states | united states of america | us | us of | usa | 🇺🇸,Turkish,incorrect
+13,Where was the place of death of the director of film Absolute Quiet?,Hollywood,hollywood | hollywood california | tinseltown,Abner Biberman died in 1977 in New York City.,incorrect
+14,Where did Rachel Weisz's husband study at?,Guildhall School of Music and Drama,guildhall school of music and drama,"University of Surrey, Guildford School of Acting",incorrect
+15,When did Lothair Ii's mother die?,20 March 851,20 march 851,851,ambiguous
+16,What nationality is the director of film Creditors (2015 Film)?,Argentine,ar | arg | argentina | argentine | argentine republic | argentinean | argentinian | argentino,French,incorrect
+17,"Who is Joachim I, Prince Of Anhalt-Dessau's paternal grandfather?","George I, Prince of Anhalt-Dessau",george i prince of anhalt dessau,John George,incorrect
+18,Who is the father of the director of film At The Heart Of Gold: Inside The Usa Gymnastics Scandal?,David Carr,david carr | david carr journalist,Steve Martin,incorrect
+19,Who is the mother of the director of film Student Of The Year?,Hiroo Johar,hiroo johar | hiroo yash johar,Savita Gandhi,incorrect
+20,"Where was the place of burial of Maria Of Austria, Duchess Of Jülich-Cleves-Berg's husband?",Düsseldorf,duesseldorf | dusseldorf,Cleves,incorrect
+21,Where was the composer of song Heart On Fire (Ruslana Song) born?,L'viv,lemberg | lemberik | leopol | leopolitan | lviv | lvov | lwow,"Ruslana Lyzhychko was born in Lviv, Ukraine.",correct
+22,Who is Blanche Of Portugal (1259–1321)'s paternal grandmother?,Urraca of Castile,urraca of castile | urraca of castile queen of portugal,Eleanor of Castile,incorrect
+23,Which country Princess Claude Of Orléans's husband is from?,Italy,it | ita | italia | italian | italian republic | italy | 🇮🇹,"Prince Amedeo of Savoy-Aosta, an Italian Prince.",correct
+24,Who is Frederick Dickens's father?,John Dickens,john dickens,查尔斯·狄更斯,incorrect
+25,Where did Nesrin Kadın's husband die?,Constantinople,constantinople,"Selimiye Barracks, Adrianople",incorrect
+26,"Who is the paternal grandfather of Henry Howard, 7Th Duke Of Norfolk?","Henry Howard, 22nd Earl of Arundel",henry frederick howard | henry howard 15th earl of arundel | henry howard 22nd earl of arundel,"Thomas Howard, 1st Earl of Surrey",incorrect
+27,What nationality is Bertha Of Hereford's mother?,Welsh,cymru | renegades | taff | wal | wales | welsh | welshman | welshwoman,French,incorrect
+28,What nationality is Amytis Of Media's husband?,Babylon,babylon,Nebuchadnezzar,incorrect
+29,Which country Nicole Briscoe's husband is from?,Australian,au | aus | aussie | australia | australian | australianb | australien | british colony of australia,"Martin Jarvis's country of birth is not the answer, it is actually  Australia",correct
+30,"What is the place of birth of James Douglas, 3Rd Earl Of Angus's father?",Tantallon Castle,tantallon castle,Halton Castle,incorrect
+31,What is the place of birth of Prince Nikolaus Wilhelm Of Nassau's mother?,Stuttgart,stuttgart | stuttgarter,Luxembourg City,incorrect
+32,Where does the director of film Fort Bliss (Film) work at?,American University,american university | au,Warner Bros. Pictures,incorrect
+33,Who is Charles Bretagne Marie De La Trémoille's paternal grandfather?,Charles Armand René de La Trémoille,charles armand rene de la tremoille,Louis Charles de La Trémoille,incorrect
+34,"Where was the place of burial of John De Ferrers, 1St Baron Ferrers Of Chartley's father?",Staffordshire,staffordshire | staffs,Chartley Church,incorrect
+35,What is the place of birth of Kahi Lee's husband?,South Wales,south wales,Philippines,incorrect
+36,Where was the place of death of the director of film The Making Of Fanny And Alexander?,Fårö,faro,"Ingmar Bergman, Farö",correct
+37,Where was the director of film Veera Thalattu born?,Theni,theni,"Tanjore district, Tamil Nadu, India",incorrect
+38,Which country Benjamin Pierce Cheney Jr.'s wife is from?,Canadian,british north america | ca | can | canada | canadian | canadien | canadienne | canuck,Sweden,incorrect
+39,What is the place of birth of the director of film Moby Dick (2010 Film)?,American,america | american | united states | united states of america | us | us of | usa | 🇺🇸,"Provincetown, Massachusetts",ambiguous
+40,Which country the director of film A Walk In The Spring Rain is from?,British,british | gbr | uk | united kingdom | united kingdom of great britain and northern ireland | 🇬🇧,Britain,correct
+41,Where was the place of death of Frances Carpenter's father?,Nanking,nanjing | nankin | nanking,Indonesia,incorrect
+42,Who is Donald Ferlys Wilson Baden-Powell's paternal grandfather?,Baden Powell,baden powell | baden powell mathematician,"Robert Baden-Powell, 2nd Baron Baden-Powell",incorrect
+43,"What is the place of birth of Henry Iii, Holy Roman Emperor's father?",Speyer,speyer,Kingdom of Sicily,incorrect
+44,What is the cause of death of performer of song Blues Run The Game?,pneumonia,acute pneumonia | inflammation of lung tissue | inflammation of lungs | lung inflammation | pneumonia,Judee Sill,incorrect
+45,Who is Titus Junius Brutus's paternal grandfather?,Marcus Junius,marcus junius,Titus Junius Brutus Caepio,incorrect
+46,"Who is Lambert I, Count Of Louvain's father-in-law?","Charles, Duke of Lower Lorraine",charles duke of lower lorraine,"Ernest I, Duke of Saxony",incorrect
+47,What is the place of birth of the director of film Ted: För Kärlekens Skull?,Lidingö,lidingo,Stockholm,incorrect
+48,Why did Ruqayyah Bint Husayn's father die?,Battle of Karbala,battle of karbala,Ali,incorrect
+49,Where did the director of film Blush (2015 Film) study?,Tel Aviv University,tau | tel aviv university,École nationale supérieure des Arts Décoratifs,incorrect
+50,What is the place of birth of the director of film Moby Dick (2010 Film)?,American,america | american | united states | united states of america | us | us of | usa | 🇺🇸,"New York City, New York",ambiguous
+51,Where was the place of death of the director of film Disk 413?,Le Plessis-Bouchard,le plessis bouchard,Ján Kadár's place of death was Slovakia.,incorrect
+52,Where was the place of death of Ethel Page's husband?,Sydney,sydney | sydney australia | sydney new south wales | sydney new south wales australia | sydney nsw | sydney nsw australia | sydney sider | sydneysider,London,incorrect
+53,Where was the place of death of the director of film The Picture Of Dorian Gray (1945 Film)?,New York,big apple | city of new york | five boroughs | knickerbocker | new york | new york city | new york new york | new yorker,Hollywood.,incorrect
+54,Where was the place of death of the director of film The Making Of Fanny And Alexander?,Fårö,faro,"Sturup, Sweden",incorrect
+55,What is the place of birth of Consort Dugu's husband?,Luoyang,loyang | luoyang,Taiyuan,incorrect
+56,Where was the husband of Octavie Coudreau born?,Sonnac,sonnac | sonnac charente maritime,New Brunswick,incorrect
+57,What is the place of birth of Countess Adelaide Of Lippe-Biesterfeld's mother?,Mannheim,mannheim,Germany,incorrect
+58,Where was the place of death of Ethel Page's husband?,Sydney,sydney | sydney australia | sydney new south wales | sydney new south wales australia | sydney nsw | sydney nsw australia | sydney sider | sydneysider,Paris,incorrect
+59,What is the place of birth of the director of film Moving Midway?,Raleigh,raleigh | raleigh nc | raleigh north carolina,Hangzhou,incorrect
+60,Where was the father of Dániel Esterházy born?,Galanta,galanta,Fertőd,incorrect

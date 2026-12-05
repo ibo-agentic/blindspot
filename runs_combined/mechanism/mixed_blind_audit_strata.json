@@ -1,0 +1,11 @@
+{
+ "population": {
+  "Qwen2.5|C": 871,
+  "Qwen2.5|I": 7660,
+  "Llama|C": 808,
+  "Llama|I": 5484
+ },
+ "n_per_stratum": 15,
+ "seed": 20261202,
+ "gate": "weighted false-accept > 10% -> v2 main grader"
+}

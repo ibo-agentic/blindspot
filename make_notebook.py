@@ -2149,12 +2149,12 @@ if _RULES_OK and (not _only or any(n in _only for n in MIXED_NOTEBOOKS)):
 
 
 # ===========================================================================
-# LCB notebooks (runs_combined/mechanism/DECISION_RULES_AMENDMENT_6.md, DRAFT until frozen): exp1_LCB_PILOT.ipynb and exp1_LCB.ipynb.
+# LCB notebooks (runs_combined/mechanism/DECISION_RULES_AMENDMENT_6.md, frozen 2026-12-05): exp1_LCB_PILOT.ipynb and exp1_LCB.ipynb.
 # Dataset-input style like MIXED: kaggle_upload/blindspot-lcb/ holds exp1.py, lcb_pool.json (built by runs_combined/mechanism/lcb_build_pool.py from the pinned parquet of
 # livecodebench/execution-v2 @ ff6ea0e2) and, once the amendment is frozen, DECISION_RULES_AMENDMENT_6.md + DECISION_RULES_AMENDMENT_6.sha256.txt. Every notebook checks the sha256 of
 # each file in its first cell and stops on any difference. Both run the G2 gold-output check (479 of 479 golds accepted, shuffled-wrong control rejected) before any model starts.
 #   exp1_LCB_PILOT : 100 items per model (the first 100 of the seed-0 list of the 479), terse + cot; reports ONLY valid %, the unanimous-wrong selection rate and the reasoning check.
-#   exp1_LCB       : refuses to run unless amendment 6 is frozen (its .sha256.txt exists, equals the file's sha256, equals the hash embedded at build time).
+#   exp1_LCB       : Qwen2.5-7B-Instruct only; refuses to run unless amendment 6 is frozen (its .sha256.txt exists, equals the file's sha256, equals the hash embedded at build time).
 # ===========================================================================
 LCB_DIR = _os.path.join("kaggle_upload", "blindspot-lcb")
 LCB_NOTEBOOKS = ("exp1_LCB_PILOT.ipynb", "exp1_LCB.ipynb")
@@ -2162,6 +2162,7 @@ LCB_AMD = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_
 LCB_AMD_SHA = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_6.sha256.txt")
 LCB_S_PER_ITEM = {"terse": 1.0, "cot": 11.5}       # seconds per item (16 samples), start-up excluded: the stored Llama-3.1-8B CRUXEval figures (0.82 terse, 9.56 cot) x 1.2, rounded UP
 LCB_LOAD_S = 300
+LCB_FULL_MODELS = ["Qwen/Qwen2.5-7B-Instruct"]      # amendment 6: the full run is Qwen only
 
 
 def lcb_frozen():
@@ -2301,12 +2302,12 @@ LX_INTRO = """
 **MODE is fixed (`LCB`): do not edit anything.** Rules frozen in `runs_combined/mechanism/DECISION_RULES_AMENDMENT_6.md`. **This notebook refuses to run unless the amendment is frozen**
 (its `.sha256.txt` exists, equals the file's sha256 and the hash embedded in this notebook when it was built).
 
-Per model (Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct): terse `direct` K = 16 on all 479 items of `livecodebench/execution-v2` @ ff6ea0e2 (seed-0 order); the unanimous-wrong items on terse
+**Qwen2.5-7B-Instruct only** (amendment 6): terse `direct` K = 16 on all 479 items of `livecodebench/execution-v2` @ ff6ea0e2 (seed-0 order); the unanimous-wrong items on terse
 samples 1-8 (strict) plus 200 seeded controls get `cot` K = 16. No judge (graded by execution). Before any model starts the G2 gold-output check must pass.
 
 """ + LCB_NOTE + """ **Also required in the dataset:** `DECISION_RULES_AMENDMENT_6.md` and `DECISION_RULES_AMENDMENT_6.sha256.txt`.
 
-**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Llama). **Estimated time: about 1.5-3 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_LCB.zip`.
+**Needs:** GPU T4 x2, Internet ON (no HF_TOKEN: no gated model). **Estimated time: about 1-1.5 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_LCB.zip`.
 """
 
 LX_AMENDMENT_CHECK = r'''
@@ -2412,23 +2413,26 @@ if _RULES_OK and (not _only or any(n in _only for n in LCB_NOTEBOOKS)):
     _lcb_amd_sha = lcb_frozen()
     _LS = write_lcb_upload_dir(_lcb_amd_sha)
     print("wrote", LCB_DIR, {n: s[:12] for n, s in _LS.items()}, "| amendment 6:", _lcb_amd_sha[:12] or "DRAFT (not frozen)")
-    save("exp1_LCB_PILOT.ipynb", [
-        md(LP_INTRO),
-        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_lcb_fetch(_LS)),
-        md("## 2. Install"), code(P1_INSTALL),
-        md("## 3. Config (fixed) and Hugging Face token"), code(LP_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS))), code(MECH_TOKEN),
-        md("## 4. Helpers"), code(MECH_COMMON),
-        md("## 5. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
-        md("## 6. G2: the grader accepts all 479 gold outputs and rejects the shuffled-wrong control (stops otherwise)"), code(LCB_GOLD),
-        md("## 7. Pilot runs and report (valid %, unanimous-wrong rate, reasoning check only)"), code(LP_RUN),
-    ])
+    if _os.environ.get("REBUILD_LCB_PILOT") != "1":     # the pilot ran with this notebook: never rewrite it by accident
+        print("kept exp1_LCB_PILOT.ipynb (pinned; REBUILD_LCB_PILOT=1 forces a rebuild)")
+    else:
+        save("exp1_LCB_PILOT.ipynb", [
+            md(LP_INTRO),
+            md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_lcb_fetch(_LS)),
+            md("## 2. Install"), code(P1_INSTALL),
+            md("## 3. Config (fixed) and Hugging Face token"), code(LP_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS))), code(MECH_TOKEN),
+            md("## 4. Helpers"), code(MECH_COMMON),
+            md("## 5. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
+            md("## 6. G2: the grader accepts all 479 gold outputs and rejects the shuffled-wrong control (stops otherwise)"), code(LCB_GOLD),
+            md("## 7. Pilot runs and report (valid %, unanimous-wrong rate, reasoning check only)"), code(LP_RUN),
+        ])
     save("exp1_LCB.ipynb", [
         md(LX_INTRO),
         md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_lcb_fetch(_LS)),
         md("## 2. Amendment check: amendment 6 must be frozen (stops otherwise)"), code(LX_AMENDMENT_CHECK.replace("__AMD__", _lcb_amd_sha)),
         md("## 3. Install"), code(P1_INSTALL),
         md("## 4. Config (fixed) and Hugging Face token"),
-        code(LX_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS)).replace("__SPI__", json.dumps(LCB_S_PER_ITEM)).replace("__LOAD__", str(LCB_LOAD_S))), code(MECH_TOKEN),
+        code(LX_CONFIG.replace("__MODELS__", json.dumps(LCB_FULL_MODELS)).replace("__SPI__", json.dumps(LCB_S_PER_ITEM)).replace("__LOAD__", str(LCB_LOAD_S))), code(MECH_TOKEN),
         md("## 5. Helpers"), code(MECH_COMMON),
         md("## 6. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
         md("## 7. G2: the grader accepts all 479 gold outputs and rejects the shuffled-wrong control (stops otherwise)"), code(LCB_GOLD),

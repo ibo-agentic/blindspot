@@ -1,0 +1,6 @@
+{
+ "pilot Qwen2.5-7B-Instruct/direct": "ok",
+ "pilot Qwen2.5-7B-Instruct/cot": "ok",
+ "pilot Llama-3.1-8B-Instruct/direct": "ok",
+ "pilot Llama-3.1-8B-Instruct/cot": "ok"
+}

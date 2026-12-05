@@ -1,0 +1,11 @@
+{
+ "terse Qwen2.5-7B-Instruct/mixed": "ok",
+ "stage_ids Qwen2.5-7B-Instruct": "ok",
+ "cot Qwen2.5-7B-Instruct/mixed": "ok",
+ "hops Qwen2.5-7B-Instruct/mixedhop": "ok",
+ "terse Llama-3.1-8B-Instruct/mixed": "ok",
+ "stage_ids Llama-3.1-8B-Instruct": "ok",
+ "cot Llama-3.1-8B-Instruct/mixed": "ok",
+ "hops Llama-3.1-8B-Instruct/mixedhop": "ok",
+ "judge": "ok"
+}

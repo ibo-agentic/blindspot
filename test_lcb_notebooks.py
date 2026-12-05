@@ -1,7 +1,7 @@
 """exp1_LCB_PILOT.ipynb and exp1_LCB.ipynb: size, no embedded files, sha256 input check against kaggle_upload/blindspot-lcb, the G2 gold-output cell runs before any model and STOPS the
 notebook when it fails, the pilot computes ONLY valid % / unanimous-wrong rate / reasoning check (and agrees with lcb_analysis.pilot_section), exp1_LCB refuses to run while amendment 6
 is a draft (no hash file) or when the hash differs, and the generator behaves when the amendment is frozen (hash file written) or tampered with."""
-import contextlib, hashlib, io, json, os, shutil, subprocess, sys, tempfile, types
+import contextlib, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, types
 sys.path.insert(0, ".")
 sys.path.insert(0, os.path.join("runs_combined", "mechanism"))
 
@@ -151,6 +151,7 @@ cfg = "\n".join(lx[2:])
 for s_ in ('"stage_ids"', '"--ids_file", IDF[tag]', '"--n_steps", str(N)', "N = 479", "TIME_BUDGET_H = 11.0", '"--n_control", str(N_CONTROL)', "N_CONTROL = 16, 12, 0.7, 0, \"engine\", 200"):
     assert s_ in cfg, s_
 run_cells = lx[-1] + "\n" + next(c for c in lx if "MODE = \"LCB\"" in c)
+assert 'MODELS = ["Qwen/Qwen2.5-7B-Instruct"]\n' in run_cells and "Llama-3.1-8B-Instruct" not in cfg, "the full run is Qwen only (amendment 6)"
 assert "judge_trivia" not in run_cells and "--judge" not in run_cells and "mixedhop" not in run_cells and "FULL_RUN_N" not in "\n".join(lx), "no judge, no single-hop runs, no N from the amendment"
 D = os.path.join(M, "DECISION_RULES_AMENDMENT_6.md")
 amd_bytes = open(D, "rb").read()
@@ -161,6 +162,19 @@ if not frozen_now:
     assert err and "not frozen" in err and "rebuild it after the amendment is frozen" in err
     err, *_ = run_cell(amend, LAY(tx=b"sha256: " + hashlib.sha256(amd_bytes).hexdigest().encode() + b"\n"))     # even a hash file cannot help: nothing embedded
     assert err and "rebuild it after the amendment is frozen" in err
+else:                                                                                          # frozen: the built notebook embeds the real hashes and accepts the real pair
+    amd_sha = hashlib.sha256(amd_bytes).hexdigest()
+    assert f'AMENDMENT6_SHA256_EMBEDDED = "{amd_sha}"' in amend
+    assert fsha("exp1.py") in lx[0], "the full notebook pins the current exp1.py"
+    err, g, _, out = run_cell(amend, LAY(tx=open(os.path.join(M, "DECISION_RULES_AMENDMENT_6.sha256.txt"), "rb").read()))
+    assert err is None and "AMENDMENT CHECK PASSED" in out, err
+    err, *_ = run_cell(amend, LAY(amd_bytes + b"changed", open(os.path.join(M, "DECISION_RULES_AMENDMENT_6.sha256.txt"), "rb").read()))
+    assert err and "sha256 mismatch" in err
+    for f_ in ("DECISION_RULES_AMENDMENT_6.md", "DECISION_RULES_AMENDMENT_6.sha256.txt"):
+        assert fsha(os.path.join(UP, f_)) == fsha(os.path.join(M, f_)), f_
+    assert fsha(os.path.join(M, "lcb_analysis.py")) in open(os.path.join(M, "ANALYSIS_SCRIPTS.sha256.txt"), encoding="utf-8").read(), "lcb_analysis.py differs from the hash recorded at freezing"
+# synthetic checks: the embedded value is first blanked
+amend = re.sub(r'AMENDMENT6_SHA256_EMBEDDED = "[0-9a-f]*"', 'AMENDMENT6_SHA256_EMBEDDED = ""', amend)
 h = hashlib.sha256(b"FROZEN TEXT\nmore\n").hexdigest()
 frozen_md = b"FROZEN TEXT\nmore\n"
 cell = amend.replace('AMENDMENT6_SHA256_EMBEDDED = ""', f'AMENDMENT6_SHA256_EMBEDDED = "{h}"')
