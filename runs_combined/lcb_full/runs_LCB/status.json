@@ -1,0 +1,5 @@
+{
+ "terse Qwen2.5-7B-Instruct/lcbexec": "ok",
+ "stage_ids Qwen2.5-7B-Instruct": "ok",
+ "cot Qwen2.5-7B-Instruct/lcbexec": "ok"
+}

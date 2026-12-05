@@ -1,0 +1,114 @@
+{
+ "model": "Qwen2.5-7B-Instruct",
+ "gates": {
+  "G1_reasoning": {
+   "n_replies": 3936,
+   "median_tokens": 443.0,
+   "share_ge40_before_answer": 1.0,
+   "share_answer_only": 0.0,
+   "pass": true
+  },
+  "G3_selected": 88,
+  "G1_pass": true,
+  "G3_underpowered": false,
+  "G2_pass": true,
+  "G2_note": "gold accepted 479 of 479, shuffled-wrong control rejected 479 of 479"
+ },
+ "h3": {
+  "outcome": "PARTIAL (single-model)",
+  "gap": 0.24721269296740994,
+  "gap_ci": [
+   0.10854112720216628,
+   0.38278646489201296
+  ],
+  "lcb": 0.5113636363636364,
+  "trivia": 0.2641509433962264,
+  "n_selected": 88,
+  "n_selected_trivia": 159
+ },
+ "outcome": "PARTIAL (single-model)",
+ "interpretation": "single-model evidence consistent with computing vs facts",
+ "finished_only": {
+  "outcome": "PARTIAL (single-model)",
+  "gap": 0.2664835164835165,
+  "gap_ci": [
+   0.13012362736296781,
+   0.4059745969329902
+  ],
+  "lcb": 0.5357142857142857,
+  "trivia": 0.2692307692307692,
+  "n_selected": 84,
+  "n_selected_trivia": 156,
+  "verdict": "PARTIAL (single-model)"
+ },
+ "exploratory": {
+  "difficulty": {
+   "counts": {
+    "easy": {
+     "items": 103,
+     "problems": 37,
+     "selected": 46
+    },
+    "medium": {
+     "items": 139,
+     "problems": 48,
+     "selected": 42
+    },
+    "hard": {
+     "items": 4,
+     "problems": 3,
+     "selected": 0
+    }
+   },
+   "rows": {
+    "easy": {
+     "repaired": 0.5434782608695652,
+     "ci": [
+      0.39533353733170135,
+      0.6904761904761905
+     ]
+    },
+    "medium": {
+     "repaired": 0.47619047619047616,
+     "ci": [
+      0.28203125,
+      0.673469387755102
+     ]
+    }
+   },
+   "easy_minus_medium": {
+    "value": 0.06728778467908902,
+    "ci": [
+     -0.1775197609445768,
+     0.31080838391416016
+    ]
+   }
+  },
+  "vs_cruxeval": {
+   "lcb": 0.5113636363636364,
+   "cruxeval": 0.5,
+   "gap": 0.011363636363636354,
+   "gap_ci": [
+    -0.19553433971946627,
+    0.22742412331806358
+   ]
+  },
+  "no_bool_gap": {
+   "gap": 0.18321747765640517,
+   "gap_ci": [
+    0.0499707960157888,
+    0.31895519190234634
+   ],
+   "lcb": 0.4473684210526316,
+   "trivia": 0.2641509433962264,
+   "n_selected": 76,
+   "n_selected_trivia": 159
+  }
+ },
+ "items": {
+  "n_terse": 479,
+  "n_cot": 246,
+  "pool_sha256": "8d96a1a619407e90d1ee73f734f892672f0f8814c4baf0ec90d4e3c53654d8e5",
+  "system_in_user": false
+ }
+}

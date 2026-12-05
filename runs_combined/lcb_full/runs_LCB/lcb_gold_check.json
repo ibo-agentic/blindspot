@@ -1,0 +1,23 @@
+{
+ "n_items": 479,
+ "gold_accepted": 479,
+ "gold_rejected": [],
+ "control_n": 479,
+ "control_accepted": [],
+ "control_rejected": 479,
+ "control_errors": [],
+ "seed": 20261203,
+ "allowed": [
+  "bisect",
+  "collections",
+  "functools",
+  "heapq",
+  "itertools",
+  "math",
+  "numpy",
+  "operator",
+  "typing"
+ ],
+ "pool_sha256": "8d96a1a619407e90d1ee73f734f892672f0f8814c4baf0ec90d4e3c53654d8e5",
+ "passed": true
+}
