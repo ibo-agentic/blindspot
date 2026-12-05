@@ -17,3 +17,7 @@ UPDATE 2026-12-01 10:19:31 +0530 (amendment 4: reasoning check added to third_fa
 d37e20ef9ced7c5ec20872e941e0e3b37d3a9d3f1a824cc1b3b4dce22ac6a535  runs_combined/mechanism/third_family_analysis.py  (modified 2026-12-01 10:16:56.395056300 +0530)
 e10f17e01063530e52a98f530500b5d9a41b67bfa8775223682ef990def4d218  runs_combined/mechanism/recognition_analysis.py  (modified 2026-11-29 15:57:19.533761300 +0530)
 current = the hashes in this last UPDATE block (third_family_analysis.py 2094e6ed... superseded; recognition_analysis.py unchanged).
+
+UPDATE 2026-12-05 11:14:33 +0530 (amendment 5 frozen: mixed_analysis.py and mixed_audit.py recorded, after the 2Wiki pilot and before any full-run output; the earlier entries are unchanged):
+d774a5ac7cc1d73e610a4a3f2d80d0a0b05aa74213310e5bcfab6fbcebc91946  runs_combined/mechanism/mixed_analysis.py  (modified 2026-12-05 10:47:22.576831000 +0530)
+79678ff3b6dd4a2e2e30d5aa2ecd04a6ec53fa8e0ddb0fbbb170bf2e20d343ee  runs_combined/mechanism/mixed_audit.py  (modified 2026-12-02 19:28:44.125775100 +0530)

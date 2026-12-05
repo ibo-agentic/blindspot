@@ -1,0 +1,11 @@
+Files for the Kaggle dataset used by exp1_LCB_PILOT.ipynb and exp1_LCB.ipynb (written by make_notebook.py).
+Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.
+
+sha256                                                            size_bytes  file
+61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4      304961  exp1.py
+8d96a1a619407e90d1ee73f734f892672f0f8814c4baf0ec90d4e3c53654d8e5      272467  lcb_pool.json
+
+exp1_LCB_PILOT.ipynb needs: exp1.py, lcb_pool.json.
+exp1_LCB.ipynb needs: exp1.py, lcb_pool.json. It ALSO needs the frozen amendment (DECISION_RULES_AMENDMENT_6.md + .sha256.txt), which do not exist yet: the notebook refuses to run.
+amendment 6 sha256 recorded: (none: amendment 6 is a draft)
+lcb_pool.json: livecodebench/execution-v2 @ ff6ea0e2a638001006ddcc41259eff23a4283fb2, parquet sha256 c54e4377642f689758c2ee8664457af1b95ba95813a18208003c7a5a1efa410f, all 479 items.

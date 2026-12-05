@@ -1,11 +1,14 @@
 """exp1_MIXED_PILOT.ipynb and exp1_MIXED.ipynb: size, no embedded files, sha256 input check against the dataset folder, the pilot computes ONLY valid % / unanimous-wrong rate /
 reasoning check (and agrees with mixed_analysis.pilot_section), exp1_MIXED refuses to run while amendment 5 is a draft (no hash file / no N) or when the hash or N differ,
 and the generator behaves when the amendment is frozen (hash file written, N set) or tampered with."""
-import contextlib, hashlib, io, json, os, shutil, subprocess, sys, tempfile
+import contextlib, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, ".")
 sys.path.insert(0, os.path.join("runs_combined", "mechanism"))
 
-UP = os.path.join("kaggle_upload", "blindspot-mixed")
+UP = os.path.join("kaggle_upload", "blindspot-mixed")                # the dataset of the FULL run (exp1.py with the LCB task)
+UPP = os.path.join("kaggle_upload", "blindspot-mixed-pilot")         # the record of the dataset the 2Wiki PILOT ran with (exp1.py 455d3982)
+PILOT_EXP1_SHA = "455d3982cfddfa1a21940c58f4aded0ade3a182027ac78d6597986cd1910c492"
+PILOT_NB_SHA = "fb4e16bd4273cc8f80700d0f456fd6fa1f7ce7b32fbaa0bc6a11eedb93d71198"
 M = os.path.join("runs_combined", "mechanism")
 
 
@@ -31,6 +34,14 @@ for n in files:
 pool = json.load(open(os.path.join(UP, "mixed_pool.json"), encoding="utf-8"))
 assert pool["header"]["n_items"] == len(pool["items"]) == 6778
 print("dataset folder ok:", files)
+# the pilot record: pinned, never regenerated; the pilot notebook embeds exactly its hashes; amendment 5 records the hashes
+assert sorted(os.listdir(UPP)) == ["MANIFEST.txt", "exp1.py", "mixed_pool.json"]
+assert fsha(os.path.join(UPP, "exp1.py")) == PILOT_EXP1_SHA and fsha(os.path.join(UPP, "mixed_pool.json")) == fsha(os.path.join(UP, "mixed_pool.json"))
+assert fsha("exp1_MIXED_PILOT.ipynb") == PILOT_NB_SHA, "exp1_MIXED_PILOT.ipynb is the notebook the pilot runs with and must not change (REBUILD_MIXED_PILOT=1 rebuilds it deliberately)"
+assert fsha(os.path.join(UP, "exp1.py")) != PILOT_EXP1_SHA, "the full-run dataset carries the newer exp1.py"
+amd5 = open(os.path.join(M, "DECISION_RULES_AMENDMENT_5.md"), encoding="utf-8").read()
+assert PILOT_EXP1_SHA in amd5 and PILOT_NB_SHA in amd5 and "blindspot-mixed-pilot" in amd5, "amendment 5 must record the pilot hashes"
+print("pilot record ok")
 
 for name in NAMES:
     assert os.path.getsize(name) < 200_000, f"{name} is {os.path.getsize(name)} bytes"
@@ -41,7 +52,8 @@ for name in NAMES:
         compile(c, f"{name} cell {i}", "exec")                                               # every code cell is valid Python
     assert "status.json" in allc and "make_archive" in allc and "exp1.py sha256" in allc and 'EXP1 = "/kaggle/working/exp1.py"' in allc
     exp = json.loads(cells[0].split("EXPECTED = ", 1)[1].split("\nRULE_HASHES = ", 1)[0])
-    assert exp == {"exp1.py": fsha(os.path.join(UP, "exp1.py")), "mixed_pool.json": fsha(os.path.join(UP, "mixed_pool.json"))}, f"{name}: pinned input hashes"
+    DD = UPP if "PILOT" in name else UP
+    assert exp == {"exp1.py": fsha(os.path.join(DD, "exp1.py")), "mixed_pool.json": fsha(os.path.join(DD, "mixed_pool.json"))}, f"{name}: pinned input hashes"
     assert 'os.environ["MIXED_POOL"] = "/kaggle/working/mixed_pool.json"' in allc and '"--tp", "2"' in allc
 print("notebook files ok")
 
@@ -70,8 +82,9 @@ def run_cell(cell, layout, extra_replace=None, g=None):
         shutil.rmtree(td, ignore_errors=True)
 
 
-GOOD = {"d/exp1.py": os.path.join(UP, "exp1.py"), "d/mixed_pool.json": os.path.join(UP, "mixed_pool.json")}
+GOODF = lambda n: {"d/exp1.py": os.path.join(UPP if "PILOT" in n else UP, "exp1.py"), "d/mixed_pool.json": os.path.join(UPP if "PILOT" in n else UP, "mixed_pool.json")}
 for name in NAMES:
+    GOOD = GOODF(name)
     cell0 = nb_code(name)[0]
     err, g, copied, out = run_cell(cell0, GOOD)
     assert err is None and sorted(copied) == ["exp1.py", "mixed_pool.json"] and "INPUT CHECK PASSED" in out, (name, err)
@@ -134,7 +147,22 @@ if not frozen_now:
     assert err and "not frozen" in err and "rebuild it after the amendment is frozen" in err
     err, *_ = run_cell(amend, LAY(tx=b"sha256: " + hashlib.sha256(amd_bytes).hexdigest().encode() + b"\n"))     # even a hash file cannot help: nothing embedded, N unset
     assert err and "rebuild it after the amendment is frozen" in err
-# the same cell with a hash and N embedded (what the generator writes after freezing)
+else:                                                                                          # frozen: the built notebook embeds the real hash and N and accepts the real pair
+    amd_sha = hashlib.sha256(amd_bytes).hexdigest()
+    txt_ = open(os.path.join(M, "DECISION_RULES_AMENDMENT_5.sha256.txt"), "rb").read()
+    assert f'AMENDMENT5_SHA256_EMBEDDED = "{amd_sha}"' in amend and "FULL_RUN_N = 6778" in amend
+    err, g, _, out = run_cell(amend, LAY(tx=txt_))
+    assert err is None and "AMENDMENT CHECK PASSED" in out and g["FULL_RUN_N"] == 6778, err
+    err, *_ = run_cell(amend, LAY(amd_bytes + b"changed", txt_))
+    assert err and "sha256 mismatch" in err
+    for f_ in ("DECISION_RULES_AMENDMENT_5.md", "DECISION_RULES_AMENDMENT_5.sha256.txt"):          # the dataset carries the frozen pair, byte for byte
+        assert fsha(os.path.join(UP, f_)) == fsha(os.path.join(M, f_)), f_
+    rec_ = open(os.path.join(M, "ANALYSIS_SCRIPTS.sha256.txt"), encoding="utf-8").read()
+    for f_ in ("mixed_analysis.py", "mixed_audit.py"):
+        assert fsha(os.path.join(M, f_)) in rec_, f_ + " differs from the hash recorded at freezing"
+# the same cell with a hash and N embedded (what the generator writes after freezing); the real values are first blanked
+amend = re.sub(r'AMENDMENT5_SHA256_EMBEDDED = "[0-9a-f]*"', 'AMENDMENT5_SHA256_EMBEDDED = ""', amend)
+amend = re.sub(r"FULL_RUN_N = \d+\n", "FULL_RUN_N = None" + chr(10), amend)
 h = hashlib.sha256(b"FROZEN TEXT\nFULL_RUN_N: 1500\nmore\n").hexdigest()
 frozen_md = b"FROZEN TEXT\nFULL_RUN_N: 1500\nmore\n"
 cell = amend.replace('AMENDMENT5_SHA256_EMBEDDED = ""', f'AMENDMENT5_SHA256_EMBEDDED = "{h}"').replace("FULL_RUN_N = None", "FULL_RUN_N = 1500")

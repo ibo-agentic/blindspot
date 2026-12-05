@@ -1,0 +1,10 @@
+RECORD of the dataset the 2Wiki PILOT ran with (exp1_MIXED_PILOT.ipynb, running on Kaggle on 2026-12-03). Do not regenerate or edit: exp1.py here is the pinned pilot version.
+make_notebook.py never overwrites these files or exp1_MIXED_PILOT.ipynb (sha256 fb4e16bd4273cc8f80700d0f456fd6fa1f7ce7b32fbaa0bc6a11eedb93d71198).
+
+
+sha256                                                            size_bytes  file
+455d3982cfddfa1a21940c58f4aded0ade3a182027ac78d6597986cd1910c492      293991  exp1.py
+a9d4e01adbdcf46203397d27b486075c4703e4e59d425dbb931e585d6f8be119     3221183  mixed_pool.json
+
+
+exp1_MIXED_PILOT.ipynb needs: exp1.py, mixed_pool.json.

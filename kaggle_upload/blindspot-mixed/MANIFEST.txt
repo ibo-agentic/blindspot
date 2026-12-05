@@ -1,10 +1,11 @@
-Files for the Kaggle dataset used by exp1_MIXED_PILOT.ipynb and exp1_MIXED.ipynb (written by make_notebook.py).
+Files for the Kaggle dataset used by exp1_MIXED.ipynb, the mixed FULL run (written by make_notebook.py). The 2Wiki PILOT used the older dataset kept in kaggle_upload/blindspot-mixed-pilot/.
 Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.
 
 sha256                                                            size_bytes  file
-455d3982cfddfa1a21940c58f4aded0ade3a182027ac78d6597986cd1910c492      293991  exp1.py
+c7c9f24753f51370ff16b30d10b0d83593153299793d877f715d787648ccbb50       13802  DECISION_RULES_AMENDMENT_5.md
+f1f36385240772bd8777bf2c10d5f99fd6866cf162caa7c0838ad7628d5fcf1c        1032  DECISION_RULES_AMENDMENT_5.sha256.txt
+61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4      304961  exp1.py
 a9d4e01adbdcf46203397d27b486075c4703e4e59d425dbb931e585d6f8be119     3221183  mixed_pool.json
 
-exp1_MIXED_PILOT.ipynb needs: exp1.py, mixed_pool.json.
-exp1_MIXED.ipynb needs: exp1.py, mixed_pool.json. It ALSO needs the frozen amendment (DECISION_RULES_AMENDMENT_5.md + .sha256.txt), which do not exist yet: the notebook refuses to run.
-amendment 5 sha256 recorded: (none: amendment 5 is a draft)
+exp1_MIXED.ipynb needs: exp1.py, mixed_pool.json, DECISION_RULES_AMENDMENT_5.md, DECISION_RULES_AMENDMENT_5.sha256.txt.
+amendment 5 sha256 recorded: c7c9f24753f51370ff16b30d10b0d83593153299793d877f715d787648ccbb50

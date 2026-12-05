@@ -1,0 +1,70 @@
+{
+ "Qwen2.5-7B-Instruct": {
+  "ran": true,
+  "n_items": 100,
+  "k": 16,
+  "valid_terse": 1.0,
+  "valid_cot": 0.995,
+  "n_unanimous_wrong_terse_1_8_strict": 7,
+  "unanimous_wrong_rate_strict": 0.07,
+  "reasoning_check": {
+   "n_replies": 1600,
+   "median_tokens": 73.0,
+   "share_ge40_before_answer": 0.8337,
+   "share_answer_only": 0.0,
+   "pass": true
+  },
+  "canary": {
+   "prompts": [
+    "Write a random 30-word story about any animal.",
+    "List 5 random words, one per line.",
+    "Invent a name for a brand-new colour and describe it in one sentence."
+   ],
+   "distinct_counts": [
+    15,
+    16,
+    16
+   ],
+   "k": 16,
+   "max_tokens": 96,
+   "rule": "median distinct >= max(2, K/4) = 4",
+   "run_before_real": true
+  },
+  "mixed_pool_sha256": "a9d4e01adbdcf46203397d27b486075c4703e4e59d425dbb931e585d6f8be119",
+  "exp1_sha256": "455d3982cfddfa1a21940c58f4aded0ade3a182027ac78d6597986cd1910c492"
+ },
+ "Llama-3.1-8B-Instruct": {
+  "ran": true,
+  "n_items": 100,
+  "k": 16,
+  "valid_terse": 0.7525,
+  "valid_cot": 0.675,
+  "n_unanimous_wrong_terse_1_8_strict": 2,
+  "unanimous_wrong_rate_strict": 0.02,
+  "reasoning_check": {
+   "n_replies": 1600,
+   "median_tokens": 152.0,
+   "share_ge40_before_answer": 0.9975,
+   "share_answer_only": 0.0,
+   "pass": true
+  },
+  "canary": {
+   "prompts": [
+    "Write a random 30-word story about any animal.",
+    "List 5 random words, one per line.",
+    "Invent a name for a brand-new colour and describe it in one sentence."
+   ],
+   "distinct_counts": [
+    16,
+    16,
+    16
+   ],
+   "k": 16,
+   "max_tokens": 96,
+   "rule": "median distinct >= max(2, K/4) = 4",
+   "run_before_real": true
+  },
+  "mixed_pool_sha256": "a9d4e01adbdcf46203397d27b486075c4703e4e59d425dbb931e585d6f8be119",
+  "exp1_sha256": "455d3982cfddfa1a21940c58f4aded0ade3a182027ac78d6597986cd1910c492"
+ }
+}

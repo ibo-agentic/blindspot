@@ -160,12 +160,92 @@ for tag in (Q, L):
 res2 = MA.analyse(root2, {}, stored_loader=stored_fake, boot=BOOT)
 assert not res2["gates"]["G1_pass"] and res2["outcome"]["h1"].startswith("NOT INTERPRETED") and res2["outcome"]["h2"].startswith("NOT INTERPRETED")
 assert "D_pooled" in res2["graders"]["v2+judge"]["h1"]
-# gate G3: fewer than 30 selected in a model -> label UNDERPOWERED (H1 keeps its own underpowered rule)
-root3 = os.path.join(td, "runs_small")
-fake_model(root3, Q, n_sel=24, n_both=12, rep_both=10, rep_not=2)
-fake_model(root3, L, n_sel=40)
-res3 = MA.analyse(root3, {}, stored_loader=stored_fake, boot=BOOT)
-assert res3["gates"]["G3_underpowered_models"] == [Q] and res3["outcome"]["h2"].endswith(f"UNDERPOWERED (< 30 selected: {Q})") and "UNDERPOWERED" in res3["outcome"]["h1"], res3["outcome"]
+# gate G3: one model < 30 selected -> H1 / H2 on the OTHER model only, labelled single-model, capped at PARTIAL; both < 30 -> UNDERPOWERED
+def small_root(name, **per_model):
+    r_ = os.path.join(td, name)
+    for tag, key in ((Q, "q"), (L, "l")):
+        fake_model(r_, tag, **per_model.get(key, {}))
+    return r_
+
+
+SMALL = dict(n_sel=24, n_both=12, rep_both=10, rep_not=2)
+BIG = dict(n_sel=60, n_both=30, rep_both=24, rep_not=6)
+res3 = MA.analyse(small_root("g3_support", q=SMALL, l=BIG), {}, stored_loader=stored_fake, boot=BOOT)
+gt3 = res3["gates"]
+assert gt3["G3_mode"] == "single-model" and gt3["evaluated_models"] == [L] and gt3["G3_underpowered_models"] == [Q]
+raw = res3["graders"]["v2+judge"]
+assert raw["h1"]["outcome"] == "SUPPORTS" and raw["h2"]["outcome"] == "SUPPORTS" and list(raw["h1"]["per_model"]) == [L] and list(raw["h2"]["per_model"]) == [L]      # only the other model
+for h in ("h1", "h2"):                                                                  # SUPPORTS is capped
+    o = res3["outcome"][h]
+    assert o.startswith("PARTIAL (capped") and f"single-model: {L} only" in o and f"{Q} has 24 < 30" in o and not o.startswith("SUPPORTS"), o
+    assert res3["finished_only"]["outcome"][h].startswith("PARTIAL (capped")
+# a rule outcome of FAILS stays FAILS (single-model), PARTIAL stays PARTIAL, H1's own group rule stays UNDERPOWERED
+fails = dict(n_sel=60, n_both=30, rep_both=1, rep_not=12)
+r_f = MA.analyse(small_root("g3_fails", q=SMALL, l=fails), {}, stored_loader=stored_fake, boot=BOOT)
+assert r_f["outcome"]["h1"].startswith("FAILS") and "single-model" in r_f["outcome"]["h1"], r_f["outcome"]
+assert r_f["outcome"]["h2"].startswith("FAILS-low") and "single-model" in r_f["outcome"]["h2"], r_f["outcome"]
+part = dict(n_sel=60, n_both=30, rep_both=11, rep_not=9)
+r_p = MA.analyse(small_root("g3_partial", q=SMALL, l=part), {}, stored_loader=stored_fake, boot=BOOT)
+assert r_p["outcome"]["h1"].startswith("PARTIAL (pooled difference > 0") and "single-model" in r_p["outcome"]["h1"], r_p["outcome"]
+r_u = MA.analyse(small_root("g3_groups", q=SMALL, l=dict(n_sel=60, n_both=10, rep_both=8, rep_not=10)), {}, stored_loader=stored_fake, boot=BOOT)
+assert r_u["outcome"]["h1"].startswith("UNDERPOWERED (a group has < 20") and "single-model" in r_u["outcome"]["h1"], r_u["outcome"]
+# exactly 30 counts as enough; 29 does not
+assert MA.analyse(small_root("g3_30", q=dict(n_sel=30, n_both=15, rep_both=12, rep_not=3), l=BIG), {}, boot=BOOT)["gates"]["G3_mode"] == "both-models"
+assert MA.analyse(small_root("g3_29", q=dict(n_sel=29, n_both=15, rep_both=12, rep_not=3), l=BIG), {}, boot=BOOT)["gates"]["G3_mode"] == "single-model"
+# both models < 30
+r_b = MA.analyse(small_root("g3_both", q=SMALL, l=SMALL), {}, stored_loader=stored_fake, boot=BOOT)
+assert r_b["gates"]["G3_mode"] == "underpowered" and all(r_b["outcome"][h].startswith("UNDERPOWERED (both models have < 30 selected") for h in ("h1", "h2")), r_b["outcome"]
+assert "D_pooled" in r_b["graders"]["v2+judge"]["h1"]                                      # the numbers are still reported
+print("G3 single-model / underpowered ok")
+
+# finished-only: selected items whose cot fate is low_valid leave both the cot and the control side
+rootf = small_root("fin", q=BIG, l=BIG)
+for tag in (Q, L):
+    d = os.path.join(rootf, f"{tag}__mixed__cot", "samples.jsonl")
+    rows = [json.loads(x) for x in open(d)]
+    for k_, r_ in enumerate(rows):
+        if r_["id"].startswith("mixed_s") and int(r_["id"][-3:]) >= 45:                   # 15 unrepaired, not-both-known items never write an ANSWER line
+            for x in r_["samples"]:
+                x["text"] = "thinking at length " * 20 + "I do not know"
+    open(d, "w").write("".join(json.dumps(r_) + "\n" for r_ in rows))
+rf = MA.analyse(rootf, {}, stored_loader=stored_fake, boot=BOOT)
+main_, fin = rf["graders"]["v2+judge"], rf["finished_only"]
+assert main_["n_selected"] == {Q: 60, L: 60} and fin["n_selected"] == {Q: 45, L: 45}
+x_m, x_f = main_["h1"]["per_model"][Q], fin["h1"]["per_model"][Q]
+assert abs(x_m["not_both_known"] - 6 / 30) < 1e-9 and abs(x_f["not_both_known"] - 6 / 15) < 1e-9 and abs(x_f["both_known"] - x_m["both_known"]) < 1e-9, (x_m, x_f)
+assert fin["h2"]["per_model"][Q]["mixed"] > main_["h2"]["per_model"][Q]["mixed"] and fin["h2"]["per_model"][Q]["trivia"] == main_["h2"]["per_model"][Q]["trivia"]
+assert abs(rf["valid"][L]["cot"] - (1 - 15 / 75)) < 1e-9 and rf["valid"][L]["terse"] == 1.0
+print("finished-only ok")
+
+# lenient (exploratory): bare answers count; selection unchanged; no verdict
+rootl = small_root("len", q=BIG, l=BIG)
+d = os.path.join(rootl, f"{L}__mixed__cot", "samples.jsonl")
+rows = [json.loads(x) for x in open(d)]
+for r_ in rows:
+    if r_["id"].startswith("mixed_s") and int(r_["id"][-3:]) < 12:                        # 12 repaired items answer bare, without the ANSWER line
+        for x in r_["samples"]:
+            x["text"] = "paris"
+            x["n_tokens"] = 60
+open(d, "w").write("".join(json.dumps(r_) + "\n" for r_ in rows))
+rl = MA.analyse(rootl, {}, stored_loader=stored_fake, boot=BOOT)
+le = rl["lenient_exploratory"]
+assert "outcome" not in le["h1"] and le["h1"]["counts"][L]["selected"] == rl["graders"]["v2+judge"]["h1"]["counts"][L]["selected"] == 60
+assert abs(rl["graders"]["v2+judge"]["h1"]["per_model"][L]["both_known"] - 12 / 30) < 1e-9 and abs(le["h1"]["per_model"][L]["both_known"] - 24 / 30) < 1e-9
+assert le["valid"][L]["cot"] == 1.0 and rl["valid"][L]["cot"] < 1.0
+print("lenient exploratory ok")
+
+# valid % beside every Llama number
+for res_ in (rl, res3, rf):
+    md_ = MA.to_md(res_)
+    v_ = res_["valid"][L]
+    note = f"Llama valid: terse {100 * v_['terse']:.1f}%, cot {100 * v_['cot']:.1f}%"
+    for line in md_.splitlines():
+        if L in line and f"* {L}: terse" not in line:
+            assert note in line, line
+        if line.startswith(("* **H1", "* **H2")) or " pp" in line and L in res_["gates"]["evaluated_models"]:
+            assert note in line or Q in line and L not in line and "pooled" not in line, line
+assert "Sensitivity: finished-only" in MA.to_md(rf) and "Exploratory: lenient parsing" in MA.to_md(rl)
+print("Llama valid labels ok")
 # one model run missing -> not evaluable, no crash
 root4 = os.path.join(td, "runs_missing")
 fake_model(root4, Q)

@@ -543,7 +543,8 @@ def build_steps(task, n_steps, seed):
     return {"hanoi": build_hanoi, "mult": build_mult, "code": build_code,
             "strings": build_strings, "lists": build_lists, "trivia": build_trivia,
             "gsm8k": build_gsm8k, "cruxeval": build_cruxeval, "popqa": build_popqa,
-            "mixed": lambda n, sd: build_mixed(n, sd), "mixedhop": lambda n, sd: build_mixedhop(n, sd)}[task](n_steps, seed)
+            "mixed": lambda n, sd: build_mixed(n, sd), "mixedhop": lambda n, sd: build_mixedhop(n, sd),
+            "lcbexec": lambda n, sd: build_lcbexec(n, sd)}[task](n_steps, seed)
 
 
 def parse_answer(task, text, step, lenient=False):
@@ -563,6 +564,8 @@ def parse_answer(task, text, step, lenient=False):
         return mixed_parse(text, step)
     if task == "cruxeval":
         return cruxeval_parse(text, step)
+    if task == "lcbexec":
+        return lcbexec_parse(text, step)
     if task == "gsm8k":
         return gsm8k_parse(text)
     return int_parse(text)
@@ -1211,6 +1214,178 @@ def mixed_parse(text, step):
         if date_accepts(v, meta["date_gold"]):
             return step["truth"]
     return trivia_parse(text, step)
+# ---------------------------------------------------------------------------
+# Task "lcbexec" (DECISION_RULES_AMENDMENT_6.md, DRAFT): LiveCodeBench code execution, `livecodebench/execution-v2` pinned at commit LCB_COMMIT: a LeetCode-contest function and a call
+# of it; predict the returned value. Same answer format ("ANSWER: <python literal>"), terse / cot instructions (`_BRIEF` edits) and grading logic as CRUXEval: `literal_parse`, and a
+# prediction whose text differs from the gold is graded by EXECUTING `call == predicted literal` in a sandbox (the model's text is never executed, only ast.literal_eval'ed).
+# Differences from CRUXEval: the call is the item's own expression (function name and keyword arguments, not `f(<input>)`), the sandbox variant below (implicit imports, its own
+# allow-list), and the bootstrap group is the PROBLEM (question_id), because the items of one problem are not independent. The items come from a frozen pool file (lcb_pool.json,
+# built by runs_combined/mechanism/lcb_build_pool.py from the pinned parquet; its sha256 is recorded in sample_config.json). Nothing here changes any other task.
+# ---------------------------------------------------------------------------
+LCB_DATASET = "livecodebench/execution-v2"
+LCB_COMMIT = "ff6ea0e2a638001006ddcc41259eff23a4283fb2"
+LCB_PARQUET = "data/test-00000-of-00001.parquet"
+LCB_PARQUET_SHA256 = "c54e4377642f689758c2ee8664457af1b95ba95813a18208003c7a5a1efa410f"
+MAX_TOKENS["lcbexec"] = 384
+# The lcbexec sandbox allow-list (this task only; the CRUXEval list is untouched). EXACTLY these modules, because the 479 pinned items import or use no others (static analysis of
+# the pool by lcb_build_pool.py, recorded in the pool header): typing, math, collections, heapq, itertools, functools, operator are imported explicitly by 9 / 7 / 5 / 1 / 1 / 1 / 1
+# items; numpy by 1 item (sample_441); bisect is used as `bisect.<f>` WITHOUT an import by 2 items (the benchmark's harness imports it implicitly).
+LCB_ALLOWED = ("bisect", "collections", "functools", "heapq", "itertools", "math", "numpy", "operator", "typing")
+# The names the benchmark's harness provides implicitly, restricted to those the 479 items use without importing them: List (318 items), Counter / defaultdict / deque, inf / gcd /
+# prod / comb, cache / lru_cache / reduce, accumulate / pairwise / islice, heapify / heappop / heappush, and the modules collections / math / bisect (`collections.Counter(...)`).
+# No `import *` of math / functools / itertools (it would shadow the builtin `pow`).
+LCB_PREAMBLE = ("from typing import *\nfrom collections import Counter, defaultdict, deque\nfrom math import inf, gcd, prod, comb\nfrom functools import cache, lru_cache, reduce\n"
+                "from itertools import accumulate, pairwise, islice\nfrom heapq import heapify, heappop, heappush\nimport collections, math, bisect\n")
+LCB_SYSTEM = CRUX_SYSTEM
+LCB_USER = ("Here is a Python function and a call of it.\n\n```python\n{code}\n```\n\nThe function is called as:\n{call}\n\nWhat does it return? Use exact Python semantics. "
+            + _BRIEF + PY_ANSWER_FORMAT)
+_LCB_RUNNER = r"""
+import sys, json, builtins, ast
+try:
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30)); resource.setrlimit(resource.RLIMIT_CPU, (6, 6)); resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+except Exception:
+    pass
+req = json.loads(sys.stdin.read())
+for p in req.get("extra_paths", []):          # the site directory of the parent's numpy (python -I hides user site-packages)
+    sys.path.append(p)
+ALLOWED = set(req["allowed"])
+real_import = builtins.__import__
+def safe_import(name, *a, **k):
+    if name.split(".")[0] not in ALLOWED:
+        raise ImportError("import of %r is blocked in the sandbox" % name)
+    return real_import(name, *a, **k)
+BLOCK = {"open", "input", "breakpoint", "help", "exit", "quit", "compile", "eval", "exec", "memoryview", "__loader__", "__spec__"}
+safe = {k: getattr(builtins, k) for k in dir(builtins) if k not in BLOCK}
+safe["__import__"] = safe_import
+g = {"__builtins__": safe, "__name__": "sandbox"}
+try:
+    exec(req["pre"] + "\n" + req["code"], g)
+    val = eval(req["call"], g)
+    if req.get("pred") is None:
+        print(json.dumps({"repr": repr(val)}))
+    else:
+        print(json.dumps({"ok": bool(val == ast.literal_eval(req["pred"]))}))
+except BaseException as e:
+    print(json.dumps({"error": type(e).__name__ + ": " + str(e)[:200]}))
+"""
+
+
+def _lcb_extra_paths():
+    """Directories holding the allowed third-party modules (numpy) for the sandbox process, which runs with `python -I`."""
+    import importlib.util
+    out = []
+    for m in ("numpy",):
+        try:
+            spec = importlib.util.find_spec(m)
+        except Exception:
+            spec = None
+        if spec and spec.origin:
+            out.append(os.path.dirname(os.path.dirname(spec.origin)))
+    return out
+
+
+def lcb_exec(code, call, pred=None, timeout=10.0):
+    """Run `call` against `code` in the lcbexec sandbox. pred=None -> {'repr': repr(result)}; pred=<python literal source> -> {'ok': call == literal}. Errors -> {'error': ...}."""
+    import subprocess, sys
+    try:
+        p = subprocess.run([sys.executable, "-I", "-c", _LCB_RUNNER], input=json.dumps({"code": code, "call": call, "pred": pred, "pre": LCB_PREAMBLE, "allowed": sorted(LCB_ALLOWED),
+                                                                                       "extra_paths": _lcb_extra_paths()}), capture_output=True, text=True, timeout=timeout)
+        return json.loads(p.stdout.strip().splitlines()[-1]) if p.stdout.strip() else {"error": "no output: " + p.stderr[-200:]}
+    except subprocess.TimeoutExpired:
+        return {"error": "timeout"}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+_LCB_CACHE = {}
+_LCB_POOL_SHA = []
+
+
+def lcbexec_parse(text, step):
+    """Canonical literal of the predicted output; if it differs textually from the truth it is graded by EXECUTING `call == predicted` in the lcbexec sandbox (so 1 == 1.0 == True
+    count as equal, exactly as for CRUXEval). Correct -> the item's truth key."""
+    key = literal_parse(text)
+    if key is None or key == step["truth"]:
+        return key
+    ck = (step["id"], key)
+    if ck not in _LCB_CACHE:
+        _LCB_CACHE[ck] = lcb_exec(step["meta"]["code"], step["meta"]["call"], pred=key).get("ok", False)
+    return step["truth"] if _LCB_CACHE[ck] else key
+
+
+def _lcb_pool_path():
+    for p in (os.environ.get("LCB_POOL", ""), "lcb_pool.json", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lcb_pool.json")):
+        if p and os.path.exists(p):
+            return p
+    raise ValueError("lcb_pool.json not found (set LCB_POOL or put it beside exp1.py)")
+
+
+def _load_lcb_items():
+    import hashlib as _hl
+    raw = open(_lcb_pool_path(), "rb").read()
+    _LCB_POOL_SHA[:] = [_hl.sha256(raw).hexdigest()]
+    pool = json.loads(raw.decode("utf-8"))
+    hd = pool["header"]
+    if hd["dataset"] != LCB_DATASET or hd["commit"] != LCB_COMMIT or hd["parquet_sha256"] != LCB_PARQUET_SHA256:
+        raise ValueError(f"lcb_pool.json was not built from {LCB_DATASET}@{LCB_COMMIT[:8]} (parquet sha256 {LCB_PARQUET_SHA256[:12]})")
+    return pool["items"]
+
+
+_DATASET_LOADERS["lcbexec"] = _load_lcb_items
+
+
+def build_lcbexec(n_steps, seed):
+    """n_steps items of the seed-`seed` order of the 479 pinned items (n_steps = 479 -> all of them, none dropped)."""
+    out = []
+    for it in _pick(_DATASET_LOADERS["lcbexec"](), n_steps, seed, "lcbexec"):
+        sid, grp = f"lcbexec_{it['id']}", f"lcbexec_q{it['question_id']}"
+        out.append({"id": sid, "group": grp, "group_n": grp, "system": LCB_SYSTEM, "user": LCB_USER.format(code=it["code"].strip(), call=it["input"]),
+                    "truth": py_canon(ast.literal_eval(it["output"])),
+                    "meta": {"code": it["code"], "call": it["input"], "function_name": it["function_name"], "question_id": it["question_id"], "difficulty": it["difficulty"],
+                             "contest_id": it["contest_id"], "contest_date": it["contest_date"], "numsteps": it["numsteps"],
+                             "answer_type": type(ast.literal_eval(it["output"])).__name__}})
+    return out
+
+
+def lcb_gold_check(workers=8, seed=20261203):
+    """Gate G2 of amendment 6: every one of the 479 gold outputs must be ACCEPTED by the grader (the sandbox comparison `call == gold literal` AND the parse of "ANSWER: <gold>"),
+    and a CONTROL must be REJECTED: each item's call paired with a wrong output (the gold output of another item, chosen by a seeded shuffle with a different value under `==`).
+    Runs the sandbox 2 x 479 times (the dataset's own code; a model's text is never executed). Returns a dict; G2 passes iff gold_rejected == [] and control_accepted == []."""
+    from concurrent.futures import ThreadPoolExecutor
+    steps = build_lcbexec(len(_DATASET_LOADERS["lcbexec"]()), 0)
+    steps.sort(key=lambda s: s["id"])
+    raw = {it["id"]: it["output"] for it in _DATASET_LOADERS["lcbexec"]()}
+    val = {s["id"]: ast.literal_eval(raw[s["id"][len("lcbexec_"):]]) for s in steps}
+    order = list(range(len(steps)))
+    random.Random(seed).shuffle(order)
+    wrong = {}
+    for k, s in enumerate(steps):
+        for j in order[k:] + order[:k]:
+            o = steps[j]
+            if o["id"] != s["id"] and val[o["id"]] != val[s["id"]]:
+                wrong[s["id"]] = raw[o["id"][len("lcbexec_"):]]
+                break
+        else:
+            raise ValueError("no wrong control output for " + s["id"])
+
+    def gold(s):
+        g = lcb_exec(s["meta"]["code"], s["meta"]["call"], pred=s["truth"])
+        return s["id"], bool(g.get("ok")) and lcbexec_parse("ANSWER: " + raw[s["id"][len("lcbexec_"):]], s) == s["truth"], g.get("error", "")
+
+    def control(s):
+        w = py_canon(ast.literal_eval(wrong[s["id"]]))
+        g = lcb_exec(s["meta"]["code"], s["meta"]["call"], pred=w)
+        return s["id"], bool(g.get("ok")) or lcbexec_parse("ANSWER: " + wrong[s["id"]], s) == s["truth"], g.get("error", "")
+
+    with ThreadPoolExecutor(workers) as ex:
+        G, C = list(ex.map(gold, steps)), list(ex.map(control, steps))
+    return {"n_items": len(steps), "gold_accepted": sum(ok for _, ok, _ in G), "gold_rejected": [(i, e) for i, ok, e in G if not ok],
+            "control_n": len(C), "control_accepted": [i for i, ok, _ in C if ok], "control_rejected": sum(not ok for _, ok, _ in C),
+            "control_errors": sorted({e.split(":")[0] for _, ok, e in C if e}), "seed": seed, "allowed": list(LCB_ALLOWED), "pool_sha256": (_LCB_POOL_SHA or [None])[0],
+            "passed": not [1 for _, ok, _ in G if not ok] and not [1 for _, ok, _ in C if ok]}
+
+
 # Structured "thinking" prompts for the KNOWLEDGE tasks only (prompt test): they replace the same instruction sentence as cot; system prompt, question and ANSWER format are unchanged.
 _KNOW_STYLE_TEXT = {
     "recall": "Before answering, write down the key facts you remember about the people, places, dates or things in the question, in 2-5 short lines. "
@@ -1566,7 +1741,8 @@ def cmd_sample(args):
     with open(cfg_tmp, "w") as f:
         json.dump({**vars(args), "sampling_seconds": secs, "n_samples_without_logprob": n_nolp, "sampler": sampler_info,
                    "versions": lib_versions(), "exp1_sha256": code_hash(), "system_in_user": SYSTEM_IN_USER["used"],
-                   **({"mixed_pool_sha256": _MIXED_POOL_SHA[0]} if _MIXED_POOL_SHA and args.task in ("mixed", "mixedhop") else {})}, f, indent=2)
+                   **({"mixed_pool_sha256": _MIXED_POOL_SHA[0]} if _MIXED_POOL_SHA and args.task in ("mixed", "mixedhop") else {}),
+                   **({"lcb_pool_sha256": _LCB_POOL_SHA[0]} if _LCB_POOL_SHA and args.task == "lcbexec" else {})}, f, indent=2)
     os.replace(cfg_tmp, os.path.join(d, "sample_config.json"))  # written last = done-marker
     low = cat["low_valid"] / max(1, sum(cat.values()))
     print(f"[{model_tag(args.model)} / {args.task}] categories: {dict(cat)}  low_valid fraction: {low:.2f}")
@@ -4821,7 +4997,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["sample", "hidden", "analyze", "rescore", "report", "placebo_check", "compare", "router", "regress", "concentration", "killer", "audit_trivia", "grader_sensitivity", "judge_trivia", "abstain", "ksens", "taxonomy", "probemetrics", "power", "trivia_proxy", "graders", "judge_eval", "judge_compare", "recognition", "stage_ids", "smoke_check"])
     ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
-    ap.add_argument("--task", choices=["hanoi", "mult", "code", "strings", "lists", "trivia", "gsm8k", "cruxeval", "popqa", "mixed", "mixedhop"], default="mult")
+    ap.add_argument("--task", choices=["hanoi", "mult", "code", "strings", "lists", "trivia", "gsm8k", "cruxeval", "popqa", "mixed", "mixedhop", "lcbexec"], default="mult")
     ap.add_argument("--out", default="runs")
     ap.add_argument("--n_steps", type=int, default=800)
     ap.add_argument("--k", type=int, default=16)

@@ -73,6 +73,9 @@ Two sentences are fixed now. Each applies only when the gates pass and the outco
 
 ## Still open before freezing
 
-1. **The files this needs do not exist yet and none has been started:** the `exp1.py` task for LiveCodeBench execution (loader, prompt, sandbox variant), `lcb_analysis.py`, a test, a notebook. Their sha256 must be recorded **before** the LiveCodeBench run, as for `mixed_analysis.py`. A patch to `exp1.py` gives it a new hash and needs a new notebook, as for the mixed task.
-2. **G2 has not been run:** the 479 gold outputs have not been run through any sandbox. A test run in the scoping session was blocked by the session's permission rules (it would execute code from a downloaded dataset), so grader fit is so far based on parsing only (`LCB_EXEC_SCOPING.md`).
-3. Whether the stored trivia reference should use the `direct` terse cell for Qwen2.5 (as written) or `default`: the master table has both (+26 and +24 pp).
+*(Updated 2026-12-05.)* The files are built and tested: the `exp1.py` task `lcbexec`, `lcb_analysis.py`, the tests, `exp1_LCB_PILOT.ipynb` and `exp1_LCB.ipynb`, and the dataset folder `kaggle_upload/blindspot-lcb/`. G2 has been run on CPU: 479 of 479 gold outputs accepted and the shuffled-wrong control rejected 479 of 479 (`lcb_gold_check.md`). No model has been run on LiveCodeBench. Still open:
+
+1. **The LiveCodeBench pilot** (100 items per model: valid %, selection rate, reasoning check only) has not been run.
+2. **Recording at freezing:** the hash file of this amendment, and the sha256 of `lcb_analysis.py` in `ANALYSIS_SCRIPTS.sha256.txt`, **before** the full run; then rebuild `exp1_LCB.ipynb`.
+3. **Text to settle before freezing:** the sandbox allow-list (`bisect, collections, functools, heapq, itertools, math, numpy, operator, typing`, with implicit imports; it is in `exp1.py` and the pool header but not in this text), and what "clearly positive" means in the FAILS wording rule (`lcb_analysis.py` uses: CI upper bound > 0).
+4. Whether the stored trivia reference should use the `direct` terse cell for Qwen2.5 (as written) or `default`: the master table has both (+26 and +24 pp).

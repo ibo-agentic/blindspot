@@ -1,10 +1,15 @@
-"""Mixed task (DECISION_RULES_AMENDMENT_5.md, DRAFT until frozen): applies the amendment's rules mechanically. Written before any mixed-task result exists.
+"""Mixed task (DECISION_RULES_AMENDMENT_5.md, frozen 2026-12-05): applies the amendment's rules mechanically. Written before any mixed-task result exists.
 
   pilot  : `pilot_section` -- per model, ONLY: valid % (terse, cot), the share of items unanimous-wrong on terse samples 1-8 (strict / v2; no judge), and the amendment-4
            reasoning check on the cot replies. It never computes broken, repaired, or anything from the cot fates (a test checks the output has no such field).
   gates  : G1 reasoning check (amendment 4: median cot reply >= 40 tokens and >= 50% of replies with >= 40 tokens before the ANSWER line) per model on the mixed cot
-           run; G2 judge audit (mixed_audit.py: weighted false-accept > 10% -> v2 is the MAIN grader, v2+judge the sensitivity row); G3 >= 30 selected items per model.
-           G1 failing -> NOT INTERPRETED. G3 failing -> the outcome carries the label UNDERPOWERED.
+           run; G2 judge audit (mixed_audit.py: weighted false-accept > 10% -> v2 is the MAIN grader, v2+judge the sensitivity row); G3 >= 30 selected items per model (main grader).
+           G1 failing (either model) -> NOT INTERPRETED. G3: if ONE model has < 30 selected items, H1 and H2 are evaluated on the OTHER model only, labelled 'single-model', and the
+           outcome is capped at PARTIAL (never SUPPORTS; FAILS and UNDERPOWERED stay). If BOTH models have < 30, the outcome is UNDERPOWERED.
+  rows   : primary grading is STRICT parsing, as registered. Pre-specified sensitivity rows: the other grader, and FINISHED-ONLY repaired (selected items whose cot fate is not
+           low_valid; the control on the same items; applied to the mixed items and, for H2, to the stored trivia and computing arrays too). Exploratory (no outcome label): LENIENT
+           parsing of the stored replies (fates and single-hop tags only; the SELECTION stays the registered strict one, because lenient-selected items have no cot run).
+           Valid terse / cot % are printed beside every Llama number.
   H1     : within-task, format held fixed. Among the selected unanimous-wrong mixed items (terse samples 1-8, main grader), repaired is higher when BOTH single-hop facts
            are known than when at least one is not. Known = the hop's gold is the STRICT-PLURALITY answer of 16 terse samples of the single-hop question (exp1._fate with
            min_valid 12 = 'maj_correct'; a hop with < 12 valid samples is not known). Single-hop questions were asked only for the selected items (v2-strict superset).
@@ -89,7 +94,7 @@ def pilot_md(p):
 
 
 # ------------------------------------------------------------------ arrays
-def arrays_mixed(root, tag, grader, jm):
+def arrays_mixed(root, tag, grader, jm, lenient=False):
     """Split-half arrays of the mixed task of one model (selected on terse 1-8; control = terse 9-16; cot = cot 9-16) plus the single-hop tag per item
     (1 both facts known, 0 at least one not known, -1 untagged). grader: 'v2' | 'v2+judge'."""
     ct, rt = load_run(os.path.join(root, f"{tag}__mixed__direct"))
@@ -100,12 +105,17 @@ def arrays_mixed(root, tag, grader, jm):
     kt, kc = exp1._keys_for(rt, "mixed", False, None, judge=j), exp1._keys_for(rc, "mixed", False, None, judge=j)
     truth = {r["id"]: r["truth"] for r in rt}
     ids = [r["id"] for r in rt if r["id"] in kc]
-    sel, ctrl, cot = exp1.split_half_arrays(kt, kc, truth, ids, "b")
+    sel, ctrl, cot = exp1.split_half_arrays(kt, kc, truth, ids, "b")                   # selection: always the registered (strict) parsing
+    valid = {"terse": _valid_share(kt), "cot": _valid_share(kc)}
+    if lenient:                                                                       # exploratory: control / cot fates and hop tags re-read with lenient parsing
+        kt_l, kc_l = exp1._keys_for(rt, "mixed", True, None, judge=j), exp1._keys_for(rc, "mixed", True, None, judge=j)
+        _, ctrl, cot = exp1.split_half_arrays(kt_l, kc_l, truth, ids, "b")
+        valid = {"terse": _valid_share(kt_l), "cot": _valid_share(kc_l)}
     tags = np.full(len(ids), -1)
     ch, rh = load_run(os.path.join(root, f"{tag}__mixedhop__direct"))
     n_untag_template = 0
     if ch is not None:
-        kh = exp1._keys_for(rh, "mixedhop", False, None, judge=j)
+        kh = exp1._keys_for(rh, "mixedhop", lenient, None, judge=j)
         hop = {r["id"]: r for r in rh}
         for n, i in enumerate(ids):
             q = i[len("mixed_"):]
@@ -120,7 +130,17 @@ def arrays_mixed(root, tag, grader, jm):
     sc = [r for r in rc]
     return {"ids": ids, "sel": sel.astype(float), "ctrl": ctrl, "cot": cot, "g": np.arange(len(ids)), "tag": tags, "n_terse": len(rt), "n_cot": len(rc),
             "n_untagged_template": n_untag_template, "system_in_user": bool(ct.get("system_in_user") or cc.get("system_in_user")),
-            "cot_rows": sc, "mixed_pool_sha256": ct.get("mixed_pool_sha256")}
+            "cot_rows": sc, "mixed_pool_sha256": ct.get("mixed_pool_sha256"), "valid": valid}
+
+
+def _valid_share(keys):
+    n = sum(len(v) for v in keys.values())
+    return float(sum(x is not None for v in keys.values() for x in v) / n) if n else float("nan")
+
+
+def finished_only(a):
+    """The main paper's definition: keep the selected items whose cot fate is not low_valid; the terse control is then read on the same items."""
+    return {**a, "sel": a["sel"] * (a["cot"] != exp1.FATES.index("low_valid"))}
 
 
 def repaired(a, w, mask=None):
@@ -235,44 +255,82 @@ def stored_arrays(roots, jm, grader):
 
 # ------------------------------------------------------------------ gates and the full analysis
 def gates(A, audit=None):
+    """A: {model: arrays under the grader whose selection is counted}."""
     g = {"G1_reasoning": {}, "G3_selected": {}}
     for m, a in A.items():
         g["G1_reasoning"][m] = TF.reasoning_check(a["cot_rows"]) if a is not None else {"pass": False, "n_replies": 0}
         g["G3_selected"][m] = int(a["sel"].sum()) if a is not None else 0
     g["G1_pass"] = all(v.get("pass") for v in g["G1_reasoning"].values()) and len(g["G1_reasoning"]) == len(MODELS)
     g["G3_underpowered_models"] = [m for m, n in g["G3_selected"].items() if n < MIN_SEL]
+    n_under = len(g["G3_underpowered_models"])
+    g["G3_mode"] = "both-models" if n_under == 0 else ("single-model" if n_under == 1 else "underpowered")
+    g["evaluated_models"] = [m for m in A if m not in g["G3_underpowered_models"]] if n_under < 2 else list(A)
     fa = None if audit is None else audit.get("weighted_false_accept")
     g["G2_false_accept"] = fa
-    g["main_grader"] = "v2" if (fa is not None and fa > FA_MAX) else "v2+judge"
+    g["main_grader"] = main_grader(audit)
     g["G2_note"] = ("no audit result given: the main grader is v2+judge PROVISIONALLY" if fa is None else
                     f"weighted false-accept {100 * fa:.1f}% {'>' if fa > FA_MAX else '<='} {100 * FA_MAX:.0f}%: main grader {g['main_grader']}")
     return g
 
 
+def main_grader(audit):
+    fa = None if audit is None else audit.get("weighted_false_accept")
+    return "v2" if (fa is not None and fa > FA_MAX) else "v2+judge"
+
+
+def apply_gates(raw, gt):
+    """The verdict that follows from a raw H1 / H2 outcome under the gates (G1, then the single-model / both-underpowered rule of G3)."""
+    if not gt["G1_pass"]:
+        return "NOT INTERPRETED (reasoning check failed: " + ", ".join(m for m, v in gt["G1_reasoning"].items() if not v.get("pass")) + ")"
+    if gt["G3_mode"] == "underpowered":
+        return f"UNDERPOWERED (both models have < {MIN_SEL} selected: " + ", ".join(f"{m} {gt['G3_selected'][m]}" for m in gt["G3_underpowered_models"]) + ")"
+    if gt["G3_mode"] == "single-model":
+        m, out = gt["evaluated_models"][0], gt["G3_underpowered_models"][0]
+        if raw.startswith("SUPPORTS"):
+            raw = "PARTIAL (capped: the rule gives SUPPORTS on one model only)"
+        return f"{raw} - single-model: {m} only ({out} has {gt['G3_selected'][out]} < {MIN_SEL} selected)"
+    return raw
+
+
+def evaluate(A, S, models, boot=BOOT, seed=SEED):
+    """H1 (and H2 if the stored arrays S are given) on `models` only."""
+    r = {"h1": h1_analysis({m: A[m] for m in models}, boot, seed)}
+    if S is not None:
+        r["h2"] = h2_analysis({m: A[m] for m in models}, {m: S[m][0] for m in models}, {m: S[m][1] for m in models}, boot, seed)
+    return r
+
+
 def analyse(mixed_root, jm, audit=None, stored_loader=None, boot=BOOT, seed=SEED):
-    """Both graders are computed; the MAIN one (gate G2) decides the outcome, the other is the sensitivity row. stored_loader(grader) -> stored_arrays() result."""
+    """Both graders are computed; the MAIN one (gate G2) decides the outcome, the other is a sensitivity row. stored_loader(grader) -> stored_arrays() result."""
     res = {"graders": {}}
     A = {g: {m: arrays_mixed(mixed_root, m, g, jm) for m in MODELS} for g in ("v2", "v2+judge")}
-    gt = gates(A["v2+judge"], audit)
-    main = gt["main_grader"]
+    main = main_grader(audit)
+    gt = gates(A[main], audit)
+    complete = all(A[main][m] is not None for m in MODELS)
+    models = [m for m in gt["evaluated_models"] if A[main][m] is not None]
     for g in ("v2", "v2+judge"):
-        r = {"h1": h1_analysis(A[g], boot, seed) if all(A[g][m] is not None for m in MODELS) else {"outcome": "NOT EVALUABLE (runs missing)"}}
-        if stored_loader is not None and all(A[g][m] is not None for m in MODELS):
-            S = stored_loader(g)
-            r["h2"] = h2_analysis(A[g], {m: S[m][0] for m in MODELS}, {m: S[m][1] for m in MODELS}, boot, seed)
+        r = {"h1": {"outcome": "NOT EVALUABLE (runs missing)"}}
+        if complete:
+            r = evaluate(A[g], stored_loader(g) if stored_loader is not None else None, models, boot, seed)
         r["n_selected"] = {m: (int(A[g][m]["sel"].sum()) if A[g][m] is not None else 0) for m in MODELS}
         res["graders"][g] = r
     res["gates"] = gt
     res["main_grader"] = main
-    final = {}
-    for h in ("h1", "h2"):
-        o = res["graders"][main].get(h, {}).get("outcome", "NOT RUN")
-        if not gt["G1_pass"]:
-            o = "NOT INTERPRETED (reasoning check failed: " + ", ".join(m for m, v in gt["G1_reasoning"].items() if not v.get("pass")) + ")"
-        elif gt["G3_underpowered_models"] and not o.startswith(("UNDERPOWERED", "NOT")):
-            o += f" - UNDERPOWERED (< {MIN_SEL} selected: {', '.join(gt['G3_underpowered_models'])})"
-        final[h] = o
-    res["outcome"] = final
+    res["outcome"] = {h: apply_gates(res["graders"][main].get(h, {}).get("outcome", "NOT RUN"), gt) for h in ("h1", "h2")}
+    if complete:
+        S = stored_loader(main) if stored_loader is not None else None
+        FA = {m: finished_only(A[main][m]) for m in MODELS}
+        FS = None if S is None else {m: (finished_only(S[m][0]), {t: finished_only(a) for t, a in S[m][1].items()}) for m in MODELS}
+        fin = evaluate(FA, FS, models, boot, seed)
+        fin["n_selected"] = {m: int(FA[m]["sel"].sum()) for m in MODELS}
+        fin["outcome"] = {h: apply_gates(fin[h]["outcome"], gt) for h in ("h1", "h2") if h in fin}
+        res["finished_only"] = fin
+        LA_ = {m: arrays_mixed(mixed_root, m, main, jm, lenient=True) for m in MODELS}
+        h1l = h1_analysis({m: LA_[m] for m in models}, boot, seed)
+        h1l.pop("outcome")                                                              # exploratory: numbers only, no verdict
+        res["lenient_exploratory"] = {"h1": h1l, "valid": {m: LA_[m]["valid"] for m in MODELS},
+                                      "repaired": {m: repaired(LA_[m], np.ones(len(LA_[m]["sel"]))) for m in MODELS}}
+    res["valid"] = {m: (A[main][m]["valid"] if A[main][m] is not None else None) for m in MODELS}
     res["items"] = {m: {"n_terse": A[main][m]["n_terse"], "n_cot": A[main][m]["n_cot"], "untagged_template": A[main][m]["n_untagged_template"],
                         "pool_sha256": A[main][m]["mixed_pool_sha256"], "system_in_user": A[main][m]["system_in_user"]} if A[main][m] is not None else None for m in MODELS}
     return res
@@ -281,25 +339,52 @@ def analyse(mixed_root, jm, audit=None, stored_loader=None, boot=BOOT, seed=SEED
 def to_md(r):
     p = lambda x: "nan" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{100 * x:+.1f}"
     gt = r["gates"]
-    L = ["# Mixed task: results (amendment 5)", "", f"* **H1 (primary): {r['outcome']['h1']}**", f"* **H2 (secondary): {r['outcome']['h2']}**",
-         f"* Main grader: **{r['main_grader']}** ({gt['G2_note']}); the other grader is the sensitivity row.", "",
-         "## Gates", f"* G1 reasoning check (amendment 4): {'PASS' if gt['G1_pass'] else 'FAIL'}"]
-    L += [f"  * {m}: {v}" for m, v in gt["G1_reasoning"].items()]
-    L += [f"* G3 selected items per model: {gt['G3_selected']}" + (f" -> UNDERPOWERED: {gt['G3_underpowered_models']}" if gt["G3_underpowered_models"] else "")]
-    for g, v in r["graders"].items():
-        tag = "MAIN" if g == r["main_grader"] else "sensitivity"
-        L += ["", f"## Grader {g} ({tag})", f"* selected per model: {v['n_selected']}"]
-        h1 = v["h1"]
+    llama = next(m for m in MODELS if m.startswith("Llama"))
+    v = (r.get("valid") or {}).get(llama)
+    note = f"Llama valid: terse {100 * v['terse']:.1f}%, cot {100 * v['cot']:.1f}%" if v else "Llama valid: not run"
+
+    def rows(block, label):
+        out = []
+        h1, h2 = block.get("h1", {}), block.get("h2")
         if "D_pooled" in h1:
-            L += [f"* H1 outcome (grader {g}): {h1['outcome']}", f"  * difference both-known minus not-both-known: pooled {p(h1['D_pooled'])} pp [{p(h1['D_ci'][0])}, {p(h1['D_ci'][1])}]"]
-            L += [f"  * counts pooled: {h1['counts_pooled']}"] + [f"  * {m}: {h1['counts'][m]}; repaired both known {p(x['both_known'])}, not both known {p(x['not_both_known'])}, D {p(x['D'])} pp" for m, x in h1["per_model"].items()]
-        if "h2" in v:
-            h2 = v["h2"]
-            L += [f"* H2 outcome (grader {g}): {h2['outcome']}", f"  * pooled repaired: trivia {p(h2['pooled']['trivia'])}, mixed {p(h2['pooled']['mixed'])}, computing {p(h2['pooled']['computing'])} pp",
-                  f"  * G_T = mixed - trivia: {p(h2['G_T'])} pp [{p(h2['G_T_ci'][0])}, {p(h2['G_T_ci'][1])}]; G_C = computing - mixed: {p(h2['G_C'])} pp [{p(h2['G_C_ci'][0])}, {p(h2['G_C_ci'][1])}]"]
-            L += [f"  * {m}: trivia {p(x['trivia'])}, mixed {p(x['mixed'])}, computing {p(x['computing'])}; order {'holds' if x['order_ok'] else 'BROKEN'}" for m, x in h2["per_model"].items()]
-    L += ["", "## Items", json.dumps(r["items"], indent=1)]
-    return "\n".join(L) + "\n"
+            if "outcome" in h1:
+                out.append(f"* H1 {label}: {h1['outcome']}")
+            out += [f"  * difference both-known minus not-both-known: pooled {p(h1['D_pooled'])} pp [{p(h1['D_ci'][0])}, {p(h1['D_ci'][1])}]", f"  * counts pooled: {h1['counts_pooled']}"]
+            out += [f"  * {m}: {h1['counts'][m]}; repaired both known {p(x['both_known'])}, not both known {p(x['not_both_known'])}, D {p(x['D'])} pp" for m, x in h1["per_model"].items()]
+        if h2:
+            out += [f"* H2 {label}: {h2['outcome']}", f"  * pooled repaired: trivia {p(h2['pooled']['trivia'])}, mixed {p(h2['pooled']['mixed'])}, computing {p(h2['pooled']['computing'])} pp",
+                    f"  * G_T = mixed - trivia: {p(h2['G_T'])} pp [{p(h2['G_T_ci'][0])}, {p(h2['G_T_ci'][1])}]; G_C = computing - mixed: {p(h2['G_C'])} pp [{p(h2['G_C_ci'][0])}, {p(h2['G_C_ci'][1])}]"]
+            out += [f"  * {m}: trivia {p(x['trivia'])}, mixed {p(x['mixed'])}, computing {p(x['computing'])}; order {'holds' if x['order_ok'] else 'BROKEN'}" for m, x in h2["per_model"].items()]
+        return out
+
+    L = ["# Mixed task: results (amendment 5)", "", f"* **H1 (primary): {r['outcome']['h1']}**", f"* **H2 (secondary): {r['outcome']['h2']}**",
+         f"* Main grader: **{r['main_grader']}** ({gt['G2_note']}), strict parsing; the other grader is a sensitivity row.",
+         f"* Models evaluated: {', '.join(gt['evaluated_models'])} ({gt['G3_mode']}).", "", "## Valid samples (strict parsing)"]
+    L += [f"* {m}: terse {100 * x['terse']:.1f}%, cot {100 * x['cot']:.1f}%" if x else f"* {m}: not run" for m, x in (r.get("valid") or {}).items()]
+    L += ["", "## Gates", f"* G1 reasoning check (amendment 4): {'PASS' if gt['G1_pass'] else 'FAIL'}"]
+    L += [f"  * {m}: {x}" for m, x in gt["G1_reasoning"].items()]
+    L += [f"* G3 selected items per model (>= {MIN_SEL} needed): " + "; ".join(f"{m} {n}" for m, n in gt["G3_selected"].items())]
+    for g, block in r["graders"].items():
+        L += ["", f"## Grader {g} ({'MAIN' if g == r['main_grader'] else 'sensitivity'}); raw rule outcomes before the gates", "* selected per model: " + "; ".join(f"{m} {n}" for m, n in block["n_selected"].items())]
+        L += rows(block, f"(grader {g})")
+    if "finished_only" in r:
+        f = r["finished_only"]
+        L += ["", "## Sensitivity: finished-only repaired (selected items whose cot fate is not low_valid; control on the same items)", "* selected per model: " + "; ".join(f"{m} {n}" for m, n in f["n_selected"].items())]
+        L += [f"* {h.upper()} verdict after the gates: {o}" for h, o in f["outcome"].items()] + rows(f, "(finished-only, raw)")
+    if "lenient_exploratory" in r:
+        e = r["lenient_exploratory"]
+        L += ["", "## Exploratory: lenient parsing of the stored replies (no outcome; selection unchanged)"]
+        L += [f"* {m}: lenient valid terse {100 * e['valid'][m]['terse']:.1f}%, cot {100 * e['valid'][m]['cot']:.1f}%; repaired {p(e['repaired'][m])} pp" for m in e["repaired"]]
+        L += rows({"h1": e["h1"]}, "(lenient)")
+    L += ["", "## Items"] + [f"* {m}: {x}" for m, x in r["items"].items()]
+    # valid terse / cot % beside every Llama number: every line that names Llama, and every pooled line that includes Llama
+    with_llama = llama in gt["evaluated_models"]
+    out = []
+    for line in L:
+        names_llama = llama in line
+        pooled = with_llama and (" pp" in line or "pooled" in line or line.startswith(("* **H1", "* **H2")))
+        out.append(f"{line} ({note})" if (names_llama or pooled) and note not in line and f"* {llama}: terse" not in line else line)
+    return "\n".join(out) + "\n"
 
 
 def main():

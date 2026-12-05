@@ -1890,11 +1890,11 @@ def write_mixed_upload_dir(frozen_sha):
         _sh.copyfile(src, _os.path.join(MIXED_DIR, name))
         shas[name] = _file_sha(_os.path.join(MIXED_DIR, name))
     shas["mixed_pool.json"] = _file_sha(pool)
-    lines = ["Files for the Kaggle dataset used by exp1_MIXED_PILOT.ipynb and exp1_MIXED.ipynb (written by make_notebook.py).",
+    lines = ["Files for the Kaggle dataset used by exp1_MIXED.ipynb, the mixed FULL run (written by make_notebook.py). The 2Wiki PILOT used the older dataset kept in kaggle_upload/blindspot-mixed-pilot/.",
              "Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.", "",
              "sha256                                                            size_bytes  file"]
     lines += [f"{shas[n]}  {_os.path.getsize(_os.path.join(MIXED_DIR, n)):>10}  {n}" for n in sorted(shas)]
-    lines += ["", "exp1_MIXED_PILOT.ipynb needs: exp1.py, mixed_pool.json.",
+    lines += ["",
               "exp1_MIXED.ipynb needs: exp1.py, mixed_pool.json" + (", DECISION_RULES_AMENDMENT_5.md, DECISION_RULES_AMENDMENT_5.sha256.txt." if frozen_sha else
                                                                     ". It ALSO needs the frozen amendment (DECISION_RULES_AMENDMENT_5.md + .sha256.txt), which do not exist yet: the notebook refuses to run."),
               f"amendment 5 sha256 recorded: {frozen_sha or '(none: amendment 5 is a draft)'}"]
@@ -2121,15 +2121,18 @@ if _RULES_OK and (not _only or any(n in _only for n in MIXED_NOTEBOOKS)):
     _amd_sha, _full_n = mixed_frozen()
     _MS = write_mixed_upload_dir(_amd_sha)
     print("wrote", MIXED_DIR, {n: s[:12] for n, s in _MS.items()}, "| amendment 5:", _amd_sha[:12] or "DRAFT (not frozen)", "| N:", _full_n)
-    save("exp1_MIXED_PILOT.ipynb", [
-        md(MP_INTRO),
-        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_mixed_fetch(_MS)),
-        md("## 2. Install"), code(P1_INSTALL),
-        md("## 3. Config (fixed) and Hugging Face token"), code(MP_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS))), code(MECH_TOKEN),
-        md("## 4. Helpers"), code(MECH_COMMON),
-        md("## 5. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
-        md("## 6. Pilot runs and report (valid %, unanimous-wrong rate, reasoning check only)"), code(MP_RUN),
-    ])
+    if _os.environ.get("REBUILD_MIXED_PILOT") != "1":     # the pilot is running / ran with exp1.py 455d3982 (kaggle_upload/blindspot-mixed-pilot/): never rewrite its notebook by accident
+        print("kept exp1_MIXED_PILOT.ipynb (pinned to the pilot dataset kaggle_upload/blindspot-mixed-pilot/; REBUILD_MIXED_PILOT=1 forces a rebuild with the current exp1.py)")
+    else:
+      save("exp1_MIXED_PILOT.ipynb", [
+          md(MP_INTRO),
+          md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_mixed_fetch(_MS)),
+          md("## 2. Install"), code(P1_INSTALL),
+          md("## 3. Config (fixed) and Hugging Face token"), code(MP_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS))), code(MECH_TOKEN),
+          md("## 4. Helpers"), code(MECH_COMMON),
+          md("## 5. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
+          md("## 6. Pilot runs and report (valid %, unanimous-wrong rate, reasoning check only)"), code(MP_RUN),
+      ])
     save("exp1_MIXED.ipynb", [
         md(MX_INTRO),
         md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_mixed_fetch(_MS)),
@@ -2142,4 +2145,292 @@ if _RULES_OK and (not _only or any(n in _only for n in MIXED_NOTEBOOKS)):
         md("## 6. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
         md("## 7. Terse, stage ids, cot, single-hop questions (resumable, time-guarded)"), code(MX_RUN),
         md("## 8. Judge the wrong answers of the staged items (Llama-3.1-8B, prompt v2)"), code(MX_JUDGE),
+    ])
+
+
+# ===========================================================================
+# LCB notebooks (runs_combined/mechanism/DECISION_RULES_AMENDMENT_6.md, DRAFT until frozen): exp1_LCB_PILOT.ipynb and exp1_LCB.ipynb.
+# Dataset-input style like MIXED: kaggle_upload/blindspot-lcb/ holds exp1.py, lcb_pool.json (built by runs_combined/mechanism/lcb_build_pool.py from the pinned parquet of
+# livecodebench/execution-v2 @ ff6ea0e2) and, once the amendment is frozen, DECISION_RULES_AMENDMENT_6.md + DECISION_RULES_AMENDMENT_6.sha256.txt. Every notebook checks the sha256 of
+# each file in its first cell and stops on any difference. Both run the G2 gold-output check (479 of 479 golds accepted, shuffled-wrong control rejected) before any model starts.
+#   exp1_LCB_PILOT : 100 items per model (the first 100 of the seed-0 list of the 479), terse + cot; reports ONLY valid %, the unanimous-wrong selection rate and the reasoning check.
+#   exp1_LCB       : refuses to run unless amendment 6 is frozen (its .sha256.txt exists, equals the file's sha256, equals the hash embedded at build time).
+# ===========================================================================
+LCB_DIR = _os.path.join("kaggle_upload", "blindspot-lcb")
+LCB_NOTEBOOKS = ("exp1_LCB_PILOT.ipynb", "exp1_LCB.ipynb")
+LCB_AMD = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_6.md")
+LCB_AMD_SHA = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_6.sha256.txt")
+LCB_S_PER_ITEM = {"terse": 1.0, "cot": 11.5}       # seconds per item (16 samples), start-up excluded: the stored Llama-3.1-8B CRUXEval figures (0.82 terse, 9.56 cot) x 1.2, rounded UP
+LCB_LOAD_S = 300
+
+
+def lcb_frozen():
+    """sha256 recorded in the hash file of amendment 6 ('' while it is a draft)."""
+    sha = ""
+    if _os.path.exists(LCB_AMD_SHA) and _os.path.exists(LCB_AMD):
+        sha = next((l.split(":", 1)[1].strip() for l in open(LCB_AMD_SHA) if l.startswith("sha256:")), "")
+        if sha != _file_sha(LCB_AMD):
+            raise SystemExit(f"STOP: {LCB_AMD} does not match the sha256 recorded in {LCB_AMD_SHA}")
+    return sha
+
+
+def write_lcb_upload_dir(frozen_sha):
+    """kaggle_upload/blindspot-lcb/: exp1.py (copied), lcb_pool.json (must already be there), the amendment + its hash file when frozen; MANIFEST.txt. -> {name: sha256}"""
+    _os.makedirs(LCB_DIR, exist_ok=True)
+    pool = _os.path.join(LCB_DIR, "lcb_pool.json")
+    if not _os.path.exists(pool):
+        raise SystemExit("STOP: kaggle_upload/blindspot-lcb/lcb_pool.json is missing (py -3.13 -I runs_combined/mechanism/lcb_build_pool.py --parquet <pinned parquet>)")
+    srcs = {"exp1.py": "exp1.py"}
+    if frozen_sha:
+        srcs["DECISION_RULES_AMENDMENT_6.md"] = LCB_AMD
+        srcs["DECISION_RULES_AMENDMENT_6.sha256.txt"] = LCB_AMD_SHA
+    keep = set(srcs) | {"lcb_pool.json", "MANIFEST.txt"}
+    for f in _os.listdir(LCB_DIR):
+        if f not in keep:
+            _os.remove(_os.path.join(LCB_DIR, f))
+    shas = {}
+    for name, src in srcs.items():
+        _sh.copyfile(src, _os.path.join(LCB_DIR, name))
+        shas[name] = _file_sha(_os.path.join(LCB_DIR, name))
+    shas["lcb_pool.json"] = _file_sha(pool)
+    lines = ["Files for the Kaggle dataset used by exp1_LCB_PILOT.ipynb and exp1_LCB.ipynb (written by make_notebook.py).",
+             "Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.", "",
+             "sha256                                                            size_bytes  file"]
+    lines += [f"{shas[n]}  {_os.path.getsize(_os.path.join(LCB_DIR, n)):>10}  {n}" for n in sorted(shas)]
+    lines += ["", "exp1_LCB_PILOT.ipynb needs: exp1.py, lcb_pool.json.",
+              "exp1_LCB.ipynb needs: exp1.py, lcb_pool.json" + (", DECISION_RULES_AMENDMENT_6.md, DECISION_RULES_AMENDMENT_6.sha256.txt." if frozen_sha else
+                                                                ". It ALSO needs the frozen amendment (DECISION_RULES_AMENDMENT_6.md + .sha256.txt), which do not exist yet: the notebook refuses to run."),
+              f"amendment 6 sha256 recorded: {frozen_sha or '(none: amendment 6 is a draft)'}",
+              "lcb_pool.json: livecodebench/execution-v2 @ ff6ea0e2a638001006ddcc41259eff23a4283fb2, parquet sha256 c54e4377642f689758c2ee8664457af1b95ba95813a18208003c7a5a1efa410f, all 479 items."]
+    open(_os.path.join(LCB_DIR, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+    return shas
+
+
+LCB_NOTE = ("**Input dataset (required):** upload the files of `kaggle_upload/blindspot-lcb/` (see `MANIFEST.txt`) as a Kaggle dataset and attach it (any name). "
+            "The first cell finds them under `/kaggle/input`, checks their sha256 and stops if anything is missing or different.")
+
+LP_INTRO = """
+# LiveCodeBench code execution: PILOT (GPU T4 x2, vLLM)
+
+**MODE is fixed (`LCB_PILOT`): do not edit anything.** `livecodebench/execution-v2` @ ff6ea0e2 (479 LeetCode items, `runs_combined/mechanism/DECISION_RULES_AMENDMENT_6.md`, a draft).
+100 items per model (the first 100 of the seed-0 list of the 479), terse `direct` and `cot`, K = 16, T = 0.7, seed 0.
+
+**It reports ONLY:** valid % (terse, cot), the share of items unanimous-wrong on terse samples 1-8 (strict grader: the selection rate), and the amendment-4 reasoning check on the cot
+replies. **It never computes a fate, "broken" or "repaired".** Before any model starts, the G2 check runs the 479 gold outputs through the grader (all must be accepted, a shuffled-wrong control
+must be rejected); the notebook stops if it fails.
+
+""" + LCB_NOTE + """
+
+**Needs:** GPU T4 x2, Internet ON, the **HF_TOKEN** secret (Llama-3.1-8B). **Estimated time: about 25-35 min.** **Download at the end:** `/kaggle/working/runs_LCB_PILOT.zip` (`pilot_report.json`, `lcb_gold_check.json`).
+"""
+
+LP_CONFIG = r'''
+# Config (fixed). The first 100 items of the 479-item seed-0 list (--pool_steps), the same for both models and both styles.
+import json, os
+MODE = "LCB_PILOT"
+OUT = "/kaggle/working/runs_LCB_PILOT"
+MODELS = __MODELS__
+N_PILOT, POOL_STEPS, K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE = 100, 479, 16, 12, 0.7, 0, "engine"
+GATED = [m for m in MODELS if m.startswith(("meta-llama/", "mistralai/"))]
+os.environ["LCB_POOL"] = "/kaggle/working/lcb_pool.json"
+print(MODE, MODELS, "items", N_PILOT, "of", POOL_STEPS)
+'''
+
+LCB_GOLD = r'''
+# G2 (amendment 6), BEFORE any model runs: the grader must ACCEPT all 479 gold outputs (sandbox `call == gold literal` and the parse of "ANSWER: <gold>") and REJECT a shuffled-wrong-output
+# control. This runs the dataset's own code in the sandbox (allow-list: exp1.LCB_ALLOWED); a model's text is never executed. Stops the notebook if it fails.
+sys.path.insert(0, "/kaggle/working")
+import exp1
+G2 = exp1.lcb_gold_check()
+json.dump(G2, open(os.path.join(OUT, "lcb_gold_check.json"), "w"), indent=1)
+print(f"G2: gold accepted {G2['gold_accepted']} of {G2['n_items']}; control rejected {G2['control_rejected']} of {G2['control_n']}; allow-list {G2['allowed']}")
+if not G2["passed"]:
+    raise RuntimeError(f"STOP - G2 failed: gold rejected {G2['gold_rejected'][:5]}, control wrongly accepted {G2['control_accepted'][:5]}")
+print("G2 PASSED")
+'''
+
+LP_RUN = r'''
+# Pilot runs (resumable; one subprocess each), fp16 output-health check after each run, then the report (valid %, unanimous-wrong rate, reasoning check ONLY).
+for m in MODELS:
+    tag = m.split("/")[-1]
+    for style in ("direct", "cot"):
+        d = os.path.join(OUT, f"{tag}__lcbexec__{style}")
+        run_stage(f"pilot {tag}/{style}", os.path.join(d, "sample_config.json"),
+                  [sys.executable, EXP1, "sample", "--model", m, "--task", "lcbexec", "--out", OUT, "--prompt_style", style, "--n_steps", str(N_PILOT), "--pool_steps", str(POOL_STEPS),
+                   "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE), "--seed", str(SEED), "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"])
+        if os.path.exists(os.path.join(d, "samples.jsonl")):
+            h = output_health(load_rows(d))
+            print(f"  output health {tag}/{style}: {h}", flush=True)
+            if not h["ok"]:
+                status[f"health {tag}/{style}"] = f"STOPPED: fp16 output failure {h}"
+                save_status()
+                zip_outputs()
+                raise RuntimeError(f"STOP - empty replies or NaN log-probabilities for {m} ({style}): {h}")
+report = {}
+for m in MODELS:
+    tag = m.split("/")[-1]
+    dt, dc = (os.path.join(OUT, f"{tag}__lcbexec__{s}") for s in ("direct", "cot"))
+    if not (os.path.exists(os.path.join(dt, "sample_config.json")) and os.path.exists(os.path.join(dc, "sample_config.json"))):
+        report[tag] = {"ran": False}
+        continue
+    ct, rt, rc = json.load(open(os.path.join(dt, "sample_config.json"))), load_rows(dt), load_rows(dc)
+    kt, kc = exp1._keys_for(rt, "lcbexec", False, None), exp1._keys_for(rc, "lcbexec", False, None)
+    n_t, n_c = sum(len(v) for v in kt.values()), sum(len(v) for v in kc.values())
+    uw = [r["id"] for r in rt if exp1._selected(kt[r["id"]][:8], r["truth"])]
+    report[tag] = {"ran": True, "n_items": len(rt), "k": ct.get("k"), "valid_terse": round(sum(x is not None for v in kt.values() for x in v) / max(1, n_t), 4),
+                   "valid_cot": round(sum(x is not None for v in kc.values() for x in v) / max(1, n_c), 4), "n_unanimous_wrong_terse_1_8_strict": len(uw),
+                   "unanimous_wrong_rate_strict": round(len(uw) / max(1, len(rt)), 4), "reasoning_check": reasoning_check(rc), "canary": (ct.get("sampler") or {}).get("canary"),
+                   "lcb_pool_sha256": ct.get("lcb_pool_sha256"), "exp1_sha256": ct.get("exp1_sha256")}
+report["_G2"] = {"passed": G2["passed"], "gold_accepted": G2["gold_accepted"], "n_items": G2["n_items"], "control_rejected": G2["control_rejected"]}
+json.dump(report, open(os.path.join(OUT, "pilot_report.json"), "w"), indent=1)
+print("\nPILOT REPORT (only valid %, unanimous-wrong rate, reasoning check; no broken / repaired):")
+for tag, v in report.items():
+    if tag.startswith("_"):
+        continue
+    print(f"  {tag}: " + (f"valid terse {100 * v['valid_terse']:.1f}%, valid cot {100 * v['valid_cot']:.1f}%, unanimous-wrong (terse 1-8, strict) {v['n_unanimous_wrong_terse_1_8_strict']} of {v['n_items']} "
+                           f"({100 * v['unanimous_wrong_rate_strict']:.1f}%), reasoning check {v['reasoning_check']}" if v.get("ran") else "NOT RUN"))
+save_status()
+print("FAILED:", failures or "none")
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+LX_INTRO = """
+# LiveCodeBench code execution: full staged run (GPU T4 x2, vLLM)
+
+**MODE is fixed (`LCB`): do not edit anything.** Rules frozen in `runs_combined/mechanism/DECISION_RULES_AMENDMENT_6.md`. **This notebook refuses to run unless the amendment is frozen**
+(its `.sha256.txt` exists, equals the file's sha256 and the hash embedded in this notebook when it was built).
+
+Per model (Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct): terse `direct` K = 16 on all 479 items of `livecodebench/execution-v2` @ ff6ea0e2 (seed-0 order); the unanimous-wrong items on terse
+samples 1-8 (strict) plus 200 seeded controls get `cot` K = 16. No judge (graded by execution). Before any model starts the G2 gold-output check must pass.
+
+""" + LCB_NOTE + """ **Also required in the dataset:** `DECISION_RULES_AMENDMENT_6.md` and `DECISION_RULES_AMENDMENT_6.sha256.txt`.
+
+**Needs:** GPU T4 x2, Internet ON, **HF_TOKEN** (Llama). **Estimated time: about 1.5-3 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_LCB.zip`.
+"""
+
+LX_AMENDMENT_CHECK = r'''
+# AMENDMENT CHECK (before anything is installed or run): the frozen amendment 6 must be attached, its recorded hash must equal its content and the hash embedded at build time.
+# Otherwise this cell STOPS the notebook.
+import glob, hashlib, os
+AMENDMENT6_SHA256_EMBEDDED = "__AMD__"
+KAGGLE_INPUT = "/kaggle/input"
+_problems = []
+if not AMENDMENT6_SHA256_EMBEDDED:
+    _problems.append("this notebook was built while amendment 6 was still a draft (no hash file): rebuild it after the amendment is frozen")
+_md = sorted(glob.glob(os.path.join(KAGGLE_INPUT, "**", "DECISION_RULES_AMENDMENT_6.md"), recursive=True))
+_tx = sorted(glob.glob(os.path.join(KAGGLE_INPUT, "**", "DECISION_RULES_AMENDMENT_6.sha256.txt"), recursive=True))
+if len(_md) != 1 or len(_tx) != 1:
+    _problems.append(f"amendment 6 is not frozen in the attached dataset: found {len(_md)} DECISION_RULES_AMENDMENT_6.md and {len(_tx)} DECISION_RULES_AMENDMENT_6.sha256.txt (need exactly one of each)")
+else:
+    _actual = hashlib.sha256(open(_md[0], "rb").read()).hexdigest()
+    _recorded = next((l.split(":", 1)[1].strip() for l in open(_tx[0], encoding="utf-8") if l.startswith("sha256:")), "")
+    print("amendment 6 sha256: content", _actual, "| recorded", _recorded, "| embedded in this notebook", AMENDMENT6_SHA256_EMBEDDED)
+    if not (_actual == _recorded == AMENDMENT6_SHA256_EMBEDDED):
+        _problems.append("amendment 6 sha256 mismatch (content / recorded / embedded differ)")
+if _problems:
+    raise RuntimeError("STOP - amendment 6 check failed:\n  " + "\n  ".join(_problems))
+print("AMENDMENT CHECK PASSED: amendment 6 frozen")
+'''
+
+LX_CONFIG = r'''
+# Config (fixed): all 479 items, K = 16, 200 seeded controls.
+import json, os
+MODE = "LCB"
+OUT = "/kaggle/working/runs_LCB"
+MODELS = __MODELS__
+N = 479
+S_PER_ITEM = __SPI__
+LOAD_S = __LOAD__
+K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE, N_CONTROL = 16, 12, 0.7, 0, "engine", 200
+TIME_BUDGET_H = 11.0
+GATED = sorted({m for m in MODELS if m.startswith(("meta-llama/", "mistralai/"))})
+os.environ["LCB_POOL"] = "/kaggle/working/lcb_pool.json"
+print(dict(MODE=MODE, models=MODELS, N=N))
+'''
+
+LX_RUN = r'''
+# Per model: 1) terse direct on all 479 items; 2) stage ids (selected + 200 controls); 3) cot on the staged ids. Resumable; time-guarded (an estimate from the stored Llama-3.1-8B seconds per
+# item on CRUXEval, x 1.2, rounded up). No judge: the grader is execution.
+def est_h(kind, n):
+    return (LOAD_S + n * S_PER_ITEM[kind]) / 3600
+
+
+ID_DIR = os.path.join(OUT, "stage_ids")
+os.makedirs(ID_DIR, exist_ok=True)
+out_of_time = False
+IDF = {}
+for m in MODELS:
+    tag = m.split("/")[-1]
+    rd = lambda style: os.path.join(OUT, f"{tag}__lcbexec__{style}")
+    base = [sys.executable, EXP1, "sample", "--model", m, "--task", "lcbexec", "--out", OUT, "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE),
+            "--seed", str(SEED), "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"]
+    lab = f"terse {tag}/lcbexec"
+    if not os.path.exists(os.path.join(rd("direct"), "sample_config.json")) and hours_used() + est_h("terse", N) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"; out_of_time = True; continue
+    run_stage(lab, os.path.join(rd("direct"), "sample_config.json"), base + ["--prompt_style", "direct", "--n_steps", str(N)])
+    if not os.path.exists(os.path.join(rd("direct"), "sample_config.json")):
+        continue
+    h = output_health(load_rows(rd("direct")))
+    print(f"  output health {tag}/lcbexec/direct: {h}", flush=True)
+    if not h["ok"]:
+        status[f"health {tag}"] = f"STOPPED: {h}"; save_status(); zip_outputs()
+        raise RuntimeError(f"STOP - empty replies or NaN log-probabilities for {m}: {h}")
+    IDF[tag] = os.path.join(ID_DIR, f"lcbexec_{tag}.json")
+    run_stage(f"stage_ids {tag}", IDF[tag], [sys.executable, EXP1, "stage_ids", "--model", m, "--task", "lcbexec", "--prompt_style", "direct", "--out", OUT, "--n_control", str(N_CONTROL),
+                                              "--seed", str(SEED), "--ids_out", IDF[tag]])
+    if not os.path.exists(IDF[tag]):
+        continue
+    n_ids = len(json.load(open(IDF[tag]))["ids"])
+    lab = f"cot {tag}/lcbexec"
+    if not os.path.exists(os.path.join(rd("cot"), "sample_config.json")) and hours_used() + est_h("cot", n_ids) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"; out_of_time = True; continue
+    run_stage(lab, os.path.join(rd("cot"), "sample_config.json"), base + ["--prompt_style", "cot", "--n_steps", str(N), "--ids_file", IDF[tag]])
+    print(f"  [{hours_used():.2f} h elapsed]", flush=True)
+save_status()
+print("\n" + ("STOPPED: time budget reached; re-run this cell to resume." if out_of_time else "Sampling finished."))
+print("RUN SUMMARY:")
+for m in MODELS:
+    tag = m.split("/")[-1]
+    for style in ("direct", "cot"):
+        cp = os.path.join(OUT, f"{tag}__lcbexec__{style}", "sample_config.json")
+        c = json.load(open(cp)) if os.path.exists(cp) else None
+        print(f"  {tag}__lcbexec__{style:6s}", "DONE" if c else "MISSING", (f"n {c['n_steps']} pool sha {str(c.get('lcb_pool_sha256'))[:12]}" if c else ""))
+print("FAILED:", failures or "none")
+save_status()
+zip_outputs()
+'''
+
+
+def _lcb_fetch(shas):
+    return (MECH_FETCH.replace("__EXPECTED__", json.dumps({n: shas[n] for n in ("exp1.py", "lcb_pool.json")}, indent=1)).replace("__RULES__", json.dumps(RULE_HASHES, indent=1))
+            .replace("__SMOKE__", "False"))
+
+
+_only = [x.strip() for x in _os.environ.get("NB_ONLY", "").split(",") if x.strip()]
+if _RULES_OK and (not _only or any(n in _only for n in LCB_NOTEBOOKS)):
+    _lcb_amd_sha = lcb_frozen()
+    _LS = write_lcb_upload_dir(_lcb_amd_sha)
+    print("wrote", LCB_DIR, {n: s[:12] for n, s in _LS.items()}, "| amendment 6:", _lcb_amd_sha[:12] or "DRAFT (not frozen)")
+    save("exp1_LCB_PILOT.ipynb", [
+        md(LP_INTRO),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_lcb_fetch(_LS)),
+        md("## 2. Install"), code(P1_INSTALL),
+        md("## 3. Config (fixed) and Hugging Face token"), code(LP_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS))), code(MECH_TOKEN),
+        md("## 4. Helpers"), code(MECH_COMMON),
+        md("## 5. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
+        md("## 6. G2: the grader accepts all 479 gold outputs and rejects the shuffled-wrong control (stops otherwise)"), code(LCB_GOLD),
+        md("## 7. Pilot runs and report (valid %, unanimous-wrong rate, reasoning check only)"), code(LP_RUN),
+    ])
+    save("exp1_LCB.ipynb", [
+        md(LX_INTRO),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_lcb_fetch(_LS)),
+        md("## 2. Amendment check: amendment 6 must be frozen (stops otherwise)"), code(LX_AMENDMENT_CHECK.replace("__AMD__", _lcb_amd_sha)),
+        md("## 3. Install"), code(P1_INSTALL),
+        md("## 4. Config (fixed) and Hugging Face token"),
+        code(LX_CONFIG.replace("__MODELS__", json.dumps(MIXED_MODELS)).replace("__SPI__", json.dumps(LCB_S_PER_ITEM)).replace("__LOAD__", str(LCB_LOAD_S))), code(MECH_TOKEN),
+        md("## 5. Helpers"), code(MECH_COMMON),
+        md("## 6. Reasoning check and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
+        md("## 7. G2: the grader accepts all 479 gold outputs and rejects the shuffled-wrong control (stops otherwise)"), code(LCB_GOLD),
+        md("## 8. Terse, stage ids, cot (resumable, time-guarded)"), code(LX_RUN),
     ])
