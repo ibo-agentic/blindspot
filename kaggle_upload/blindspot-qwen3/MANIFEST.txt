@@ -1,0 +1,11 @@
+Files for the Kaggle dataset used by exp1_QWEN3_PILOT.ipynb (written by make_notebook.py). Amendment 8 is a DRAFT: this is a validity PILOT only.
+Upload exactly these files (any dataset name). The notebook checks every sha256 below before it runs.
+
+sha256                                                            size_bytes  file
+249616afae26ff3cf9a9f98eadf56ce5069e510efba710231b5b604e67cb756b        1218  cruxeval_pilot_ids.json
+c88ace49075abf6fdf49fa269a071730b4dadf69e0514a3b7af0412ce85c8afe      305088  exp1.py
+b467856e4c9763a268b0581df8a2c6b4fc3cf336b2c19d4d072135ff70d4be80         964  popqa_pilot_ids.json
+25cc753e2ab0cc5b2682e507e219dd79d84058f42125e84222f9c79ee62c5d42        1054  trivia_pilot_ids.json
+
+exp1.py = the repository's exp1.py (sha256 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4) + one new prompt style, cot_nothink (cot prompt, Qwen3 enable_thinking=False, 2048 tokens); see qwen3_exp1_patch.py.
+*_pilot_ids.json: the first 40 item ids (stored row order) of the stored full runs (popqa 2000 and cruxeval 800 items: Llama-3.1-8B terse; trivia 2000 items: Qwen3-8B no-think). Ids only.

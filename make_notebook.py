@@ -2438,3 +2438,183 @@ if _RULES_OK and (not _only or any(n in _only for n in LCB_NOTEBOOKS)):
         md("## 7. G2: the grader accepts all 479 gold outputs and rejects the shuffled-wrong control (stops otherwise)"), code(LCB_GOLD),
         md("## 8. Terse, stage ids, cot (resumable, time-guarded)"), code(LX_RUN),
     ])
+
+
+# ===========================================================================
+# Qwen3 PILOT notebook (runs_combined/mechanism/DECISION_RULES_AMENDMENT_8_DRAFT.md, a DRAFT, not frozen): exp1_QWEN3_PILOT.ipynb. Dataset-input style (kaggle_upload/blindspot-qwen3/).
+# VALIDITY ONLY: no accuracy, no selection count, no repair. The exp1.py in the dataset is the repository's exp1.py plus ONE new prompt style (qwen3_exp1_patch.py).
+# ===========================================================================
+QP_DIR = _os.path.join("kaggle_upload", "blindspot-qwen3")
+QP_NOTEBOOK = "exp1_QWEN3_PILOT.ipynb"
+QP_IDS = ("popqa_pilot_ids.json", "cruxeval_pilot_ids.json", "trivia_pilot_ids.json")
+
+
+def write_qp_upload_dir():
+    """kaggle_upload/blindspot-qwen3/: exp1.py (= exp1.py + the cot_nothink style), the three id files (must already be there), MANIFEST.txt. -> {name: sha256}"""
+    import qwen3_exp1_patch as _qp
+    _os.makedirs(QP_DIR, exist_ok=True)
+    for n in QP_IDS:
+        if not _os.path.exists(_os.path.join(QP_DIR, n)):
+            raise SystemExit(f"STOP: {QP_DIR}/{n} is missing")
+    src = open("exp1.py", "rb").read().decode("utf-8")
+    with open(_os.path.join(QP_DIR, "exp1.py"), "wb") as f:
+        f.write(_qp.patch(src).encode("utf-8"))
+    for f in _os.listdir(QP_DIR):
+        if f not in set(QP_IDS) | {"exp1.py", "MANIFEST.txt"}:
+            _os.remove(_os.path.join(QP_DIR, f))
+    shas = {n: _file_sha(_os.path.join(QP_DIR, n)) for n in ("exp1.py",) + QP_IDS}
+    lines = ["Files for the Kaggle dataset used by exp1_QWEN3_PILOT.ipynb (written by make_notebook.py). Amendment 8 is a DRAFT: this is a validity PILOT only.",
+             "Upload exactly these files (any dataset name). The notebook checks every sha256 below before it runs.", "",
+             "sha256                                                            size_bytes  file"]
+    lines += [f"{shas[n]}  {_os.path.getsize(_os.path.join(QP_DIR, n)):>10}  {n}" for n in sorted(shas)]
+    lines += ["", f"exp1.py = the repository's exp1.py (sha256 {_file_sha('exp1.py')}) + one new prompt style, cot_nothink (cot prompt, Qwen3 enable_thinking=False, 2048 tokens); see qwen3_exp1_patch.py.",
+              "*_pilot_ids.json: the first 40 item ids (stored row order) of the stored full runs (popqa 2000 and cruxeval 800 items: Llama-3.1-8B terse; trivia 2000 items: Qwen3-8B no-think). Ids only."]
+    open(_os.path.join(QP_DIR, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+    return shas
+
+
+QP_INTRO = """
+# Qwen3-8B pilot for amendment 8 (DRAFT): validity only (GPU T4 x2, vLLM)
+
+**MODE is fixed (`QWEN3_PILOT`): do not edit anything.** `runs_combined/mechanism/DECISION_RULES_AMENDMENT_8_DRAFT.md` is a draft, not frozen. This pilot only checks that the three arms produce usable output.
+
+Three arms on Qwen3-8B, K = 16, T = 0.7, top-p 0.95 (fixed in `exp1.py`), seed 0, same item ids in every arm:
+- **terse** = `direct_nothink` (one-line prompt, `enable_thinking` off, 96 tokens);
+- **think** = `direct_think` (same one-line prompt, `enable_thinking` on, 2048 tokens);
+- **cot** = `cot_nothink` (the CoT prompt used for Qwen2.5 / Llama, `enable_thinking` off, 2048 tokens).
+
+Items: 40 PopQA and 40 CRUXEval (all three arms) and 40 TriviaQA items already in the stored Qwen3 runs (cot arm only).
+
+**It reports ONLY:** valid-answer rate, truncation rate, median tokens, share of replies with at least 40 tokens before the answer, share of answer-only replies, per task and arm.
+**It never prints or keeps accuracy, selection counts, repair or any correctness number:** the lines of `exp1.py` that print category counts are filtered out, and each run's `samples.jsonl`
+(which holds the truth and the labels) is deleted as soon as its validity numbers are written. The zip contains no truth, no labels and no answer text.
+
+""" + "**Input dataset (required):** upload the files of `kaggle_upload/blindspot-qwen3/` (see `MANIFEST.txt`) as a Kaggle dataset and attach it (any name). The first cell checks their sha256 and stops on any difference." + """
+
+**Needs:** GPU T4 x2, Internet ON (no HF_TOKEN: Qwen3-8B is not gated). **Estimated time: about 1.2 h** (7 runs; see `qwen3_gpu_estimate.py`). **Download at the end:** `/kaggle/working/runs_QWEN3_PILOT.zip` (`validity_report.json`).
+"""
+
+QP_CONFIG = r'''
+# Config (fixed).
+import json, os
+MODE = "QWEN3_PILOT"
+OUT = "/kaggle/working/runs_QWEN3_PILOT"
+MODEL = "Qwen/Qwen3-8B"
+GATED = []
+K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE = 16, 12, 0.7, 0, "engine"
+ARM_STYLE = {"terse": "direct_nothink", "think": "direct_think", "cot": "cot_nothink"}
+N_POOL = {"popqa": 2000, "cruxeval": 800, "trivia": 2000}                       # size of each task's full item list (seed 0); the pilot items are named by the ids files
+PLAN = [("popqa", ("terse", "think", "cot")), ("cruxeval", ("terse", "think", "cot")), ("trivia", ("cot",))]
+IDS_FILE = {t: f"/kaggle/working/{t}_pilot_ids.json" for t in N_POOL}
+print(MODE, MODEL, PLAN)
+'''
+
+QP_STAGE = r'''
+# run_stage again, with ONE change: any output line that prints category counts ("categories:") is dropped, so no selection / correctness count reaches the log.
+_BLOCKED = ("categories:",)
+
+
+def run_stage(label, marker, cmd, retries=1):
+    if os.path.exists(marker):
+        status[label] = "ok"
+        save_status()
+        print("skip (done):", label)
+        return True
+    for attempt in range(retries + 1):
+        wait_gpu_free()
+        print(f"\n$ {label}\n  {' '.join(cmd)}", flush=True)
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for line in p.stdout:
+            if not any(b in line for b in _BLOCKED):
+                print("  " + line.rstrip(), flush=True)
+        p.wait()
+        if p.returncode == 0 and os.path.exists(marker):
+            status[label] = "ok"
+            save_status()
+            return True
+        status[label] = ("NO OUTPUT (exit 0, marker missing)" if p.returncode == 0 else
+                         "FAILED (deterministic error, exit code 3; not retried)" if p.returncode == DETERMINISTIC_EXIT else f"FAILED (exit code {p.returncode})")
+        save_status()
+        if p.returncode in (0, DETERMINISTIC_EXIT) or attempt == retries:
+            break
+        print(f"!! {label}: {status[label]} - retrying once", flush=True)
+    failures.append(label)
+    return False
+'''
+
+QP_RUN = r'''
+# Per (task, arm): sample, health check, validity numbers, then DELETE samples.jsonl (it holds truth and labels). Only validity numbers are ever computed or printed.
+def validity(rows):
+    s = [x for r in rows for x in r["samples"]]
+    n = max(1, len(s))
+    tok = [int(x.get("n_tokens") or 0) for x in s]
+    return {"n_items": len(rows), "n_samples": len(s),
+            "valid_rate": round(sum(x.get("key") is not None for x in s) / n, 4),
+            "truncation_rate": round(sum(x.get("finish") == "length" for x in s) / n, 4),
+            "median_tokens": float(np.median(tok)) if tok else None,
+            "share_ge40_tokens_before_answer": round(sum(tokens_before_answer(x) >= 40 for x in s) / n, 4),
+            "share_answer_only": round(sum(answer_only(x) for x in s) / n, 4)}
+
+
+VAL_DIR = os.path.join(OUT, "validity")
+os.makedirs(VAL_DIR, exist_ok=True)
+for task, arms in PLAN:
+    for arm in arms:
+        style = ARM_STYLE[arm]
+        d = os.path.join(OUT, f"{MODEL.split('/')[-1]}__{task}__{style}")
+        vp = os.path.join(VAL_DIR, f"{task}__{arm}.json")
+        run_stage(f"pilot {task}/{arm}", os.path.join(d, "sample_config.json"),
+                  [sys.executable, EXP1, "sample", "--model", MODEL, "--task", task, "--out", OUT, "--prompt_style", style, "--n_steps", str(N_POOL[task]), "--ids_file", IDS_FILE[task],
+                   "--k", str(K), "--min_valid", str(MIN_VALID), "--temperature", str(TEMPERATURE), "--seed", str(SEED), "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2"])
+        sp = os.path.join(d, "samples.jsonl")
+        if os.path.exists(sp):
+            rows = load_rows(d)
+            h = output_health(rows)
+            print(f"  output health {task}/{arm}: {h}", flush=True)
+            if not h["ok"]:
+                status[f"health {task}/{arm}"] = f"STOPPED: fp16 output failure {h}"
+                save_status()
+                os.remove(sp)
+                zip_outputs()
+                raise RuntimeError(f"STOP - empty replies or NaN log-probabilities ({task}/{arm}): {h}")
+            json.dump({"task": task, "arm": arm, "style": style, **validity(rows)}, open(vp, "w"), indent=1)
+            os.remove(sp)              # truth and labels never leave the run
+            del rows
+
+report = {}
+for task, arms in PLAN:
+    for arm in arms:
+        vp = os.path.join(VAL_DIR, f"{task}__{arm}.json")
+        if os.path.exists(vp):
+            report[f"{task}/{arm}"] = json.load(open(vp))
+json.dump(report, open(os.path.join(OUT, "validity_report.json"), "w"), indent=1)
+print("\nVALIDITY REPORT (no accuracy, no selection counts, no repair):")
+print(f"  {'run':14s} {'items':>5s} {'valid':>7s} {'trunc':>7s} {'med tok':>8s} {'>=40 before ANSWER':>19s} {'answer-only':>12s}")
+for k, v in report.items():
+    print(f"  {k:14s} {v['n_items']:5d} {100*v['valid_rate']:6.1f}% {100*v['truncation_rate']:6.1f}% {v['median_tokens']:8.0f} {100*v['share_ge40_tokens_before_answer']:18.1f}% {100*v['share_answer_only']:11.1f}%")
+left = [os.path.join(r, f) for r, _, fs in os.walk(OUT) for f in fs if f == "samples.jsonl"]
+assert not left, f"samples.jsonl still present: {left}"
+save_status()
+print("FAILED:", failures or "none")
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+
+def _qp_fetch(shas):
+    return (MECH_FETCH.replace("__EXPECTED__", json.dumps(shas, indent=1)).replace("__RULES__", json.dumps(RULE_HASHES, indent=1)).replace("__SMOKE__", "False")
+            .replace("kaggle_upload/blindspot-mech/", "kaggle_upload/blindspot-qwen3/"))
+
+
+if _RULES_OK and (not _only or QP_NOTEBOOK in _only):
+    _QS = write_qp_upload_dir()
+    print("wrote", QP_DIR, {n: s[:12] for n, s in _QS.items()})
+    save(QP_NOTEBOOK, [
+        md(QP_INTRO),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_qp_fetch(_QS)),
+        md("## 2. Install"), code(P1_INSTALL),
+        md("## 3. Config (fixed)"), code(QP_CONFIG), code(MECH_TOKEN),
+        md("## 4. Helpers"), code(MECH_COMMON), code(QP_STAGE),
+        md("## 5. Reply-shape helpers and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
+        md("## 6. Pilot runs and validity report (validity only)"), code(QP_RUN),
+    ])
