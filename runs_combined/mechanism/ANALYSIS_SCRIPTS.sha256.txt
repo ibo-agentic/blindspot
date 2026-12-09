@@ -27,3 +27,20 @@ UPDATE 2026-12-05 15:36:47 +05:30 (amendment 6 frozen: lcb_analysis.py recorded,
 
 UPDATE 2026-12-09 11:31:49 +05:30 (amendment 7: conversion_analysis.py recorded, tested on synthetic data only and before any run on the stored runs; the earlier entries are unchanged):
 b9679ea4a12ed8955b9b6493d092339af1159540e84b4fae23a78a2a551cd3ff  runs_combined/mechanism/conversion_analysis.py  (modified 2026-12-09 11:28:55.989453200 +05:30)
+
+UPDATE 2026-12-10 02:48:36 +05:30 (amendment 8 frozen: qwen3_think_vs_cot_analysis.py recorded, tested on synthetic data only and before any full-run output; the full-run notebooks, their tests and the dataset manifest recorded for reference; the earlier entries are unchanged):
+e4a7eb287f01b73d3bd7f42c6e5c7bb3b50ae94b961394ea12ce33acd105c29a  runs_combined/mechanism/qwen3_think_vs_cot_analysis.py  (modified 2026-12-10 02:31:44.983881 +0530)
+46cc1f7256846fc6cad0317aa89e39abfcf280523c62d917d0d05ab42bdce7df  test_qwen3_think_vs_cot.py  (modified 2026-12-10 02:32:46.948170 +0530)
+3894e9d69ec5ebfd7714f043b8fab31f0d4969f27218adbd3bc55923b4d38169  exp1_QWEN3_A.ipynb  (modified 2026-12-10 02:39:02.269184 +0530)
+9ed1cdd9eaec2032f4e98e43ba9f1b77a40305569e3fa890e9f7718c1a0cfb7b  exp1_QWEN3_B.ipynb  (modified 2026-12-10 02:39:02.274184 +0530)
+7d69ed2c97ba2040939704f836be5ddad820c4f08d582778fe601bd3642d9b59  test_qwen3_full_notebooks.py  (modified 2026-12-10 02:46:15.533723 +0530)
+754f64e1ba3b6a3dd593ebbf685c35a973e20292972b03fcba1cbba7b7dd247e  kaggle_upload/blindspot-qwen3/MANIFEST.txt  (modified 2026-12-10 02:39:12.345464 +0530)
+c88ace49075abf6fdf49fa269a071730b4dadf69e0514a3b7af0412ce85c8afe  kaggle_upload/blindspot-qwen3/exp1.py  (modified 2026-12-10 02:39:11.926310 +0530)
+8664a998fba81a5f1319130515173fb57e0ec65388d7eeef942d97cdd3696cbc  runs_combined/mechanism/qwen3_gpu_estimate_plan.py  (modified 2026-12-10 02:30:02.069046 +0530)
+
+UPDATE 2026-12-10 03:49:14 +05:30 (amendment 8, before its first commit and before any full-run output: section F extended with pooled d and the headroom-adjusted H8; qwen3_think_vs_cot_analysis.py and its test updated, still synthetic data only; notebooks A / B and the MANIFEST rebuilt for the new amendment hash; H8, gates and label unchanged; the block above is superseded for these files, the earlier entries are unchanged):
+03546a9e4b09eea255a1358ec031f26b9709e92ef9f29d6da91c59cdd684294d  runs_combined/mechanism/qwen3_think_vs_cot_analysis.py  (modified 2026-12-10 02:52:28.651621 +0530)
+80a17b750706920c20162a93621bbe2f7fad1f63df646ecc0c971620ac74cb33  test_qwen3_think_vs_cot.py  (modified 2026-12-10 02:52:58.867247 +0530)
+22bdf7036d5bb644ae4ccd729323f532e58954dd341cdc7c600b51bf019ac803  exp1_QWEN3_A.ipynb  (modified 2026-12-10 02:53:16.509768 +0530)
+bf69206cfefb9688386780b006983bdbf007dc513924a311dfa26afb3cf02ea0  exp1_QWEN3_B.ipynb  (modified 2026-12-10 02:53:16.511772 +0530)
+c98302dfdfe0b44828bf3a0b2b97aa55183267573ca41452f81b4cf3b1837d63  kaggle_upload/blindspot-qwen3/MANIFEST.txt  (modified 2026-12-10 02:53:16.506762 +0530)

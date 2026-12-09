@@ -1,11 +1,23 @@
-Files for the Kaggle dataset used by exp1_QWEN3_PILOT.ipynb (written by make_notebook.py). Amendment 8 is a DRAFT: this is a validity PILOT only.
-Upload exactly these files (any dataset name). The notebook checks every sha256 below before it runs.
+Files for the Kaggle dataset used by exp1_QWEN3_PILOT.ipynb (validity pilot), exp1_QWEN3_A.ipynb and exp1_QWEN3_B.ipynb (amendment 8; written by make_notebook.py).
+Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.
 
 sha256                                                            size_bytes  file
+d529366c9a4945929772d145fd4a7f8d0868c7324eee7033b9a93cf84a74fbb6       15146  DECISION_RULES_AMENDMENT_8.md
+c826c749b590b1e0e90a6d9c2bff15eba28d90bab983b87b8e5cc5877a601e28        1534  DECISION_RULES_AMENDMENT_8.sha256.txt
 249616afae26ff3cf9a9f98eadf56ce5069e510efba710231b5b604e67cb756b        1218  cruxeval_pilot_ids.json
 c88ace49075abf6fdf49fa269a071730b4dadf69e0514a3b7af0412ce85c8afe      305088  exp1.py
+ac2d82bac96501ff5eaccce872507521400e29ec220f3255a7c650f88576e430     4575937  judge_cache_prev.json
 b467856e4c9763a268b0581df8a2c6b4fc3cf336b2c19d4d072135ff70d4be80         964  popqa_pilot_ids.json
+acfb8a6ef32f8aa927fd2bc31c2b42eb9c839e49cc3690ec791c6b5c4030661c        1617  stored_terse_code_sample_config.json
+501fbf068777b5f3980831c73014c7b74e7b8d93525bdbf76aeccc30496aa5ed     2553426  stored_terse_code_samples.jsonl
+2f4e78e836f6427051cb62124f3e30274912976f082e4b231bb6ba16bf213566        1618  stored_terse_gsm8k_sample_config.json
+eba55c372d005ebe79bbc28fbfbe2de70d508841bc0edbda2322fdcb0a9af7c7     4215688  stored_terse_gsm8k_samples.jsonl
+26692f5a85247401ee5aae6492e87b5f7e3659685c73752d965e39b404698c89        1620  stored_terse_trivia_sample_config.json
+428ba60d663e08612042f7ec701ec5c80b142fe61776542112baab0d48cb3707     7681313  stored_terse_trivia_samples.jsonl
 25cc753e2ab0cc5b2682e507e219dd79d84058f42125e84222f9c79ee62c5d42        1054  trivia_pilot_ids.json
 
 exp1.py = the repository's exp1.py (sha256 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4) + one new prompt style, cot_nothink (cot prompt, Qwen3 enable_thinking=False, 2048 tokens); see qwen3_exp1_patch.py.
-*_pilot_ids.json: the first 40 item ids (stored row order) of the stored full runs (popqa 2000 and cruxeval 800 items: Llama-3.1-8B terse; trivia 2000 items: Qwen3-8B no-think). Ids only.
+*_pilot_ids.json: pilot only: the first 40 item ids (stored row order) of the stored full runs. Ids only.
+stored_terse_*: copies of the stored Qwen3-8B direct_nothink runs (code and trivia: run-pilot-results/unzipped_S1/runs_S1/p2b; gsm8k: unzipped_S2/runs_S2/p2b), the selection arm; the notebooks stage the items from them (exp1.py stage_ids).
+judge_cache_prev.json: the earlier Llama-3.1-8B judge cache (prompt v2, 71,445 pairs), passed as --prev_judge_cache so that only new pairs are judged.
+DECISION_RULES_AMENDMENT_8.md + .sha256.txt: the frozen amendment 8 (the full-run notebooks refuse to run without it).

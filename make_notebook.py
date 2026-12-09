@@ -2449,8 +2449,35 @@ QP_NOTEBOOK = "exp1_QWEN3_PILOT.ipynb"
 QP_IDS = ("popqa_pilot_ids.json", "cruxeval_pilot_ids.json", "trivia_pilot_ids.json")
 
 
+QF_AMD = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_8.md")
+QF_AMD_SHA = _os.path.join("runs_combined", "mechanism", "DECISION_RULES_AMENDMENT_8.sha256.txt")
+_S1 = _os.path.join("run-pilot-results", "unzipped_S1", "runs_S1", "p2b")
+_S2 = _os.path.join("run-pilot-results", "unzipped_S2", "runs_S2", "p2b")
+QF_STORED = {   # dataset name -> stored Qwen3-8B terse (direct_nothink) run file: the selection arm of code / gsm8k / trivia, staged on Kaggle by exp1.py stage_ids
+    "stored_terse_code_samples.jsonl": _os.path.join(_S1, "Qwen3-8B__code__direct_nothink", "samples.jsonl"),
+    "stored_terse_code_sample_config.json": _os.path.join(_S1, "Qwen3-8B__code__direct_nothink", "sample_config.json"),
+    "stored_terse_gsm8k_samples.jsonl": _os.path.join(_S2, "Qwen3-8B__gsm8k__direct_nothink", "samples.jsonl"),
+    "stored_terse_gsm8k_sample_config.json": _os.path.join(_S2, "Qwen3-8B__gsm8k__direct_nothink", "sample_config.json"),
+    "stored_terse_trivia_samples.jsonl": _os.path.join(_S1, "Qwen3-8B__trivia__direct_nothink", "samples.jsonl"),
+    "stored_terse_trivia_sample_config.json": _os.path.join(_S1, "Qwen3-8B__trivia__direct_nothink", "sample_config.json"),
+    "judge_cache_prev.json": _os.path.join("run-pilot-results", "runs_JUDGE_unz", "runs_JUDGE", "llama", "judge_cache.json"),
+}
+QF_NOTEBOOKS = ("exp1_QWEN3_A.ipynb", "exp1_QWEN3_B.ipynb")
+
+
+def qf_frozen():
+    """sha256 recorded in the hash file of amendment 8 ('' while it is not frozen)."""
+    sha = ""
+    if _os.path.exists(QF_AMD_SHA) and _os.path.exists(QF_AMD):
+        sha = next((l.split(":", 1)[1].strip() for l in open(QF_AMD_SHA) if l.startswith("sha256:")), "")
+        if sha != _file_sha(QF_AMD):
+            raise SystemExit(f"STOP: {QF_AMD} does not match the sha256 recorded in {QF_AMD_SHA}")
+    return sha
+
+
 def write_qp_upload_dir():
-    """kaggle_upload/blindspot-qwen3/: exp1.py (= exp1.py + the cot_nothink style), the three id files (must already be there), MANIFEST.txt. -> {name: sha256}"""
+    """kaggle_upload/blindspot-qwen3/: exp1.py (= exp1.py + the cot_nothink style), the pilot id files (must already be there), the stored terse runs and the earlier judge cache (copied),
+    the frozen amendment 8 + its hash file (when frozen); MANIFEST.txt. -> {name: sha256}"""
     import qwen3_exp1_patch as _qp
     _os.makedirs(QP_DIR, exist_ok=True)
     for n in QP_IDS:
@@ -2459,16 +2486,25 @@ def write_qp_upload_dir():
     src = open("exp1.py", "rb").read().decode("utf-8")
     with open(_os.path.join(QP_DIR, "exp1.py"), "wb") as f:
         f.write(_qp.patch(src).encode("utf-8"))
+    amd = {"DECISION_RULES_AMENDMENT_8.md": QF_AMD, "DECISION_RULES_AMENDMENT_8.sha256.txt": QF_AMD_SHA} if qf_frozen() else {}
+    for name, srcp in {**QF_STORED, **amd}.items():
+        if not _os.path.exists(srcp):
+            raise SystemExit(f"STOP: {srcp} is missing")
+        _sh.copyfile(srcp, _os.path.join(QP_DIR, name))
+    keep = set(QP_IDS) | {"exp1.py", "MANIFEST.txt"} | set(QF_STORED) | set(amd)
     for f in _os.listdir(QP_DIR):
-        if f not in set(QP_IDS) | {"exp1.py", "MANIFEST.txt"}:
+        if f not in keep and not f.startswith("__"):
             _os.remove(_os.path.join(QP_DIR, f))
-    shas = {n: _file_sha(_os.path.join(QP_DIR, n)) for n in ("exp1.py",) + QP_IDS}
-    lines = ["Files for the Kaggle dataset used by exp1_QWEN3_PILOT.ipynb (written by make_notebook.py). Amendment 8 is a DRAFT: this is a validity PILOT only.",
-             "Upload exactly these files (any dataset name). The notebook checks every sha256 below before it runs.", "",
+    shas = {n: _file_sha(_os.path.join(QP_DIR, n)) for n in sorted(keep - {"MANIFEST.txt"})}
+    lines = ["Files for the Kaggle dataset used by exp1_QWEN3_PILOT.ipynb (validity pilot), exp1_QWEN3_A.ipynb and exp1_QWEN3_B.ipynb (amendment 8; written by make_notebook.py).",
+             "Upload exactly these files (any dataset name). Each notebook checks every sha256 below before it runs.", "",
              "sha256                                                            size_bytes  file"]
     lines += [f"{shas[n]}  {_os.path.getsize(_os.path.join(QP_DIR, n)):>10}  {n}" for n in sorted(shas)]
     lines += ["", f"exp1.py = the repository's exp1.py (sha256 {_file_sha('exp1.py')}) + one new prompt style, cot_nothink (cot prompt, Qwen3 enable_thinking=False, 2048 tokens); see qwen3_exp1_patch.py.",
-              "*_pilot_ids.json: the first 40 item ids (stored row order) of the stored full runs (popqa 2000 and cruxeval 800 items: Llama-3.1-8B terse; trivia 2000 items: Qwen3-8B no-think). Ids only."]
+              "*_pilot_ids.json: pilot only: the first 40 item ids (stored row order) of the stored full runs. Ids only.",
+              "stored_terse_*: copies of the stored Qwen3-8B direct_nothink runs (code and trivia: run-pilot-results/unzipped_S1/runs_S1/p2b; gsm8k: unzipped_S2/runs_S2/p2b), the selection arm; the notebooks stage the items from them (exp1.py stage_ids).",
+              "judge_cache_prev.json: the earlier Llama-3.1-8B judge cache (prompt v2, 71,445 pairs), passed as --prev_judge_cache so that only new pairs are judged.",
+              "DECISION_RULES_AMENDMENT_8.md + .sha256.txt: the frozen amendment 8 (the full-run notebooks refuse to run without it)." + ("" if amd else " NOT PRESENT: amendment 8 is not frozen yet.")]
     open(_os.path.join(QP_DIR, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
     return shas
 
@@ -2606,15 +2642,231 @@ def _qp_fetch(shas):
             .replace("kaggle_upload/blindspot-mech/", "kaggle_upload/blindspot-qwen3/"))
 
 
-if _RULES_OK and (not _only or QP_NOTEBOOK in _only):
+if _RULES_OK and (not _only or QP_NOTEBOOK in _only or any(n in _only for n in QF_NOTEBOOKS)):
     _QS = write_qp_upload_dir()
     print("wrote", QP_DIR, {n: s[:12] for n, s in _QS.items()})
-    save(QP_NOTEBOOK, [
+    if not _only or QP_NOTEBOOK in _only:
+      save(QP_NOTEBOOK, [
         md(QP_INTRO),
-        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_qp_fetch(_QS)),
+        md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_qp_fetch({n: _QS[n] for n in ("exp1.py",) + QP_IDS})),
         md("## 2. Install"), code(P1_INSTALL),
         md("## 3. Config (fixed)"), code(QP_CONFIG), code(MECH_TOKEN),
         md("## 4. Helpers"), code(MECH_COMMON), code(QP_STAGE),
         md("## 5. Reply-shape helpers and fp16 output health (amendment 4 definitions)"), code(MECH_REASON),
         md("## 6. Pilot runs and validity report (validity only)"), code(QP_RUN),
     ])
+
+
+# ===========================================================================
+# Qwen3 full-run notebooks (runs_combined/mechanism/DECISION_RULES_AMENDMENT_8.md, frozen): exp1_QWEN3_A.ipynb (facts) and exp1_QWEN3_B.ipynb (computing).
+# Two INDEPENDENT Kaggle sessions: each stages its own items from the stored terse runs shipped in the dataset; B uses no output of A. Both refuse to run unless amendment 8 is frozen.
+# ===========================================================================
+QF_S_PER_ITEM = {"A": {"terse": 0.5, "think": 12.0, "cot_popqa": 4.9, "cot_trivia": 6.1}, "B": {"cot_code": 22.5, "cot_gsm8k": 19.7}}     # seconds per item (16 samples): pilot-based, high figures, rounded up
+QF_LOAD_S = 300
+
+QF_COMMON_NOTE = ("**Input dataset (required):** upload the files of `kaggle_upload/blindspot-qwen3/` (see `MANIFEST.txt`) as a Kaggle dataset and attach it (any name). The first cell checks their sha256 and stops on any difference; "
+                  "the second cell checks that the frozen amendment 8 is attached and that its hash equals the hash embedded in this notebook.")
+
+QA_INTRO = """
+# Qwen3-8B, amendment 8, session A (facts: PopQA and TriviaQA) (GPU T4 x2, vLLM)
+
+**MODE is fixed (`QWEN3_A`): do not edit anything.** Rules frozen in `runs_combined/mechanism/DECISION_RULES_AMENDMENT_8.md`. **This notebook refuses to run unless the amendment is frozen.**
+Independent of session B: it uses no output of session B.
+
+Model `Qwen/Qwen3-8B`, K = 16, T = 0.7, top-p 0.95, seed 0 (engine), terse `direct_nothink` (96 tokens), native thinking `direct_think` (2048), CoT prompting `cot_nothink` (2048).
+1. PopQA: terse on all 2000 items; stage ids (terse samples 1-8 unanimous-wrong + 200 controls, seed 0); `direct_think` and `cot_nothink` on the staged items.
+2. TriviaQA: stage ids from the STORED terse run (shipped in the dataset); `cot_nothink` on the staged items. (The stored `direct_think` run is used by the analysis, not re-run.)
+3. Llama-3.1-8B judge (prompt v2) on the new wrong (item, answer) pairs only (the earlier cache is passed as `--prev_judge_cache`).
+
+""" + QF_COMMON_NOTE + """
+
+**Needs:** GPU T4 x2, Internet ON, the **HF_TOKEN** secret (Llama-3.1-8B judge). **Estimated time: about 3.4 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_QWEN3_FULL_A.zip`.
+"""
+
+QB_INTRO = """
+# Qwen3-8B, amendment 8, session B (computing: code and GSM8K) (GPU T4 x2, vLLM)
+
+**MODE is fixed (`QWEN3_B`): do not edit anything.** Rules frozen in `runs_combined/mechanism/DECISION_RULES_AMENDMENT_8.md`. **This notebook refuses to run unless the amendment is frozen.**
+Independent of session A: it uses no output of session A.
+
+Model `Qwen/Qwen3-8B`, K = 16, T = 0.7, top-p 0.95, seed 0 (engine), `cot_nothink` (CoT prompt, thinking off, 2048 tokens) on the staged items of code and GSM8K. The ids are staged from the STORED terse runs
+shipped in the dataset (terse samples 1-8 unanimous-wrong, strict, + 200 controls, seed 0). The stored `direct_think` runs are used by the analysis, not re-run. No judge (strict graders).
+
+""" + QF_COMMON_NOTE + """
+
+**Needs:** GPU T4 x2, Internet ON (datasets; no HF_TOKEN: no gated model). **Estimated time: 2.3-6.1 h** (time guard 11 h; re-running resumes). **Download at the end:** `/kaggle/working/runs_QWEN3_FULL_B.zip`.
+"""
+
+QF_AMENDMENT_CHECK = (LX_AMENDMENT_CHECK.replace("AMENDMENT_6", "AMENDMENT_8").replace("amendment 6", "amendment 8").replace("AMENDMENT6_", "AMENDMENT8_"))
+
+QF_CONFIG = r'''
+# Config (fixed).
+import json, os
+MODE = "__MODE__"
+OUT = "/kaggle/working/runs_QWEN3_FULL___SESSION__"
+MODEL = "Qwen/Qwen3-8B"
+TAG = "Qwen3-8B"
+JUDGE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
+K, MIN_VALID, TEMPERATURE, SEED, SEED_MODE, N_CONTROL = 16, 12, 0.7, 0, "engine", 200
+TIME_BUDGET_H = 11.0
+S_PER_ITEM = __SPI__
+LOAD_S = __LOAD__
+GATED = __GATED__
+print(dict(MODE=MODE, model=MODEL, session="__SESSION__"))
+'''
+
+QF_STAGE_HELP = r'''
+# Helpers for the staged runs. The stored terse runs (the selection arm of code / gsm8k / trivia) are copied into /kaggle/working/stored_terse/<tag>__<task>__direct_nothink/ (the layout exp1.py stage_ids expects).
+import shutil
+STORED = "/kaggle/working/stored_terse"
+ID_DIR = os.path.join(OUT, "stage_ids")
+os.makedirs(ID_DIR, exist_ok=True)
+
+
+def put_stored(task):
+    d = os.path.join(STORED, f"{TAG}__{task}__direct_nothink")
+    os.makedirs(d, exist_ok=True)
+    shutil.copyfile(f"/kaggle/working/stored_terse_{task}_samples.jsonl", os.path.join(d, "samples.jsonl"))
+    shutil.copyfile(f"/kaggle/working/stored_terse_{task}_sample_config.json", os.path.join(d, "sample_config.json"))
+    return d
+
+
+def rd(task, style):
+    return os.path.join(OUT, f"{TAG}__{task}__{style}")
+
+
+def est_h(kind, n):
+    return (LOAD_S + n * S_PER_ITEM[kind]) / 3600
+
+
+def base_cmd(task, style, n_steps, extra=()):
+    return [sys.executable, EXP1, "sample", "--model", MODEL, "--task", task, "--out", OUT, "--prompt_style", style, "--n_steps", str(n_steps), "--k", str(K), "--min_valid", str(MIN_VALID),
+            "--temperature", str(TEMPERATURE), "--seed", str(SEED), "--seed_mode", SEED_MODE, "--backend", BACKEND, "--tp", "2", *extra]
+
+
+def health(task, style):
+    h = output_health(load_rows(rd(task, style)))
+    print(f"  output health {task}/{style}: {h}", flush=True)
+    if not h["ok"]:
+        status[f"health {task}/{style}"] = f"STOPPED: fp16 output failure {h}"
+        save_status()
+        zip_outputs()
+        raise RuntimeError(f"STOP - empty replies or NaN log-probabilities ({task}/{style}): {h}")
+
+
+def stage(task, out_dir, ids_path):
+    run_stage(f"stage_ids {task}", ids_path, [sys.executable, EXP1, "stage_ids", "--model", MODEL, "--task", task, "--prompt_style", "direct_nothink", "--out", out_dir,
+                                              "--n_control", str(N_CONTROL), "--seed", str(SEED), "--ids_out", ids_path])
+    return len(json.load(open(ids_path))["ids"]) if os.path.exists(ids_path) else None
+
+
+def staged_cot(task, style, n_steps, pool_steps, ids_path, kind):
+    """`style` run of `task` on the staged ids (--ids_file). n_steps / pool_steps = the item list of the stored runs (code: first 800 of 2000; others: the full list)."""
+    n_ids = len(json.load(open(ids_path))["ids"])
+    lab = f"{style} {task}"
+    marker = os.path.join(rd(task, style), "sample_config.json")
+    if not os.path.exists(marker) and hours_used() + est_h(kind, n_ids) > TIME_BUDGET_H:
+        status[lab] = "NOT STARTED (time budget)"
+        return False
+    extra = ["--ids_file", ids_path] + (["--pool_steps", str(pool_steps)] if pool_steps else [])
+    run_stage(lab, marker, base_cmd(task, style, n_steps, extra))
+    if os.path.exists(os.path.join(rd(task, style), "samples.jsonl")):
+        health(task, style)
+    print(f"  [{hours_used():.2f} h elapsed]", flush=True)
+    return os.path.exists(marker)
+'''
+
+QA_RUN = r'''
+# Session A: PopQA (terse all 2000 -> stage -> think, CoT), TriviaQA (stage from the stored terse run -> CoT), then the judge. Resumable; time-guarded.
+JUDGE_OUT = os.path.join(OUT, "judge")
+IDS = {t: os.path.join(ID_DIR, f"{t}_staged.json") for t in ("popqa", "trivia")}
+# 1) PopQA terse on all items
+lab = "terse popqa"
+mk = os.path.join(rd("popqa", "direct_nothink"), "sample_config.json")
+if not os.path.exists(mk) and hours_used() + est_h("terse", 2000) > TIME_BUDGET_H:
+    status[lab] = "NOT STARTED (time budget)"
+else:
+    run_stage(lab, mk, base_cmd("popqa", "direct_nothink", 2000))
+    if os.path.exists(os.path.join(rd("popqa", "direct_nothink"), "samples.jsonl")):
+        health("popqa", "direct_nothink")
+if os.path.exists(mk):
+    n = stage("popqa", OUT, IDS["popqa"])
+    if n:
+        staged_cot("popqa", "direct_think", 2000, 0, IDS["popqa"], "think")
+        staged_cot("popqa", "cot_nothink", 2000, 0, IDS["popqa"], "cot_popqa")
+# 2) TriviaQA: the selection arm is the stored terse run
+put_stored("trivia")
+n = stage("trivia", STORED, IDS["trivia"])
+if n:
+    staged_cot("trivia", "cot_nothink", 2000, 0, IDS["trivia"], "cot_trivia")
+save_status()
+# 3) Llama judge on the new wrong pairs (only when all four new runs exist); earlier cache = --prev_judge_cache
+need = [rd("popqa", "direct_nothink"), rd("popqa", "direct_think"), rd("popqa", "cot_nothink"), rd("trivia", "cot_nothink")]
+marker = os.path.join(JUDGE_OUT, "judge_cache.json")
+left_min = TIME_BUDGET_H * 60 - hours_used() * 60
+if not all(os.path.exists(os.path.join(d, "sample_config.json")) for d in need):
+    status["judge"] = "NOT STARTED (a sampling run is missing)"
+elif left_min < 25 and not os.path.exists(marker):
+    status["judge"] = "NOT STARTED (time budget)"
+else:
+    run_stage("judge", marker, [sys.executable, EXP1, "judge_trivia", "--roots", OUT, "--model", JUDGE_MODEL, "--judge_backend", "vllm", "--tp", "2", "--out", JUDGE_OUT,
+                                "--pair_subset", "all", "--chunk", "4000", "--max_minutes", str(max(10, left_min - 10)), "--prev_judge_cache", "/kaggle/working/judge_cache_prev.json"])
+save_status()
+print("\nRUN SUMMARY:")
+for task, style in (("popqa", "direct_nothink"), ("popqa", "direct_think"), ("popqa", "cot_nothink"), ("trivia", "cot_nothink")):
+    cp = os.path.join(rd(task, style), "sample_config.json")
+    c = json.load(open(cp)) if os.path.exists(cp) else None
+    print(f"  {TAG}__{task}__{style:15s}", "DONE" if c else "MISSING", (f"items {c['n_steps']} exp1 {c['exp1_sha256'][:12]} vllm {(c.get('versions') or {}).get('vllm')}" if c else ""))
+print("  judge:", "DONE" if os.path.exists(marker) else "MISSING")
+print("FAILED:", failures or "none")
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+QB_RUN = r'''
+# Session B: code and GSM8K: stage from the stored terse runs, then cot_nothink on the staged ids. Resumable; time-guarded. No judge (strict graders).
+IDS = {t: os.path.join(ID_DIR, f"{t}_staged.json") for t in ("code", "gsm8k")}
+LISTS = {"code": (800, 2000), "gsm8k": (1319, 0)}          # (n_steps, pool_steps) of the stored runs' item lists
+for task in ("code", "gsm8k"):
+    put_stored(task)
+    n = stage(task, STORED, IDS[task])
+    if n:
+        staged_cot(task, "cot_nothink", LISTS[task][0], LISTS[task][1], IDS[task], f"cot_{task}")
+save_status()
+print("\nRUN SUMMARY:")
+for task in ("code", "gsm8k"):
+    cp = os.path.join(rd(task, "cot_nothink"), "sample_config.json")
+    c = json.load(open(cp)) if os.path.exists(cp) else None
+    print(f"  {TAG}__{task}__cot_nothink", "DONE" if c else "MISSING", (f"items {c['n_steps']} exp1 {c['exp1_sha256'][:12]} vllm {(c.get('versions') or {}).get('vllm')}" if c else ""))
+print("FAILED:", failures or "none")
+print("STATUS:", json.dumps(status, indent=1))
+zip_outputs()
+'''
+
+
+def _qf_fetch(shas):
+    return (MECH_FETCH.replace("__EXPECTED__", json.dumps(shas, indent=1)).replace("__RULES__", json.dumps(RULE_HASHES, indent=1)).replace("__SMOKE__", "False")
+            .replace("kaggle_upload/blindspot-mech/", "kaggle_upload/blindspot-qwen3/"))
+
+
+if _RULES_OK and any(n in _only for n in QF_NOTEBOOKS) or (_RULES_OK and not _only):
+    _qf_amd = qf_frozen()
+    if not _qf_amd:
+        print("amendment 8 is not frozen: exp1_QWEN3_A / B not built")
+    else:
+        _QS2 = write_qp_upload_dir()
+        _qf_files = {n: h for n, h in _QS2.items() if n not in QP_IDS}          # the pilot id files are not needed by the full-run notebooks
+        for _sess, _intro, _run, _spi, _gated in (("A", QA_INTRO, QA_RUN, QF_S_PER_ITEM["A"], ["meta-llama/Llama-3.1-8B-Instruct"]), ("B", QB_INTRO, QB_RUN, QF_S_PER_ITEM["B"], [])):
+            save(f"exp1_QWEN3_{_sess}.ipynb", [
+                md(_intro),
+                md("## 1. Input check: find the dataset files, verify sha256, copy to /kaggle/working (stops on any mismatch)"), code(_qf_fetch(_qf_files)),
+                md("## 2. Amendment check: amendment 8 must be frozen (stops otherwise)"), code(QF_AMENDMENT_CHECK.replace("__AMD__", _qf_amd)),
+                md("## 3. Install"), code(P1_INSTALL),
+                md("## 4. Config (fixed) and Hugging Face token"),
+                code(QF_CONFIG.replace("__MODE__", f"QWEN3_{_sess}").replace("__SESSION__", _sess).replace("__SPI__", json.dumps(_spi)).replace("__LOAD__", str(QF_LOAD_S)).replace("__GATED__", json.dumps(_gated))),
+                code(MECH_TOKEN),
+                md("## 5. Helpers"), code(MECH_COMMON),
+                md("## 6. Reply-shape helpers and fp16 output health"), code(MECH_REASON),
+                md("## 7. Staging helpers"), code(QF_STAGE_HELP),
+                md("## 8. Runs (resumable, time-guarded)"), code(_run),
+            ])

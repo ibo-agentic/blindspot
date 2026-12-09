@@ -96,7 +96,7 @@ except ValueError:
 man = open(os.path.join(DS, "MANIFEST.txt"), encoding="utf-8").read()
 for n in ("exp1.py", "popqa_pilot_ids.json", "cruxeval_pilot_ids.json", "trivia_pilot_ids.json"):
     check(f"manifest lists the sha256 of {n}", sha(os.path.join(DS, n)) in man)
-check("dataset folder holds exactly the 4 files + MANIFEST", sorted(os.listdir(DS)) == sorted(["exp1.py", "popqa_pilot_ids.json", "cruxeval_pilot_ids.json", "trivia_pilot_ids.json", "MANIFEST.txt"]))
+check("dataset folder holds the 4 pilot files + MANIFEST (amendment 8 added the full-run files)", {"exp1.py", "popqa_pilot_ids.json", "cruxeval_pilot_ids.json", "trivia_pilot_ids.json", "MANIFEST.txt"} <= set(os.listdir(DS)))
 for t in ("popqa", "cruxeval", "trivia"):
     j = json.load(open(os.path.join(DS, f"{t}_pilot_ids.json")))
     check(f"{t} ids: 40 unique ids, keys limited to task/pool_steps/seed/note/ids", len(j["ids"]) == len(set(j["ids"])) == 40 and set(j) <= {"task", "pool_steps", "seed", "note", "ids"} and all(isinstance(i, str) for i in j["ids"]))
@@ -129,6 +129,7 @@ tmp_exp1 = os.path.join(ns["OUT"], "exp1.py")
 open(tmp_exp1, "w").write("print('hello')")
 common_src = common_src.replace('EXP1 = "/kaggle/working/exp1.py"', f'EXP1 = {tmp_exp1!r}')
 exec(common_src, ns)
+ns["wait_gpu_free"] = lambda *a, **k: None          # no GPU polling in the dry run
 exec(stage_src, ns)
 marker = os.path.join(ns["OUT"], "done")
 script = os.path.join(ns["OUT"], "fake_exp1.py")
