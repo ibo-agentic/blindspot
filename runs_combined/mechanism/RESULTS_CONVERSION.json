@@ -1,0 +1,2996 @@
+{
+ "boot": 2000,
+ "seed": 1,
+ "A_rows": [
+  {
+   "model": "Qwen2.5",
+   "task": "code",
+   "n_selected": 95,
+   "n_reachable": 95,
+   "n_converted": 85,
+   "reach": 100.0,
+   "reach_ci": [
+    100.0,
+    100.0
+   ],
+   "conv": 89.47368421052632,
+   "conv_ci": [
+    83.14606741573034,
+    94.84536082474226
+   ],
+   "repaired": 87.36842105263159
+  },
+  {
+   "model": "Qwen2.5",
+   "task": "strings",
+   "n_selected": 49,
+   "n_reachable": 42,
+   "n_converted": 32,
+   "reach": 85.71428571428571,
+   "reach_ci": [
+    75.92432950191571,
+    94.23076923076923
+   ],
+   "conv": 76.19047619047619,
+   "conv_ci": [
+    62.85434173669467,
+    87.5
+   ],
+   "repaired": 65.3061224489796
+  },
+  {
+   "model": "Qwen2.5",
+   "task": "lists",
+   "n_selected": 63,
+   "n_reachable": 59,
+   "n_converted": 45,
+   "reach": 93.65079365079364,
+   "reach_ci": [
+    87.71862348178138,
+    98.50746268656717
+   ],
+   "conv": 76.27118644067797,
+   "conv_ci": [
+    65.95623791102514,
+    85.5072463768116
+   ],
+   "repaired": 61.904761904761905
+  },
+  {
+   "model": "Qwen2.5",
+   "task": "gsm8k",
+   "n_selected": 214,
+   "n_reachable": 204,
+   "n_converted": 191,
+   "reach": 95.32710280373831,
+   "reach_ci": [
+    92.27451218972612,
+    97.87256581319869
+   ],
+   "conv": 93.62745098039215,
+   "conv_ci": [
+    90.14778325123153,
+    96.74418604651163
+   ],
+   "repaired": 87.85046728971963
+  },
+  {
+   "model": "Qwen2.5",
+   "task": "cruxeval",
+   "n_selected": 32,
+   "n_reachable": 26,
+   "n_converted": 15,
+   "reach": 81.25,
+   "reach_ci": [
+    66.66666666666666,
+    93.94385026737966
+   ],
+   "conv": 57.692307692307686,
+   "conv_ci": [
+    38.095238095238095,
+    76.67307692307689
+   ],
+   "repaired": 50.0
+  },
+  {
+   "model": "Qwen2.5",
+   "task": "trivia",
+   "n_selected": 159,
+   "n_reachable": 90,
+   "n_converted": 40,
+   "reach": 56.60377358490566,
+   "reach_ci": [
+    48.948202959830866,
+    64.33230493630573
+   ],
+   "conv": 44.44444444444444,
+   "conv_ci": [
+    34.06534954407295,
+    54.71747765640516
+   ],
+   "repaired": 26.41509433962264
+  },
+  {
+   "model": "Qwen2.5",
+   "task": "popqa",
+   "n_selected": 98,
+   "n_reachable": 28,
+   "n_converted": 12,
+   "reach": 28.57142857142857,
+   "reach_ci": [
+    20.0,
+    38.04477225672878
+   ],
+   "conv": 42.857142857142854,
+   "conv_ci": [
+    24.137931034482758,
+    62.06896551724138
+   ],
+   "repaired": 9.183673469387756
+  },
+  {
+   "model": "Llama",
+   "task": "code",
+   "n_selected": 15,
+   "n_reachable": 15,
+   "n_converted": 13,
+   "reach": 100.0,
+   "reach_ci": [
+    100.0,
+    100.0
+   ],
+   "conv": 86.66666666666667,
+   "conv_ci": [
+    66.66666666666666,
+    100.0
+   ],
+   "repaired": 80.0
+  },
+  {
+   "model": "Llama",
+   "task": "strings",
+   "n_selected": 31,
+   "n_reachable": 28,
+   "n_converted": 19,
+   "reach": 90.32258064516128,
+   "reach_ci": [
+    79.1642441860465,
+    100.0
+   ],
+   "conv": 67.85714285714286,
+   "conv_ci": [
+    50.0,
+    85.71428571428571
+   ],
+   "repaired": 54.83870967741935
+  },
+  {
+   "model": "Llama",
+   "task": "lists",
+   "n_selected": 34,
+   "n_reachable": 31,
+   "n_converted": 20,
+   "reach": 91.17647058823529,
+   "reach_ci": [
+    82.35294117647058,
+    100.0
+   ],
+   "conv": 64.51612903225806,
+   "conv_ci": [
+    47.05882352941176,
+    79.41176470588235
+   ],
+   "repaired": 64.70588235294117
+  },
+  {
+   "model": "Llama",
+   "task": "gsm8k",
+   "n_selected": 72,
+   "n_reachable": 71,
+   "n_converted": 68,
+   "reach": 98.61111111111111,
+   "reach_ci": [
+    95.34792877906978,
+    100.0
+   ],
+   "conv": 95.77464788732394,
+   "conv_ci": [
+    90.41095890410958,
+    100.0
+   ],
+   "repaired": 91.66666666666666
+  },
+  {
+   "model": "Llama",
+   "task": "cruxeval",
+   "n_selected": 59,
+   "n_reachable": 48,
+   "n_converted": 31,
+   "reach": 81.35593220338984,
+   "reach_ci": [
+    70.83333333333334,
+    91.22807017543859
+   ],
+   "conv": 64.58333333333334,
+   "conv_ci": [
+    51.062744246634814,
+    77.78455284552842
+   ],
+   "repaired": 52.54237288135594
+  },
+  {
+   "model": "Llama",
+   "task": "trivia",
+   "n_selected": 59,
+   "n_reachable": 39,
+   "n_converted": 14,
+   "reach": 66.10169491525424,
+   "reach_ci": [
+    53.44827586206896,
+    77.41935483870968
+   ],
+   "conv": 35.8974358974359,
+   "conv_ci": [
+    21.21212121212121,
+    51.28205128205128
+   ],
+   "repaired": 27.11864406779661
+  },
+  {
+   "model": "Llama",
+   "task": "popqa",
+   "n_selected": 118,
+   "n_reachable": 27,
+   "n_converted": 8,
+   "reach": 22.88135593220339,
+   "reach_ci": [
+    15.602674214327541,
+    30.8411214953271
+   ],
+   "conv": 29.629629629629626,
+   "conv_ci": [
+    12.5,
+    47.83043478260867
+   ],
+   "repaired": 5.084745762711865
+  }
+ ],
+ "A_pooled": {
+  "Qwen2.5": {
+   "computing": {
+    "reach": {
+     "value": 91.18843643376353,
+     "ci": [
+      87.24897969586432,
+      94.59756165971
+     ]
+    },
+    "conv": {
+     "value": 78.65102110287607,
+     "ci": [
+      73.64574479653577,
+      83.45682952894008
+     ]
+    },
+    "rep": {
+     "value": 70.48595453921853,
+     "ci": [
+      65.32229050770965,
+      75.8856396259415
+     ]
+    }
+   },
+   "trivia": {
+    "reach": {
+     "value": 56.60377358490566,
+     "ci": [
+      48.948202959830866,
+      64.33230493630573
+     ]
+    },
+    "conv": {
+     "value": 44.44444444444444,
+     "ci": [
+      34.06534954407295,
+      54.71747765640516
+     ]
+    },
+    "rep": {
+     "value": 26.41509433962264,
+     "ci": [
+      19.630614783989017,
+      33.55263157894737
+     ]
+    }
+   },
+   "popqa": {
+    "reach": {
+     "value": 28.57142857142857,
+     "ci": [
+      20.0,
+      38.04477225672878
+     ]
+    },
+    "conv": {
+     "value": 42.857142857142854,
+     "ci": [
+      24.137931034482758,
+      62.06896551724138
+     ]
+    },
+    "rep": {
+     "value": 9.183673469387756,
+     "ci": [
+      3.635544635544635,
+      15.21790890269151
+     ]
+    }
+   }
+  },
+  "Llama": {
+   "computing": {
+    "reach": {
+     "value": 92.29321890957951,
+     "ci": [
+      88.7889781044636,
+      95.79788280681468
+     ]
+    },
+    "conv": {
+     "value": 75.87958395534497,
+     "ci": [
+      69.09868034447823,
+      82.23120722519846
+     ]
+    },
+    "rep": {
+     "value": 68.75072631567663,
+     "ci": [
+      61.55800315021792,
+      75.3495895478301
+     ]
+    }
+   },
+   "trivia": {
+    "reach": {
+     "value": 66.10169491525424,
+     "ci": [
+      53.44827586206896,
+      77.41935483870968
+     ]
+    },
+    "conv": {
+     "value": 35.8974358974359,
+     "ci": [
+      21.21212121212121,
+      51.28205128205128
+     ]
+    },
+    "rep": {
+     "value": 27.11864406779661,
+     "ci": [
+      16.666666666666664,
+      38.18181818181819
+     ]
+    }
+   },
+   "popqa": {
+    "reach": {
+     "value": 22.88135593220339,
+     "ci": [
+      15.602674214327541,
+      30.8411214953271
+     ]
+    },
+    "conv": {
+     "value": 29.629629629629626,
+     "ci": [
+      12.5,
+      47.83043478260867
+     ]
+    },
+    "rep": {
+     "value": 5.084745762711865,
+     "ci": [
+      1.63901106224177,
+      9.09264399722414
+     ]
+    }
+   }
+  },
+  "pooled": {
+   "computing": {
+    "reach": {
+     "value": 91.74082767167152,
+     "ci": [
+      89.22141349952338,
+      94.10954861469713
+     ]
+    },
+    "conv": {
+     "value": 77.26530252911053,
+     "ci": [
+      72.82035829826476,
+      81.38741570141393
+     ]
+    },
+    "rep": {
+     "value": 69.61834042744758,
+     "ci": [
+      64.97961773878954,
+      73.93950111146394
+     ]
+    }
+   },
+   "trivia": {
+    "reach": {
+     "value": 61.35273425007994,
+     "ci": [
+      54.22811164771368,
+      68.40833280368274
+     ]
+    },
+    "conv": {
+     "value": 40.17094017094017,
+     "ci": [
+      31.20422522293976,
+      49.35312523263604
+     ]
+    },
+    "rep": {
+     "value": 26.766869203709625,
+     "ci": [
+      20.629351136002928,
+      33.66976974589403
+     ]
+    }
+   },
+   "popqa": {
+    "reach": {
+     "value": 25.726392251815977,
+     "ci": [
+      20.11441163003663,
+      31.74059073256783
+     ]
+    },
+    "conv": {
+     "value": 36.24338624338625,
+     "ci": [
+      23.763536953242834,
+      48.965841675936225
+     ]
+    },
+    "rep": {
+     "value": 7.1342096160498105,
+     "ci": [
+      3.9430018016715183,
+      10.745429169649135
+     ]
+    }
+   }
+  }
+ },
+ "sample_counts": {
+  "Qwen2.5|code": {
+   "selected": 95,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 1520
+  },
+  "Qwen2.5|strings": {
+   "selected": 49,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 784
+  },
+  "Qwen2.5|lists": {
+   "selected": 63,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 1008
+  },
+  "Qwen2.5|gsm8k": {
+   "selected": 214,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 3424
+  },
+  "Qwen2.5|cruxeval": {
+   "selected": 32,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 512
+  },
+  "Qwen2.5|trivia": {
+   "selected": 159,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 2544
+  },
+  "Qwen2.5|popqa": {
+   "selected": 98,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 1568
+  },
+  "Llama|code": {
+   "selected": 15,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 240
+  },
+  "Llama|strings": {
+   "selected": 31,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 496
+  },
+  "Llama|lists": {
+   "selected": 34,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 544
+  },
+  "Llama|gsm8k": {
+   "selected": 72,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 1152
+  },
+  "Llama|cruxeval": {
+   "selected": 59,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 944
+  },
+  "Llama|trivia": {
+   "selected": 59,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 944
+  },
+  "Llama|popqa": {
+   "selected": 118,
+   "min": 16,
+   "median": 16.0,
+   "max": 16,
+   "total": 1888
+  }
+ },
+ "B": {
+  "G_conv (computing - TriviaQA)": {
+   "pooled": 37.09436235817035,
+   "pooled_ci": [
+    26.7331748644837,
+    46.79848263844363
+   ],
+   "families": {
+    "Qwen2.5": {
+     "point": 34.20657665843163,
+     "ci": [
+      22.758958044643528,
+      45.52776850705102
+     ]
+    },
+    "Llama": {
+     "point": 39.98214805790908,
+     "ci": [
+      22.901888263021366,
+      56.20201462182941
+     ]
+    }
+   },
+   "label": "domain effect beyond reachability"
+  },
+  "G_tp (TriviaQA - PopQA)": {
+   "pooled": 3.9275539275539284,
+   "pooled_ci": [
+    -11.712589160786502,
+    20.373199016376176
+   ],
+   "families": {
+    "Qwen2.5": {
+     "point": 1.5873015873015872,
+     "ci": [
+      -19.300540979708305,
+      23.093265369168982
+     ]
+    },
+    "Llama": {
+     "point": 6.26780626780627,
+     "ci": [
+      -16.273656597026164,
+      30.62705176767676
+     ]
+    }
+   },
+   "label": "reachability ladder (no extra domain effect shown)"
+  }
+ },
+ "A_finished_only": {
+  "rows": [
+   {
+    "model": "Qwen2.5",
+    "task": "code",
+    "n_selected": 95,
+    "n_reachable": 95,
+    "n_converted": 85,
+    "reach": 100.0,
+    "reach_ci": [
+     100.0,
+     100.0
+    ],
+    "conv": 89.47368421052632,
+    "conv_ci": [
+     82.97872340425532,
+     94.95075757575758
+    ],
+    "repaired": 87.36842105263159
+   },
+   {
+    "model": "Qwen2.5",
+    "task": "strings",
+    "n_selected": 49,
+    "n_reachable": 42,
+    "n_converted": 32,
+    "reach": 85.71428571428571,
+    "reach_ci": [
+     76.0,
+     94.28706199460916
+    ],
+    "conv": 76.19047619047619,
+    "conv_ci": [
+     62.85548172757475,
+     87.88419913419911
+    ],
+    "repaired": 65.3061224489796
+   },
+   {
+    "model": "Qwen2.5",
+    "task": "lists",
+    "n_selected": 63,
+    "n_reachable": 59,
+    "n_converted": 45,
+    "reach": 93.65079365079364,
+    "reach_ci": [
+     87.5,
+     98.52941176470588
+    ],
+    "conv": 76.27118644067797,
+    "conv_ci": [
+     66.19479589400812,
+     85.96578947368421
+    ],
+    "repaired": 61.904761904761905
+   },
+   {
+    "model": "Qwen2.5",
+    "task": "gsm8k",
+    "n_selected": 214,
+    "n_reachable": 204,
+    "n_converted": 191,
+    "reach": 95.32710280373831,
+    "reach_ci": [
+     92.43647696045242,
+     97.87278929885986
+    ],
+    "conv": 93.62745098039215,
+    "conv_ci": [
+     89.94588744588744,
+     96.66706161137441
+    ],
+    "repaired": 87.85046728971963
+   },
+   {
+    "model": "Qwen2.5",
+    "task": "cruxeval",
+    "n_selected": 32,
+    "n_reachable": 26,
+    "n_converted": 15,
+    "reach": 81.25,
+    "reach_ci": [
+     66.66666666666666,
+     93.75
+    ],
+    "conv": 57.692307692307686,
+    "conv_ci": [
+     38.095238095238095,
+     76.19047619047619
+    ],
+    "repaired": 50.0
+   },
+   {
+    "model": "Qwen2.5",
+    "task": "trivia",
+    "n_selected": 156,
+    "n_reachable": 87,
+    "n_converted": 40,
+    "reach": 55.769230769230774,
+    "reach_ci": [
+     48.0736301369863,
+     63.698756976154236
+    ],
+    "conv": 45.97701149425287,
+    "conv_ci": [
+     35.35353535353536,
+     56.25332446808508
+    ],
+    "repaired": 26.923076923076923
+   },
+   {
+    "model": "Qwen2.5",
+    "task": "popqa",
+    "n_selected": 98,
+    "n_reachable": 28,
+    "n_converted": 12,
+    "reach": 28.57142857142857,
+    "reach_ci": [
+     19.791061046511626,
+     37.36291486291486
+    ],
+    "conv": 42.857142857142854,
+    "conv_ci": [
+     24.0,
+     61.768207282913146
+    ],
+    "repaired": 9.183673469387756
+   },
+   {
+    "model": "Llama",
+    "task": "code",
+    "n_selected": 14,
+    "n_reachable": 14,
+    "n_converted": 12,
+    "reach": 100.0,
+    "reach_ci": [
+     100.0,
+     100.0
+    ],
+    "conv": 85.71428571428571,
+    "conv_ci": [
+     63.63636363636363,
+     100.0
+    ],
+    "repaired": 85.71428571428571
+   },
+   {
+    "model": "Llama",
+    "task": "strings",
+    "n_selected": 31,
+    "n_reachable": 28,
+    "n_converted": 19,
+    "reach": 90.32258064516128,
+    "reach_ci": [
+     79.16666666666666,
+     100.0
+    ],
+    "conv": 67.85714285714286,
+    "conv_ci": [
+     50.0,
+     85.18518518518519
+    ],
+    "repaired": 54.83870967741935
+   },
+   {
+    "model": "Llama",
+    "task": "lists",
+    "n_selected": 34,
+    "n_reachable": 31,
+    "n_converted": 20,
+    "reach": 91.17647058823529,
+    "reach_ci": [
+     81.48148148148148,
+     100.0
+    ],
+    "conv": 64.51612903225806,
+    "conv_ci": [
+     46.42857142857143,
+     80.55555555555556
+    ],
+    "repaired": 64.70588235294117
+   },
+   {
+    "model": "Llama",
+    "task": "gsm8k",
+    "n_selected": 72,
+    "n_reachable": 71,
+    "n_converted": 68,
+    "reach": 98.61111111111111,
+    "reach_ci": [
+     95.31204044117646,
+     100.0
+    ],
+    "conv": 95.77464788732394,
+    "conv_ci": [
+     90.7388888888889,
+     100.0
+    ],
+    "repaired": 91.66666666666666
+   },
+   {
+    "model": "Llama",
+    "task": "cruxeval",
+    "n_selected": 58,
+    "n_reachable": 48,
+    "n_converted": 31,
+    "reach": 82.75862068965517,
+    "reach_ci": [
+     72.72727272727273,
+     92.3076923076923
+    ],
+    "conv": 64.58333333333334,
+    "conv_ci": [
+     50.0,
+     78.12642045454544
+    ],
+    "repaired": 53.44827586206896
+   },
+   {
+    "model": "Llama",
+    "task": "trivia",
+    "n_selected": 45,
+    "n_reachable": 30,
+    "n_converted": 13,
+    "reach": 66.66666666666666,
+    "reach_ci": [
+     52.38095238095239,
+     80.48780487804879
+    ],
+    "conv": 43.333333333333336,
+    "conv_ci": [
+     25.786290322580648,
+     62.5
+    ],
+    "repaired": 35.55555555555556
+   },
+   {
+    "model": "Llama",
+    "task": "popqa",
+    "n_selected": 89,
+    "n_reachable": 21,
+    "n_converted": 8,
+    "reach": 23.595505617977526,
+    "reach_ci": [
+     14.998563218390803,
+     32.46834415584415
+    ],
+    "conv": 38.095238095238095,
+    "conv_ci": [
+     17.647058823529413,
+     60.0
+    ],
+    "repaired": 6.741573033707865
+   }
+  ],
+  "pooled": {
+   "Qwen2.5": {
+    "computing": {
+     "reach": {
+      "value": 91.18843643376353,
+      "ci": [
+       87.56642003086831,
+       94.72193556087647
+      ]
+     },
+     "conv": {
+      "value": 78.65102110287607,
+      "ci": [
+       73.52314825070745,
+       83.70804405784746
+      ]
+     },
+     "rep": {
+      "value": 70.48595453921853,
+      "ci": [
+       65.18078584226875,
+       75.76418242162795
+      ]
+     }
+    },
+    "trivia": {
+     "reach": {
+      "value": 55.769230769230774,
+      "ci": [
+       48.0736301369863,
+       63.698756976154236
+      ]
+     },
+     "conv": {
+      "value": 45.97701149425287,
+      "ci": [
+       35.35353535353536,
+       56.25332446808508
+      ]
+     },
+     "rep": {
+      "value": 26.923076923076923,
+      "ci": [
+       20.12551507265235,
+       33.93996569468267
+      ]
+     }
+    },
+    "popqa": {
+     "reach": {
+      "value": 28.57142857142857,
+      "ci": [
+       19.791061046511626,
+       37.36291486291486
+      ]
+     },
+     "conv": {
+      "value": 42.857142857142854,
+      "ci": [
+       24.0,
+       61.768207282913146
+      ]
+     },
+     "rep": {
+      "value": 9.183673469387756,
+      "ci": [
+       3.8092224231464744,
+       15.053763440860216
+      ]
+     }
+    }
+   },
+   "Llama": {
+    "computing": {
+     "reach": {
+      "value": 92.57375660683257,
+      "ci": [
+       88.8890195685383,
+       95.83337326598198
+      ]
+     },
+     "conv": {
+      "value": 75.68910776486878,
+      "ci": [
+       68.61719488059666,
+       82.24384311731086
+      ]
+     },
+     "rep": {
+      "value": 70.07476405467636,
+      "ci": [
+       63.0325485120941,
+       77.09508512499895
+      ]
+     }
+    },
+    "trivia": {
+     "reach": {
+      "value": 66.66666666666666,
+      "ci": [
+       52.38095238095239,
+       80.48780487804879
+      ]
+     },
+     "conv": {
+      "value": 43.333333333333336,
+      "ci": [
+       25.786290322580648,
+       62.5
+      ]
+     },
+     "rep": {
+      "value": 35.55555555555556,
+      "ci": [
+       21.62162162162162,
+       49.057461406518
+      ]
+     }
+    },
+    "popqa": {
+     "reach": {
+      "value": 23.595505617977526,
+      "ci": [
+       14.998563218390803,
+       32.46834415584415
+      ]
+     },
+     "conv": {
+      "value": 38.095238095238095,
+      "ci": [
+       17.647058823529413,
+       60.0
+      ]
+     },
+     "rep": {
+      "value": 6.741573033707865,
+      "ci": [
+       2.127659574468085,
+       12.12373737373736
+      ]
+     }
+    }
+   },
+   "pooled": {
+    "computing": {
+     "reach": {
+      "value": 91.88109652029806,
+      "ci": [
+       89.29696080753303,
+       94.27081030982536
+      ]
+     },
+     "conv": {
+      "value": 77.17006443387243,
+      "ci": [
+       72.71205148091732,
+       81.49326473405011
+      ]
+     },
+     "rep": {
+      "value": 70.28035929694745,
+      "ci": [
+       66.00833658623709,
+       74.66926732226995
+      ]
+     }
+    },
+    "trivia": {
+     "reach": {
+      "value": 61.21794871794872,
+      "ci": [
+       52.86926781385053,
+       68.94846750445855
+      ]
+     },
+     "conv": {
+      "value": 44.6551724137931,
+      "ci": [
+       34.41074364557412,
+       54.612295465170625
+      ]
+     },
+     "rep": {
+      "value": 31.23931623931624,
+      "ci": [
+       24.093371279837346,
+       39.07395060296845
+      ]
+     }
+    },
+    "popqa": {
+     "reach": {
+      "value": 26.08346709470305,
+      "ci": [
+       19.61497243326822,
+       32.39719556763231
+      ]
+     },
+     "conv": {
+      "value": 40.476190476190474,
+      "ci": [
+       26.876750700280112,
+       54.02070203081231
+      ]
+     },
+     "rep": {
+      "value": 7.96262325154781,
+      "ci": [
+       4.393242145342985,
+       11.853055798368299
+      ]
+     }
+    }
+   }
+  },
+  "B_labels_not_used": {
+   "G_conv (computing - TriviaQA)": {
+    "pooled": 32.514892020079316,
+    "pooled_ci": [
+     21.560506582686262,
+     43.34277791140324
+    ],
+    "families": {
+     "Qwen2.5": {
+      "point": 32.6740096086232,
+      "ci": [
+       21.51953678007009,
+       44.24394546832482
+      ]
+     },
+     "Llama": {
+      "point": 32.355774431535444,
+      "ci": [
+       13.17826453036318,
+       51.3507600315323
+      ]
+     }
+    },
+    "label": "domain effect beyond reachability"
+   },
+   "G_tp (TriviaQA - PopQA)": {
+    "pooled": 4.178981937602627,
+    "pooled_ci": [
+     -13.026757283391888,
+     21.745921702176
+    ],
+    "families": {
+     "Qwen2.5": {
+      "point": 3.1198686371100184,
+      "ci": [
+       -18.576508169250104,
+       24.026744969008373
+      ]
+     },
+     "Llama": {
+      "point": 5.238095238095242,
+      "ci": [
+       -22.411792429581798,
+       33.65665584415583
+      ]
+     }
+    },
+    "label": "reachability ladder (no extra domain effect shown)"
+   }
+  }
+ },
+ "A_trivia_default": {
+  "pooled": {
+   "Qwen2.5": {
+    "computing": {
+     "reach": {
+      "value": 91.18843643376353,
+      "ci": [
+       87.38140671128222,
+       94.3511605147996
+      ]
+     },
+     "conv": {
+      "value": 78.65102110287607,
+      "ci": [
+       73.1514166134902,
+       83.62944766044212
+      ]
+     },
+     "rep": {
+      "value": 70.48595453921853,
+      "ci": [
+       65.04415916178795,
+       75.63785250133503
+      ]
+     }
+    },
+    "trivia": {
+     "reach": {
+      "value": 48.148148148148145,
+      "ci": [
+       38.947135537959944,
+       57.79928944054685
+      ]
+     },
+     "conv": {
+      "value": 51.92307692307693,
+      "ci": [
+       38.17965367965368,
+       65.79367301231801
+      ]
+     },
+     "rep": {
+      "value": 24.074074074074073,
+      "ci": [
+       16.345663265306122,
+       32.6530612244898
+      ]
+     }
+    },
+    "popqa": {
+     "reach": {
+      "value": 28.57142857142857,
+      "ci": [
+       19.624644453474197,
+       37.5
+      ]
+     },
+     "conv": {
+      "value": 42.857142857142854,
+      "ci": [
+       25.0,
+       62.079741379310285
+      ]
+     },
+     "rep": {
+      "value": 9.183673469387756,
+      "ci": [
+       3.9594253543001363,
+       15.294417767106841
+      ]
+     }
+    }
+   },
+   "Llama": {
+    "computing": {
+     "reach": {
+      "value": 92.29321890957951,
+      "ci": [
+       88.68953376977987,
+       95.67658915411785
+      ]
+     },
+     "conv": {
+      "value": 75.87958395534497,
+      "ci": [
+       68.8871652255615,
+       82.5800811271527
+      ]
+     },
+     "rep": {
+      "value": 68.75072631567663,
+      "ci": [
+       61.485179860776576,
+       75.68407429958806
+      ]
+     }
+    },
+    "trivia": {
+     "reach": {
+      "value": 66.10169491525424,
+      "ci": [
+       53.57017102615694,
+       78.57142857142857
+      ]
+     },
+     "conv": {
+      "value": 35.8974358974359,
+      "ci": [
+       21.21212121212121,
+       51.42857142857142
+      ]
+     },
+     "rep": {
+      "value": 27.11864406779661,
+      "ci": [
+       16.127592165898616,
+       39.1357804704205
+      ]
+     }
+    },
+    "popqa": {
+     "reach": {
+      "value": 22.88135593220339,
+      "ci": [
+       15.254237288135593,
+       30.50965160075329
+      ]
+     },
+     "conv": {
+      "value": 29.629629629629626,
+      "ci": [
+       13.628787878787879,
+       47.61904761904761
+      ]
+     },
+     "rep": {
+      "value": 5.084745762711865,
+      "ci": [
+       1.6663223140495866,
+       9.483784893267645
+      ]
+     }
+    }
+   },
+   "pooled": {
+    "computing": {
+     "reach": {
+      "value": 91.74082767167152,
+      "ci": [
+       89.26283848237095,
+       94.02404129092587
+      ]
+     },
+     "conv": {
+      "value": 77.26530252911053,
+      "ci": [
+       72.91037923211549,
+       81.42143792034156
+      ]
+     },
+     "rep": {
+      "value": 69.61834042744758,
+      "ci": [
+       65.20710313038302,
+       74.14834412510056
+      ]
+     }
+    },
+    "trivia": {
+     "reach": {
+      "value": 57.12492153170119,
+      "ci": [
+       49.29616518453044,
+       64.79602464987777
+      ]
+     },
+     "conv": {
+      "value": 43.91025641025641,
+      "ci": [
+       33.92048101453026,
+       54.07060684244009
+      ]
+     },
+     "rep": {
+      "value": 25.596359070935343,
+      "ci": [
+       18.95219658659924,
+       32.66175923959218
+      ]
+     }
+    },
+    "popqa": {
+     "reach": {
+      "value": 25.726392251815977,
+      "ci": [
+       20.008009040880502,
+       31.731563647490812
+      ]
+     },
+     "conv": {
+      "value": 36.24338624338625,
+      "ci": [
+       23.561369899845396,
+       49.61754157086637
+      ]
+     },
+     "rep": {
+      "value": 7.1342096160498105,
+      "ci": [
+       4.005679215450619,
+       10.881251901320784
+      ]
+     }
+    }
+   }
+  },
+  "B_labels_not_used": {
+   "G_conv (computing - TriviaQA)": {
+    "pooled": 33.35504611885411,
+    "pooled_ci": [
+     22.274801437569874,
+     43.98321057172363
+    ],
+    "families": {
+     "Qwen2.5": {
+      "point": 26.727944179799145,
+      "ci": [
+       11.843089435641378,
+       40.84278440607247
+      ]
+     },
+     "Llama": {
+      "point": 39.98214805790908,
+      "ci": [
+       22.740964914317082,
+       55.80279642924961
+      ]
+     }
+    },
+    "label": "domain effect beyond reachability"
+   },
+   "G_tp (TriviaQA - PopQA)": {
+    "pooled": 7.666870166870165,
+    "pooled_ci": [
+     -8.644108774427927,
+     23.331459496796615
+    ],
+    "families": {
+     "Qwen2.5": {
+      "point": 9.065934065934073,
+      "ci": [
+       -14.929431216931224,
+       32.4150761828388
+      ]
+     },
+     "Llama": {
+      "point": 6.26780626780627,
+      "ci": [
+       -16.826047935804034,
+       28.487012987012978
+      ]
+     }
+    },
+    "label": "reachability ladder (no extra domain effect shown)"
+   }
+  }
+ },
+ "C_abstention": {
+  "Qwen2.5|code": {
+   "broken": {
+    "items": 95,
+    "low_valid_items": 0,
+    "samples_9_16": 760,
+    "unparseable_share": 0.0,
+    "truncated_share": 0.0
+   },
+   "not_broken": {
+    "items": 0,
+    "low_valid_items": 0,
+    "samples_9_16": 0,
+    "unparseable_share": NaN,
+    "truncated_share": NaN
+   }
+  },
+  "Qwen2.5|strings": {
+   "broken": {
+    "items": 49,
+    "low_valid_items": 0,
+    "samples_9_16": 392,
+    "unparseable_share": 0.0,
+    "truncated_share": 0.0
+   },
+   "not_broken": {
+    "items": 0,
+    "low_valid_items": 0,
+    "samples_9_16": 0,
+    "unparseable_share": NaN,
+    "truncated_share": NaN
+   }
+  },
+  "Qwen2.5|lists": {
+   "broken": {
+    "items": 63,
+    "low_valid_items": 0,
+    "samples_9_16": 504,
+    "unparseable_share": 0.7936507936507936,
+    "truncated_share": 0.0
+   },
+   "not_broken": {
+    "items": 0,
+    "low_valid_items": 0,
+    "samples_9_16": 0,
+    "unparseable_share": NaN,
+    "truncated_share": NaN
+   }
+  },
+  "Qwen2.5|gsm8k": {
+   "broken": {
+    "items": 204,
+    "low_valid_items": 0,
+    "samples_9_16": 1632,
+    "unparseable_share": 0.061274509803921566,
+    "truncated_share": 0.0
+   },
+   "not_broken": {
+    "items": 10,
+    "low_valid_items": 0,
+    "samples_9_16": 80,
+    "unparseable_share": 0.0,
+    "truncated_share": 0.0
+   }
+  },
+  "Qwen2.5|cruxeval": {
+   "broken": {
+    "items": 31,
+    "low_valid_items": 0,
+    "samples_9_16": 248,
+    "unparseable_share": 0.4032258064516129,
+    "truncated_share": 0.4032258064516129
+   },
+   "not_broken": {
+    "items": 1,
+    "low_valid_items": 0,
+    "samples_9_16": 8,
+    "unparseable_share": 0.0,
+    "truncated_share": 0.0
+   }
+  },
+  "Qwen2.5|trivia": {
+   "broken": {
+    "items": 133,
+    "low_valid_items": 3,
+    "samples_9_16": 1064,
+    "unparseable_share": 1.8796992481203008,
+    "truncated_share": 0.0
+   },
+   "not_broken": {
+    "items": 26,
+    "low_valid_items": 0,
+    "samples_9_16": 208,
+    "unparseable_share": 0.9615384615384616,
+    "truncated_share": 0.0
+   }
+  },
+  "Qwen2.5|popqa": {
+   "broken": {
+    "items": 71,
+    "low_valid_items": 0,
+    "samples_9_16": 568,
+    "unparseable_share": 0.35211267605633806,
+    "truncated_share": 0.0
+   },
+   "not_broken": {
+    "items": 27,
+    "low_valid_items": 0,
+    "samples_9_16": 216,
+    "unparseable_share": 0.9259259259259258,
+    "truncated_share": 0.0
+   }
+  },
+  "Llama|code": {
+   "broken": {
+    "items": 15,
+    "low_valid_items": 1,
+    "samples_9_16": 120,
+    "unparseable_share": 4.166666666666666,
+    "truncated_share": 1.6666666666666667
+   },
+   "not_broken": {
+    "items": 0,
+    "low_valid_items": 0,
+    "samples_9_16": 0,
+    "unparseable_share": NaN,
+    "truncated_share": NaN
+   }
+  },
+  "Llama|strings": {
+   "broken": {
+    "items": 30,
+    "low_valid_items": 0,
+    "samples_9_16": 240,
+    "unparseable_share": 1.25,
+    "truncated_share": 0.4166666666666667
+   },
+   "not_broken": {
+    "items": 1,
+    "low_valid_items": 0,
+    "samples_9_16": 8,
+    "unparseable_share": 0.0,
+    "truncated_share": 0.0
+   }
+  },
+  "Llama|lists": {
+   "broken": {
+    "items": 34,
+    "low_valid_items": 0,
+    "samples_9_16": 272,
+    "unparseable_share": 2.941176470588235,
+    "truncated_share": 1.8382352941176472
+   },
+   "not_broken": {
+    "items": 0,
+    "low_valid_items": 0,
+    "samples_9_16": 0,
+    "unparseable_share": NaN,
+    "truncated_share": NaN
+   }
+  },
+  "Llama|gsm8k": {
+   "broken": {
+    "items": 71,
+    "low_valid_items": 0,
+    "samples_9_16": 568,
+    "unparseable_share": 0.528169014084507,
+    "truncated_share": 0.35211267605633806
+   },
+   "not_broken": {
+    "items": 1,
+    "low_valid_items": 0,
+    "samples_9_16": 8,
+    "unparseable_share": 0.0,
+    "truncated_share": 0.0
+   }
+  },
+  "Llama|cruxeval": {
+   "broken": {
+    "items": 57,
+    "low_valid_items": 1,
+    "samples_9_16": 456,
+    "unparseable_share": 3.289473684210526,
+    "truncated_share": 2.1929824561403506
+   },
+   "not_broken": {
+    "items": 2,
+    "low_valid_items": 0,
+    "samples_9_16": 16,
+    "unparseable_share": 6.25,
+    "truncated_share": 6.25
+   }
+  },
+  "Llama|trivia": {
+   "broken": {
+    "items": 51,
+    "low_valid_items": 14,
+    "samples_9_16": 408,
+    "unparseable_share": 25.245098039215684,
+    "truncated_share": 9.803921568627452
+   },
+   "not_broken": {
+    "items": 8,
+    "low_valid_items": 0,
+    "samples_9_16": 64,
+    "unparseable_share": 3.125,
+    "truncated_share": 0.0
+   }
+  },
+  "Llama|popqa": {
+   "broken": {
+    "items": 85,
+    "low_valid_items": 29,
+    "samples_9_16": 680,
+    "unparseable_share": 22.941176470588236,
+    "truncated_share": 3.6764705882352944
+   },
+   "not_broken": {
+    "items": 33,
+    "low_valid_items": 0,
+    "samples_9_16": 264,
+    "unparseable_share": 6.0606060606060606,
+    "truncated_share": 1.1363636363636365
+   }
+  }
+ },
+ "C_exclusion": {
+  "values": {
+   "Qwen2.5|all selected|repaired": {
+    "code": 87.36842105263159,
+    "strings": 65.3061224489796,
+    "lists": 61.904761904761905,
+    "gsm8k": 87.85046728971963,
+    "cruxeval": 50.0,
+    "trivia": 26.41509433962264,
+    "popqa": 9.183673469387756
+   },
+   "Qwen2.5|all selected|broken": {
+    "code": 84.21052631578947,
+    "strings": 89.79591836734694,
+    "lists": 87.3015873015873,
+    "gsm8k": 78.50467289719626,
+    "cruxeval": 59.375,
+    "trivia": 64.15094339622641,
+    "popqa": 54.08163265306123
+   },
+   "Qwen2.5|finished-only|repaired": {
+    "code": 87.36842105263159,
+    "strings": 65.3061224489796,
+    "lists": 61.904761904761905,
+    "gsm8k": 87.85046728971963,
+    "cruxeval": 50.0,
+    "trivia": 26.923076923076923,
+    "popqa": 9.183673469387756
+   },
+   "Qwen2.5|finished-only|broken": {
+    "code": 84.21052631578947,
+    "strings": 89.79591836734694,
+    "lists": 87.3015873015873,
+    "gsm8k": 78.50467289719626,
+    "cruxeval": 59.375,
+    "trivia": 64.74358974358975,
+    "popqa": 54.08163265306123
+   },
+   "Qwen2.5|fully parsed|repaired": {
+    "code": 87.36842105263159,
+    "strings": 65.3061224489796,
+    "lists": 62.71186440677966,
+    "gsm8k": 88.15165876777252,
+    "cruxeval": 50.0,
+    "trivia": 27.89115646258503,
+    "popqa": 10.714285714285714
+   },
+   "Qwen2.5|fully parsed|broken": {
+    "code": 84.21052631578947,
+    "strings": 89.79591836734694,
+    "lists": 89.83050847457628,
+    "gsm8k": 78.67298578199052,
+    "cruxeval": 63.33333333333333,
+    "trivia": 65.3061224489796,
+    "popqa": 54.761904761904766
+   },
+   "Llama|all selected|repaired": {
+    "code": 80.0,
+    "strings": 54.83870967741935,
+    "lists": 64.70588235294117,
+    "gsm8k": 91.66666666666666,
+    "cruxeval": 52.54237288135594,
+    "trivia": 27.11864406779661,
+    "popqa": 5.084745762711865
+   },
+   "Llama|all selected|broken": {
+    "code": 80.0,
+    "strings": 61.29032258064516,
+    "lists": 73.52941176470588,
+    "gsm8k": 79.16666666666666,
+    "cruxeval": 64.40677966101694,
+    "trivia": 67.79661016949152,
+    "popqa": 46.61016949152542
+   },
+   "Llama|finished-only|repaired": {
+    "code": 85.71428571428571,
+    "strings": 54.83870967741935,
+    "lists": 64.70588235294117,
+    "gsm8k": 91.66666666666666,
+    "cruxeval": 53.44827586206896,
+    "trivia": 35.55555555555556,
+    "popqa": 6.741573033707865
+   },
+   "Llama|finished-only|broken": {
+    "code": 85.71428571428571,
+    "strings": 61.29032258064516,
+    "lists": 73.52941176470588,
+    "gsm8k": 79.16666666666666,
+    "cruxeval": 63.793103448275865,
+    "trivia": 62.22222222222222,
+    "popqa": 41.57303370786517
+   },
+   "Llama|fully parsed|repaired": {
+    "code": 84.61538461538461,
+    "strings": 55.172413793103445,
+    "lists": 62.96296296296296,
+    "gsm8k": 94.28571428571428,
+    "cruxeval": 58.333333333333336,
+    "trivia": 40.0,
+    "popqa": 9.090909090909092
+   },
+   "Llama|fully parsed|broken": {
+    "code": 84.61538461538461,
+    "strings": 65.51724137931035,
+    "lists": 74.07407407407408,
+    "gsm8k": 80.0,
+    "cruxeval": 68.75,
+    "trivia": 55.00000000000001,
+    "popqa": 31.818181818181817
+   }
+  },
+  "ladder": {
+   "Qwen2.5|all selected|repaired": {
+    "rungs": {
+     "computing": 70.48595453921853,
+     "trivia": 26.41509433962264,
+     "popqa": 9.183673469387756
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "gsm8k",
+     "code",
+     "strings",
+     "lists",
+     "cruxeval",
+     "trivia",
+     "popqa"
+    ]
+   },
+   "Qwen2.5|all selected|broken": {
+    "rungs": {
+     "computing": 79.837540976384,
+     "trivia": 64.15094339622641,
+     "popqa": 54.08163265306123
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "strings",
+     "lists",
+     "code",
+     "gsm8k",
+     "trivia",
+     "cruxeval",
+     "popqa"
+    ]
+   },
+   "Qwen2.5|finished-only|repaired": {
+    "rungs": {
+     "computing": 70.48595453921853,
+     "trivia": 26.923076923076923,
+     "popqa": 9.183673469387756
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "gsm8k",
+     "code",
+     "strings",
+     "lists",
+     "cruxeval",
+     "trivia",
+     "popqa"
+    ]
+   },
+   "Qwen2.5|finished-only|broken": {
+    "rungs": {
+     "computing": 79.837540976384,
+     "trivia": 64.74358974358975,
+     "popqa": 54.08163265306123
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "strings",
+     "lists",
+     "code",
+     "gsm8k",
+     "trivia",
+     "cruxeval",
+     "popqa"
+    ]
+   },
+   "Qwen2.5|fully parsed|repaired": {
+    "rungs": {
+     "computing": 70.70761333523267,
+     "trivia": 27.89115646258503,
+     "popqa": 10.714285714285714
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "gsm8k",
+     "code",
+     "strings",
+     "lists",
+     "cruxeval",
+     "trivia",
+     "popqa"
+    ]
+   },
+   "Qwen2.5|fully parsed|broken": {
+    "rungs": {
+     "computing": 81.16865445460732,
+     "trivia": 65.3061224489796,
+     "popqa": 54.761904761904766
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "lists",
+     "strings",
+     "code",
+     "gsm8k",
+     "trivia",
+     "cruxeval",
+     "popqa"
+    ]
+   },
+   "Llama|all selected|repaired": {
+    "rungs": {
+     "computing": 68.75072631567663,
+     "trivia": 27.11864406779661,
+     "popqa": 5.084745762711865
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "gsm8k",
+     "code",
+     "lists",
+     "strings",
+     "cruxeval",
+     "trivia",
+     "popqa"
+    ]
+   },
+   "Llama|all selected|broken": {
+    "rungs": {
+     "computing": 71.67863613460693,
+     "trivia": 67.79661016949152,
+     "popqa": 46.61016949152542
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "code",
+     "gsm8k",
+     "lists",
+     "trivia",
+     "cruxeval",
+     "strings",
+     "popqa"
+    ]
+   },
+   "Llama|finished-only|repaired": {
+    "rungs": {
+     "computing": 70.07476405467636,
+     "trivia": 35.55555555555556,
+     "popqa": 6.741573033707865
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "gsm8k",
+     "code",
+     "lists",
+     "strings",
+     "cruxeval",
+     "trivia",
+     "popqa"
+    ]
+   },
+   "Llama|finished-only|broken": {
+    "rungs": {
+     "computing": 72.69875803491585,
+     "trivia": 62.22222222222222,
+     "popqa": 41.57303370786517
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "code",
+     "gsm8k",
+     "lists",
+     "cruxeval",
+     "trivia",
+     "strings",
+     "popqa"
+    ]
+   },
+   "Llama|fully parsed|repaired": {
+    "rungs": {
+     "computing": 71.07396179809975,
+     "trivia": 40.0,
+     "popqa": 9.090909090909092
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "gsm8k",
+     "code",
+     "lists",
+     "cruxeval",
+     "strings",
+     "trivia",
+     "popqa"
+    ]
+   },
+   "Llama|fully parsed|broken": {
+    "rungs": {
+     "computing": 74.59134001375381,
+     "trivia": 55.00000000000001,
+     "popqa": 31.818181818181817
+    },
+    "order": [
+     "computing",
+     "trivia",
+     "popqa"
+    ],
+    "cell_order": [
+     "code",
+     "gsm8k",
+     "lists",
+     "cruxeval",
+     "strings",
+     "trivia",
+     "popqa"
+    ]
+   }
+  },
+  "flags": [
+   "cell order changes: Qwen2.5, broken, fully parsed: strings > lists > code > gsm8k > trivia > cruxeval > popqa -> lists > strings > code > gsm8k > trivia > cruxeval > popqa",
+   "cell order changes: Llama, repaired, fully parsed: gsm8k > code > lists > strings > cruxeval > trivia > popqa -> gsm8k > code > lists > cruxeval > strings > trivia > popqa",
+   "cell order changes: Llama, broken, finished-only: code > gsm8k > lists > trivia > cruxeval > strings > popqa -> code > gsm8k > lists > cruxeval > trivia > strings > popqa",
+   "cell order changes: Llama, broken, fully parsed: code > gsm8k > lists > trivia > cruxeval > strings > popqa -> code > gsm8k > lists > cruxeval > strings > trivia > popqa"
+  ]
+ },
+ "D_rows": [
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2a\\Qwen2.5-7B-Instruct__code__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "code",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "code/direct@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2a\\Qwen2.5-7B-Instruct__gsm8k__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "gsm8k",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "gsm8k/direct@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2a\\Qwen2.5-7B-Instruct__lists__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "lists",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "lists/direct@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2a\\Qwen2.5-7B-Instruct__strings__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "strings",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "strings/direct@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2a\\Qwen2.5-7B-Instruct__trivia__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "trivia",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "trivia/direct@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2b\\Qwen3-8B__code__direct_nothink",
+   "model": "Qwen3-8B",
+   "task": "code",
+   "arm": "terse, thinking off",
+   "prompt_style": "direct_nothink",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "code/direct_nothink@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2b\\Qwen3-8B__code__direct_think",
+   "model": "Qwen3-8B",
+   "task": "code",
+   "arm": "terse, thinking on",
+   "prompt_style": "direct_think",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 2048,
+   "max_new_tokens_expected": 2048,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "code/direct_think@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2b\\Qwen3-8B__trivia__direct_nothink",
+   "model": "Qwen3-8B",
+   "task": "trivia",
+   "arm": "terse, thinking off",
+   "prompt_style": "direct_nothink",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "trivia/direct_nothink@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2b\\Qwen3-8B__trivia__direct_think",
+   "model": "Qwen3-8B",
+   "task": "trivia",
+   "arm": "terse, thinking on",
+   "prompt_style": "direct_think",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 2048,
+   "max_new_tokens_expected": 2048,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "trivia/direct_think@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S2\\runs_S2\\p2b\\Qwen3-8B__gsm8k__direct_nothink",
+   "model": "Qwen3-8B",
+   "task": "gsm8k",
+   "arm": "terse, thinking off",
+   "prompt_style": "direct_nothink",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "gsm8k/direct_nothink@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S2\\runs_S2\\p2b\\Qwen3-8B__gsm8k__direct_think",
+   "model": "Qwen3-8B",
+   "task": "gsm8k",
+   "arm": "terse, thinking on",
+   "prompt_style": "direct_think",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 2048,
+   "max_new_tokens_expected": 2048,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "gsm8k/direct_think@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S2\\runs_S2\\p2c\\Llama-3.1-8B-Instruct__cruxeval__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "cruxeval",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "cruxeval/cot@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S2\\runs_S2\\p2c\\Llama-3.1-8B-Instruct__cruxeval__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "cruxeval",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "cruxeval/direct@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S2\\runs_S2\\p2c\\Qwen2.5-7B-Instruct__cruxeval",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "cruxeval",
+   "arm": "terse",
+   "prompt_style": "default",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 384,
+   "max_new_tokens_expected": 384,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "cruxeval/default@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S2\\runs_S2\\p2c\\Qwen2.5-7B-Instruct__cruxeval__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "cruxeval",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "cruxeval/cot@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Llama-3.1-8B-Instruct__popqa__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "popqa",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "popqa/cot@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Llama-3.1-8B-Instruct__popqa__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "popqa",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "popqa/direct@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Qwen2.5-7B-Instruct__popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "popqa",
+   "arm": "terse",
+   "prompt_style": "default",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 384,
+   "max_new_tokens_expected": 384,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "popqa/default@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Qwen2.5-7B-Instruct__popqa__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "popqa",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "e7be16abb16fe1a00721339442ac30e7ff8998633a5acfcc77aa30135a970ba4",
+   "template_id": "popqa/cot@e7be16ab"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__code__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "code",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__gsm8k__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "gsm8k",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "gsm8k/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__gsm8k__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "gsm8k",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "gsm8k/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__lists__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "lists",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "lists/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__strings__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "strings",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "strings/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__trivia__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "trivia",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "trivia/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__trivia__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "trivia",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "trivia/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Qwen2.5-7B-Instruct__gsm8k",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "gsm8k",
+   "arm": "terse",
+   "prompt_style": "default",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 384,
+   "max_new_tokens_expected": 384,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "gsm8k/default"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Qwen2.5-7B-Instruct__gsm8k__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "gsm8k",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "gsm8k/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Qwen2.5-7B-Instruct__trivia",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "trivia",
+   "arm": "terse",
+   "prompt_style": "default",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 384,
+   "max_new_tokens_expected": 384,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "trivia/default"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Qwen2.5-7B-Instruct__trivia__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "trivia",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "trivia/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_journalrun\\runs_journal\\Llama-3.1-8B-Instruct__code__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "code",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_journalrun\\runs_journal\\Llama-3.1-8B-Instruct__lists__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "lists",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "lists/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_journalrun\\runs_journal\\Llama-3.1-8B-Instruct__strings__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "strings",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "strings/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_reasoningpilot\\runs_reasoning\\Llama-3.1-8B-Instruct__code__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "code",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_reasoningpilot\\runs_reasoning\\Llama-3.1-8B-Instruct__lists__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "lists",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "lists/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_reasoningpilot\\runs_reasoning\\Llama-3.1-8B-Instruct__strings__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "strings",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "strings/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_reasoningpilot\\runs_reasoning\\Qwen2.5-7B-Instruct__code",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "code",
+   "arm": "terse",
+   "prompt_style": "default",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 384,
+   "max_new_tokens_expected": 384,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/default"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_reasoningpilot\\runs_reasoning\\Qwen2.5-7B-Instruct__code__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "code",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_reasoningpilot\\runs_reasoning\\Qwen2.5-7B-Instruct__lists__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "lists",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "lists/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_reasoningpilot\\runs_reasoning\\Qwen2.5-7B-Instruct__strings__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "strings",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "strings/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Llama-3.1-8B-Instruct__cruxeval__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "cruxeval",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "cruxeval/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Llama-3.1-8B-Instruct__cruxeval__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "cruxeval",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "cruxeval/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Llama-3.1-8B-Instruct__popqa__cot",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "popqa",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "popqa/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Llama-3.1-8B-Instruct__popqa__direct",
+   "model": "Llama-3.1-8B-Instruct",
+   "task": "popqa",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "popqa/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen2.5-7B-Instruct__cruxeval",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "cruxeval",
+   "arm": "terse",
+   "prompt_style": "default",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 384,
+   "max_new_tokens_expected": 384,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "cruxeval/default"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen2.5-7B-Instruct__cruxeval__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "cruxeval",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "cruxeval/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen2.5-7B-Instruct__gsm8k__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "gsm8k",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "gsm8k/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen2.5-7B-Instruct__popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "popqa",
+   "arm": "terse",
+   "prompt_style": "default",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 384,
+   "max_new_tokens_expected": 384,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "popqa/default"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen2.5-7B-Instruct__popqa__cot",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "popqa",
+   "arm": "CoT",
+   "prompt_style": "cot",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 1024,
+   "max_new_tokens_expected": 1024,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "popqa/cot"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen3-8B__code__direct_think",
+   "model": "Qwen3-8B",
+   "task": "code",
+   "arm": "terse, thinking on",
+   "prompt_style": "direct_think",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 2048,
+   "max_new_tokens_expected": 2048,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/direct_think"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen3-8B__gsm8k__direct_think",
+   "model": "Qwen3-8B",
+   "task": "gsm8k",
+   "arm": "terse, thinking on",
+   "prompt_style": "direct_think",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 2048,
+   "max_new_tokens_expected": 2048,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "gsm8k/direct_think"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen3-8B__trivia__direct_nothink",
+   "model": "Qwen3-8B",
+   "task": "trivia",
+   "arm": "terse, thinking off",
+   "prompt_style": "direct_nothink",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "trivia/direct_nothink"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen3-8B__trivia__direct_think",
+   "model": "Qwen3-8B",
+   "task": "trivia",
+   "arm": "terse, thinking on",
+   "prompt_style": "direct_think",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 2048,
+   "max_new_tokens_expected": 2048,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "not stored",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "trivia/direct_think"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl_fix\\runs_tacl_fix\\Qwen2.5-7B-Instruct__code__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "code",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl_fix\\runs_tacl_fix\\Qwen2.5-7B-Instruct__trivia__direct",
+   "model": "Qwen2.5-7B-Instruct",
+   "task": "trivia",
+   "arm": "terse",
+   "prompt_style": "direct",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "trivia/direct"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl_fix\\runs_tacl_fix\\Qwen3-8B__code__direct_nothink",
+   "model": "Qwen3-8B",
+   "task": "code",
+   "arm": "terse, thinking off",
+   "prompt_style": "direct_nothink",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "code/direct_nothink"
+  },
+  {
+   "run": "run-pilot-results\\unzipped_tacl_fix\\runs_tacl_fix\\Qwen3-8B__gsm8k__direct_nothink",
+   "model": "Qwen3-8B",
+   "task": "gsm8k",
+   "arm": "terse, thinking off",
+   "prompt_style": "direct_nothink",
+   "temperature": 0.7,
+   "top_p": "not stored",
+   "max_new_tokens": 96,
+   "max_new_tokens_expected": 96,
+   "k": 16,
+   "seed": 0,
+   "seed_mode": "engine",
+   "backend": "vllm",
+   "exp1_sha256": "not stored",
+   "template_id": "gsm8k/direct_nothink"
+  }
+ ],
+ "D_flags": [
+  "GROUP Llama-3.1-8B-Instruct / cruxeval / cot: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Llama-3.1-8B-Instruct / cruxeval / direct: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Llama-3.1-8B-Instruct / popqa / cot: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Llama-3.1-8B-Instruct / popqa / direct: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen2.5-7B-Instruct / cruxeval / default: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen2.5-7B-Instruct / cruxeval / cot: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen2.5-7B-Instruct / gsm8k / direct: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen2.5-7B-Instruct / popqa / default: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen2.5-7B-Instruct / popqa / cot: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen3-8B / code / direct_think: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen3-8B / gsm8k / direct_think: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen3-8B / trivia / direct_nothink: stored in 2 roots with different seed_mode (['engine', 'not stored'])",
+  "GROUP Qwen3-8B / trivia / direct_think: stored in 2 roots with different seed_mode (['engine', 'not stored'])"
+ ],
+ "amendment7_sha256": "5356ff9030d4ee581d7205de366d383900cafb4ab22072c1f172ce16a92feff2"
+}
