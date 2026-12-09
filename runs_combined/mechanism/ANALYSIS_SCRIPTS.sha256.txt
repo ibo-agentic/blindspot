@@ -24,3 +24,6 @@ d774a5ac7cc1d73e610a4a3f2d80d0a0b05aa74213310e5bcfab6fbcebc91946  runs_combined/
 
 UPDATE 2026-12-05 15:36:47 +05:30 (amendment 6 frozen: lcb_analysis.py recorded, after the LiveCodeBench pilot and before any full-run output; the earlier entries are unchanged):
 3ad42e19445dfbc2becf6a5fbd726379b83ca6e49837df000705cb4eff3ee721  runs_combined/mechanism/lcb_analysis.py  (modified 2026-12-05 15:10:44.018281900 +0530)
+
+UPDATE 2026-12-09 11:31:49 +05:30 (amendment 7: conversion_analysis.py recorded, tested on synthetic data only and before any run on the stored runs; the earlier entries are unchanged):
+b9679ea4a12ed8955b9b6493d092339af1159540e84b4fae23a78a2a551cd3ff  runs_combined/mechanism/conversion_analysis.py  (modified 2026-12-09 11:28:55.989453200 +05:30)
