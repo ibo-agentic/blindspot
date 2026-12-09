@@ -1,0 +1,12 @@
+{
+ "task": "cruxeval",
+ "arm": "cot",
+ "style": "cot_nothink",
+ "n_items": 40,
+ "n_samples": 640,
+ "valid_rate": 0.9984,
+ "truncation_rate": 0.0,
+ "median_tokens": 354.0,
+ "share_ge40_tokens_before_answer": 1.0,
+ "share_answer_only": 0.0
+}

@@ -1,0 +1,12 @@
+{
+ "task": "popqa",
+ "arm": "terse",
+ "style": "direct_nothink",
+ "n_items": 40,
+ "n_samples": 640,
+ "valid_rate": 1.0,
+ "truncation_rate": 0.0,
+ "median_tokens": 7.0,
+ "share_ge40_tokens_before_answer": 0.0,
+ "share_answer_only": 1.0
+}

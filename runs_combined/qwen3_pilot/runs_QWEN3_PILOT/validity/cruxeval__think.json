@@ -1,0 +1,12 @@
+{
+ "task": "cruxeval",
+ "arm": "think",
+ "style": "direct_think",
+ "n_items": 40,
+ "n_samples": 640,
+ "valid_rate": 0.7594,
+ "truncation_rate": 0.2406,
+ "median_tokens": 566.5,
+ "share_ge40_tokens_before_answer": 1.0,
+ "share_answer_only": 0.0
+}

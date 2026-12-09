@@ -1,0 +1,9 @@
+{
+ "pilot popqa/terse": "ok",
+ "pilot popqa/think": "ok",
+ "pilot popqa/cot": "ok",
+ "pilot cruxeval/terse": "ok",
+ "pilot cruxeval/think": "ok",
+ "pilot cruxeval/cot": "ok",
+ "pilot trivia/cot": "ok"
+}
