@@ -77,7 +77,7 @@ def correction(T, cl, rows, other, mode, boot=A.BOOT, seed=A.BOOT_SEED):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--labels", default=os.path.join(PROJ, "qwen3_trivia_blind_audit.csv"))
+    ap.add_argument("--labels", default=os.path.join(HERE, "qwen3_trivia_blind_audit_LABELLED.csv"))
     ap.add_argument("--key", default=os.path.join(HERE, A.KEY))
     ap.add_argument("--boot", type=int, default=A.BOOT)
     ap.add_argument("--out_md", default=os.path.join(HERE, "AUDIT_QWEN3_TRIVIA_CLUSTER_EXPLORATORY.md"))

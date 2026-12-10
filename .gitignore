@@ -7,6 +7,7 @@
 *.npy
 # raw samples (16 replies per item; regenerable only on GPU, kept outside git)
 samples.jsonl
+stored_terse_*_samples.jsonl
 # LLM-judge verdict caches
 judge_cache*.json
 # judge checkpoint files: the same verdicts as judge_cache.json, written during the run (resume only)

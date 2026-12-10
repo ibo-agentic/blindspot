@@ -1,0 +1,6845 @@
+{
+ "reproduces_amendment7": true,
+ "reproduces_amendment8": true,
+ "cache_conflicts": {},
+ "conversion": {
+  "v2+judge": {
+   "pooled": {
+    "Qwen2.5": {
+     "computing": {
+      "reach": {
+       "value": 91.18843643376353,
+       "ci": [
+        87.24897969586432,
+        94.59756165971
+       ]
+      },
+      "conv": {
+       "value": 78.65102110287607,
+       "ci": [
+        73.64574479653577,
+        83.45682952894008
+       ]
+      },
+      "rep": {
+       "value": 70.48595453921853,
+       "ci": [
+        65.32229050770965,
+        75.8856396259415
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 56.60377358490566,
+       "ci": [
+        48.948202959830866,
+        64.33230493630573
+       ]
+      },
+      "conv": {
+       "value": 44.44444444444444,
+       "ci": [
+        34.06534954407295,
+        54.71747765640516
+       ]
+      },
+      "rep": {
+       "value": 26.41509433962264,
+       "ci": [
+        19.630614783989017,
+        33.55263157894737
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 28.57142857142857,
+       "ci": [
+        20.0,
+        38.04477225672878
+       ]
+      },
+      "conv": {
+       "value": 42.857142857142854,
+       "ci": [
+        24.137931034482758,
+        62.06896551724138
+       ]
+      },
+      "rep": {
+       "value": 9.183673469387756,
+       "ci": [
+        3.635544635544635,
+        15.21790890269151
+       ]
+      }
+     }
+    },
+    "Llama": {
+     "computing": {
+      "reach": {
+       "value": 92.29321890957951,
+       "ci": [
+        88.7889781044636,
+        95.79788280681468
+       ]
+      },
+      "conv": {
+       "value": 75.87958395534497,
+       "ci": [
+        69.09868034447823,
+        82.23120722519846
+       ]
+      },
+      "rep": {
+       "value": 68.75072631567663,
+       "ci": [
+        61.55800315021792,
+        75.3495895478301
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 66.10169491525424,
+       "ci": [
+        53.44827586206896,
+        77.41935483870968
+       ]
+      },
+      "conv": {
+       "value": 35.8974358974359,
+       "ci": [
+        21.21212121212121,
+        51.28205128205128
+       ]
+      },
+      "rep": {
+       "value": 27.11864406779661,
+       "ci": [
+        16.666666666666664,
+        38.18181818181819
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 22.88135593220339,
+       "ci": [
+        15.602674214327541,
+        30.8411214953271
+       ]
+      },
+      "conv": {
+       "value": 29.629629629629626,
+       "ci": [
+        12.5,
+        47.83043478260867
+       ]
+      },
+      "rep": {
+       "value": 5.084745762711865,
+       "ci": [
+        1.63901106224177,
+        9.09264399722414
+       ]
+      }
+     }
+    },
+    "pooled": {
+     "computing": {
+      "reach": {
+       "value": 91.74082767167152,
+       "ci": [
+        89.22141349952338,
+        94.10954861469713
+       ]
+      },
+      "conv": {
+       "value": 77.26530252911053,
+       "ci": [
+        72.82035829826476,
+        81.38741570141393
+       ]
+      },
+      "rep": {
+       "value": 69.61834042744758,
+       "ci": [
+        64.97961773878954,
+        73.93950111146394
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 61.35273425007994,
+       "ci": [
+        54.22811164771368,
+        68.40833280368274
+       ]
+      },
+      "conv": {
+       "value": 40.17094017094017,
+       "ci": [
+        31.20422522293976,
+        49.35312523263604
+       ]
+      },
+      "rep": {
+       "value": 26.766869203709625,
+       "ci": [
+        20.629351136002928,
+        33.66976974589403
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 25.726392251815977,
+       "ci": [
+        20.11441163003663,
+        31.74059073256783
+       ]
+      },
+      "conv": {
+       "value": 36.24338624338625,
+       "ci": [
+        23.763536953242834,
+        48.965841675936225
+       ]
+      },
+      "rep": {
+       "value": 7.1342096160498105,
+       "ci": [
+        3.9430018016715183,
+        10.745429169649135
+       ]
+      }
+     }
+    }
+   },
+   "B": {
+    "G_conv (computing - TriviaQA)": {
+     "pooled": 37.09436235817035,
+     "pooled_ci": [
+      26.7331748644837,
+      46.79848263844363
+     ],
+     "families": {
+      "Qwen2.5": {
+       "point": 34.20657665843163,
+       "ci": [
+        22.758958044643528,
+        45.52776850705102
+       ]
+      },
+      "Llama": {
+       "point": 39.98214805790908,
+       "ci": [
+        22.901888263021366,
+        56.20201462182941
+       ]
+      }
+     },
+     "label": "domain effect beyond reachability"
+    },
+    "G_tp (TriviaQA - PopQA)": {
+     "pooled": 3.9275539275539284,
+     "pooled_ci": [
+      -11.712589160786502,
+      20.373199016376176
+     ],
+     "families": {
+      "Qwen2.5": {
+       "point": 1.5873015873015872,
+       "ci": [
+        -19.300540979708305,
+        23.093265369168982
+       ]
+      },
+      "Llama": {
+       "point": 6.26780626780627,
+       "ci": [
+        -16.273656597026164,
+        30.62705176767676
+       ]
+      }
+     },
+     "label": "reachability ladder (no extra domain effect shown)"
+    }
+   }
+  },
+  "v2": {
+   "pooled": {
+    "Qwen2.5": {
+     "computing": {
+      "reach": {
+       "value": 91.18843643376353,
+       "ci": [
+        87.24897969586432,
+        94.59756165971
+       ]
+      },
+      "conv": {
+       "value": 78.65102110287607,
+       "ci": [
+        73.64574479653577,
+        83.45682952894008
+       ]
+      },
+      "rep": {
+       "value": 70.48595453921853,
+       "ci": [
+        65.32229050770965,
+        75.8856396259415
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 43.34763948497854,
+       "ci": [
+        37.08869596891695,
+        50.0
+       ]
+      },
+      "conv": {
+       "value": 40.5940594059406,
+       "ci": [
+        31.24831989247312,
+        50.47642163661581
+       ]
+      },
+      "rep": {
+       "value": 18.4549356223176,
+       "ci": [
+        13.807531380753138,
+        23.75258027522934
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 20.8,
+       "ci": [
+        13.912439613526569,
+        28.30230422441142
+       ]
+      },
+      "conv": {
+       "value": 42.30769230769231,
+       "ci": [
+        21.73913043478261,
+        62.5
+       ]
+      },
+      "rep": {
+       "value": 6.4,
+       "ci": [
+        2.34375,
+        11.009368682941998
+       ]
+      }
+     }
+    },
+    "Llama": {
+     "computing": {
+      "reach": {
+       "value": 92.29321890957951,
+       "ci": [
+        88.7889781044636,
+        95.79788280681468
+       ]
+      },
+      "conv": {
+       "value": 75.87958395534497,
+       "ci": [
+        69.09868034447823,
+        82.23120722519846
+       ]
+      },
+      "rep": {
+       "value": 68.75072631567663,
+       "ci": [
+        61.55800315021792,
+        75.3495895478301
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 56.779661016949156,
+       "ci": [
+        47.933016181679285,
+        65.76635846372689
+       ]
+      },
+      "conv": {
+       "value": 28.35820895522388,
+       "ci": [
+        17.184641768292682,
+        40.0
+       ]
+      },
+      "rep": {
+       "value": 16.94915254237288,
+       "ci": [
+        10.34261715296198,
+        23.8809272222956
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 19.867549668874172,
+       "ci": [
+        13.635590599876313,
+        26.4710751850409
+       ]
+      },
+      "conv": {
+       "value": 33.33333333333333,
+       "ci": [
+        16.666666666666664,
+        51.724137931034484
+       ]
+      },
+      "rep": {
+       "value": 4.635761589403973,
+       "ci": [
+        1.4184397163120568,
+        8.108530405405403
+       ]
+      }
+     }
+    },
+    "pooled": {
+     "computing": {
+      "reach": {
+       "value": 91.74082767167152,
+       "ci": [
+        89.22141349952338,
+        94.10954861469713
+       ]
+      },
+      "conv": {
+       "value": 77.26530252911053,
+       "ci": [
+        72.82035829826476,
+        81.38741570141393
+       ]
+      },
+      "rep": {
+       "value": 69.61834042744758,
+       "ci": [
+        64.97961773878954,
+        73.93950111146394
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 50.063650250963846,
+       "ci": [
+        44.70130242232621,
+        55.597732702746036
+       ]
+      },
+      "conv": {
+       "value": 34.47613418058224,
+       "ci": [
+        27.4045346049663,
+        42.03787686876148
+       ]
+      },
+      "rep": {
+       "value": 17.70204408234524,
+       "ci": [
+        13.59606468044349,
+        21.948279639960976
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 20.333774834437087,
+       "ci": [
+        15.842671619375665,
+        25.194869499551913
+       ]
+      },
+      "conv": {
+       "value": 37.82051282051282,
+       "ci": [
+        24.933409843066084,
+        50.947925996417375
+       ]
+      },
+      "rep": {
+       "value": 5.517880794701987,
+       "ci": [
+        2.9175941820911495,
+        8.27352386545967
+       ]
+      }
+     }
+    }
+   },
+   "B": {
+    "G_conv (computing - TriviaQA)": {
+     "pooled": 42.789168348528285,
+     "pooled_ci": [
+      33.798815283100744,
+      51.541228170491415
+     ],
+     "families": {
+      "Qwen2.5": {
+       "point": 38.056961696935474,
+       "ci": [
+        27.198988314630768,
+        48.99549919658032
+       ]
+      },
+      "Llama": {
+       "point": 47.5213750001211,
+       "ci": [
+        33.841393490235525,
+        60.71472193598102
+       ]
+      }
+     },
+     "label": "domain effect beyond reachability"
+    },
+    "G_tp (TriviaQA - PopQA)": {
+     "pooled": -3.3443786399305786,
+     "pooled_ci": [
+      -17.72943638745526,
+      11.716695409640604
+     ],
+     "families": {
+      "Qwen2.5": {
+       "point": -1.7136329017517105,
+       "ci": [
+        -23.96594253115992,
+        20.203276003276
+       ]
+      },
+      "Llama": {
+       "point": -4.975124378109452,
+       "ci": [
+        -25.518632770103334,
+        15.151515151515149
+       ]
+      }
+     },
+     "label": "reachability ladder (no extra domain effect shown)"
+    }
+   }
+  },
+  "v1": {
+   "pooled": {
+    "Qwen2.5": {
+     "computing": {
+      "reach": {
+       "value": 91.18843643376353,
+       "ci": [
+        87.24897969586432,
+        94.59756165971
+       ]
+      },
+      "conv": {
+       "value": 78.65102110287607,
+       "ci": [
+        73.64574479653577,
+        83.45682952894008
+       ]
+      },
+      "rep": {
+       "value": 70.48595453921853,
+       "ci": [
+        65.32229050770965,
+        75.8856396259415
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 42.016806722689076,
+       "ci": [
+        35.848847887794285,
+        48.558035714285715
+       ]
+      },
+      "conv": {
+       "value": 41.0,
+       "ci": [
+        31.681905435441504,
+        50.74005991285401
+       ]
+      },
+      "rep": {
+       "value": 18.067226890756302,
+       "ci": [
+        13.523431931575198,
+        23.25909602400598
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 20.8,
+       "ci": [
+        13.912439613526569,
+        28.30230422441142
+       ]
+      },
+      "conv": {
+       "value": 42.30769230769231,
+       "ci": [
+        21.73913043478261,
+        62.5
+       ]
+      },
+      "rep": {
+       "value": 6.4,
+       "ci": [
+        2.34375,
+        11.009368682941998
+       ]
+      }
+     }
+    },
+    "Llama": {
+     "computing": {
+      "reach": {
+       "value": 92.29321890957951,
+       "ci": [
+        88.7889781044636,
+        95.79788280681468
+       ]
+      },
+      "conv": {
+       "value": 75.87958395534497,
+       "ci": [
+        69.09868034447823,
+        82.23120722519846
+       ]
+      },
+      "rep": {
+       "value": 68.75072631567663,
+       "ci": [
+        61.55800315021792,
+        75.3495895478301
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 54.47154471544715,
+       "ci": [
+        45.73643410852713,
+        63.33333333333333
+       ]
+      },
+      "conv": {
+       "value": 28.35820895522388,
+       "ci": [
+        17.142857142857142,
+        39.47890559732662
+       ]
+      },
+      "rep": {
+       "value": 16.260162601626014,
+       "ci": [
+        9.821428571428571,
+        22.901160941475823
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 19.867549668874172,
+       "ci": [
+        13.635590599876313,
+        26.4710751850409
+       ]
+      },
+      "conv": {
+       "value": 33.33333333333333,
+       "ci": [
+        16.666666666666664,
+        51.724137931034484
+       ]
+      },
+      "rep": {
+       "value": 4.635761589403973,
+       "ci": [
+        1.4184397163120568,
+        8.108530405405403
+       ]
+      }
+     }
+    },
+    "pooled": {
+     "computing": {
+      "reach": {
+       "value": 91.74082767167152,
+       "ci": [
+        89.22141349952338,
+        94.10954861469713
+       ]
+      },
+      "conv": {
+       "value": 77.26530252911053,
+       "ci": [
+        72.82035829826476,
+        81.38741570141393
+       ]
+      },
+      "rep": {
+       "value": 69.61834042744758,
+       "ci": [
+        64.97961773878954,
+        73.93950111146394
+       ]
+      }
+     },
+     "trivia": {
+      "reach": {
+       "value": 48.24417571906812,
+       "ci": [
+        42.72733815232348,
+        53.73243996620262
+       ]
+      },
+      "conv": {
+       "value": 34.679104477611936,
+       "ci": [
+        27.40502562629066,
+        42.281069121012244
+       ]
+      },
+      "rep": {
+       "value": 17.16369474619116,
+       "ci": [
+        13.208804803389555,
+        21.27668942496842
+       ]
+      }
+     },
+     "popqa": {
+      "reach": {
+       "value": 20.333774834437087,
+       "ci": [
+        15.842671619375665,
+        25.194869499551913
+       ]
+      },
+      "conv": {
+       "value": 37.82051282051282,
+       "ci": [
+        24.933409843066084,
+        50.947925996417375
+       ]
+      },
+      "rep": {
+       "value": 5.517880794701987,
+       "ci": [
+        2.9175941820911495,
+        8.27352386545967
+       ]
+      }
+     }
+    }
+   },
+   "B": {
+    "G_conv (computing - TriviaQA)": {
+     "pooled": 42.586198051498585,
+     "pooled_ci": [
+      33.68054673502945,
+      51.36009586674645
+     ],
+     "families": {
+      "Qwen2.5": {
+       "point": 37.65102110287607,
+       "ci": [
+        26.76806999986538,
+        48.52269656752394
+       ]
+      },
+      "Llama": {
+       "point": 47.5213750001211,
+       "ci": [
+        34.24378267406723,
+        60.479454807110415
+       ]
+      }
+     },
+     "label": "domain effect beyond reachability"
+    },
+    "G_tp (TriviaQA - PopQA)": {
+     "pooled": -3.1414083429008812,
+     "pooled_ci": [
+      -17.4914177297798,
+      11.849614577841725
+     ],
+     "families": {
+      "Qwen2.5": {
+       "point": -1.3076923076923097,
+       "ci": [
+        -23.56943383413972,
+        20.330947048472236
+       ]
+      },
+      "Llama": {
+       "point": -4.975124378109452,
+       "ci": [
+        -25.8359375,
+        15.152156146339113
+       ]
+      }
+     },
+     "label": "reachability ladder (no extra domain effect shown)"
+    }
+   }
+  }
+ },
+ "H8": {
+  "v2+judge": {
+   "h8": 9.663528992265194,
+   "h8_ci": [
+    6.013417104575232,
+    13.483991022634164
+   ],
+   "facts": 4.957707678578357,
+   "facts_ci": [
+    2.024279649681809,
+    7.906347712683741
+   ],
+   "computing": -4.705821313686837,
+   "computing_ci": [
+    -6.972647772480095,
+    -2.6322247861188504
+   ],
+   "d_t": {
+    "code": {
+     "point": -8.695652173913048,
+     "ci": [
+      -12.749662144374046,
+      -4.740870578659171
+     ],
+     "n_selected": 230
+    },
+    "gsm8k": {
+     "point": -0.7159904534606243,
+     "ci": [
+      -2.606789859395931,
+      0.970932841990881
+     ],
+     "n_selected": 419
+    },
+    "trivia": {
+     "point": 10.328638497652582,
+     "ci": [
+      5.3567094313453545,
+      15.217815896739125
+     ],
+     "n_selected": 213
+    },
+    "popqa": {
+     "point": -0.4132231404958678,
+     "ci": [
+      -3.984462151394423,
+      3.138009049773753
+     ],
+     "n_selected": 242
+    }
+   }
+  },
+  "v2": {
+   "h8": 6.435757644844651,
+   "h8_ci": [
+    3.2687960168850823,
+    9.907955206994561
+   ],
+   "facts": 1.729936331157815,
+   "facts_ci": [
+    -0.730750833979246,
+    4.144340444341934
+   ],
+   "computing": -4.705821313686837,
+   "computing_ci": [
+    -6.972647772480095,
+    -2.6322247861188504
+   ],
+   "d_t": {
+    "code": {
+     "point": -8.695652173913048,
+     "ci": [
+      -12.749662144374046,
+      -4.740870578659171
+     ],
+     "n_selected": 230
+    },
+    "gsm8k": {
+     "point": -0.7159904534606243,
+     "ci": [
+      -2.606789859395931,
+      0.970932841990881
+     ],
+     "n_selected": 419
+    },
+    "trivia": {
+     "point": 3.8011695906432745,
+     "ci": [
+      0.0,
+      7.781066109855217
+     ],
+     "n_selected": 342
+    },
+    "popqa": {
+     "point": -0.3412969283276446,
+     "ci": [
+      -3.0415818215475747,
+      2.4477671451355656
+     ],
+     "n_selected": 293
+    }
+   }
+  },
+  "v1 trivia / v2 popqa": {
+   "h8": 6.4302165813014405,
+   "h8_ci": [
+    3.2675973762256403,
+    9.890419661530968
+   ],
+   "facts": 1.7243952676146035,
+   "facts_ci": [
+    -0.7340201669844542,
+    4.132830560862835
+   ],
+   "computing": -4.705821313686837,
+   "computing_ci": [
+    -6.972647772480095,
+    -2.6322247861188504
+   ],
+   "d_t": {
+    "code": {
+     "point": -8.695652173913048,
+     "ci": [
+      -12.749662144374046,
+      -4.740870578659171
+     ],
+     "n_selected": 230
+    },
+    "gsm8k": {
+     "point": -0.7159904534606243,
+     "ci": [
+      -2.606789859395931,
+      0.970932841990881
+     ],
+     "n_selected": 419
+    },
+    "trivia": {
+     "point": 3.7900874635568513,
+     "ci": [
+      0.0,
+      7.739167352820085
+     ],
+     "n_selected": 343
+    },
+    "popqa": {
+     "point": -0.3412969283276446,
+     "ci": [
+      -3.0415818215475747,
+      2.4477671451355656
+     ],
+     "n_selected": 293
+    }
+   }
+  }
+ },
+ "q3_onoff": {
+  "code|v2+judge": {
+   "n_sel": 230,
+   "broken": -88.69565217391305,
+   "broken_ci": [
+    -92.67267661900756,
+    -84.4155844155844
+   ],
+   "repaired": 90.43478260869566,
+   "repaired_ci": [
+    86.54645155000973,
+    94.17040358744396
+   ]
+  },
+  "gsm8k|v2+judge": {
+   "n_sel": 419,
+   "broken": -87.11217183770883,
+   "broken_ci": [
+    -90.36158395048083,
+    -83.7834612655615
+   ],
+   "repaired": 93.55608591885442,
+   "repaired_ci": [
+    91.12695824648692,
+    95.8041958041958
+   ]
+  },
+  "trivia|v2+judge": {
+   "n_sel": 213,
+   "broken": -69.95305164319248,
+   "broken_ci": [
+    -76.88769956458636,
+    -63.15733719892952
+   ],
+   "repaired": 35.68075117370892,
+   "repaired_ci": [
+    29.628136200716842,
+    42.18063828862124
+   ]
+  },
+  "trivia|v2": {
+   "n_sel": 342,
+   "broken": -63.1578947368421,
+   "broken_ci": [
+    -68.51338346719508,
+    -57.51445086705203
+   ],
+   "repaired": 26.900584795321635,
+   "repaired_ci": [
+    22.34868218522816,
+    31.97822378498816
+   ]
+  },
+  "trivia|v1": {
+   "n_sel": 343,
+   "broken": -62.973760932944614,
+   "broken_ci": [
+    -68.27195467422096,
+    -57.38944856839873
+   ],
+   "repaired": 26.82215743440233,
+   "repaired_ci": [
+    22.31727200424178,
+    31.872754174593105
+   ]
+  }
+ },
+ "cells": [
+  {
+   "cell": "Llama|code|direct",
+   "grader": "strict (exact)",
+   "n_sel": 15,
+   "broken": -80.0,
+   "repaired": 80.0
+  },
+  {
+   "cell": "Llama|cruxeval|direct",
+   "grader": "strict (exact)",
+   "n_sel": 59,
+   "broken": -64.40677966101694,
+   "repaired": 52.54237288135594
+  },
+  {
+   "cell": "Llama|gsm8k|direct",
+   "grader": "strict (exact)",
+   "n_sel": 72,
+   "broken": -79.16666666666666,
+   "repaired": 91.66666666666666
+  },
+  {
+   "cell": "Llama|lists|direct",
+   "grader": "strict (exact)",
+   "n_sel": 34,
+   "broken": -73.52941176470588,
+   "repaired": 64.70588235294117
+  },
+  {
+   "cell": "Llama|popqa|direct",
+   "grader": "v2+judge",
+   "n_sel": 118,
+   "broken": -46.61016949152542,
+   "repaired": 5.084745762711865,
+   "repaired_ci": [
+    1.6528925619834711,
+    9.346524532710276
+   ],
+   "broken_ci": [
+    -55.660377358490564,
+    -37.06816730523627
+   ]
+  },
+  {
+   "cell": "Llama|popqa|direct",
+   "grader": "v2",
+   "n_sel": 151,
+   "broken": -46.35761589403973,
+   "repaired": 4.635761589403973,
+   "repaired_ci": [
+    1.4283181357649442,
+    8.228034251675352
+   ],
+   "broken_ci": [
+    -54.861111111111114,
+    -38.02775718639321
+   ]
+  },
+  {
+   "cell": "Llama|strings|direct",
+   "grader": "strict (exact)",
+   "n_sel": 31,
+   "broken": -61.29032258064516,
+   "repaired": 54.83870967741935
+  },
+  {
+   "cell": "Llama|trivia|direct",
+   "grader": "v2+judge",
+   "n_sel": 59,
+   "broken": -67.79661016949152,
+   "repaired": 27.11864406779661,
+   "repaired_ci": [
+    16.363636363636363,
+    39.025342987804876
+   ],
+   "broken_ci": [
+    -79.66167902542372,
+    -56.14035087719298
+   ]
+  },
+  {
+   "cell": "Llama|trivia|direct",
+   "grader": "v2",
+   "n_sel": 118,
+   "broken": -62.71186440677966,
+   "repaired": 16.94915254237288,
+   "repaired_ci": [
+    10.39943396226415,
+    24.194770283479954
+   ],
+   "broken_ci": [
+    -72.0758258258258,
+    -53.844537815126046
+   ]
+  },
+  {
+   "cell": "Llama|trivia|direct",
+   "grader": "v1",
+   "n_sel": 123,
+   "broken": -60.97560975609756,
+   "repaired": 16.260162601626014,
+   "repaired_ci": [
+    9.917355371900827,
+    23.079999999999984
+   ],
+   "broken_ci": [
+    -70.50359712230215,
+    -52.38095238095239
+   ]
+  },
+  {
+   "cell": "Qwen2.5|code|direct",
+   "grader": "strict (exact)",
+   "n_sel": 95,
+   "broken": -84.21052631578947,
+   "repaired": 87.36842105263159
+  },
+  {
+   "cell": "Qwen2.5|cruxeval|default",
+   "grader": "strict (exact)",
+   "n_sel": 32,
+   "broken": -59.375,
+   "repaired": 50.0
+  },
+  {
+   "cell": "Qwen2.5|gsm8k|direct",
+   "grader": "strict (exact)",
+   "n_sel": 214,
+   "broken": -78.50467289719626,
+   "repaired": 87.85046728971963
+  },
+  {
+   "cell": "Qwen2.5|lists|direct",
+   "grader": "strict (exact)",
+   "n_sel": 63,
+   "broken": -87.3015873015873,
+   "repaired": 61.904761904761905
+  },
+  {
+   "cell": "Qwen2.5|popqa|default",
+   "grader": "v2+judge",
+   "n_sel": 98,
+   "broken": -54.08163265306123,
+   "repaired": 9.183673469387756,
+   "repaired_ci": [
+    3.79687126821113,
+    15.306352270637985
+   ],
+   "broken_ci": [
+    -64.77272727272727,
+    -42.452115494568325
+   ]
+  },
+  {
+   "cell": "Qwen2.5|popqa|default",
+   "grader": "v2",
+   "n_sel": 125,
+   "broken": -53.6,
+   "repaired": 6.4,
+   "repaired_ci": [
+    2.458516593362655,
+    11.29032258064516
+   ],
+   "broken_ci": [
+    -63.06340956340956,
+    -43.3064990010577
+   ]
+  },
+  {
+   "cell": "Qwen2.5|strings|direct",
+   "grader": "strict (exact)",
+   "n_sel": 49,
+   "broken": -89.79591836734694,
+   "repaired": 65.3061224489796
+  },
+  {
+   "cell": "Qwen2.5|trivia|default",
+   "grader": "v2+judge",
+   "n_sel": 108,
+   "broken": -62.03703703703704,
+   "repaired": 24.074074074074073,
+   "repaired_ci": [
+    16.528745957599714,
+    32.6530612244898
+   ],
+   "broken_ci": [
+    -71.70111492281302,
+    -51.45631067961165
+   ]
+  },
+  {
+   "cell": "Qwen2.5|trivia|default",
+   "grader": "v2",
+   "n_sel": 150,
+   "broken": -51.33333333333333,
+   "repaired": 16.666666666666664,
+   "repaired_ci": [
+    10.869565217391305,
+    23.078231292517
+   ],
+   "broken_ci": [
+    -60.3906614967766,
+    -41.76375370292002
+   ]
+  },
+  {
+   "cell": "Qwen2.5|trivia|default",
+   "grader": "v1",
+   "n_sel": 157,
+   "broken": -49.681528662420384,
+   "repaired": 16.560509554140125,
+   "repaired_ci": [
+    10.826312182536483,
+    22.892806520198434
+   ],
+   "broken_ci": [
+    -58.3941605839416,
+    -40.436163283031156
+   ]
+  },
+  {
+   "cell": "Qwen2.5|trivia|direct",
+   "grader": "v2+judge",
+   "n_sel": 159,
+   "broken": -64.15094339622641,
+   "repaired": 26.41509433962264,
+   "repaired_ci": [
+    20.112068965517242,
+    33.33333333333333
+   ],
+   "broken_ci": [
+    -72.05967852257182,
+    -55.97428122192273
+   ]
+  },
+  {
+   "cell": "Qwen2.5|trivia|direct",
+   "grader": "v2",
+   "n_sel": 233,
+   "broken": -57.93991416309014,
+   "repaired": 18.4549356223176,
+   "repaired_ci": [
+    13.675213675213676,
+    23.675803056648657
+   ],
+   "broken_ci": [
+    -64.75103636706237,
+    -51.21951219512195
+   ]
+  },
+  {
+   "cell": "Qwen2.5|trivia|direct",
+   "grader": "v1",
+   "n_sel": 238,
+   "broken": -56.72268907563025,
+   "repaired": 18.067226890756302,
+   "repaired_ci": [
+    13.332661290322582,
+    23.20675105485232
+   ],
+   "broken_ci": [
+    -63.36226632562839,
+    -50.0
+   ]
+  }
+ ],
+ "flagged_categories": {
+  "abstention phrase": 346,
+  "restates the question": 4,
+  "denies the premise": 96
+ },
+ "per_run": [
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2a\\Qwen2.5-7B-Instruct__trivia__direct",
+   "task": "trivia",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "direct",
+   "samples": 32000,
+   "flagged_samples": 24,
+   "flagged_pairs": 3
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2b\\Qwen3-8B__trivia__direct_nothink",
+   "task": "trivia",
+   "model": "Qwen3-8B",
+   "style": "direct_nothink",
+   "samples": 32000,
+   "flagged_samples": 14,
+   "flagged_pairs": 2
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_S1\\runs_S1\\p2b\\Qwen3-8B__trivia__direct_think",
+   "task": "trivia",
+   "model": "Qwen3-8B",
+   "style": "direct_think",
+   "samples": 32000,
+   "flagged_samples": 20,
+   "flagged_pairs": 10
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Llama-3.1-8B-Instruct__popqa__cot",
+   "task": "popqa",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "cot",
+   "samples": 32000,
+   "flagged_samples": 112,
+   "flagged_pairs": 53
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Llama-3.1-8B-Instruct__popqa__direct",
+   "task": "popqa",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "direct",
+   "samples": 32000,
+   "flagged_samples": 49,
+   "flagged_pairs": 37
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Qwen2.5-7B-Instruct__popqa",
+   "task": "popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "default",
+   "samples": 32000,
+   "flagged_samples": 11,
+   "flagged_pairs": 2
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_S3\\runs_S3\\p2d\\Qwen2.5-7B-Instruct__popqa__cot",
+   "task": "popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "cot",
+   "samples": 32000,
+   "flagged_samples": 114,
+   "flagged_pairs": 77
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__trivia__cot",
+   "task": "trivia",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "cot",
+   "samples": 32000,
+   "flagged_samples": 4,
+   "flagged_pairs": 2
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Llama-3.1-8B-Instruct__trivia__direct",
+   "task": "trivia",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "direct",
+   "samples": 32000,
+   "flagged_samples": 13,
+   "flagged_pairs": 7
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Qwen2.5-7B-Instruct__trivia",
+   "task": "trivia",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "default",
+   "samples": 32000,
+   "flagged_samples": 15,
+   "flagged_pairs": 2
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_knowledgefull\\runs_knowledgefull\\Qwen2.5-7B-Instruct__trivia__cot",
+   "task": "trivia",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "cot",
+   "samples": 32000,
+   "flagged_samples": 20,
+   "flagged_pairs": 15
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Llama-3.1-8B-Instruct__popqa__cot",
+   "task": "popqa",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "cot",
+   "samples": 2400,
+   "flagged_samples": 6,
+   "flagged_pairs": 3
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen2.5-7B-Instruct__popqa__cot",
+   "task": "popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "cot",
+   "samples": 2400,
+   "flagged_samples": 13,
+   "flagged_pairs": 7
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen3-8B__trivia__direct_nothink",
+   "task": "trivia",
+   "model": "Qwen3-8B",
+   "style": "direct_nothink",
+   "samples": 2400,
+   "flagged_samples": 12,
+   "flagged_pairs": 1
+  },
+  {
+   "source": "phase2",
+   "run": "run-pilot-results\\unzipped_tacl\\runs_tacl\\Qwen3-8B__trivia__direct_think",
+   "task": "trivia",
+   "model": "Qwen3-8B",
+   "style": "direct_think",
+   "samples": 2400,
+   "flagged_samples": 1,
+   "flagged_pairs": 1
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Llama-3.1-8B-Instruct__popqa__cot",
+   "task": "popqa",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "cot",
+   "samples": 5296,
+   "flagged_samples": 11,
+   "flagged_pairs": 4
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Llama-3.1-8B-Instruct__popqa__recall",
+   "task": "popqa",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "recall",
+   "samples": 5296,
+   "flagged_samples": 15,
+   "flagged_pairs": 8
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Llama-3.1-8B-Instruct__popqa__stepback",
+   "task": "popqa",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "stepback",
+   "samples": 5296,
+   "flagged_samples": 1,
+   "flagged_pairs": 1
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Llama-3.1-8B-Instruct__trivia__cot",
+   "task": "trivia",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "cot",
+   "samples": 4896,
+   "flagged_samples": 3,
+   "flagged_pairs": 2
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Llama-3.1-8B-Instruct__trivia__recall",
+   "task": "trivia",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "recall",
+   "samples": 4896,
+   "flagged_samples": 1,
+   "flagged_pairs": 1
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Llama-3.1-8B-Instruct__trivia__stepback",
+   "task": "trivia",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "stepback",
+   "samples": 4896,
+   "flagged_samples": 10,
+   "flagged_pairs": 3
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Qwen2.5-7B-Instruct__popqa__cot",
+   "task": "popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "cot",
+   "samples": 5024,
+   "flagged_samples": 18,
+   "flagged_pairs": 14
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Qwen2.5-7B-Instruct__popqa__recall",
+   "task": "popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "recall",
+   "samples": 5024,
+   "flagged_samples": 20,
+   "flagged_pairs": 10
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Qwen2.5-7B-Instruct__popqa__stepback",
+   "task": "popqa",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "stepback",
+   "samples": 5024,
+   "flagged_samples": 3,
+   "flagged_pairs": 3
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Qwen2.5-7B-Instruct__trivia__cot",
+   "task": "trivia",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "cot",
+   "samples": 7504,
+   "flagged_samples": 4,
+   "flagged_pairs": 2
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Qwen2.5-7B-Instruct__trivia__recall",
+   "task": "trivia",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "recall",
+   "samples": 7504,
+   "flagged_samples": 1,
+   "flagged_pairs": 1
+  },
+  {
+   "source": "prompt",
+   "run": "run-pilot-results\\unzipped_PROMPT\\runs_PROMPT\\Qwen2.5-7B-Instruct__trivia__stepback",
+   "task": "trivia",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "stepback",
+   "samples": 7504,
+   "flagged_samples": 1,
+   "flagged_pairs": 1
+  },
+  {
+   "source": "mixed",
+   "run": "run-pilot-results\\unzipped_MIXED\\runs_MIXED\\Llama-3.1-8B-Instruct__mixed__cot",
+   "task": "mixed",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "cot",
+   "samples": 6400,
+   "flagged_samples": 103,
+   "flagged_pairs": 49
+  },
+  {
+   "source": "mixed",
+   "run": "run-pilot-results\\unzipped_MIXED\\runs_MIXED\\Llama-3.1-8B-Instruct__mixed__direct",
+   "task": "mixed",
+   "model": "Llama-3.1-8B-Instruct",
+   "style": "direct",
+   "samples": 108448,
+   "flagged_samples": 15,
+   "flagged_pairs": 12
+  },
+  {
+   "source": "mixed",
+   "run": "run-pilot-results\\unzipped_MIXED\\runs_MIXED\\Qwen2.5-7B-Instruct__mixed__cot",
+   "task": "mixed",
+   "model": "Qwen2.5-7B-Instruct",
+   "style": "cot",
+   "samples": 15872,
+   "flagged_samples": 75,
+   "flagged_pairs": 48
+  },
+  {
+   "source": "qwen3",
+   "run": "runs_combined\\qwen3_full\\A\\runs_QWEN3_FULL_A\\Qwen3-8B__popqa__cot_nothink",
+   "task": "popqa",
+   "model": "Qwen3-8B",
+   "style": "cot_nothink",
+   "samples": 7344,
+   "flagged_samples": 70,
+   "flagged_pairs": 22
+  },
+  {
+   "source": "qwen3",
+   "run": "runs_combined\\qwen3_full\\A\\runs_QWEN3_FULL_A\\Qwen3-8B__popqa__direct_nothink",
+   "task": "popqa",
+   "model": "Qwen3-8B",
+   "style": "direct_nothink",
+   "samples": 32000,
+   "flagged_samples": 86,
+   "flagged_pairs": 53
+  },
+  {
+   "source": "qwen3",
+   "run": "runs_combined\\qwen3_full\\A\\runs_QWEN3_FULL_A\\Qwen3-8B__popqa__direct_think",
+   "task": "popqa",
+   "model": "Qwen3-8B",
+   "style": "direct_think",
+   "samples": 7344,
+   "flagged_samples": 83,
+   "flagged_pairs": 46
+  },
+  {
+   "source": "qwen3",
+   "run": "runs_combined\\qwen3_full\\A\\runs_QWEN3_FULL_A\\Qwen3-8B__trivia__cot_nothink",
+   "task": "trivia",
+   "model": "Qwen3-8B",
+   "style": "cot_nothink",
+   "samples": 8128,
+   "flagged_samples": 25,
+   "flagged_pairs": 12
+  }
+ ],
+ "outcome_changes": [
+  {
+   "group": "ladder (Result 1 / amendment 7)",
+   "cell": "Llama popqa (direct -> cot)",
+   "n_sel_full": 118,
+   "n_sel_drop": 118,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 5.084745762711865,
+   "repaired_drop": 5.084745762711865
+  },
+  {
+   "group": "ladder (Result 1 / amendment 7)",
+   "cell": "Llama trivia (direct -> cot)",
+   "n_sel_full": 59,
+   "n_sel_drop": 59,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 27.11864406779661,
+   "repaired_drop": 27.11864406779661
+  },
+  {
+   "group": "ladder (Result 1 / amendment 7)",
+   "cell": "Qwen2.5 popqa (default -> cot)",
+   "n_sel_full": 98,
+   "n_sel_drop": 98,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 9.183673469387756,
+   "repaired_drop": 9.183673469387756
+  },
+  {
+   "group": "ladder (Result 1 / amendment 7)",
+   "cell": "Qwen2.5 trivia (default -> cot)",
+   "n_sel_full": 108,
+   "n_sel_drop": 109,
+   "sel_changed": 1,
+   "repaired_item_changed": 1,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 24.074074074074073,
+   "repaired_drop": 24.770642201834864
+  },
+  {
+   "group": "ladder (Result 1 / amendment 7)",
+   "cell": "Qwen2.5 trivia (direct -> cot)",
+   "n_sel_full": 159,
+   "n_sel_drop": 159,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 26.41509433962264,
+   "repaired_drop": 26.41509433962264
+  },
+  {
+   "group": "prompt test",
+   "cell": "Llama popqa (direct -> cot)",
+   "n_sel_full": 118,
+   "n_sel_drop": 118,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 5.932203389830509,
+   "repaired_drop": 5.932203389830509
+  },
+  {
+   "group": "prompt test",
+   "cell": "Llama popqa (direct -> recall)",
+   "n_sel_full": 118,
+   "n_sel_drop": 118,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 6.779661016949152,
+   "repaired_drop": 6.779661016949152
+  },
+  {
+   "group": "prompt test",
+   "cell": "Llama popqa (direct -> stepback)",
+   "n_sel_full": 118,
+   "n_sel_drop": 118,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 3.389830508474576,
+   "repaired_drop": 3.389830508474576
+  },
+  {
+   "group": "prompt test",
+   "cell": "Llama trivia (direct -> cot)",
+   "n_sel_full": 59,
+   "n_sel_drop": 59,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 30.508474576271187,
+   "repaired_drop": 30.508474576271187
+  },
+  {
+   "group": "prompt test",
+   "cell": "Llama trivia (direct -> recall)",
+   "n_sel_full": 59,
+   "n_sel_drop": 59,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 20.33898305084746,
+   "repaired_drop": 20.33898305084746
+  },
+  {
+   "group": "prompt test",
+   "cell": "Llama trivia (direct -> stepback)",
+   "n_sel_full": 59,
+   "n_sel_drop": 59,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 20.33898305084746,
+   "repaired_drop": 20.33898305084746
+  },
+  {
+   "group": "prompt test",
+   "cell": "Qwen2.5 popqa (default -> cot)",
+   "n_sel_full": 98,
+   "n_sel_drop": 98,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 9.183673469387756,
+   "repaired_drop": 9.183673469387756
+  },
+  {
+   "group": "prompt test",
+   "cell": "Qwen2.5 popqa (default -> recall)",
+   "n_sel_full": 98,
+   "n_sel_drop": 98,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 11.224489795918368,
+   "repaired_drop": 11.224489795918368
+  },
+  {
+   "group": "prompt test",
+   "cell": "Qwen2.5 popqa (default -> stepback)",
+   "n_sel_full": 98,
+   "n_sel_drop": 98,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 10.204081632653061,
+   "repaired_drop": 10.204081632653061
+  },
+  {
+   "group": "prompt test",
+   "cell": "Qwen2.5 trivia (direct -> cot)",
+   "n_sel_full": 159,
+   "n_sel_drop": 159,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 26.41509433962264,
+   "repaired_drop": 26.41509433962264
+  },
+  {
+   "group": "prompt test",
+   "cell": "Qwen2.5 trivia (direct -> recall)",
+   "n_sel_full": 159,
+   "n_sel_drop": 159,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 28.30188679245283,
+   "repaired_drop": 28.30188679245283
+  },
+  {
+   "group": "prompt test",
+   "cell": "Qwen2.5 trivia (direct -> stepback)",
+   "n_sel_full": 159,
+   "n_sel_drop": 159,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 13.836477987421384,
+   "repaired_drop": 13.836477987421384
+  },
+  {
+   "group": "2Wiki mixed",
+   "cell": "Qwen2.5-7B-Instruct mixed (direct -> cot)",
+   "n_sel_full": 670,
+   "n_sel_drop": 670,
+   "sel_changed": 0,
+   "repaired_item_changed": 7,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 12.835820895522387,
+   "repaired_drop": 11.791044776119403
+  },
+  {
+   "group": "2Wiki mixed",
+   "cell": "Llama-3.1-8B-Instruct mixed (direct -> cot)",
+   "n_sel_full": 166,
+   "n_sel_drop": 166,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 17.46987951807229,
+   "repaired_drop": 17.46987951807229
+  },
+  {
+   "group": "Qwen3 (amendment 8)",
+   "cell": "Qwen3-8B trivia (direct_nothink -> direct_think)",
+   "n_sel_full": 213,
+   "n_sel_drop": 213,
+   "sel_changed": 0,
+   "repaired_item_changed": 1,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 35.68075117370892,
+   "repaired_drop": 35.2112676056338
+  },
+  {
+   "group": "Qwen3 (amendment 8)",
+   "cell": "Qwen3-8B trivia (direct_nothink -> cot_nothink)",
+   "n_sel_full": 213,
+   "n_sel_drop": 213,
+   "sel_changed": 0,
+   "repaired_item_changed": 0,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 25.352112676056336,
+   "repaired_drop": 25.352112676056336
+  },
+  {
+   "group": "Qwen3 (amendment 8)",
+   "cell": "Qwen3-8B popqa (direct_nothink -> direct_think)",
+   "n_sel_full": 242,
+   "n_sel_drop": 242,
+   "sel_changed": 0,
+   "repaired_item_changed": 4,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 10.743801652892563,
+   "repaired_drop": 9.090909090909092
+  },
+  {
+   "group": "Qwen3 (amendment 8)",
+   "cell": "Qwen3-8B popqa (direct_nothink -> cot_nothink)",
+   "n_sel_full": 242,
+   "n_sel_drop": 242,
+   "sel_changed": 0,
+   "repaired_item_changed": 4,
+   "ctrl_mc_changed": 0,
+   "repaired_full": 11.15702479338843,
+   "repaired_drop": 9.50413223140496
+  }
+ ],
+ "correction": {
+  "n_selected": 213,
+  "think": {
+   "repaired_items": 76,
+   "control_mc_items": 0,
+   "items_with_judge_only_on_9_16": 32,
+   "judge_only_samples": 91,
+   "repaired_depending_on_judge_only": 20,
+   "flip_if_all_removed": 14,
+   "expected_flips": {
+    "72.5% removed": 9.801,
+    "70.0% removed": 9.435
+   }
+  },
+  "cot": {
+   "repaired_items": 54,
+   "control_mc_items": 0,
+   "items_with_judge_only_on_9_16": 28,
+   "judge_only_samples": 55,
+   "repaired_depending_on_judge_only": 13,
+   "flip_if_all_removed": 6,
+   "expected_flips": {
+    "72.5% removed": 4.2565,
+    "70.0% removed": 4.0915
+   }
+  },
+  "d_frozen": 10.328638497652582,
+  "d_all_removed_213": 6.572769953051641,
+  "d_audit_point": 7.6828638497652575,
+  "d_v2_frozen_342": 3.8011695906432745,
+  "n_v2_selected": 342,
+  "n_v2_only_selected": 129,
+  "main_subset_of_v2": true,
+  "d_v2_on_213": 6.572769953051641,
+  "d_v2_on_v2_only_items": -0.7751937984496138,
+  "d_v2_on_342_check": 3.8011695906432745
+ },
+ "flagged_pairs": [
+  {
+   "key": "bb_526",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "EU president Herman van Rumpuy published a book of what?",
+   "gold": "Haiku",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "bb_7675",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the parrot's name in Enid Blyton's 'Adventure' series of books?",
+   "gold": "Kiki",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "bt_1847",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who won an Oscar for his part in The Deer Hunter",
+   "gold": "Christopher Walken",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "dpql_1669",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which is the only Semitic language that is an official language of the EU?",
+   "gold": "Maltese",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "dpql_3549",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In \u2018Othello\u2019, what is the name of Iago\u2019s wife?",
+   "gold": "EMILIA",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "jp_2673",
+   "answer": "who would do anything for love but not that",
+   "category": "restates the question",
+   "question": "Who would do anything for love (but not that)?",
+   "gold": "Meatloaf",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "mixed:011921840bde11eba7f7acde48001122",
+   "answer": "i do not know",
+   "category": "abstention phrase",
+   "question": "Where did the founder of Brisa \u2013 Auto-Estradas De Portugal die?",
+   "gold": "Prazeres",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:042bf0e00bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What nationality is the director of film Downpour (Film)?",
+   "gold": "Persia",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:0c585dbc0bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the director of film Slingshot (Film) born?",
+   "gold": "Suffield, Connecticut",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:0e18c6be0bde11eba7f7acde48001122",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Where did the performer of song Words Of Love die?",
+   "gold": "Clear Lake, Iowa",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:0fc59fa00bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "When did Ludwig Gruno Of Hesse-Homburg's father die?",
+   "gold": "8 June 1746",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:119454120bb011ebab90acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is Georg Ernst Of Limburg Stirum's paternal grandfather?",
+   "gold": "Hermann Georg of Limburg",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:146c16520bdd11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Where did the director of film Barracuda (1978 Film) study?",
+   "gold": "Florida Atlantic",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:1b7752be0bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the director of film Write And Fight born?",
+   "gold": "Krak\u00f3w",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:1bf41cb00bda11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the performer of song Little More (Royalty) got?",
+   "gold": "Grammy Award for Best R&B Album",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:1dc6c4e60bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the date of death of Maria Isabel De Alc\u00e2ntara, Countess Of Igua\u00e7u's mother?",
+   "gold": "November 3, 1867",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:1ddc1eac0bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the place of death of the composer of song Hot Time In The Town Of Berlin?",
+   "gold": "Santa Barbara",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:2252d6700bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Mirza Farkhunda Shah's father?",
+   "gold": "Delhi",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:2316dc880bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the director of film Pervirella born?",
+   "gold": "North London",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:25f490680bdb11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the director of film The City Turns The Lights On earned?",
+   "gold": "People's Artist of the RSFSR",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:2e13ff240bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Eiludd Powys's father?",
+   "gold": "Wales",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:325466280bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What nationality is Sargon I's father?",
+   "gold": "Assyria",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:36ffddee0bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the place of death of the director of film The Decision Of Christopher Blake?",
+   "gold": "Hollywood",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:37e0b22a0bdb11eba7f7acde48001122",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "When was Juan Manuel Morales's father born?",
+   "gold": "1 March 1970",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:37e0b22a0bdb11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "When was Juan Manuel Morales's father born?",
+   "gold": "1 March 1970",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:3cb2af1c0bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the director of film The Mills Of Power born?",
+   "gold": "Waterloo, Quebec",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:411de60c0bde11eba7f7acde48001122",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Where was the mother of Emilie Hegh Arntzen born?",
+   "gold": "Oslo",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:411de60c0bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the mother of Emilie Hegh Arntzen born?",
+   "gold": "Oslo",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:43bc7b940bde11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the director of film Yo Tambi\u00e9n Tengo Fiaca received?",
+   "gold": "ACE Award",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:47133d560bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the cause of death of Suzanne Simone Baptiste Louverture's husband?",
+   "gold": "pneumonia",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:48b29e2c0bb011ebab90acde48001122",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who is Sir Tancred Robinson, 3Rd Baronet's paternal grandfather?",
+   "gold": "Thomas Robinson",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:50e4a65c0bde11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Where was the performer of song B Boy (Song) detained?",
+   "gold": "State Correctional Institution \u2013 Chester",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:528a55ee0bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is the spouse of the performer of song Et Moi, Et Moi, Et Moi?",
+   "gold": "Fran\u00e7oise Hardy",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:53d6ad2a0bb011ebab90acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is the paternal grandfather of Rudolf Of \u017baga\u0144?",
+   "gold": "Henry VIII the Sparrow",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:54b3c3a60bdb11eba7f7acde48001122",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Where was the place of death of the director of film The Cracksman'S Gratitude?",
+   "gold": "Bronx",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:54b9205e0bda11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which country Abbhantripaja's father is from?",
+   "gold": "Siam",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:59364e060bb011ebab90acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is the paternal grandmother of Louis Crato, Count Of Nassau-Saarbr\u00fccken?",
+   "gold": "Anna Amalia of Baden-Durlach",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:5b542d2c0bdb11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where did the director of film Rozstanie die?",
+   "gold": "\u0141\u00f3d\u017a",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:62a221580bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the cause of death of Bushra Al-Assad's mother?",
+   "gold": "illness",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:6615041e0bb011ebab90acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is the paternal grandfather of Volodar Of Peremyshl?",
+   "gold": "Vladimir of Novgorod",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:68e304160bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the mother of Desiderata Of The Lombards born?",
+   "gold": "Brescia",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:6c7f03240bdb11eba7f7acde48001122",
+   "answer": "unclear",
+   "category": "abstention phrase",
+   "question": "Where was the husband of Jeanne Raunay born?",
+   "gold": "\u00c9vreux",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:6dff625e0bde11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Leophron's father?",
+   "gold": "Reggio Calabria",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:6f0a43a80bde11eba7f7acde48001122",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "What is the date of death of the director of film Law Of The Border?",
+   "gold": "19 November 2011",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:78249bea0bda11eba7f7acde48001122",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of the director of film Walerjan Wrobel'S Homesickness?",
+   "gold": "Stuttgart",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:791396a60bd911eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which award the performer of song Beating Heart (Ellie Goulding Song) got?",
+   "gold": "BRIT Awards",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:7be054720bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the place of death of the director of film Disk 413?",
+   "gold": "Le Plessis-Bouchard",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:7d27d32a0bdd11eba7f7acde48001122",
+   "answer": "unable to determine",
+   "category": "abstention phrase",
+   "question": "Which country Jane Dee's husband is from?",
+   "gold": "British",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:7d638c340bd911eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Richard Socarides's father?",
+   "gold": "Brockton, Massachusetts",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:7f64d7820bdd11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the director of film Knockout (2011 Film) got?",
+   "gold": "Officer of the Order of Canada",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:813daa100bd911eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where did the director of film Circus Girl (Film) die?",
+   "gold": "North Hollywood",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:8316ee2c0bda11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the director of film 24 Hour Psycho received?",
+   "gold": "Turner Prize",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:83f013aa0bda11eba7f7acde48001122",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Where did Christina Piper's husband die?",
+   "gold": "Schl\u00fcsselburg",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:87a2f8e60bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where did Lillian Porter's husband die?",
+   "gold": "Palm Springs, California",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:8bf661e40bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the mother of Helge Hagerup born?",
+   "gold": "Bergen",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:8cd1b0020bdd11eba7f7acde48001122",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Atang De La Rama's husband?",
+   "gold": "Hagonoy",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:923b15ba0bb011ebab90acde48001122",
+   "answer": "unable to determine",
+   "category": "abstention phrase",
+   "question": "Who is the paternal grandfather of Araripe J\u00fanior?",
+   "gold": "Trist\u00e3o Gon\u00e7alves",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:965e667e0bdd11eba7f7acde48001122",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "When is Napier Sturt, 3Rd Baron Alington's father's birthday?",
+   "gold": "20 August 1859",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:965e667e0bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "When is Napier Sturt, 3Rd Baron Alington's father's birthday?",
+   "gold": "20 August 1859",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:990357180bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the cause of death of founder of Hrg Group?",
+   "gold": "Parkinson's disease",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:9a55ba400bdb11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where did the director of film Man Detained graduate from?",
+   "gold": "Churcher's College",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:9cb70ed60bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What nationality is Sonni Baru's father?",
+   "gold": "Niger",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:9ccc9da60baf11ebab90acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is the paternal grandfather of Baldwin I R\u00e1t\u00f3t?",
+   "gold": "Leustach R\u00e1t\u00f3t",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:9ec9e3200baf11ebab90acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the paternal grandfather of Shahrbanu?",
+   "gold": "Shahriyar",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:a2e196f60bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the father of Parthamasiris Of Armenia born?",
+   "gold": "Parthian Empire",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:a6d861000bdb11eba7f7acde48001122",
+   "answer": "no information available",
+   "category": "denies the premise",
+   "question": "Which country Tivala's father is from?",
+   "gold": "Maurya dynasty",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:a6d861000bdb11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Which country Tivala's father is from?",
+   "gold": "Maurya dynasty",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:a71cbdd20bdb11eba7f7acde48001122",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "When did William Christoph, Landgrave Of Hesse-Homburg's father die?",
+   "gold": "9 May 1638",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:a7f91a000bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the place of death of the director of film National Customs?",
+   "gold": "Hong Kong",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:a9ea9ef60bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Sakdiphonlasep's father?",
+   "gold": "Ayutthaya",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:acb9940c0bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the cause of death of director of film Destination: Dewsbury?",
+   "gold": "Parkinson's disease",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:aebab3640bdb11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the place of death of the director of film It'S No Laughing Matter?",
+   "gold": "Hollywood",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:b583abd20baf11ebab90acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is the paternal grandfather of Sultan Al-Dawla?",
+   "gold": "'Adud al-Dawla",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:b7d447220bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the date of death of Alexander Of Masovia's father?",
+   "gold": "21 January 1426",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:bca9ab020bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where did the director of film Hard Promises (1992 Film) graduate from?",
+   "gold": "American Academy of Dramatic Arts",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c03620360bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the place of burial of Pellegrinus I Of Aquileia's father?",
+   "gold": "monastery of Rosazzo",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c22a48e40bd911eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of the director of film Arabian Love?",
+   "gold": "Denver",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c2e783960bd911eba7f7acde48001122",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Where was the director of film The Blue Moth born?",
+   "gold": "Leipzig",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c2e783960bd911eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the director of film The Blue Moth born?",
+   "gold": "Leipzig",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c3804cba0bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of the director of film Desaf\u00edo En R\u00edo Bravo?",
+   "gold": "Buenos Aires",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c40d35580bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the director of film At The End Of The Tunnel born?",
+   "gold": "Rosario",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c477273c0bdb11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the composer of film The Broken Disk got?",
+   "gold": "State Artist",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:c7134f820bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "When did Florentine Rost Van Tonningen's husband die?",
+   "gold": "6 June 1945",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:d1c2e8d40bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the father of Tala Mi Daw born?",
+   "gold": "Martaban",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:d81b6a400bdc11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What nationality is the director of film This Ain'T Avatar Xxx?",
+   "gold": "Italian",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:d9b00ab80bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the date of death of Joan, Countess Of Blois's mother?",
+   "gold": "2 August 1288",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:dbd506960bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Hasan Ibn Hasan's father?",
+   "gold": "Medina",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:dc7525360baf11ebab90acde48001122",
+   "answer": "unable to determine",
+   "category": "abstention phrase",
+   "question": "Who is the child-in-law of Franz Strauss?",
+   "gold": "Pauline de Ahna",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:dd4f9d1e0bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the father of Ole Robert Reitan born?",
+   "gold": "Trondheim",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:df3ab4560bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the father of Fergus Mac Fogartaig born?",
+   "gold": "Irish",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:e115506c0bdb11eba7f7acde48001122",
+   "answer": "no information available",
+   "category": "denies the premise",
+   "question": "What nationality is Lola Kramarsky's husband?",
+   "gold": "German",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:e3fe2a600bdb11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Pierre-Gilles Lakafia's father?",
+   "gold": "Noum\u00e9a",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:e6ba365c0bdd11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What nationality is the composer of film The Charming Young Lady (Film)?",
+   "gold": "Czech",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:e92f10d20bd911eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the composer of film C.I.D. (1956 Film) got?",
+   "gold": "Filmfare Award",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:ea29ce5a0bd911eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which award the composer of film Bhookh (1947 Film) won?",
+   "gold": "Sangeet Natak Akademi Award",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:eb60abe20bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the cause of death of Heonjong Of Goryeo's father?",
+   "gold": "illness",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f10628460bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the place of death of Qutuqtu's father?",
+   "gold": "Mongolia",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f1bb0b420bda11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the date of death of the founder of Far East Consortium?",
+   "gold": "17 March 2015",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f1bb0b420bda11eba7f7acde48001122",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "What is the date of death of the founder of Far East Consortium?",
+   "gold": "17 March 2015",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f284be3e0bd911eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where was the wife of Lisardo born?",
+   "gold": "Guadalajara",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f43518160bdc11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of the director of film Breed Of The Border (1924 Film)?",
+   "gold": "Rochester",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f491b33e0bda11eba7f7acde48001122",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the award that the director of film The Last Night Of The Barbary Coast got?",
+   "gold": "Jean Hersholt Humanitarian Award",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f6add71c0bdd11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the place of birth of Maggie Hathaway's husband?",
+   "gold": "Tampa",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f6e4582a0bae11ebab90acde48001122",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who is Axel Rosenkrantz's maternal grandfather?",
+   "gold": "Axel Mowat",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f6e4582a0bae11ebab90acde48001122",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who is Axel Rosenkrantz's maternal grandfather?",
+   "gold": "Axel Mowat",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:f6e4582a0bae11ebab90acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is Axel Rosenkrantz's maternal grandfather?",
+   "gold": "Axel Mowat",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "mixed:fdc90af60bda11eba7f7acde48001122",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where did the composer of song Aren'T You Kind Of Glad We Did? die?",
+   "gold": "Hollywood",
+   "gold_zeroish": false,
+   "caches": [
+    "mixed"
+   ]
+  },
+  {
+   "key": "odql_11026",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which country's national flag contains a Yin and Yang symbol at its centre?",
+   "gold": "SOUTH KOREA",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "odql_11051",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What value American bank note has the White House on its reverse?",
+   "gold": "$20",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "odql_11337",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "\"What was the name of the dog in the children\u2019s TV series \"\"The Herbs\"\"?\"",
+   "gold": "Dill",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "odql_12918",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which British political party leader is MP for Westmorland and Lonsdale?",
+   "gold": "Tim Farron",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "odql_13254",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "If the states of the US are listed alphabetically which is the last that does NOT contain the letter O?",
+   "gold": "West Virginia",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "odql_729",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Urs Buhler, Sebastian Izambard, Carlos Martin and David Millercomprise which singing group?",
+   "gold": "IL DIVO",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "odql_8282",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Cousins 'Lucy Deane' and 'Maggie Tulliver' appear in which George Eliot novel?",
+   "gold": "'THE MILL ON THE FLOSS'",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1000986",
+   "answer": "i dont know",
+   "category": "abstention phrase",
+   "question": "Who is the author of Let's Not?",
+   "gold": "Isaac Asimov",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "no such entity exists shire of cook was abolished in 1994 and is now part of city of greater geraldton",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "no such entity exists shire of cook was abolished in 1994 and is now part of shire of burnside",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "no such entity exists shire of cook was abolished in 1994 and is now part of shire of grey river",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "no such entity exists shire of cook was abolished in 1994 and is now part of shire of wyndham yonderban",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "no such entity exists shire of cook was abolished in 1994 and its area is now part of shire of collie and city of bunbur",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "no such entity exists shire of cook was australian local government area that ceased to exist in 1994",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "no such entity exists shire of cook was local government area in queensland australia and its capital was town of cook",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:103951",
+   "answer": "there is no shire of cook correct name is shire of cook and its capital is cook",
+   "category": "denies the premise",
+   "question": "What is the capital of Shire of Cook?",
+   "gold": "Cooktown",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1106127",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Murderers?",
+   "gold": "Patrick Grandperret",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1121401",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is SWEAT?",
+   "gold": "Canada",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1121401",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "In what country is SWEAT?",
+   "gold": "Canada",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1121401",
+   "answer": "there is no country named sweat",
+   "category": "denies the premise",
+   "question": "In what country is SWEAT?",
+   "gold": "Canada",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1121401",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what country is SWEAT?",
+   "gold": "Canada",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1155998",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of This?",
+   "gold": "Barrett Watten",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1155998",
+   "answer": "not provided",
+   "category": "abstention phrase",
+   "question": "Who is the author of This?",
+   "gold": "Barrett Watten",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1195252",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of K2?",
+   "gold": "Franc Roddam",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1198239",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "What genre is Colorful?",
+   "gold": "J-pop",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1207133",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Look Up?",
+   "gold": "Bob Neuwirth",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1283560",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the mother of Asher?",
+   "gold": "Zilpah",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:1335671",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Professional Sweetheart?",
+   "gold": "Maurine Dallas Watkins",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1335671",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Professional Sweetheart?",
+   "gold": "Maurine Dallas Watkins",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:136399",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Who is the author of A Man?",
+   "gold": "Oriana Fallaci",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1377224",
+   "answer": "no known sport associated with billy whitehouse",
+   "category": "denies the premise",
+   "question": "What sport does Billy Whitehouse play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1377224",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Billy Whitehouse play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt",
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1377224",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Billy Whitehouse play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "null",
+   "category": "abstention phrase",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no known capital named ter",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no known place called ter with capital",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no known place called ter with capital city",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no known place called ter with capital it may be misspelling or fictional location",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no place called ter it may be misspelling of tenerife whose capital is santa cruz de tenerife",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no place called ter it may refer to region of tera in niger whose capital is agadez",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no place called ter it may refer to ter region in india but it does not have official capital",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no place called ter it may refer to terai region in nepal or district in india but it does not have capital cit",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no place called ter it may refer to terai region in nepal or ter in romania but neither has capital named ter",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no place called ter it may refer to terceira island in azores whose capital is angra do heroismo",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no place called ter it may refer to terengganu whose capital is kuala terengganu",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no recognized capital named ter in standard geographical references",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "there is no recognized country named ter question may contain error",
+   "category": "denies the premise",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:139141",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What is the capital of Ter?",
+   "gold": "Girona",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1416177",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Ministry of Transportation?",
+   "gold": "Egypt",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1478112",
+   "answer": "cannot be determined",
+   "category": "abstention phrase",
+   "question": "In what country is George?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1478112",
+   "answer": "there is no country named george",
+   "category": "denies the premise",
+   "question": "In what country is George?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1530454",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Home?",
+   "gold": "Maurice Elvey",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:1545923",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Liz born?",
+   "gold": "Tarzana",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1568724",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Rahmatullo Fuzailov born?",
+   "gold": "Dushanbe",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1570782",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Norbert Grund born?",
+   "gold": "Prague",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:15917",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Emil Marschalk von Ostheim born?",
+   "gold": "Bamberg",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:16007",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is Port Washington the capital of?",
+   "gold": "Ozaukee County",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1652441",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is Howard the capital of?",
+   "gold": "Miner County",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1697468",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Maurice El Mediouni born?",
+   "gold": "Oran",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:1702304",
+   "answer": "no information available",
+   "category": "denies the premise",
+   "question": "Who was the screenwriter for 23?",
+   "gold": "Hans-Christian Schmid",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1740972",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Elizabeth?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1740972",
+   "answer": "there is no country named elizabeth",
+   "category": "denies the premise",
+   "question": "In what country is Elizabeth?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1758617",
+   "answer": "there is no single director of china as china is sovereign nation with president as its head of state",
+   "category": "denies the premise",
+   "question": "Who was the director of China?",
+   "gold": "John Farrow",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1758617",
+   "answer": "there is no single individual who can be referred to as director of china as it is sovereign nation with complex governm",
+   "category": "denies the premise",
+   "question": "Who was the director of China?",
+   "gold": "John Farrow",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1758617",
+   "answer": "there is no single individual who is director of china as china is sovereign nation with complex governmental structure",
+   "category": "denies the premise",
+   "question": "Who was the director of China?",
+   "gold": "John Farrow",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1758617",
+   "answer": "there is no single individual who serves as director of china as china is sovereign nation with president and communist ",
+   "category": "denies the premise",
+   "question": "Who was the director of China?",
+   "gold": "John Farrow",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1806713",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the capital of Province of New Jersey?",
+   "gold": "Elizabeth",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:1868517",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the composer of America?",
+   "gold": "Paul Simon",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1890324",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the father of Gwladys?",
+   "gold": "Brychan Brycheiniog",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1890324",
+   "answer": "there is no widely known father of gwladys",
+   "category": "denies the premise",
+   "question": "Who is the father of Gwladys?",
+   "gold": "Brychan Brycheiniog",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:1901906",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Cov\u00e9?",
+   "gold": "Benin",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1901906",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "In what country is Cov\u00e9?",
+   "gold": "Benin",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1931708",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Butterfly?",
+   "gold": "Yan Yan Mak",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1944892",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Cookbook?",
+   "gold": "Missy Elliott",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:1944892",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Cookbook?",
+   "gold": "Missy Elliott",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:19843",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is Harper the capital of?",
+   "gold": "Maryland County",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:19843",
+   "answer": "there is no capital named harper",
+   "category": "denies the premise",
+   "question": "What is Harper the capital of?",
+   "gold": "Maryland County",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:19843",
+   "answer": "there is no known capital named harper",
+   "category": "denies the premise",
+   "question": "What is Harper the capital of?",
+   "gold": "Maryland County",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2021037",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "In what city was Italo Viglianesi born?",
+   "gold": "Caltagirone",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2030715",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the director of The Chicken?",
+   "gold": "Claude Berri",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2044332",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Dress?",
+   "gold": "Alex van Warmerdam",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2044332",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Dress?",
+   "gold": "Alex van Warmerdam",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2044332",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Dress?",
+   "gold": "Alex van Warmerdam",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2167030",
+   "answer": "no known sport associated with andrew blades",
+   "category": "denies the premise",
+   "question": "What sport does Andrew Blades play?",
+   "gold": "rugby union",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2167030",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Andrew Blades play?",
+   "gold": "rugby union",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2183191",
+   "answer": "not provided",
+   "category": "abstention phrase",
+   "question": "Who was the director of The inn?",
+   "gold": "Jerzy Kawalerowicz",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2187704",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is Kluczewsko the capital of?",
+   "gold": "Gmina Kluczewsko",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2271386",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the director of The Shock?",
+   "gold": "Lambert Hillyer",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:227569",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the composer of Dad?",
+   "gold": "James Horner",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2276352",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Aarno Maliniemi born?",
+   "gold": "Oulu",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:231636",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "What is the religion of Felix Gm\u00fcr?",
+   "gold": "Catholic Church",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2317316",
+   "answer": "there is no widely recognized figure named faye adams in specific genre",
+   "category": "denies the premise",
+   "question": "What genre is Faye Adams?",
+   "gold": "rhythm and blues",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2342696",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Who was the director of Genesis?",
+   "gold": "Mrinal Sen",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2374633",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is hundred?",
+   "gold": "Norway",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:241612",
+   "answer": "varies",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Ten?",
+   "gold": "Ken Marino",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2440422",
+   "answer": "there is no known director specifically associated with pittsburgh in general sense",
+   "category": "denies the premise",
+   "question": "Who was the director of Pittsburgh?",
+   "gold": "Lewis Seiler",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2440422",
+   "answer": "there is no known director specifically associated with pittsburgh in widely recognized capacity",
+   "category": "denies the premise",
+   "question": "Who was the director of Pittsburgh?",
+   "gold": "Lewis Seiler",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2440422",
+   "answer": "there is no known director specifically referred to as pittsburgh",
+   "category": "denies the premise",
+   "question": "Who was the director of Pittsburgh?",
+   "gold": "Lewis Seiler",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2440422",
+   "answer": "there is no known individual director specifically referred to as pittsburgh",
+   "category": "denies the premise",
+   "question": "Who was the director of Pittsburgh?",
+   "gold": "Lewis Seiler",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2440422",
+   "answer": "there is no known individual referred to as director of pittsburgh",
+   "category": "denies the premise",
+   "question": "Who was the director of Pittsburgh?",
+   "gold": "Lewis Seiler",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2440422",
+   "answer": "there is no widely recognized director specifically associated with pittsburgh in context of film or television",
+   "category": "denies the premise",
+   "question": "Who was the director of Pittsburgh?",
+   "gold": "Lewis Seiler",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:245029",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Under the Sun?",
+   "gold": "Colin Nutley",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:2451781",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the composer of The Wind in the Willows?",
+   "gold": "Keith Hopwood",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2456152",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Tennessee?",
+   "gold": "Lee Daniels",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2474",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Who was the composer of Flash?",
+   "gold": "Brian May",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2477345",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the composer of Flirt?",
+   "gold": "Hal Hartley",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2517792",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Michelle Renaudddd born?",
+   "gold": "Mexico City",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2540151",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Who is the father of Nikephoros Diogenes?",
+   "gold": "Romanos IV Diogenes",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2557986",
+   "answer": "there is no known composer specifically referred to as paris",
+   "category": "denies the premise",
+   "question": "Who was the composer of Paris?",
+   "gold": "Cole Porter",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:258459",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what city was Margot Shumway born?",
+   "gold": "Cincinnati",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:258459",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Margot Shumway born?",
+   "gold": "Cincinnati",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2672845",
+   "answer": "no information available",
+   "category": "denies the premise",
+   "question": "Who was the screenwriter for The Delta?",
+   "gold": "Ira Sachs",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2746338",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Because They Can?",
+   "gold": "Gunnar Nelson",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2748925",
+   "answer": "i dont know",
+   "category": "abstention phrase",
+   "question": "What sport does Bob Priddy play?",
+   "gold": "basketball",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2748925",
+   "answer": "no known sport associated with bob priddy",
+   "category": "denies the premise",
+   "question": "What sport does Bob Priddy play?",
+   "gold": "basketball",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2748925",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Bob Priddy play?",
+   "gold": "basketball",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2748925",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Bob Priddy play?",
+   "gold": "basketball",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2765332",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the religion of Aung San Suu Kyi?",
+   "gold": "Buddhism",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2775719",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the director of The White Line?",
+   "gold": "Luigi Zampa",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2820569",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Giovanni Stefano Marucelli born?",
+   "gold": "Florence",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:2823622",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the father of Aun?",
+   "gold": "Jorund",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:283289",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "What is J\u00f6rg A. Eggers's occupation?",
+   "gold": "film director",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:2835912",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Cook?",
+   "gold": "Roscoe Arbuckle",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2835912",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Cook?",
+   "gold": "Roscoe Arbuckle",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2835912",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Cook?",
+   "gold": "Roscoe Arbuckle",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2840241",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Irina Crasnoscioc play?",
+   "gold": "basketball",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2843096",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does James Thomas play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2858802",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Luciano Vella play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:2866320",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The White Space?",
+   "gold": "Francesca Comencini",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2904733",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "What is the religion of Kenneth Steiner?",
+   "gold": "Catholic Church",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:291990",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the composer of The Little Prince?",
+   "gold": "Frederick Loewe",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2932368",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Terza liceo?",
+   "gold": "Luciano Emmer",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2933563",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Garden of Weeds?",
+   "gold": "James Cruze",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2933563",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Garden of Weeds?",
+   "gold": "James Cruze",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:2955726",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the director of Little 'Tinker?",
+   "gold": "Tex Avery",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3008269",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Envelope?",
+   "gold": "Kevin Spacey",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:3009152",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Crown of the Russian Empire, or Once Again the Elusive Avengers?",
+   "gold": "Edmond Keosayan",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3022356",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the mother of Cassandra Cain?",
+   "gold": "Lady Shiva",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3184793",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What genre is 58?",
+   "gold": "rock music",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3193922",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What genre is ARB?",
+   "gold": "rock music",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3208195",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Abdoul Thiam play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:3221054",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of Action?",
+   "gold": "Sam Shepard",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3241597",
+   "answer": "there is no country named agveran",
+   "category": "denies the premise",
+   "question": "In what country is Agveran?",
+   "gold": "Armenia",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3241597",
+   "answer": "there is no known country named agveran",
+   "category": "denies the premise",
+   "question": "In what country is Agveran?",
+   "gold": "Armenia",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3324218",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Andrea?",
+   "gold": "Carlos Rinaldi",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3356649",
+   "answer": "no information available",
+   "category": "denies the premise",
+   "question": "In what city was Anton Lui born?",
+   "gold": "Rabaul",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3356649",
+   "answer": "no known anton lui",
+   "category": "denies the premise",
+   "question": "In what city was Anton Lui born?",
+   "gold": "Rabaul",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3374143",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of Arizona?",
+   "gold": "Augustus Thomas",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3378338",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "What is Grace Frankland's occupation?",
+   "gold": "microbiologist",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3450665",
+   "answer": "no known sport associated with barry silkman",
+   "category": "denies the premise",
+   "question": "What sport does Barry Silkman play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3450665",
+   "answer": "no known sports figure by that name",
+   "category": "denies the premise",
+   "question": "What sport does Barry Silkman play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3450665",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Barry Silkman play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3450665",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Barry Silkman play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3460568",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Bazaar?",
+   "gold": "Sagar Sarhadi",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3493010",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Krantikari?",
+   "gold": "Raghuram",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3512012",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "In what city was Billy McGinty born?",
+   "gold": "Glasgow",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:3512012",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Billy McGinty born?",
+   "gold": "Glasgow",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3538422",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Bobby Laing play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3581916",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what city was Bruce Collie born?",
+   "gold": "Nuremberg",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3581916",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Bruce Collie born?",
+   "gold": "Nuremberg",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3609222",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Buyout?",
+   "gold": "Gennifer Hutchison",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3620943",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Cake?",
+   "gold": "Sean McNamara",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:3680895",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What genre is Chaotic?",
+   "gold": "novella",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3704887",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Cheech & Chong's The Corsican Brothers?",
+   "gold": "Tommy Chong",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3706044",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who was the director of Chemistry?",
+   "gold": "Viji Thampi",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:3706044",
+   "answer": "unable to determine",
+   "category": "abstention phrase",
+   "question": "Who was the director of Chemistry?",
+   "gold": "Viji Thampi",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:3748749",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of Classic?",
+   "gold": "Cecily von Ziegesar",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3784290",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Cooper T65 play?",
+   "gold": "auto racing",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3827230",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "In what city was Anne Brusletto born?",
+   "gold": "Geilo",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3853710",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "In what city was Dave Alston born?",
+   "gold": "Chicago",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3853710",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Dave Alston born?",
+   "gold": "Chicago",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3872765",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Leader?",
+   "gold": "M. S. Guhan",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3886435",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Dee born?",
+   "gold": "Montreal",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:389916",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Eduardo Gudi\u00f1o Kieffer born?",
+   "gold": "Esperanza",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:3909798",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Diana Estrada born?",
+   "gold": "Mexico City",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:401885",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who was the producer of If I Had to Do It All Over Again?",
+   "gold": "Claude Lelouch",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4058654",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What genre is Dave?",
+   "gold": "comedy film",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4077484",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Who is the author of Everything?",
+   "gold": "Henry Rollins",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4097508",
+   "answer": "null",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Fears?",
+   "gold": "Steven Levitan",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4114824",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Flame?",
+   "gold": "Yu Hyun-mok",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4169645",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Friendship?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4169645",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "In what country is Friendship?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4176391",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the religion of Pierre-Antoine Paulo?",
+   "gold": "Catholic Church",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4176391",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "What is the religion of Pierre-Antoine Paulo?",
+   "gold": "Catholic Church",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:4203105",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the director of Gentleman's Intermission?",
+   "gold": "Don Scardino",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4256277",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of Go?",
+   "gold": "John Clellon Holmes",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4338636",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "In what city was Roland Wieser born?",
+   "gold": "Zschopau",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:4374533",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Henry C Bailey JR born?",
+   "gold": "Suffolk",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4403337",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Ava?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:4428734",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Snake Fang?",
+   "gold": "Masoud Kimiai",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4459934",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the father of Amun?",
+   "gold": "Nu",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4489981",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Home?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:4497762",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Parks?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:4497762",
+   "answer": "there is no country named parks",
+   "category": "denies the premise",
+   "question": "In what country is Parks?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:4577192",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the capital of Southwest?",
+   "gold": "Buea",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4591465",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Izumi Iimura born?",
+   "gold": "Japan",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4613096",
+   "answer": "no known public information about jalal aghas father is available",
+   "category": "denies the premise",
+   "question": "Who is the father of Jalal Agha?",
+   "gold": "Agha",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:4622525",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Demonia?",
+   "gold": "Lucio Fulci",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4688630",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Joe Bretto play?",
+   "gold": "ice hockey",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4914600",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Lance Hooper born?",
+   "gold": "Palmdale",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:4934131",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "What genre is Lebanon?",
+   "gold": "pornographic film",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5007308",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Who was the director of Comedy of Power?",
+   "gold": "Claude Chabrol",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5007308",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who was the director of Comedy of Power?",
+   "gold": "Claude Chabrol",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5030013",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Luciano Lollo play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no capital for kingdom of sussex as it is historical anglo saxon kingdom",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no capital for kingdom of sussex as it was anglo saxon kingdom and not modern state",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no capital of kingdom of sussex it was historical kingdom that has since been dissolved into kingdom of england",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no kingdom of sussex",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no kingdom of sussex area is now part of england",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no kingdom of sussex region is now part of england",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no kingdom of sussex sussex is county in england",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5082721",
+   "answer": "there is no kingdom of sussex sussex is historic county in england",
+   "category": "denies the premise",
+   "question": "What is the capital of Kingdom of Sussex?",
+   "gold": "Selsey",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5243811",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Nadodi Thendral?",
+   "gold": "Bharathiraja",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5260515",
+   "answer": "no such place as mengjiang it is fictional location from novel hidden fortress",
+   "category": "denies the premise",
+   "question": "What is the capital of Mengjiang?",
+   "gold": "Zhangjiakou",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5260515",
+   "answer": "no such place as mengjiang it is fictional location from novel journey to west",
+   "category": "denies the premise",
+   "question": "What is the capital of Mengjiang?",
+   "gold": "Zhangjiakou",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5260515",
+   "answer": "no such place as mengjiang it is fictional location from novel little prince",
+   "category": "denies the premise",
+   "question": "What is the capital of Mengjiang?",
+   "gold": "Zhangjiakou",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5260515",
+   "answer": "no such place as mengjiang it is fictional location from novel secret garden",
+   "category": "denies the premise",
+   "question": "What is the capital of Mengjiang?",
+   "gold": "Zhangjiakou",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5260515",
+   "answer": "there is no recognized country or region called mengjiang it may refer to historical area in inner mongolia",
+   "category": "denies the premise",
+   "question": "What is the capital of Mengjiang?",
+   "gold": "Zhangjiakou",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5260515",
+   "answer": "there is no recognized country or region called mengjiang it may refer to mengjiang uprising or historical term",
+   "category": "denies the premise",
+   "question": "What is the capital of Mengjiang?",
+   "gold": "Zhangjiakou",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5260515",
+   "answer": "there is no recognized entity called mengjiang with capital city",
+   "category": "denies the premise",
+   "question": "What is the capital of Mengjiang?",
+   "gold": "Zhangjiakou",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5334722",
+   "answer": "there is no established genre named shin",
+   "category": "denies the premise",
+   "question": "What genre is Shin?",
+   "gold": "rock music",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5347073",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of Opus?",
+   "gold": "Michael Hollinger",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5347073",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Who is the author of Opus?",
+   "gold": "Michael Hollinger",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5348301",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the religion of ordinance?",
+   "gold": "Latter Day Saint movement",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5412943",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Peggy Lokando play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5446730",
+   "answer": "no known sport associated with drew nicholas",
+   "category": "denies the premise",
+   "question": "What sport does Drew Nicholas play?",
+   "gold": "basketball",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5467575",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the composer of Pole?",
+   "gold": "Karlheinz Stockhausen",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5485882",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the composer of Premi?",
+   "gold": "Jeet Ganguly",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5491144",
+   "answer": "no information available",
+   "category": "denies the premise",
+   "question": "Who is the father of Prized?",
+   "gold": "Kris S.",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5529419",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Ralph Campney born?",
+   "gold": "Picton",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5593057",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Rob Lukachyk born?",
+   "gold": "Jersey City",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5639301",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Roy A. Roberts born?",
+   "gold": "Muscotah",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5684662",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of San Francisco?",
+   "gold": "Anthony Stern",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5687800",
+   "answer": "no known director associated with title sandwich in mainstream media",
+   "category": "denies the premise",
+   "question": "Who was the director of Sandwich?",
+   "gold": "Anees Bazmee",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5687800",
+   "answer": "no known director for title sandwich exists in mainstream filmography",
+   "category": "denies the premise",
+   "question": "Who was the director of Sandwich?",
+   "gold": "Anees Bazmee",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5687800",
+   "answer": "no known director for title sandwich in mainstream cinema",
+   "category": "denies the premise",
+   "question": "Who was the director of Sandwich?",
+   "gold": "Anees Bazmee",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5687800",
+   "answer": "there is no known director for film titled sandwich",
+   "category": "denies the premise",
+   "question": "Who was the director of Sandwich?",
+   "gold": "Anees Bazmee",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5707753",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Scott McCuaig born?",
+   "gold": "Surrey",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5738225",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "What sport does Shaun Carey play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5887366",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Hudson?",
+   "gold": "United States of America",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5893552",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Television?",
+   "gold": "Mostofa Sarwar Farooki",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5914747",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Builder?",
+   "gold": "Rick Alverson",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5914747",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Builder?",
+   "gold": "Rick Alverson",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5914747",
+   "answer": "not provided",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for The Builder?",
+   "gold": "Rick Alverson",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5918226",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Comic?",
+   "gold": "Carl Reiner",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5927764",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "What genre is The Gap?",
+   "gold": "comedy-drama",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:5928340",
+   "answer": "no known composer for giants exists in mainstream music history",
+   "category": "denies the premise",
+   "question": "Who was the composer of The Giants?",
+   "gold": "Joseph Koo",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:5941738",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Metro?",
+   "gold": "Dileep (Gopalakrishnan P Pillai)",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:5943219",
+   "answer": "no known film titled movies exists question may be referring to specific film or series",
+   "category": "denies the premise",
+   "question": "Who was the director of The Movies?",
+   "gold": "Roscoe Arbuckle",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:596918",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Barbara Engel born?",
+   "gold": "Hamburg",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6003558",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Todd Sieben born?",
+   "gold": "Geneseo",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:601212",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of Puerto Rico?",
+   "gold": "Andreas Seyfarth",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6020401",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "In what city was Tony Shields born?",
+   "gold": "Strabane",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6087366",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Va?",
+   "gold": "Pushkar-Gayathri",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6153218",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the director of Weight Loss?",
+   "gold": "Paul Feig",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6153221",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who is the author of Weight Loss?",
+   "gold": "Upamanyu Chatterjee",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6153221",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "Who is the author of Weight Loss?",
+   "gold": "Upamanyu Chatterjee",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6153221",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who is the author of Weight Loss?",
+   "gold": "Upamanyu Chatterjee",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6229414",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What genre is York?",
+   "gold": "downtempo",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6262080",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "What is the religion of Bellino Giusto Ghirard?",
+   "gold": "Catholic Church",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6277975",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What genre is Nely?",
+   "gold": "reggaeton",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6286838",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is Mons the capital of?",
+   "gold": "Hainaut",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6325849",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Chapman?",
+   "gold": "Australia",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely known historical or cultural figure named zhuozi whose father is notable figure in mainstream history",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely recognized historical or cultural figure known as zhuozi whose father is notable figure in mainstream",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely recognized historical or cultural figure known as zhuozi whose father is notable figure in recorded h",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely recognized historical or cultural figure known as zhuozi whose father is well documented figure",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely recognized historical or cultural figure known as zhuozi whose father is well documented figure in ma",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely recognized historical or cultural figure known as zhuozi whose father is well known historical figure",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely recognized historical or cultural figure named zhuozi whose father is prominently known in mainstream",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6340971",
+   "answer": "there is no widely recognized historical or cultural figure named zhuozi whose father is well known figure in mainstream",
+   "category": "denies the premise",
+   "question": "Who is the father of Zhuozi?",
+   "gold": "Duke Xian of Jin",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6343460",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the capital of Biombo Region?",
+   "gold": "Quinh\u00e1mel",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6378269",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Page 3?",
+   "gold": "Madhur Bhandarkar",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "popqa:6395866",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the director of The Supplement?",
+   "gold": "Krzysztof Zanussi",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6414257",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What genre is Symbolic?",
+   "gold": "death metal",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6436401",
+   "answer": "not applicable",
+   "category": "abstention phrase",
+   "question": "What genre is Union?",
+   "gold": "progressive rock",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6474547",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Law?",
+   "gold": "Idrissa Ou\u00e9draogo",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6474547",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Law?",
+   "gold": "Idrissa Ou\u00e9draogo",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6482750",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Sporting News play?",
+   "gold": "baseball",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:6483202",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Gintautas Umaras born?",
+   "gold": "Kaunas",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6493820",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the capital of Ugocsa County?",
+   "gold": "Vynohradiv",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:6549915",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the religion of Ashland University?",
+   "gold": "The Brethren Church",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:669330",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the screenwriter for Ma Hogan's New Boarder?",
+   "gold": "Raymond Longford",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:707144",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In what country is Gil Island?",
+   "gold": "Canada",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:757473",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Music?",
+   "gold": "William Orbit",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:757473",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who was the producer of Music?",
+   "gold": "William Orbit",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:800566",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the composer of Undo?",
+   "gold": "Fredrik Kempe",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:828956",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Archie Needham play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:828956",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "What sport does Archie Needham play?",
+   "gold": "association football",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:855400",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "In what city was Jim Roland born?",
+   "gold": "Franklin",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:866638",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Sale?",
+   "gold": "Hossein Shahabi",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:866638",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the producer of The Sale?",
+   "gold": "Hossein Shahabi",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:92842",
+   "answer": "no known capital is definitively recorded for characene",
+   "category": "denies the premise",
+   "question": "What is the capital of Characene?",
+   "gold": "Charax Spasinu",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:92842",
+   "answer": "no known capital is recorded for characene",
+   "category": "denies the premise",
+   "question": "What is the capital of Characene?",
+   "gold": "Charax Spasinu",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:92842",
+   "answer": "no such place as characene it is fictional or obsolete term",
+   "category": "denies the premise",
+   "question": "What is the capital of Characene?",
+   "gold": "Charax Spasinu",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "popqa:933365",
+   "answer": "not specified",
+   "category": "abstention phrase",
+   "question": "Who was the director of A?",
+   "gold": "Michelle MacLaren",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:953373",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What sport does Paul Hoffman play?",
+   "gold": "basketball",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:979333",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the director of Love You?",
+   "gold": "John Derek",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "popqa:979333",
+   "answer": "not found",
+   "category": "abstention phrase",
+   "question": "Who was the director of Love You?",
+   "gold": "John Derek",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qb_4306",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In the children\u2019s television series \u2018Ivor the Engine\u2019 what is the name of the dragon?",
+   "gold": "Idris",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qb_8871",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "\u2018Be the best\u2019 is the official motto of which of the British armed forces?",
+   "gold": "Army",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qf_2232",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Where is the only place in the United States that has a royal palace?",
+   "gold": "Honolulu",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qf_2232",
+   "answer": "there is no royal palace in united states",
+   "category": "denies the premise",
+   "question": "Where is the only place in the United States that has a royal palace?",
+   "gold": "Honolulu",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qf_359",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In the Bible from whom did David steal his wife Bathsheba?",
+   "gold": "Uriah",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qg_2172",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "According to the nursery rhyme, how many blackbirds were baked in a pie?",
+   "gold": "24",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "qg_4530",
+   "answer": "tastes so good cats ask for it by name",
+   "category": "restates the question",
+   "question": "What cat food \u201ctastes so good, cats ask for it by name\u201d?",
+   "gold": "Meow Mix",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "qw_16235",
+   "answer": "unknown",
+   "category": "abstention phrase",
+   "question": "Where are the headquarters of the World Backgammon Association, founded in 2001?",
+   "gold": "Malta",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qw_8941",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What team does controversial quarterback Michael Vick play for in the National Football League in the USA?",
+   "gold": "Philadelphia Eagles",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qw_8941",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "What team does controversial quarterback Michael Vick play for in the National Football League in the USA?",
+   "gold": "Philadelphia Eagles",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "qw_8941",
+   "answer": "not provided",
+   "category": "abstention phrase",
+   "question": "What team does controversial quarterback Michael Vick play for in the National Football League in the USA?",
+   "gold": "Philadelphia Eagles",
+   "gold_zeroish": false,
+   "caches": [
+    "prompt"
+   ]
+  },
+  {
+   "key": "qz_1380",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In a standard deck of cards, how many Kings have a moustache?",
+   "gold": "Three",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "qz_2718",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Was James II known as: James The Bald, Fiery Face, or The Red King?",
+   "gold": "Fiery Face",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_13030",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which League 2 football team play home games at the New York Stadium?",
+   "gold": "Rotherham Utd",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_15340",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which of England's 1966 World Cup winning footballers played for Fulham at the time?",
+   "gold": "George Cohen",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_1784",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which football manager as the nickname the bald eagle?",
+   "gold": "JIM SMITH",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_22691",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which island is named after the world's largest bear?",
+   "gold": "Kodiak",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_23272",
+   "answer": "who won 1995 best actress oscar for her role as sister helen prejean in film dead man walking",
+   "category": "restates the question",
+   "question": "Who won the .1995 Best Actress Oscar for her role as Sister Helen Prejean in the film `Dead Man Walking'?",
+   "gold": "SUSAN SARANDON",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_24135",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Katherine Yiner is editor of which daily newspaper?",
+   "gold": "Guardian",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "sfq_3002",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which American Ivy League University is situated in Ithaca, New York State?",
+   "gold": "CORNELL UNIVERSITY",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_3300",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which of Dickens' novels contains the characters Mr Pecksniff and Mrs Gamp?",
+   "gold": "Martin Chuzzlewit",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_3300",
+   "answer": "there is no such novel",
+   "category": "denies the premise",
+   "question": "Which of Dickens' novels contains the characters Mr Pecksniff and Mrs Gamp?",
+   "gold": "Martin Chuzzlewit",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_4325",
+   "answer": "not available",
+   "category": "abstention phrase",
+   "question": "\"In the board game Monopoly, what is the colour of the property \"\"Coventry Street\"\"?\"",
+   "gold": "YELLOW",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_4325",
+   "answer": "there is no coventry street in standard version of monopoly",
+   "category": "denies the premise",
+   "question": "\"In the board game Monopoly, what is the colour of the property \"\"Coventry Street\"\"?\"",
+   "gold": "YELLOW",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_4325",
+   "answer": "there is no property called coventry street in classic version of monopoly board",
+   "category": "denies the premise",
+   "question": "\"In the board game Monopoly, what is the colour of the property \"\"Coventry Street\"\"?\"",
+   "gold": "YELLOW",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_4325",
+   "answer": "there is no property called coventry street in standard version of monopoly",
+   "category": "denies the premise",
+   "question": "\"In the board game Monopoly, what is the colour of the property \"\"Coventry Street\"\"?\"",
+   "gold": "YELLOW",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_4325",
+   "answer": "there is no such property in standard monopoly editions",
+   "category": "denies the premise",
+   "question": "\"In the board game Monopoly, what is the colour of the property \"\"Coventry Street\"\"?\"",
+   "gold": "YELLOW",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_4325",
+   "answer": "there is no such property in standard monopoly game",
+   "category": "denies the premise",
+   "question": "\"In the board game Monopoly, what is the colour of the property \"\"Coventry Street\"\"?\"",
+   "gold": "YELLOW",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_6138",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which 20th century British Prime Minister was born in Portsmouth?",
+   "gold": "James Callaghan",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "sfq_6197",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the husband of Lady Jane Grey?",
+   "gold": "Lord Guildford Dudley",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_7554",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Which English football league club is based in Burslem?",
+   "gold": "Port Vale",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "sfq_888",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "Who was the brother of the Bronte sisters?",
+   "gold": "Branwell",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "tc_2622",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "In which parliament has the UK 87 seats for members who are elected for a five0-year term?",
+   "gold": "European Parliament",
+   "gold_zeroish": false,
+   "caches": [
+    "qwen3"
+   ]
+  },
+  {
+   "key": "tc_687",
+   "answer": "too legit to quit tour",
+   "category": "restates the question",
+   "question": "Who had a Too Legit To Quit Tour?",
+   "gold": "MC Hammer",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "wh_1340",
+   "answer": "i do not know",
+   "category": "abstention phrase",
+   "question": "Which TV series was won by a man named Paddy Doherty on September 8th this year?",
+   "gold": "CELEBRITY BIG BROTHER",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "wh_3990",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "The 1964 film A Shot In The Dark was the sequel to which film of the same year ?",
+   "gold": "THE PINK PANTHER",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "wh_4290",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "What is the inscription on the George Cross ?",
+   "gold": "FOR GALLANTRY",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  },
+  {
+   "key": "wh_59",
+   "answer": "none",
+   "category": "abstention phrase",
+   "question": "The pose that Evans-Loude used came from which of Marilyn Monroe's films?",
+   "gold": "THE SEVEN YEAR ITCH",
+   "gold_zeroish": false,
+   "caches": [
+    "main"
+   ]
+  }
+ ]
+}

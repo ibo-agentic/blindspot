@@ -1,0 +1,9 @@
+{
+ "terse popqa": "ok",
+ "stage_ids popqa": "ok",
+ "direct_think popqa": "ok",
+ "cot_nothink popqa": "ok",
+ "stage_ids trivia": "ok",
+ "cot_nothink trivia": "ok",
+ "judge": "ok"
+}

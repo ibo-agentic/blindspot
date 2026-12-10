@@ -1,6 +1,6 @@
 # EXPLORATORY: trivia judge audit with question-level resampling (not part of the protocol)
 
-Protocol sha256 f8948f229bd280126cf510a0f2f8004b0502b3537d3af3da826a2d6555093fad (unchanged). Labels qwen3_trivia_blind_audit.csv; 2000 draws, seed 1. The frozen audit label (**trivia advantage survives the audit**) and the frozen H8 label (**native thinking repairs facts beyond CoT prompting**) are unchanged; this file only describes.
+Protocol sha256 f8948f229bd280126cf510a0f2f8004b0502b3537d3af3da826a2d6555093fad (unchanged). Labels runs_combined\mechanism\qwen3_trivia_blind_audit_LABELLED.csv; 2000 draws, seed 1. The frozen audit label (**trivia advantage survives the audit**) and the frozen H8 label (**native thinking repairs facts beyond CoT prompting**) are unchanged; this file only describes.
 
 Check: the 'row' mode reproduces AUDIT_QWEN3_TRIVIA_RESULTS.json exactly (point and CIs).
 
