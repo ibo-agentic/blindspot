@@ -1,0 +1,5 @@
+file: runs_combined/mechanism/AUDIT_QWEN3_TRIVIA_PROTOCOL.md
+sha256: f8948f229bd280126cf510a0f2f8004b0502b3537d3af3da826a2d6555093fad
+size_bytes: 6280
+modified (local): 2026-12-10 08:42:05.644956800 +0530
+recorded: 2026-12-10 08:42:11 +0530 (before the audit sample was drawn and before any row was labelled)

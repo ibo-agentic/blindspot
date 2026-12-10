@@ -1,0 +1,81 @@
+﻿row,arm,judge_verdict,item_id,qid,sample_index,answer_norm
+1,direct_think,correct,trivia_dpql_2798,dpql_2798,12,sunken land of isles of scilly
+2,cot_nothink,correct,trivia_dpql_786,dpql_786,15,fourpence
+3,cot_nothink,correct,trivia_dpql_3252,dpql_3252,10,sheppey
+4,direct_think,correct,trivia_sfq_8877,sfq_8877,9,presidential retreat
+5,direct_think,correct,trivia_qw_16235,qw_16235,16,unknown
+6,cot_nothink,correct,trivia_qw_722,qw_722,10,not integer
+7,direct_think,correct,trivia_dpql_1544,dpql_1544,14,football field
+8,direct_think,correct,trivia_dpql_2798,dpql_2798,14,lost land of isles of scilly
+9,cot_nothink,correct,trivia_qb_2101,qb_2101,10,mucke
+10,direct_think,correct,trivia_odql_11026,odql_11026,15,none
+11,cot_nothink,correct,trivia_tc_2622,tc_2622,11,none
+12,direct_think,correct,trivia_dpql_3252,dpql_3252,16,sheppey
+13,direct_think,correct,trivia_dpql_1544,dpql_1544,11,field of play
+14,direct_think,correct,trivia_sfq_24924,sfq_24924,15,il piccino
+15,direct_think,correct,trivia_bb_6943,bb_6943,14,yes they are all muscles in human body
+16,direct_think,correct,trivia_dpql_786,dpql_786,9,fourpenny piece
+17,direct_think,correct,trivia_wh_4290,wh_4290,13,for gallantry in field
+18,cot_nothink,correct,trivia_qw_722,qw_722,14,non integer or fraction
+19,cot_nothink,correct,trivia_odql_11026,odql_11026,16,none
+20,direct_think,correct,trivia_odql_11026,odql_11026,11,none
+21,direct_think,correct,trivia_qb_7330,qb_7330,14,56 years
+22,direct_think,correct,trivia_bt_1574,bt_1574,14,fall and rise of reginald perrin
+23,cot_nothink,correct,trivia_odql_2328,odql_2328,9,ford cortina
+24,cot_nothink,correct,trivia_odql_11026,odql_11026,9,none
+25,cot_nothink,correct,trivia_bb_5302,bb_5302,9,blue christmas
+26,direct_think,correct,trivia_tc_379,tc_379,9,cowell
+27,cot_nothink,correct,trivia_odql_919,odql_919,10,radar oreilly
+28,cot_nothink,correct,trivia_odql_13254,odql_13254,11,none
+29,cot_nothink,correct,trivia_bb_7263,bb_7263,11,turkeys
+30,cot_nothink,correct,trivia_odql_8282,odql_8282,12,none
+31,cot_nothink,correct,trivia_dpql_786,dpql_786,9,fourpenny piece
+32,direct_think,correct,trivia_qw_722,qw_722,13,non integer
+33,direct_think,correct,trivia_sfq_8877,sfq_8877,16,presidential retreat
+34,cot_nothink,correct,trivia_odql_2328,odql_2328,16,ford cortina
+35,cot_nothink,correct,trivia_qw_722,qw_722,9,non integer
+36,cot_nothink,correct,trivia_dpql_2798,dpql_2798,15,lost land of meneage
+37,direct_think,correct,trivia_dpql_786,dpql_786,13,fourpenny
+38,cot_nothink,correct,trivia_bb_3951,bb_3951,16,intel core
+39,cot_nothink,correct,trivia_odql_14527,odql_14527,16,lout
+40,direct_think,correct,trivia_jp_2673,jp_2673,10,meat loaf
+41,direct_think,correct,trivia_odql_2328,odql_2328,12,ford cortina
+42,cot_nothink,correct,trivia_wh_68,wh_68,16,admiral
+43,cot_nothink,correct,trivia_dpql_786,dpql_786,13,fourpenny piece
+44,cot_nothink,correct,trivia_tc_2622,tc_2622,15,none
+45,cot_nothink,correct,trivia_wh_68,wh_68,12,admiral
+46,cot_nothink,correct,trivia_bb_6108,bb_6108,16,volume of sales
+47,direct_think,correct,trivia_qb_7330,qb_7330,11,56 years
+48,cot_nothink,correct,trivia_bb_5302,bb_5302,14,blue christmas
+49,cot_nothink,correct,trivia_dpql_786,dpql_786,16,fourpenny
+50,direct_think,correct,trivia_odql_919,odql_919,14,radar oreilly
+51,direct_think,correct,trivia_odql_4153,odql_4153,14,community and public services union
+52,cot_nothink,correct,trivia_dpql_3976,dpql_3976,9,full house
+53,direct_think,correct,trivia_dpql_786,dpql_786,11,fourpenny piece
+54,cot_nothink,correct,trivia_odql_919,odql_919,14,radar oreilly
+55,direct_think,correct,trivia_qb_7330,qb_7330,10,56 years
+56,cot_nothink,correct,trivia_dpql_2798,dpql_2798,11,sunken land of scilly isles
+57,direct_think,correct,trivia_qw_722,qw_722,9,non integer
+58,direct_think,correct,trivia_bb_5336,bb_5336,12,hand percussion instrument
+59,direct_think,correct,trivia_qf_1348,qf_1348,12,lucille
+60,cot_nothink,correct,trivia_qw_722,qw_722,12,real number
+61,cot_nothink,correct,trivia_wh_68,wh_68,14,admiral
+62,cot_nothink,correct,trivia_qw_722,qw_722,11,number that may be integer or decimal
+63,direct_think,correct,trivia_odql_11026,odql_11026,13,none
+64,cot_nothink,correct,trivia_jp_2673,jp_2673,9,meat loaf
+65,direct_think,correct,trivia_bb_2522,bb_2522,13,tilling soil
+66,cot_nothink,correct,trivia_sfq_17255,sfq_17255,16,mens long jump world record
+67,direct_think,correct,trivia_bb_5302,bb_5302,10,blue christmas
+68,cot_nothink,correct,trivia_sfq_2698,sfq_2698,15,ash tree
+69,direct_think,correct,trivia_qw_3089,qw_3089,15,gent
+70,direct_think,correct,trivia_odql_8192,odql_8192,13,vitalstatux
+71,cot_nothink,correct,trivia_odql_8282,odql_8282,14,none
+72,cot_nothink,correct,trivia_bb_5302,bb_5302,11,blue christmas
+73,cot_nothink,correct,trivia_wh_68,wh_68,15,admiral
+74,direct_think,correct,trivia_qb_5316,qb_5316,15,dessert
+75,cot_nothink,correct,trivia_qw_722,qw_722,15,non integer or fraction
+76,direct_think,correct,trivia_bb_5336,bb_5336,11,shaken instrument
+77,direct_think,correct,trivia_sfq_8877,sfq_8877,12,presidential retreat
+78,direct_think,correct,trivia_qb_7330,qb_7330,16,56 years
+79,direct_think,correct,trivia_dpql_2798,dpql_2798,11,sunken land of scilly isles
+80,direct_think,correct,trivia_qb_7330,qb_7330,12,56 years

@@ -44,3 +44,10 @@ UPDATE 2026-12-10 03:49:14 +05:30 (amendment 8, before its first commit and befo
 22bdf7036d5bb644ae4ccd729323f532e58954dd341cdc7c600b51bf019ac803  exp1_QWEN3_A.ipynb  (modified 2026-12-10 02:53:16.509768 +0530)
 bf69206cfefb9688386780b006983bdbf007dc513924a311dfa26afb3cf02ea0  exp1_QWEN3_B.ipynb  (modified 2026-12-10 02:53:16.511772 +0530)
 c98302dfdfe0b44828bf3a0b2b97aa55183267573ca41452f81b4cf3b1837d63  kaggle_upload/blindspot-qwen3/MANIFEST.txt  (modified 2026-12-10 02:53:16.506762 +0530)
+
+UPDATE 2026-12-10 08:45:22 +0530 (trivia judge audit for amendment 8: protocol recorded before the sample; qwen3_trivia_audit.py and its test recorded, tested on synthetic data only; blind sample built, unlabelled, no repair or d number computed; amendment 8, its script and results unchanged; the earlier entries are unchanged):
+f8948f229bd280126cf510a0f2f8004b0502b3537d3af3da826a2d6555093fad  runs_combined/mechanism/AUDIT_QWEN3_TRIVIA_PROTOCOL.md  (modified 2026-12-10 08:42:05.644956800 +0530)
+1360d461dc6d7a3774ba058209ae85a3c973f6fc32ff058e5a607fd7a0878d75  runs_combined/mechanism/qwen3_trivia_audit.py  (modified 2026-12-10 08:45:01.472972100 +0530)
+3465b20b4c2235210fd3103eee582c49e9672a274698a23e2a6d878860bb828f  test_qwen3_trivia_audit.py  (modified 2026-12-10 08:44:46.727658300 +0530)
+a7b8f0b5759c9df733c6b382fb4f6cd5649d99d8ddc1c8c7e61ba47148623f0d  runs_combined/mechanism/qwen3_trivia_blind_audit.csv  (modified 2026-12-10 08:45:13.320806900 +0530)
+cda61f6773f5e601f98e774fbadbc9e44e218f0082394495603aa78922a55a01  runs_combined/mechanism/qwen3_trivia_blind_audit_KEY.csv  (modified 2026-12-10 08:45:13.319809400 +0530)
