@@ -1,0 +1,30 @@
+RUN SETTINGS
+  code   cot_nothink     model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 c88ace49075a vllm 0.35.0 n_steps 367  [runs_combined\qwen3_full\B\runs_QWEN3_FULL_B\Qwen3-8B__code__cot_nothink]
+  code   direct_nothink  model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 96 exp1 e7be16abb16f vllm 0.34.0 n_steps 800  [run-pilot-results\unzipped_S1\runs_S1\p2b\Qwen3-8B__code__direct_nothink]
+  code   direct_think    model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 e7be16abb16f vllm 0.34.0 n_steps 800  [run-pilot-results\unzipped_S1\runs_S1\p2b\Qwen3-8B__code__direct_think]
+  gsm8k  cot_nothink     model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 c88ace49075a vllm 0.35.0 n_steps 555  [runs_combined\qwen3_full\B\runs_QWEN3_FULL_B\Qwen3-8B__gsm8k__cot_nothink]
+  gsm8k  direct_nothink  model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 96 exp1 e7be16abb16f vllm 0.34.0 n_steps 1319  [run-pilot-results\unzipped_S2\runs_S2\p2b\Qwen3-8B__gsm8k__direct_nothink]
+  gsm8k  direct_think    model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 e7be16abb16f vllm 0.34.0 n_steps 1319  [run-pilot-results\unzipped_S2\runs_S2\p2b\Qwen3-8B__gsm8k__direct_think]
+  popqa  cot_nothink     model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 c88ace49075a vllm 0.35.0 n_steps 459  [runs_combined\qwen3_full\A\runs_QWEN3_FULL_A\Qwen3-8B__popqa__cot_nothink]
+  popqa  direct_nothink  model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 96 exp1 c88ace49075a vllm 0.35.0 n_steps 2000  [runs_combined\qwen3_full\A\runs_QWEN3_FULL_A\Qwen3-8B__popqa__direct_nothink]
+  popqa  direct_think    model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 c88ace49075a vllm 0.35.0 n_steps 459  [runs_combined\qwen3_full\A\runs_QWEN3_FULL_A\Qwen3-8B__popqa__direct_think]
+  trivia cot_nothink     model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 c88ace49075a vllm 0.35.0 n_steps 508  [runs_combined\qwen3_full\A\runs_QWEN3_FULL_A\Qwen3-8B__trivia__cot_nothink]
+  trivia direct_nothink  model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 96 exp1 e7be16abb16f vllm 0.34.0 n_steps 2000  [run-pilot-results\unzipped_S1\runs_S1\p2b\Qwen3-8B__trivia__direct_nothink]
+  trivia direct_think    model Qwen/Qwen3-8B K 16 T 0.7 seed 0 engine max_tok 2048 exp1 e7be16abb16f vllm 0.34.0 n_steps 2000  [run-pilot-results\unzipped_S1\runs_S1\p2b\Qwen3-8B__trivia__direct_think]
+settings problems: none
+
+STAGING
+  code   staged 367 = selected(v2/strict, recomputed) 230 + controls 200 - overlap 63; file says n_selected 230 n_control 200 seed 0; staged == recomputed: True; in terse/think/cot: True/True/True; cot run items == staged: True -> OK
+  gsm8k  staged 555 = selected(v2/strict, recomputed) 419 + controls 200 - overlap 64; file says n_selected 419 n_control 200 seed 0; staged == recomputed: True; in terse/think/cot: True/True/True; cot run items == staged: True -> OK
+  trivia staged 508 = selected(v2/strict, recomputed) 342 + controls 200 - overlap 34; file says n_selected 342 n_control 200 seed 0; staged == recomputed: True; in terse/think/cot: True/True/True; cot run items == staged: True -> OK
+  popqa  staged 459 = selected(v2/strict, recomputed) 293 + controls 200 - overlap 34; file says n_selected 293 n_control 200 seed 0; staged == recomputed: True; in terse/think/cot: True/True/True; cot run items == staged: True -> OK
+staging: OK
+
+JUDGE (session A)
+  judge_model meta-llama/Llama-3.1-8B-Instruct prompt v2 subset all; new pairs judged 12752 (by task {'popqa': 11924, 'trivia': 828}); verdict entries 12752
+  popqa  direct_nothink  wrong-answer samples (v2) 26340, distinct pairs 9350, pairs without verdict 0, samples without verdict 0
+  popqa  direct_think    wrong-answer samples (v2) 6353, distinct pairs 2763, pairs without verdict 0, samples without verdict 0
+  popqa  cot_nothink     wrong-answer samples (v2) 6359, distinct pairs 2993, pairs without verdict 0, samples without verdict 0
+  trivia direct_nothink  wrong-answer samples (v2) 15665, distinct pairs 3489, pairs without verdict 0, samples without verdict 0
+  trivia direct_think    wrong-answer samples (v2) 13204, distinct pairs 4964, pairs without verdict 0, samples without verdict 0
+  trivia cot_nothink     wrong-answer samples (v2) 5327, distinct pairs 1695, pairs without verdict 0, samples without verdict 0
