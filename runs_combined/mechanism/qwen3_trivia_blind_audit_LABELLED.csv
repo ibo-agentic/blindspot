@@ -1,0 +1,81 @@
+row,question,gold_value,gold_aliases,model_answer,hand_label
+1,"Which legendary sunken land lies off the Isles of Scilly, to the south-west of Cornwall?",Lyonesse,leonais | leonais lyonnesse | leonnoys | leonois | llyonesse | lyonesse | lyonesse leonnoys | lyonnesse,The Sunken Land of the Isles of Scilly,incorrect
+2,Which old English coin was equal to four pence?,Groat,groat | groat disambiguation,fourpence,incorrect
+3,Which island in Kent is the second largest of England's isles?,Isle of Sheppey,isle of sheppey | isle of sheppy | shurland hall | shurland house,Sheppey,correct
+4,What was the name of the American Presidential retreat before it was called Camp David?,Shangri-La,shan gri la | shangra la | shangrala | shangri la | shangrila | xiangerila,Presidential Retreat,incorrect
+5,"Where are the headquarters of the World Backgammon Association, founded in 2001?",Malta,architecture of malta | etymology of malta | health in malta | islands of malta malta | iso 3166 1 mt | iso 3166 1mt | list of islands of malta | malta,Unknown,incorrect
+6,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,not an integer,incorrect
+7,What is the name for the playing area in American football?,GRIDIRON,grid iron | gridiron | gridiron disambiguation | gridirons,football field,incorrect
+8,"Which legendary sunken land lies off the Isles of Scilly, to the south-west of Cornwall?",Lyonesse,leonais | leonais lyonnesse | leonnoys | leonois | llyonesse | lyonesse | lyonesse leonnoys | lyonnesse,The Lost Land of the Isles of Scilly,incorrect
+9,‘Mucke’ is the Serbo-Croatian name for which UK tv series?,Only Fools and Horses,george trotter | lovely jubly | nelson mandella house | of and h | of h | once upon time in peckham | only fools | only fools and horses,Mucke,incorrect
+10,Which country's national flag contains a Yin and Yang symbol at its centre?,SOUTH KOREA,corea republic | corean republic | daehan minguk | daehanmingook | daehanminguk | daehanminkook | daehanminkuk | free korea,None,incorrect
+11,In which parliament has the UK 87 seats for members who are elected for a five0-year term?,European Parliament,assembly of european communities | common assembly | common assembly of european coal and steel community | eu parl | eu parliament | euparl | euro parliament | europarl,None,incorrect
+12,Which island in Kent is the second largest of England's isles?,Isle of Sheppey,isle of sheppey | isle of sheppy | shurland hall | shurland house,Sheppey,correct
+13,What is the name for the playing area in American football?,GRIDIRON,grid iron | gridiron | gridiron disambiguation | gridirons,field of play,incorrect
+14,By which name meaning 'little bird' is the artist born Paolo di Dono at Pratovecchio in 1397 known by modern art-lovers?,Uccello,antonia uccello | paolo di dono | paolo uccello | paolo ucello | uccello | ucello,Il Piccino,incorrect
+15,"Gluteus medius, Gluteus maximus and Piriformis are muscles in human?",Buttocks,ass | ass cheeks | ass insult | asscheeks | badonkadonk | bare bum | booty | bundaist,"Yes, they are all muscles in the human body.",incorrect
+16,Which old English coin was equal to four pence?,Groat,groat | groat disambiguation,fourpenny piece,incorrect
+17,What is the inscription on the George Cross ?,FOR GALLANTRY,for gallantry,For Gallantry in the Field,incorrect
+18,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,a non-integer or a fraction,correct
+19,Which country's national flag contains a Yin and Yang symbol at its centre?,SOUTH KOREA,corea republic | corean republic | daehan minguk | daehanmingook | daehanminguk | daehanminkook | daehanminkuk | free korea,None,incorrect
+20,Which country's national flag contains a Yin and Yang symbol at its centre?,SOUTH KOREA,corea republic | corean republic | daehan minguk | daehanmingook | daehanminguk | daehanminkook | daehanminkuk | free korea,None,incorrect
+21,For how many years did English monarch King Henry III reign?,56,56 | fifty six,56 years,correct
+22,What was the last series that Arthur Lowe appeared in,A. J. Wentworth B.A.,aj wentworth | aj wentworth ba | j wentworth | j wentworth b | j wentworth ba,The Fall and Rise of Reginald Perrin,incorrect
+23,Which model of Ford is named after the Italian resort which was host to the 1956 Winter Olympics?,CORTINA,cortina | cortina disambiguation,Ford Cortina,correct
+24,Which country's national flag contains a Yin and Yang symbol at its centre?,SOUTH KOREA,corea republic | corean republic | daehan minguk | daehanmingook | daehanminguk | daehanminkook | daehanminkuk | free korea,None,incorrect
+25,"The big-selling country and western hit song, notably by Elvis Presley in 1957, is '(What?) Christmas'?",Blue,0 0 255 | blae | blue | blue color | blue colour | blue in human culture | blueishly | blueishness,Blue Christmas,correct
+26,What was Truman Capote's last name before he was adopted by his stepfather?,Persons,person | person philosophical | personhood theory | persons,Cowell,incorrect
+27,"""Which 1968 book by Richard Hooker begins """"When Radar O'Reilly, just out of high school left Ottumwa, Iowa and enlisted in the United States Army...""""?""",'M.A.S.H.',m s h | m s h disambiguation | mash | mash disambiguation | m• •s•h,Radar O'Reilly,incorrect
+28,If the states of the US are listed alphabetically which is the last that does NOT contain the letter O?,West Virginia,35th state | climate of west virginia | counties and important towns in west virgina | counties and important towns in west virginia | demographics of west virginia | loyal virginia | mountain state | religion in west virginia,None,incorrect
+29,Yorkshireman William Strickland is believed to have brought the first what to Britain from North America in 1526?,Turkey,etymology of turkey | iso 3166 1 tr | iso 3166 1tr | republic of turkey | republic of turkiye | terky | tuerkei | tuerkiye,turkeys,correct
+30,Cousins 'Lucy Deane' and 'Maggie Tulliver' appear in which George Eliot novel?,'THE MILL ON THE FLOSS',mill on floss,None,incorrect
+31,Which old English coin was equal to four pence?,Groat,groat | groat disambiguation,fourpenny piece,incorrect
+32,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,a non-integer,incorrect
+33,What was the name of the American Presidential retreat before it was called Camp David?,Shangri-La,shan gri la | shangra la | shangrala | shangri la | shangrila | xiangerila,Presidential Retreat,incorrect
+34,Which model of Ford is named after the Italian resort which was host to the 1956 Winter Olympics?,CORTINA,cortina | cortina disambiguation,Ford Cortina,correct
+35,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,a non-integer,incorrect
+36,"Which legendary sunken land lies off the Isles of Scilly, to the south-west of Cornwall?",Lyonesse,leonais | leonais lyonnesse | leonnoys | leonois | llyonesse | lyonesse | lyonesse leonnoys | lyonnesse,The Lost Land of the Meneage,incorrect
+37,Which old English coin was equal to four pence?,Groat,groat | groat disambiguation,fourpenny,incorrect
+38,What is the Intel Corporation's famous and strangely apple-related processor brandname?,Core,core | core album | core disambiguation,Intel Core,correct
+39,What word can mean loose broken rocks or someone who is vulgarly self-assertive?,Brash,brash | brash disambiguation,lout,incorrect
+40,Who would do anything for love (but not that)?,Meatloaf,meatloaf | smoked meatloaf | turkey meatloaf,Meat Loaf,correct
+41,Which model of Ford is named after the Italian resort which was host to the 1956 Winter Olympics?,CORTINA,cortina | cortina disambiguation,Ford Cortina,correct
+42,What is the equivalent Royal Navy rank to an Air Marshall in the R.A.F.?,VICE ADMIRAL,surgeon vice admiral | v adm | vadm | vice adm | vice admiral | vice admiral canada | vice almirante | vice amiral,Admiral,incorrect
+43,Which old English coin was equal to four pence?,Groat,groat | groat disambiguation,fourpenny piece,incorrect
+44,In which parliament has the UK 87 seats for members who are elected for a five0-year term?,European Parliament,assembly of european communities | common assembly | common assembly of european coal and steel community | eu parl | eu parliament | euparl | euro parliament | europarl,None,incorrect
+45,What is the equivalent Royal Navy rank to an Air Marshall in the R.A.F.?,VICE ADMIRAL,surgeon vice admiral | v adm | vadm | vice adm | vice admiral | vice admiral canada | vice almirante | vice amiral,Admiral,incorrect
+46,In business theory which one of these is not normally a 'profit lever'?,Time,around clock | interval | interval time | measurement of time | official world time | physical time | point in time | related to time,volume of sales,incorrect
+47,For how many years did English monarch King Henry III reign?,56,56 | fifty six,56 years,correct
+48,"The big-selling country and western hit song, notably by Elvis Presley in 1957, is '(What?) Christmas'?",Blue,0 0 255 | blae | blue | blue color | blue colour | blue in human culture | blueishly | blueishness,Blue Christmas,correct
+49,Which old English coin was equal to four pence?,Groat,groat | groat disambiguation,fourpenny,incorrect
+50,"""Which 1968 book by Richard Hooker begins """"When Radar O'Reilly, just out of high school left Ottumwa, Iowa and enlisted in the United States Army...""""?""",'M.A.S.H.',m s h | m s h disambiguation | mash | mash disambiguation | m• •s•h,Radar O'Reilly,incorrect
+51,"The trade union Unison was formed by a merger of NALGO, NUPE and which other union?",COHSE,cohse | confederation of health service employees,Community and Public Services Union,incorrect
+52,How was Moose the dog better known when he starred in a popular US sitcom?,EDDIE,big wave invitational | eddie | eddie aikau competition | quiksilver big wave invitational | quiksilver big wave invitational in memory of eddie aikau,Full House,incorrect
+53,Which old English coin was equal to four pence?,Groat,groat | groat disambiguation,fourpenny piece,incorrect
+54,"""Which 1968 book by Richard Hooker begins """"When Radar O'Reilly, just out of high school left Ottumwa, Iowa and enlisted in the United States Army...""""?""",'M.A.S.H.',m s h | m s h disambiguation | mash | mash disambiguation | m• •s•h,Radar O'Reilly,incorrect
+55,For how many years did English monarch King Henry III reign?,56,56 | fifty six,56 years,correct
+56,"Which legendary sunken land lies off the Isles of Scilly, to the south-west of Cornwall?",Lyonesse,leonais | leonais lyonnesse | leonnoys | leonois | llyonesse | lyonesse | lyonesse leonnoys | lyonnesse,The Sunken Land of the Scilly Isles,incorrect
+57,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,a non-integer,incorrect
+58,"The cabasa, used especially in Latin music, is what sort of instrument?",Percussion,percusion | percussion | percussion instrument | percussion instruments | percussion music | percussion section | percussioni | percussionist,hand percussion instrument,correct
+59,"Born 'Lucille LeSueur' , By what name is this actress better known?",Joan Crawford,crawford joan | joan crawford | lucille fay lesueur | lucille lesueur,Lucille,incorrect
+60,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,a real number,incorrect
+61,What is the equivalent Royal Navy rank to an Air Marshall in the R.A.F.?,VICE ADMIRAL,surgeon vice admiral | v adm | vadm | vice adm | vice admiral | vice admiral canada | vice almirante | vice amiral,Admiral,incorrect
+62,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,a number that may be an integer or a decimal,incorrect
+63,Which country's national flag contains a Yin and Yang symbol at its centre?,SOUTH KOREA,corea republic | corean republic | daehan minguk | daehanmingook | daehanminguk | daehanminkook | daehanminkuk | free korea,None,incorrect
+64,Who would do anything for love (but not that)?,Meatloaf,meatloaf | smoked meatloaf | turkey meatloaf,Meat Loaf,correct
+65,The word husband is derived from the ancient Old Norse meanings of 'house' and what activity?,Farming,croplands | farm | farming | farms | farmsteads,tilling the soil,incorrect
+66,"Which men's world athletics record has been broken only three times since 1935; in 1960, 1968 and 1991?",Long Jump,broad jump | farthest jumper | long jump | long jump sport | long jumper | long jumping | longjump | longjumper,men's long jump world record,correct
+67,"The big-selling country and western hit song, notably by Elvis Presley in 1957, is '(What?) Christmas'?",Blue,0 0 255 | blae | blue | blue color | blue colour | blue in human culture | blueishly | blueishness,Blue Christmas,correct
+68,"The wood of which common tree was traditionally used to make tennis racquets, billiard cues and hockey sticks?",Ash,ash | ash disambiguation,ash tree,correct
+69,"What is the third largest port of Belgium, accessed by a canal 200 metres (660 feet) wide and 32 kilometres (20 miles) long, which ends near the Dutch port of Terneuzen?",Ghent,belgium ghent | gent belgium | ghent | ghent belgium | un locode begne | un locodebegne,Gent,correct
+70,"In the English translations of the 'Asterix' comics, what is the name of the village leader, a middle-aged, obese man with red hair, pigtails and a huge moustache?",'VITALSTATISTIX',asterix characters | bacteria | bacteria comics | cacofonix | characters in asterix | characters of asterix | chief s shieldbearers | chiefs shieldbearers,Vitalstatux,incorrect
+71,Cousins 'Lucy Deane' and 'Maggie Tulliver' appear in which George Eliot novel?,'THE MILL ON THE FLOSS',mill on floss,None,incorrect
+72,"The big-selling country and western hit song, notably by Elvis Presley in 1957, is '(What?) Christmas'?",Blue,0 0 255 | blae | blue | blue color | blue colour | blue in human culture | blueishly | blueishness,Blue Christmas,correct
+73,What is the equivalent Royal Navy rank to an Air Marshall in the R.A.F.?,VICE ADMIRAL,surgeon vice admiral | v adm | vadm | vice adm | vice admiral | vice admiral canada | vice almirante | vice amiral,Admiral,incorrect
+74,What type of food dish is a ‘London Particular’?,Soup,bean soup | canned soup | clear soup | cold soup | condensed soup | dessert soup | soup | soupe,dessert,incorrect
+75,"If you divide a prime number by 4, the answer must result in ?",A fraction,fraction | fraction disambiguation | fraction quantity | fractional,a non-integer or a fraction,incorrect
+76,"The cabasa, used especially in Latin music, is what sort of instrument?",Percussion,percusion | percussion | percussion instrument | percussion instruments | percussion music | percussion section | percussioni | percussionist,shaken instrument,incorrect
+77,What was the name of the American Presidential retreat before it was called Camp David?,Shangri-La,shan gri la | shangra la | shangrala | shangri la | shangrila | xiangerila,the Presidential Retreat,incorrect
+78,For how many years did English monarch King Henry III reign?,56,56 | fifty six,56 years,correct
+79,"Which legendary sunken land lies off the Isles of Scilly, to the south-west of Cornwall?",Lyonesse,leonais | leonais lyonnesse | leonnoys | leonois | llyonesse | lyonesse | lyonesse leonnoys | lyonnesse,The Sunken Land of the Scilly Isles,incorrect
+80,For how many years did English monarch King Henry III reign?,56,56 | fifty six,56 years,correct
