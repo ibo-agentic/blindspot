@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>label</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; color: #111; font-family: Georgia, "Times New Roman", serif; }
+  #wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 60px; }
+  #bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; font: 15px/1.3 Consolas, "Courier New", monospace; color: #333; }
+  #open { margin-bottom: 18px; }
+  .field { margin: 0 0 16px; }
+  .name { font: 12px/1 Consolas, "Courier New", monospace; letter-spacing: .06em; text-transform: uppercase; color: #666; margin-bottom: 4px; }
+  .val { font-size: 21px; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; }
+  #q .val { font-size: 24px; }
+  #ans .val { font-weight: bold; background: #f3f3f3; padding: 8px 10px; border: 1px solid #ccc; }
+  #al .val { font-size: 16px; color: #333; }
+  #btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  button { font: 17px Consolas, "Courier New", monospace; padding: 10px 18px; border: 2px solid #333; background: #fff; color: #111; cursor: pointer; border-radius: 4px; }
+  button:hover { background: #eee; }
+  button.sel { background: #111; color: #fff; }
+  #foot { display: flex; gap: 10px; margin-top: 26px; }
+  #msg { margin-top: 14px; font: 15px/1.3 Consolas, "Courier New", monospace; color: #333; min-height: 1.3em; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="open"><input type="file" id="file" accept=".csv,text/csv"></div>
+  <div id="main" class="hidden">
+    <div id="bar"><span id="rid"></span><span id="cnt"></span></div>
+    <div class="field" id="q"><div class="name">question</div><div class="val" id="vq"></div></div>
+    <div class="field" id="gv"><div class="name">gold</div><div class="val" id="vg"></div></div>
+    <div class="field" id="al"><div class="name">aliases</div><div class="val" id="va"></div></div>
+    <div class="field" id="ans"><div class="name">answer</div><div class="val" id="vm"></div></div>
+    <div id="btns">
+      <button id="b1" data-l="correct">1 Correct</button>
+      <button id="b2" data-l="incorrect">2 Incorrect</button>
+      <button id="b3" data-l="ambiguous">3 Ambiguous</button>
+    </div>
+    <div id="foot">
+      <button id="back">Back</button>
+      <button id="dl">Download</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+</div>
+<script>
+"use strict";
+var COLS = ["row_id", "question", "gold_value", "gold_aliases", "model_answer", "hand_label"];
+var VALID = ["correct", "incorrect", "ambiguous"];
+
+// ---- csv (RFC 4180; BOM and CRLF tolerated) ----
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  var rows = [], row = [], f = "", i = 0, q = false, n = text.length, c;
+  while (i < n) {
+    c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i += 2; continue; } q = false; i++; continue; }
+      f += c; i++; continue;
+    }
+    if (c === '"') { q = true; i++; continue; }
+    if (c === ",") { row.push(f); f = ""; i++; continue; }
+    if (c === "\r") { i++; continue; }
+    if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; i++; continue; }
+    f += c; i++;
+  }
+  if (f.length || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+function esc(v) { return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function toCSV(header, recs) {
+  var out = [header.map(esc).join(",")];
+  recs.forEach(function (r) { out.push(r.map(esc).join(",")); });
+  return "﻿" + out.join("\r\n") + "\r\n";
+}
+function fnv(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); }
+function outName(name) { return /_BLIND\.csv$/i.test(name) ? name.replace(/_BLIND\.csv$/i, "_LABELLED_HUMAN.csv") : name.replace(/\.csv$/i, "") + "_LABELLED_HUMAN.csv"; }
+
+if (typeof module !== "undefined") { module.exports = { parseCSV: parseCSV, toCSV: toCSV, outName: outName, COLS: COLS }; }
+
+if (typeof document !== "undefined") {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { name: "", header: null, recs: [], labels: [], idx: 0, store: "" };
+
+  function save() { try { localStorage.setItem(S.store, JSON.stringify({ labels: S.labels, idx: S.idx })); } catch (e) {} }
+  function done() { return S.labels.filter(function (x) { return x; }).length; }
+
+  function show() {
+    var r = S.recs[S.idx];
+    $("rid").textContent = r[0];
+    $("cnt").textContent = (S.idx + 1) + " / " + S.recs.length + "  |  labelled " + done();
+    $("vq").textContent = r[1];
+    $("vg").textContent = r[2];
+    $("va").textContent = r[3];
+    $("vm").textContent = r[4];
+    ["b1", "b2", "b3"].forEach(function (b) { $(b).className = ($(b).getAttribute("data-l") === S.labels[S.idx]) ? "sel" : ""; });
+    $("msg").textContent = (done() === S.recs.length) ? "All rows labelled. Press Download." : "";
+  }
+  function setLabel(l) {
+    S.labels[S.idx] = l;
+    if (S.idx < S.recs.length - 1) S.idx++;
+    save(); show();
+  }
+  function back() { if (S.idx > 0) { S.idx--; save(); show(); } }
+  function fwd() { if (S.idx < S.recs.length - 1) { S.idx++; save(); show(); } }
+
+  function download() {
+    var n = S.recs.length - done();
+    if (n > 0 && !window.confirm(n + " rows have no label yet. Download anyway?")) return;
+    var out = S.recs.map(function (r, i) { var x = r.slice(); x[5] = S.labels[i] || ""; return x; });
+    var blob = new Blob([toCSV(S.header, out)], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = outName(S.name);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  $("file").addEventListener("change", function (ev) {
+    var f = ev.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var rows = parseCSV(String(rd.result)).filter(function (r) { return !(r.length === 1 && r[0] === ""); });
+      var h = rows[0] || [];
+      if (h.length !== COLS.length || COLS.some(function (c, i) { return h[i] !== c; })) { window.alert("This is not a BLIND csv (columns row_id, question, gold_value, gold_aliases, model_answer, hand_label)."); return; }
+      S.name = f.name; S.header = h; S.recs = rows.slice(1);
+      if (S.recs.some(function (r) { return r.length !== COLS.length; })) { window.alert("Malformed csv: a row does not have 6 columns."); return; }
+      S.store = "relabel_human_only:" + f.name + ":" + fnv(S.recs.map(function (r) { return r.slice(0, 5).join("\u0001"); }).join("\u0002"));
+      S.labels = S.recs.map(function (r) { var v = (r[5] || "").trim().toLowerCase(); return VALID.indexOf(v) >= 0 ? v : ""; });
+      S.idx = 0;
+      try {
+        var sv = JSON.parse(localStorage.getItem(S.store) || "null");
+        if (sv && sv.labels && sv.labels.length === S.recs.length) { S.labels = sv.labels; S.idx = Math.min(Math.max(sv.idx | 0, 0), S.recs.length - 1); }
+      } catch (e) {}
+      $("main").className = "";
+      show();
+    };
+    rd.readAsText(f, "utf-8");
+  });
+
+  $("b1").addEventListener("click", function () { setLabel("correct"); });
+  $("b2").addEventListener("click", function () { setLabel("incorrect"); });
+  $("b3").addEventListener("click", function () { setLabel("ambiguous"); });
+  $("back").addEventListener("click", back);
+  $("dl").addEventListener("click", download);
+  document.addEventListener("keydown", function (e) {
+    if ($("main").className === "hidden" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "1") setLabel("correct");
+    else if (e.key === "2") setLabel("incorrect");
+    else if (e.key === "3") setLabel("ambiguous");
+    else if (e.key === "Backspace" || e.key === "ArrowLeft") { e.preventDefault(); back(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); fwd(); }
+  });
+}
+</script>
+</body>
+</html>
