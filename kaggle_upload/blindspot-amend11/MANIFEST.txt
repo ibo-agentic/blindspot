@@ -1,0 +1,10 @@
+Files for the Kaggle dataset used by amendment11_qwen_scale.ipynb. Upload exactly these files FLAT (no folders; any dataset name).
+The notebook checks: the sha256 of exp1.py (derived), third_family_analysis.py and judge_cache_prev.json (embedded in the notebook); the sha256 of the amendment against its .sha256.txt; and the FROZEN-SHA256 lines of the amendment text (scripts/amend11_exp1.py and third_family_analysis.py) against the attached files.
+exp1.py here is the DERIVED file scripts/amend11_exp1.py (repository exp1.py + 3 hunks that record the engine start-up seconds and the quantization method; see section H of the amendment); third_family_analysis.py is the frozen amendment-4 script; judge_cache_prev.json is the Result 1 Llama judge cache.
+
+sha256                                                            size_bytes  file
+5d8cb5a84d322b02493ce9b3a07d0e82d3628c39ff93debe76d0a4567bc36636       32925  AMENDMENT_11_qwen_scale.md
+107a9eb614fe39ae91fb35c39db950664c3bb8455bf95fc0636fe944d54e7660         989  AMENDMENT_11_qwen_scale.sha256.txt
+bda20861d6826e5309ee43e674e9695e9c557d4215837d1f480bd671168c90b5      305502  exp1.py
+d37e20ef9ced7c5ec20872e941e0e3b37d3a9d3f1a824cc1b3b4dce22ac6a535       16219  third_family_analysis.py
+ac2d82bac96501ff5eaccce872507521400e29ec220f3255a7c650f88576e430     4575937  judge_cache_prev.json

@@ -1,0 +1,11 @@
+file: prereg/AMENDMENT_11_qwen_scale.md
+sha256: 5d8cb5a84d322b02493ce9b3a07d0e82d3628c39ff93debe76d0a4567bc36636
+size_bytes: 32925
+recorded: 2026-12-20 22:53:27 +0530 (before any run: no sample of any candidate model exists; the analysis script was tested on synthetic data only)
+scripts/amend11_analysis.py: 903f075441dc6dc10ff22c5d957f6d266a43c26413cffcb129fd94b048f12650
+kaggle/amendment11_qwen_scale.ipynb: 284f2e5145d33862c3158ef3b45309efcb0f6496e989f47a9d9c6de41dc2b2da
+runs_combined/mechanism/third_family_analysis.py: d37e20ef9ced7c5ec20872e941e0e3b37d3a9d3f1a824cc1b3b4dce22ac6a535
+runs_combined/mechanism/conversion_analysis.py: b9679ea4a12ed8955b9b6493d092339af1159540e84b4fae23a78a2a551cd3ff
+scripts/amend11_exp1.py: bda20861d6826e5309ee43e674e9695e9c557d4215837d1f480bd671168c90b5
+exp1.py: 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4
+scripts/exploratory/test_amend11_analysis_SYNTHETIC.py: d07a528a4fe6fb195c550b103455a6fc8748c34f86fe46f2108f77d831ab7ec9
