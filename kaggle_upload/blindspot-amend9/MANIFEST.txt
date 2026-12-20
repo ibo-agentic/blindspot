@@ -1,0 +1,16 @@
+Files for the Kaggle dataset used by amendment9_compute_control.ipynb. Upload exactly these files FLAT (no folders; any dataset name).
+The notebook checks every sha256 below before it runs. Source paths are in the repo; ids/*.json come from kaggle_upload/blindspot-amend9/ids/, judge_cache_prev.json is the Result 1 Llama judge cache.
+
+sha256                                                            size_bytes  file
+d8a7de7e34760066bfecd28cc1112da3d41ef9ce134bde9c69c8b2c76eb6ef2a       22796  AMENDMENT_9_compute_control.md
+ce618c30a7b7598d503a8d9254c173b2cb61171f127ad02356784eaf2d6955f5         782  AMENDMENT_9_compute_control.sha256.txt
+256535a29da56dc407dedb85817f431fa7c53bc5fdfa5a4947c772806cf61683      305713  exp1.py
+ac2d82bac96501ff5eaccce872507521400e29ec220f3255a7c650f88576e430     4575937  judge_cache_prev.json
+ee43da6535271adf20aaa3c085e7a8f8b3881cb01b40cd1c0024dc9ffc2380c0         677  Llama-3.1-8B-Instruct__code.json
+83ff4cf36bdf24240f6559ec010efae0b736101ea82afb95b29b20a995aeab74        1868  Llama-3.1-8B-Instruct__gsm8k.json
+c08c601f6bed041708507d30cb658ee88d39eccbc056335dcf508c816dd6ca66        5737  Llama-3.1-8B-Instruct__popqa.json
+460d6f3be406b55855397d838ad814d7749076fa307421b20d2fc365fa52132f        4243  Llama-3.1-8B-Instruct__trivia.json
+0a1ab597e7cd2fd4b7a43fc917024cb4e14ab1efb2493fa3a0eb637838f31d89        2086  Qwen2.5-7B-Instruct__code.json
+e2c8dea93232b6c8fca3b43f2b1f9a884e9d84ff0b010273f8f9662fa04f22e7        4715  Qwen2.5-7B-Instruct__gsm8k.json
+5f89202f24e195dbf07f6600876e50d1feb6f98f9972f447ffcfd603285cc5b1        4816  Qwen2.5-7B-Instruct__popqa.json
+62ce2a4ccad5f6ce2cbfd968dc5738ff4873a5fb3084c0510e2088d818981091        8890  Qwen2.5-7B-Instruct__trivia.json

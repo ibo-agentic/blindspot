@@ -1,0 +1,25 @@
+{
+ "model": "Llama-3.1-8B-Instruct",
+ "task": "code",
+ "terse_style": "direct",
+ "grader_selection": "strict",
+ "ids": [
+  "code_p27_l2",
+  "code_p21_l6",
+  "code_p1_l0",
+  "code_p19_l3",
+  "code_p48_l7",
+  "code_p14_l0",
+  "code_p42_l5",
+  "code_p25_l1",
+  "code_p19_l0",
+  "code_p38_l3",
+  "code_p17_l7",
+  "code_p20_l6",
+  "code_p45_l4",
+  "code_p5_l7",
+  "code_p13_l4"
+ ],
+ "ids_v2_judge_subset": null,
+ "note": "ids = items unanimous-wrong on terse samples 1-8 (exp1._selected) that also have stored CoT samples = the Result 1 cell; read from the stored runs run-pilot-results/unzipped_journalrun/runs_journal/Llama-3.1-8B-Instruct__code__direct"
+}

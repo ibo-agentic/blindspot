@@ -1,0 +1,72 @@
+=== 1. main scenario: every number against the planted truth ===
+PASS code/strict: n_selected 60 and all 6 repair/break points equal the planted truth (repair cot +0.800, pad +0.067, mt -0.050)
+PASS code/strict: every CI has lo <= hi
+PASS gsm8k/strict: n_selected 60 and all 6 repair/break points equal the planted truth (repair cot +0.800, pad +0.067, mt -0.050)
+PASS gsm8k/strict: every CI has lo <= hi
+PASS trivia/v2: n_selected 50 and all 6 repair/break points equal the planted truth (repair cot +0.800, pad +0.060, mt -0.040)
+PASS trivia/v2: every CI has lo <= hi
+PASS trivia/v2+judge: n_selected 49 and all 6 repair/break points equal the planted truth (repair cot +0.816, pad +0.061, mt -0.041)
+PASS trivia/v2+judge: every CI has lo <= hi
+PASS popqa/v2: n_selected 40 and all 6 repair/break points equal the planted truth (repair cot +0.800, pad +0.075, mt -0.025)
+PASS popqa/v2: every CI has lo <= hi
+PASS popqa/v2+judge: n_selected 39 and all 6 repair/break points equal the planted truth (repair cot +0.821, pad +0.077, mt -0.026)
+PASS popqa/v2+judge: every CI has lo <= hi
+PASS trivia selection: v2 has 50 items, v2+judge 49 (the item whose wrong answer the judge accepts is dropped)
+PASS items without stored CoT samples are excluded from the universe
+PASS Computing = mean of code and gsm8k (point)
+PASS lengths recorded: PAD median 300, CoT median 200, ratio 1.5
+PASS copy compliance: all PAD samples contain the question 3 times
+PASS all gates pass  {"G1_selected_items_ge_30": {"code": true, "gsm8k": true}, "G2_pad_valid_ge_90pct": {"code": true, "gsm8k": true}, "G2_pad_truncation_le_5pct": {"code": true, "gsm8k": true}, "G3_more_terse_valid_ge_9
+PASS H9a = 'CoT repair is not explained by extra output tokens' (CoT ~+80pp vs PAD ~+5pp planted)  {'point': 0.7333333333333334, 'ci': [0.6540142559773892, 0.8104256815831635]}
+PASS H9b SUPPORTED (MORE-TERSE repair ~+0 vs CoT ~+80pp planted)  {'decision': 'SUPPORTED', 'i_upper_bound_of_R_mt_le_30pp': True, 'ii_lower_bound_of_d_mt_gt_40pp': True, 'R_mt': {'point': -0.05, 'ci': [-0.1112066823951374, 0.008333333333333331]}, 'd_mt': {'point': 0.85, 'ci': [0.7833333333333333, 0.911446513013579]}}
+PASS results .json and .md written to the new path
+PASS the Llama model (not run) is skipped without error
+
+=== 2. bootstrap: same draws and intervals as exp1.regress_stats (Result 1 convention), one task, selection fixed ===
+PASS 10,000 draws, seed 0: my interval for the maj-correct effect equals exp1.regress_stats' (selection fixed, one task)  [0.7, 0.8999999999999999] vs [0.7, 0.8999999999999999]
+PASS point estimate equals regress_stats' effect
+PASS re-running gives identical intervals (fixed seed)
+
+=== 3. gates and every decision branch ===
+PASS length gate: PAD median 50 < 50% of CoT median 200 -> 'NOT EVALUABLE as a length control'  {'decision': 'NOT EVALUABLE as a length control', 'failed_gates': ['G4_length_pad_median_ge_50pct_of_cot_median']}
+PASS ... lengths are still recorded (PAD 50, CoT 200)
+PASS ... and H9b is unaffected by the PAD length gate
+PASS length gate boundary: PAD median 100 = exactly 50% of CoT median passes
+PASS PAD repairs as much as CoT -> 'no difference shown'  {'decision': 'no difference shown', 'd_pad': {'point': 0.0, 'ci': [-0.08067810024052069, 0.0837255018450543]}}
+PASS PAD repairs clearly more than CoT -> 'padding repairs more than CoT'  {'decision': 'padding repairs more than CoT', 'd_pad': {'point': -0.09999999999999998, 'ci': [-0.16026785714285713, -0.051752377251070084]}}
+PASS truncation gate: 12% of PAD samples at the cap -> NOT EVALUABLE (G2)  {'decision': 'NOT EVALUABLE', 'failed_gates': ['G2_pad_truncation_le_5pct']}
+PASS MORE-TERSE repairs ~40pp -> H9b NOT SUPPORTED, part (i) fails  {'decision': 'NOT SUPPORTED', 'i_upper_bound_of_R_mt_le_30pp': False, 'ii_lower_bound_of_d_mt_gt_40pp': False, 'R_mt': {'point': 0.35, 'ci': [0.21477621098453276, 0.476140265499678]}, 'd_mt': {'point'
+PASS manual check: 5 of 20 show working -> H9a NOT EVALUABLE (G5)
+PASS manual check: 3 of 20 show working still passes
+PASS no manual labels -> H9a PENDING, no label
+PASS low-valid PAD items (4 of 8 valid, minimum 6) are counted as low_valid, not as wrong
+PASS PAD valid-answer rate matches planted (all but 4 of 8 samples on low-valid items)  0.9833333333333333
+
+=== 4. second model (Llama, gsm8k only here) merged into the same roots, and PopQA default style ===
+PASS Llama gsm8k cell: n and repair / break points equal the planted truth
+PASS Llama has no 'computing' aggregate here (code missing) and no hypothesis label (primary model only)
+PASS Qwen2.5 PopQA uses the default style, other Qwen cells and Llama direct
+PASS the synthetic Qwen2.5 PopQA more_terse run is in a folder without a style suffix (default style) and was accepted
+
+=== 5. REFUSED conditions ===
+PASS run made without --sample_seed 9 (sample_seed 0) is refused  REFUSED: new run Qwen2.5-7B-Instruct code pad differs from section A:   sample_seed: run has 0, amendment requires 9
+PASS amendment whose sha256 differs from the recorded one is refused  REFUSED:   amendment sha256 5773fb9b400565e267d74f72f2582e9c3c5bca2641002d2f9446f03455dfea0e != recorded 00000000000000000000000000000000000
+PASS script whose sha256 differs from the recorded one is refused  REFUSED:   this script's sha256 7f6e8f69dac97ce389701836b40f5f14fd244718dd361b3983b50cde6e798ef7 != recorded 1111111111111111111111111111111
+PASS existing --out file is not overwritten  REFUSED: C:\Users\Ibo\AppData\Local\Temp\amend9_synth_0fvz02h0\main\res.json exists; results are written to a NEW file only
+PASS id file differing from the recomputed selection (two ids swapped) is refused  REFUSED: the selection recomputed from the stored terse samples 1-8 (Qwen2.5-7B-Instruct gsm8k strict: 60 items) differs from the id file (6
+PASS two runs for one (model, task, arm) are refused  REFUSED: two new runs for ('Qwen2.5-7B-Instruct', 'gsm8k', 'pad'): C:\Users\Ibo\AppData\Local\Temp\amend9_synth_0fvz02h0\dup\Qwen2.5-7B-Inst
+PASS run with k = 16 instead of 32 is refused  REFUSED: new run Qwen2.5-7B-Instruct code more_terse differs from section A:   k: run has 16, amendment requires 32
+PASS run made with a different exp1.py is refused  REFUSED: new run Qwen2.5-7B-Instruct gsm8k pad differs from section A:   exp1_sha256: run has 'fffffffffffffffffffffffffffffffffffffffffffff
+PASS an id missing from a run is refused  REFUSED: new run Qwen2.5-7B-Instruct trivia pad differs from section A:   items: 1 ids missing, 0 extra
+PASS manual-check file with 21 rows is refused  REFUSED: the manual-check file needs exactly 20 rows with shows_working = yes / no
+
+=== 6. manual-check sheet (blind) ===
+wrote C:\Users\Ibo\AppData\Local\Temp\amend9_synth_0fvz02h0\manual\pad_manual_check_BLIND.csv and C:\Users\Ibo\AppData\Local\Temp\amend9_synth_0fvz02h0\manual\pad_manual_check_KEY.csv (label the BLIND sheet by hand first; do not open the KEY before)
+PASS 20 rows, 5 per task in the key
+PASS the BLIND sheet has no task, id, grader or label column (only row, question_prompt, pad_output, shows_working)
+PASS rows are shuffled (task order in the key is not grouped)
+wrote C:\Users\Ibo\AppData\Local\Temp\amend9_synth_0fvz02h0\manual2\pad_manual_check_BLIND.csv and C:\Users\Ibo\AppData\Local\Temp\amend9_synth_0fvz02h0\manual2\pad_manual_check_KEY.csv (label the BLIND sheet by hand first; do not open the KEY before)
+PASS the draw is reproducible (random.Random(0))
+PASS manual-check files are not overwritten  REFUSED: manual-check files already exist
+
+57 checks passed, 0 failed ALL CHECKS PASSED

@@ -1,0 +1,8 @@
+file: prereg/AMENDMENT_9_compute_control.md
+sha256: d8a7de7e34760066bfecd28cc1112da3d41ef9ce134bde9c69c8b2c76eb6ef2a
+size_bytes: 22796
+recorded: 2026-12-20 06:12:56 +0530 (before any number of this analysis exists: no PAD sample, no --sample_seed sample and no new terse sample exists; the analysis script was tested on synthetic data only)
+scripts/amend9_analysis.py: 7f6e8f69dac97ce389701836b40f5f14fd244718dd361b3983b50cde6e798ef7
+scripts/exploratory/test_amend9_analysis_SYNTHETIC.py: e9bf375800cb7863274e85c74b6210667d95b9dfe9265fad981e1b175c4cb2a8
+derived exp1.py (kaggle_upload/blindspot-amend9/exp1.py): 256535a29da56dc407dedb85817f431fa7c53bc5fdfa5a4947c772806cf61683
+repository exp1.py (unchanged): 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4
