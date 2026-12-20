@@ -1,0 +1,115 @@
+{
+ "pad Qwen2.5-7B-Instruct code": "ok",
+ "health pad Qwen2.5-7B-Instruct code": {
+  "n_samples": 760,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "pad Qwen2.5-7B-Instruct gsm8k": "ok",
+ "health pad Qwen2.5-7B-Instruct gsm8k": {
+  "n_samples": 1712,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "pad Qwen2.5-7B-Instruct trivia": "ok",
+ "health pad Qwen2.5-7B-Instruct trivia": {
+  "n_samples": 1864,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "pad Qwen2.5-7B-Instruct popqa": "ok",
+ "health pad Qwen2.5-7B-Instruct popqa": {
+  "n_samples": 1000,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Qwen2.5-7B-Instruct code": "ok",
+ "health more_terse Qwen2.5-7B-Instruct code": {
+  "n_samples": 3040,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Qwen2.5-7B-Instruct gsm8k": "ok",
+ "health more_terse Qwen2.5-7B-Instruct gsm8k": {
+  "n_samples": 6848,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Qwen2.5-7B-Instruct trivia": "ok",
+ "health more_terse Qwen2.5-7B-Instruct trivia": {
+  "n_samples": 7456,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Qwen2.5-7B-Instruct popqa": "ok",
+ "health more_terse Qwen2.5-7B-Instruct popqa": {
+  "n_samples": 4000,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "pad Llama-3.1-8B-Instruct code": "ok",
+ "health pad Llama-3.1-8B-Instruct code": {
+  "n_samples": 120,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "pad Llama-3.1-8B-Instruct gsm8k": "ok",
+ "health pad Llama-3.1-8B-Instruct gsm8k": {
+  "n_samples": 576,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "pad Llama-3.1-8B-Instruct trivia": "ok",
+ "health pad Llama-3.1-8B-Instruct trivia": {
+  "n_samples": 944,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "pad Llama-3.1-8B-Instruct popqa": "ok",
+ "health pad Llama-3.1-8B-Instruct popqa": {
+  "n_samples": 1208,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Llama-3.1-8B-Instruct code": "ok",
+ "health more_terse Llama-3.1-8B-Instruct code": {
+  "n_samples": 480,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Llama-3.1-8B-Instruct gsm8k": "ok",
+ "health more_terse Llama-3.1-8B-Instruct gsm8k": {
+  "n_samples": 2304,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Llama-3.1-8B-Instruct trivia": "ok",
+ "health more_terse Llama-3.1-8B-Instruct trivia": {
+  "n_samples": 3776,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "more_terse Llama-3.1-8B-Instruct popqa": "ok",
+ "health more_terse Llama-3.1-8B-Instruct popqa": {
+  "n_samples": 4832,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "judge": "ok"
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PAD manual check: label</title>
+<style>
+  body { font-family: system-ui, Segoe UI, Arial, sans-serif; max-width: 920px; margin: 1.2em auto; padding: 0 1em; color: #111; }
+  .rule { border: 1px solid #999; background: #f6f6f6; padding: .7em 1em; margin-bottom: 1em; }
+  .box { border: 1px solid #bbb; padding: .6em .9em; margin: .5em 0 1em; }
+  .box h3 { margin: 0 0 .4em; font-size: .95em; color: #444; }
+  pre { white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; margin: 0; font-family: Consolas, monospace; font-size: .95em; }
+  button { font-size: 1em; padding: .5em 1em; margin: .2em .3em .2em 0; cursor: pointer; }
+  button.sel { outline: 3px solid #000; font-weight: bold; }
+  #bar { margin: .5em 0; }
+  #chosen { margin-left: .8em; font-weight: bold; }
+  #hdr { font-weight: bold; margin: .5em 0; }
+</style>
+</head>
+<body>
+<div class="rule" id="rule"></div>
+
+<div id="pick">
+  <label>Choose PAD_manual_check_BLIND.csv: <input type="file" id="file" accept=".csv,text/csv"></label>
+</div>
+
+<div id="work" style="display:none">
+  <div id="hdr"></div>
+  <div class="box"><h3>question_prompt</h3><pre id="q"></pre></div>
+  <div class="box"><h3>pad_output</h3><pre id="a"></pre></div>
+  <div id="bar">
+    <button id="yes">Shows working: yes</button>
+    <button id="no">Shows working: no</button>
+    <span id="chosen"></span>
+  </div>
+  <div>
+    <button id="back">Back</button>
+    <button id="next">Next</button>
+    <button id="dl">Download</button>
+  </div>
+  <p id="msg"></p>
+</div>
+
+<script id="core">
+// ---- core: CSV parser and writer (no libraries) ----
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  var rows = [], row = [], f = "", i = 0, n = text.length, inQ = false;
+  while (i < n) {
+    var c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { f += '"'; i += 2; continue; }
+        inQ = false; i++; continue;
+      }
+      f += c; i++; continue;
+    }
+    if (c === '"') { inQ = true; i++; continue; }
+    if (c === ',') { row.push(f); f = ""; i++; continue; }
+    if (c === '\r' || c === '\n') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(f); f = ""; rows.push(row); row = []; i++; continue;
+    }
+    f += c; i++;
+  }
+  if (f !== "" || row.length > 0) { row.push(f); rows.push(row); }
+  return rows;
+}
+function csvField(s) {
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function toCSV(rows) {
+  return rows.map(function (r) { return r.map(csvField).join(","); }).join("\r\n") + "\r\n";
+}
+// header = first row; data = the rest. labels: array of "yes"/"no"/null, one per data row.
+function buildOutput(rows, labels) {
+  var h = rows[0], k = h.indexOf("shows_working");
+  var out = [h.slice()];
+  for (var r = 1; r < rows.length; r++) {
+    var line = rows[r].slice();
+    line[k] = labels[r - 1];
+    out.push(line);
+  }
+  return toCSV(out);
+}
+function checkHeader(rows) {
+  var want = ["row", "question_prompt", "pad_output", "shows_working"];
+  return rows.length >= 2 && rows[0].length === 4 && want.every(function (w, i) { return rows[0][i] === w; });
+}
+function hashText(s) { var h = 5381; for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; } return String(h >>> 0); }
+</script>
+
+<script id="ui">
+(function () {
+  document.getElementById("rule").textContent =
+    'An output "shows working" if it contains any intermediate value, step or calculation that is not part of the copied question. The copies of the question and the final ANSWER: line are not working. Otherwise it does not show working (no). In doubt the row is labelled yes (the rule errs towards declaring working). No other rule is applied; the labeller does not judge whether the working is correct or useful.';
+
+  var rows = null, labels = null, idx = 0, key = "", fname = "";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function save() { try { localStorage.setItem(key, JSON.stringify({ labels: labels, idx: idx })); } catch (e) {} }
+  function load() {
+    try { var s = localStorage.getItem(key); if (s) { var o = JSON.parse(s); if (o && o.labels && o.labels.length === labels.length) { labels = o.labels; idx = Math.min(o.idx | 0, labels.length - 1); } } } catch (e) {}
+  }
+  function show() {
+    var r = rows[idx + 1];
+    $("hdr").textContent = "Row " + (idx + 1) + " of " + labels.length + "   (id " + r[0] + ")";
+    $("q").textContent = r[1];
+    $("a").textContent = r[2];
+    var l = labels[idx];
+    $("yes").className = l === "yes" ? "sel" : "";
+    $("no").className = l === "no" ? "sel" : "";
+    $("chosen").textContent = l ? "Your choice: " + l : "";
+    $("back").disabled = idx === 0;
+    $("next").disabled = idx === labels.length - 1;
+  }
+  function setLabel(v) { labels[idx] = v; save(); show(); }
+
+  $("file").addEventListener("change", function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var text = String(rd.result), p = parseCSV(text);
+      if (!checkHeader(p)) { $("msg").textContent = ""; alert("This is not the expected file: need the columns row, question_prompt, pad_output, shows_working and at least one data row."); return; }
+      rows = p; fname = f.name; labels = []; for (var i = 1; i < p.length; i++) labels.push(null);
+      idx = 0; key = "pad_label_v1:" + hashText(text);
+      load();
+      $("pick").style.display = "none"; $("work").style.display = ""; $("msg").textContent = "";
+      show();
+    };
+    rd.readAsText(f, "utf-8");
+  });
+  $("yes").onclick = function () { setLabel("yes"); };
+  $("no").onclick = function () { setLabel("no"); };
+  $("back").onclick = function () { if (idx > 0) { idx--; save(); show(); } };
+  $("next").onclick = function () { if (idx < labels.length - 1) { idx++; save(); show(); } };
+  $("dl").onclick = function () {
+    var miss = [];
+    labels.forEach(function (l, i) { if (!l) miss.push(i + 1); });
+    if (miss.length) { var m = "Not downloaded: " + miss.length + " row(s) unlabelled (Row " + miss.join(", ") + ")."; $("msg").textContent = m; alert(m); return; }
+    var blob = new Blob(["﻿" + buildOutput(rows, labels)], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "PAD_manual_check_LABELLED.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    $("msg").textContent = "Downloaded PAD_manual_check_LABELLED.csv";
+  };
+})();
+</script>
+</body>
+</html>
