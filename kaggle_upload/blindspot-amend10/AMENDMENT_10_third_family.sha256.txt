@@ -1,0 +1,10 @@
+file: prereg/AMENDMENT_10_third_family.md
+sha256: 7e1d972f875996beb739b29784bbd6ecfc3b46742c4e31cc1fc2fa03401f1a7c
+size_bytes: 31074
+recorded: 2026-12-20 17:20:15 +0530 (before any run: no sample of any candidate model exists; the analysis script was tested on synthetic data only)
+scripts/amend10_analysis.py: add8c84e186c2c74830736d37fe2aadef7f876aebfb69a835e27a966e2977e3f
+kaggle/amendment10_third_family.ipynb: 0eb44738500437873e5291ef4d79f47ff7dff01650bcc4631f4eeeb8462a6637
+runs_combined/mechanism/third_family_analysis.py: d37e20ef9ced7c5ec20872e941e0e3b37d3a9d3f1a824cc1b3b4dce22ac6a535
+runs_combined/mechanism/conversion_analysis.py: b9679ea4a12ed8955b9b6493d092339af1159540e84b4fae23a78a2a551cd3ff
+exp1.py: 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4
+scripts/exploratory/test_amend10_analysis_SYNTHETIC.py: 1a59425ba8199d23cde0288c47a43a77fcc5cb95c553bf7fa024ca1f520591c6

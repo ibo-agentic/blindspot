@@ -1,0 +1,200 @@
+SYNTHETIC TEST OF scripts/amend10_analysis.py (Amendment 10); no real data; run on 2026-12-20 17:20:13 +0530
+scripts/amend10_analysis.py sha256 add8c84e186c2c74830736d37fe2aadef7f876aebfb69a835e27a966e2977e3f
+scripts/exploratory/test_amend10_analysis_SYNTHETIC.py sha256 1a59425ba8199d23cde0288c47a43a77fcc5cb95c553bf7fa024ca1f520591c6
+kaggle/amendment10_third_family.ipynb sha256 0eb44738500437873e5291ef4d79f47ff7dff01650bcc4631f4eeeb8462a6637  (its pick / speed / amendment-check cells are run in section 8 of the test)
+
+=== 0. constants fixed by the amendment ===
+PASS candidate order OLMo-2, Phi-3.5-mini, Falcon3 with pinned 40-hex revisions
+PASS tasks / bootstrap order gsm8k, trivia, popqa; pools 1319 / 2000 / 2000 (restored for the real run)
+PASS K 16, T 0.7, seed 0, 200 controls, cap 96 / 1024, >= 30 selected, 10,000 draws seed 0, margin 0.20, health 5% / 1%
+PASS confidence levels: confirmatory 97.5 (Bonferroni, 2 tests), secondary 95; speed rule constants: startup 66 s, load 300 s, judge 0.3 h, 500 staged items per task, limit 8 h
+PASS Amendment 4 thresholds as imported: SMOKE_MIN_VALID terse 0.90 cot 0.80; reasoning median >= 40, >= 40 tokens before ANSWER, share >= 0.50
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+=== 1. main scenario: every number against the planted truth ===
+PASS smoke: OLMo passes and is chosen; consistent with pick.json
+PASS gsm8k|strict: n_selected 80 and repaired/broken/reach/unreach/reach_unconv/conversion/finished-only (repaired and broken) equal the planted truth (rep +0.875, brk +0.950, reach 0.925)
+PASS gsm8k|strict: every CI has lo <= hi and contains... (point inside the percentile CI up to bootstrap noise)
+PASS gsm8k|strict: break in the Result 1 sign is minus broken
+PASS trivia|v2: n_selected 100 and repaired/broken/reach/unreach/reach_unconv/conversion/finished-only (repaired and broken) equal the planted truth (rep +0.150, brk +0.850, reach 0.500)
+PASS trivia|v2: every CI has lo <= hi and contains... (point inside the percentile CI up to bootstrap noise)
+PASS trivia|v2: break in the Result 1 sign is minus broken
+PASS trivia|v2+judge: n_selected 99 and repaired/broken/reach/unreach/reach_unconv/conversion/finished-only (repaired and broken) equal the planted truth (rep +0.141, brk +0.848, reach 0.495)
+PASS trivia|v2+judge: every CI has lo <= hi and contains... (point inside the percentile CI up to bootstrap noise)
+PASS trivia|v2+judge: break in the Result 1 sign is minus broken
+PASS trivia|v1: n_selected 100 and repaired/broken/reach/unreach/reach_unconv/conversion/finished-only (repaired and broken) equal the planted truth (rep +0.150, brk +0.850, reach 0.500)
+PASS trivia|v1: every CI has lo <= hi and contains... (point inside the percentile CI up to bootstrap noise)
+PASS trivia|v1: break in the Result 1 sign is minus broken
+PASS popqa|v2: n_selected 100 and repaired/broken/reach/unreach/reach_unconv/conversion/finished-only (repaired and broken) equal the planted truth (rep +0.000, brk +0.750, reach 0.200)
+PASS popqa|v2: every CI has lo <= hi and contains... (point inside the percentile CI up to bootstrap noise)
+PASS popqa|v2: break in the Result 1 sign is minus broken
+PASS popqa|v2+judge: n_selected 100 and repaired/broken/reach/unreach/reach_unconv/conversion/finished-only (repaired and broken) equal the planted truth (rep +0.000, brk +0.750, reach 0.200)
+PASS popqa|v2+judge: every CI has lo <= hi and contains... (point inside the percentile CI up to bootstrap noise)
+PASS popqa|v2+judge: break in the Result 1 sign is minus broken
+PASS trivia: v2 has 100 selected, v2+judge 99 (the item whose wrong answer the judge accepts is dropped)
+PASS staging recorded: n_selected_v2 and the 200 seeded controls; staged ids contain every selected item
+PASS H10a point = mean over TriviaQA and PopQA of (broken - repaired) = +0.7250
+PASS H10b points = reach(GSM8K) - reach(TriviaQA) = +0.4250 and reach(TriviaQA) - reach(PopQA) = +0.3000 (planted)
+PASS main scenario: H10a SUPPORTED and H10b SUPPORTED (ladder .93 > .50 > .20, D far above the margin)  [0.6512884176787358, 0.795197312625801] [0.29024138592188414, 0.555466442860656] [0.1541629859072778, 0.442307926099382]
+PASS U - V is kept as a descriptive quantity without any decision = +0.3650
+PASS secondary sensitivity: D with items having >= 6 valid CoT samples of 8 only = +0.6944 (95% interval)
+=== 1b. interval levels: confirmatory 97.5% (1.25 / 98.75), everything else 95% (2.5 / 97.5) ===
+PASS H10a and H10b of the primary grader use level 97.5; the 95% interval is also reported and is strictly inside
+PASS H10a interval = percentiles 1.25 / 98.75 of the 10,000 paired draws of D (recomputed independently from the same draws, seed 0)
+PASS H10b intervals = percentiles 1.25 / 98.75 of the paired draws of both steps
+PASS secondary intervals are 95% (2.5 / 97.5): the cell repaired CI, S1 and the finished-only sensitivity
+PASS v2+judge sensitivities are reported at 95% (no confirmatory status)
+PASS the results file states both interval levels
+PASS S1: repaired(gsm8k) - repaired(fact) > 0 with the ordering label
+PASS S2 G_conv = conversion(gsm8k) - conversion(trivia) and G_tp = conversion(trivia) - conversion(popqa) (points)
+PASS health: every full run ok; gate health_every_full_run_ok true
+PASS the results files were written and a second run to the same path REFUSES
+=== 2. bootstrap: equals exp1.regress_stats; conversion_analysis functions give the same points ===
+PASS repaired CI (10,000 draws, seed 0) reproduces exp1.regress_stats effect_ci[maj_correct] exactly  [0.7894736842105263, 0.948051948051948] vs [0.7894736842105263, 0.948051948051948]
+PASS broken CI = minus the regress_stats effect_ci[still_uw] (Result 1 sign) exactly
+PASS n_boot recorded as 10,000 and seed 0
+PASS conversion_analysis.repaired / broken / reach_share / conv_rate on the same cell equal this script's points
+PASS per-draw repaired / broken / reach / conversion equal the conversion_analysis functions at the same weights (5 draws)
+PASS weights are paired: the same W rows feed every grader and statistic (draws arrays share the draw index)
+=== 3. smoke rule: order, every failing reason, boundaries ===
+PASS OLMo fails reasoning only (validity and health pass), Phi is the first that passes, Falcon passes but is not chosen
+PASS smoke FAILS (validity: 89% valid terse (< 90%)): validity_pass false, pass false
+PASS smoke FAILS (validity: 79% valid cot (< 80%)): validity_pass false, pass false
+PASS smoke FAILS (canary: median distinct 3 < max(2, K/4) = 4): validity_pass false, pass false
+PASS smoke FAILS (reasoning: cot replies of 9 tokens): reasoning_pass false, pass false
+PASS smoke FAILS (health: 41 of 800 empty replies (5.125% > 5%)): health_pass false, pass false
+PASS smoke FAILS (health: 9 of 800 NaN log-prob replies (1.125% > 1%)): health_pass false, pass false
+PASS smoke PASSES at the boundary (valid exactly at the bars (terse 0.90, cot 0.80))
+PASS smoke PASSES at the boundary (empty exactly 5% (40 of 800) and NaN exactly 1% (8 of 800))
+PASS a smoke run that did not finish (missing) = the candidate fails (a load failure counts as failing)
+PASS no candidate passes: no full run, all three smoke results reported, decision text says nothing is analysed
+PASS REFUSED when pick.json names another model than the rule
+PASS REFUSED when pick.json says a candidate passed that fails the recomputed rule
+PASS full analysis runs for the second candidate when the first fails; only the chosen model's full runs are analysed
+=== 3b. speed rule: projected full-run time > 8 h -> skipped as too slow, next candidate tried ===
+PASS projection with the real pools at 3.8 s per item = 7.9978 h (independent formula), too_slow False (limit 8 h, strictly greater)
+PASS projection with the real pools at 3.81 s per item = 8.0168 h (independent formula), too_slow True (limit 8 h, strictly greater)
+PASS a smoke run without sampling_seconds: speed not measurable (projected_hours None, speed_pass false)
+PASS per-item time is max(0, sampling_seconds - 66 s) / n_steps: a run shorter than the start-up gives 0 and only the load and judge allowances remain (0.8 h)
+PASS smoke at 10.2 s per item (small test pools): projected 7.9967 h = 7.9967; too_slow False; pass True; validity / reasoning / health unaffected
+PASS smoke at 10.21 s per item (small test pools): projected 8.0037 h = 8.0037; too_slow True; pass False; validity / reasoning / health unaffected
+PASS throughput is logged: tokens per second of the terse GSM8K smoke run = 6400 sampled tokens / (50 items x 0.5 s)
+PASS a too-slow first candidate is skipped (all other checks passed) and the next candidate is chosen; consistent with pick.json; Falcon not smoked
+PASS REFUSED when pick.json says the too-slow candidate passed
+PASS REFUSED when pick.json disagrees on the too_slow flag
+PASS all three too slow: no full run; the results table logs 'too slow' for each candidate and the projected hours
+=== 4. hypotheses: every branch, boundaries ===
+PASS H10a: lower bound 0.2001 -> SUPPORTED; exactly 0.20 -> not supported (strictly greater needed; the bound handed in is the 97.5% bound)
+PASS H10a: lower 0.05 -> not supported at the margin; lower <= 0 -> not supported; upper < 0 -> CONTRADICTED; not evaluable; nan
+PASS H10b pure rule: both lower bounds > 0 -> SUPPORTED; exactly 0 on either lower bound -> NOT SUPPORTED; one lower <= 0 and none reversed -> NOT SUPPORTED
+PASS H10b pure rule: either upper bound < 0 -> CONTRADICTED (also when the other step is clearly positive); upper exactly 0 is not contradicted; not evaluable; undefined
+PASS amendment 7 label for a conversion gap: domain iff CI lower > 0 and point > 0, else ladder, else NOT EVALUABLE
+PASS scenario contra_b: H10a point equals the planted +0.500; decision starts with SUPPORTED  SUPPORTED: CoT breaks the wrong consensus much more often th
+PASS scenario contra_b: ladder steps -0.40 / +0.75 (97.5% CI lower -0.55 / +0.66, upper -0.25 / +0.85): H10b decision starts with CONTRADICTED  CONTRADICTED: a step of the reach ladder is reversed (an upper bound <
+PASS scenario contra_b2: H10a point equals the planted +0.725; decision starts with SUPPORTED  SUPPORTED: CoT breaks the wrong consensus much more often th
+PASS scenario contra_b2: ladder steps +0.73 / -0.30 (97.5% CI lower +0.62 / -0.45, upper +0.83 / -0.18): H10b decision starts with CONTRADICTED  CONTRADICTED: a step of the reach ladder is reversed (an upper bound <
+PASS scenario notsup_b: H10a point equals the planted +0.700; decision starts with SUPPORTED  SUPPORTED: CoT breaks the wrong consensus much more often th
+PASS scenario notsup_b: ladder steps +0.43 / +0.00 (97.5% CI lower +0.29 / -0.17, upper +0.56 / +0.16): H10b decision starts with NOT SUPPORTED  NOT SUPPORTED (not both steps of the ladder shown, none reversed)
+PASS scenario notsup_b1: H10a point equals the planted +0.725; decision starts with SUPPORTED  SUPPORTED: CoT breaks the wrong consensus much more often th
+PASS scenario notsup_b1: ladder steps +0.00 / +0.30 (97.5% CI lower -0.18 / +0.13, upper +0.18 / +0.45): H10b decision starts with NOT SUPPORTED  NOT SUPPORTED (not both steps of the ladder shown, none reversed)
+PASS scenario notsup_a: H10a point equals the planted +0.050; decision starts with NOT SUPPORTED  NOT SUPPORTED at the registered margin (broken exceeds repai
+PASS scenario notsup_a: ladder steps +0.90 / +0.00 (97.5% CI lower +0.84 / -0.09, upper +0.97 / +0.09): H10b decision starts with NOT SUPPORTED  NOT SUPPORTED (not both steps of the ladder shown, none reversed)
+PASS scenario contra_a: H10a point equals the planted -0.600; decision starts with CONTRADICTED  CONTRADICTED: CoT repairs more often than it breaks on the f
+PASS scenario contra_a: ladder steps +0.00 / +0.00 (97.5% CI lower +0.00 / +0.00, upper +0.00 / +0.00): H10b decision starts with NOT SUPPORTED  NOT SUPPORTED (not both steps of the ladder shown, none reversed)
+PASS PopQA with 20 selected items (< 30): cell not evaluable, both hypotheses NOT EVALUABLE, reported as is
+=== 5. v1 sensitivity (TriviaQA only), judge missing, health gate, missing runs ===
+PASS v1: a non-staged item that is unanimous-wrong only under v1 is DROPPED and counted (n_dropped_unstaged 1); the 100 planted selected items stay  1 100 146
+PASS v1: its hypothesis block pools TriviaQA(v1) with PopQA(v2)
+PASS no new judge cache: v2+judge cells are NOT COMPUTED, v2 still computed, v2+judge hypotheses NOT EVALUABLE
+PASS a full run with > 5% empty replies: gate health_every_full_run_ok false and both hypotheses NOT EVALUABLE
+PASS popqa CoT run missing (time budget): gate recorded, hypotheses NOT EVALUABLE, gsm8k and trivia cells still reported
+=== 6. REFUSED conditions ===
+PASS REFUSED: temperature 0.8
+PASS REFUSED: K = 8 in the CoT run
+PASS REFUSED: seed 1
+PASS REFUSED: exp1_sha256 of another exp1.py
+PASS REFUSED: CoT token cap 512
+PASS REFUSED: terse prompt style default
+PASS REFUSED: model folder of another model
+PASS REFUSED: terse run with 100 items instead of the pool
+PASS REFUSED: ids_sha256 not the staged ids
+PASS REFUSED: smoke run with 40 items
+PASS REFUSED: the staged ids differ from exp1.staged_ids recomputed from the terse run (or the CoT run does not match them)
+PASS REFUSED: staged ids that do not match the CoT run / the recomputed staging
+PASS REFUSED: amendment sha256 differs from the recorded one
+PASS REFUSED: scripts/amend10_analysis.py differs from the sha256 recorded in the .sha256.txt
+PASS REFUSED: scripts/amend10_analysis.py differs from the FROZEN-SHA256 line of the amendment text
+PASS REFUSED: runs_combined/mechanism/third_family_analysis.py differs from the sha256 recorded in the .sha256.txt
+PASS REFUSED: runs_combined/mechanism/third_family_analysis.py differs from the FROZEN-SHA256 line of the amendment text
+PASS REFUSED: runs_combined/mechanism/conversion_analysis.py differs from the sha256 recorded in the .sha256.txt
+PASS REFUSED: runs_combined/mechanism/conversion_analysis.py differs from the FROZEN-SHA256 line of the amendment text
+PASS REFUSED: exp1.py differs from the sha256 recorded in the .sha256.txt
+PASS REFUSED: exp1.py differs from the FROZEN-SHA256 line of the amendment text
+PASS REFUSED: kaggle/amendment10_third_family.ipynb differs from the sha256 recorded in the .sha256.txt
+PASS REFUSED: kaggle/amendment10_third_family.ipynb differs from the FROZEN-SHA256 line of the amendment text
+PASS REFUSED: the script's own hash is not in the amendment text (own hash must match the amendment)
+PASS the notebook's hash is checked too when the notebook exists in the repository (key present in frozen_keys)
+PASS an extra folder next to the runs is ignored (only the registered run folders are read)
+=== 7. the script never writes into --new-root or the repository ===
+PASS no file under --new-root was created, changed or removed by a run
+=== 8. the notebook's own cells on fake smoke output: pick, speed rule, amendment check ===
+candidates: [('OLMo-2-1124-7B-Instruct', '470b1fba1a'), ('Phi-3.5-mini-instruct', '2fe1924501'), ('Falcon3-7B-Instruct', '1e57a0ecd1')]
+exp1.py sha256: 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4
+
+===== SMOKE allenai/OLMo-2-1124-7B-Instruct @ 470b1fba1ae01581f270116362ee4aa1b97f4c84 [0.00 h elapsed] =====
+SMOKE OLMo-2-1124-7B-Instruct: validity True reasoning True health True | speed: per-item s {'gsm8k|direct': 5.0, 'gsm8k|cot': 5.0, 'trivia|direct': 5.0, 'trivia|cot': 5.0, 'popqa|direct': 5.0, 'popqa|cot': 5.0}, tokens/s {'gsm8k|direct': 26, 'gsm8k|cot': 384, 'trivia|direct': 26, 'trivia|cot': 384, 'popqa|direct': 26, 'popqa|cot': 384}, projected full run 10.270833333333334 h (limit 8.0 h)
+SKIPPED AS TOO SLOW: OLMo-2-1124-7B-Instruct (projected 10.27 h > 8.0 h); trying the next candidate
+  -> FAIL  ['too slow (projected 10.27 h > 8.0 h)']
+
+===== SMOKE microsoft/Phi-3.5-mini-instruct @ 2fe192450127e6a83f7441aef6e3ca586c338b77 [0.00 h elapsed] =====
+SMOKE Phi-3.5-mini-instruct: validity True reasoning True health True | speed: per-item s {'gsm8k|direct': 0.5, 'gsm8k|cot': 0.5, 'trivia|direct': 0.5, 'trivia|cot': 0.5, 'popqa|direct': 0.5, 'popqa|cot': 0.5}, tokens/s {'gsm8k|direct': 256, 'gsm8k|cot': 3840, 'trivia|direct': 256, 'trivia|cot': 3840, 'popqa|direct': 256, 'popqa|cot': 3840}, projected full run 1.7470833333333333 h (limit 8.0 h)
+  -> PASS  []
+
+CHOSEN: Phi-3.5-mini-instruct
+PASS notebook pick (OLMo too slow, Phi passes): chosen Phi-3.5-mini-instruct, smoked 2 candidate(s); the analysis script recomputes the same decision and the same projected hours from the folders  Phi-3.5-mini-instruct [('OLMo-2-1124-7B-Instruct', False, ['too slow (projected 10.27 h > 8.0 h)']), ('Phi-3.5-mini-instruct', True, [])]
+candidates: [('OLMo-2-1124-7B-Instruct', '470b1fba1a'), ('Phi-3.5-mini-instruct', '2fe1924501'), ('Falcon3-7B-Instruct', '1e57a0ecd1')]
+exp1.py sha256: 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4
+
+===== SMOKE allenai/OLMo-2-1124-7B-Instruct @ 470b1fba1ae01581f270116362ee4aa1b97f4c84 [0.00 h elapsed] =====
+SMOKE OLMo-2-1124-7B-Instruct: validity True reasoning False health True | speed: per-item s {'gsm8k|direct': 0.5, 'gsm8k|cot': 0.5, 'trivia|direct': 0.5, 'trivia|cot': 0.5, 'popqa|direct': 0.5, 'popqa|cot': 0.5}, tokens/s {'gsm8k|direct': 256, 'gsm8k|cot': 3840, 'trivia|direct': 256, 'trivia|cot': 288, 'popqa|direct': 256, 'popqa|cot': 3840}, projected full run 1.7470833333333333 h (limit 8.0 h)
+  -> FAIL  ['reasoning']
+
+===== SMOKE microsoft/Phi-3.5-mini-instruct @ 2fe192450127e6a83f7441aef6e3ca586c338b77 [0.00 h elapsed] =====
+SMOKE Phi-3.5-mini-instruct: validity True reasoning True health True | speed: per-item s {'gsm8k|direct': 5.0, 'gsm8k|cot': 5.0, 'trivia|direct': 5.0, 'trivia|cot': 5.0, 'popqa|direct': 5.0, 'popqa|cot': 5.0}, tokens/s {'gsm8k|direct': 26, 'gsm8k|cot': 384, 'trivia|direct': 26, 'trivia|cot': 384, 'popqa|direct': 26, 'popqa|cot': 384}, projected full run 10.270833333333334 h (limit 8.0 h)
+SKIPPED AS TOO SLOW: Phi-3.5-mini-instruct (projected 10.27 h > 8.0 h); trying the next candidate
+  -> FAIL  ['too slow (projected 10.27 h > 8.0 h)']
+
+===== SMOKE tiiuae/Falcon3-7B-Instruct @ 1e57a0ecd176c7c139f289c60a74e57f887c3dfb [0.00 h elapsed] =====
+SMOKE Falcon3-7B-Instruct: validity True reasoning True health True | speed: per-item s {'gsm8k|direct': 0.5, 'gsm8k|cot': 0.5, 'trivia|direct': 0.5, 'trivia|cot': 0.5, 'popqa|direct': 0.5, 'popqa|cot': 0.5}, tokens/s {'gsm8k|direct': 256, 'gsm8k|cot': 3840, 'trivia|direct': 256, 'trivia|cot': 3840, 'popqa|direct': 256, 'popqa|cot': 3840}, projected full run 1.7470833333333333 h (limit 8.0 h)
+  -> PASS  []
+
+CHOSEN: Falcon3-7B-Instruct
+PASS notebook pick (OLMo fails reasoning, Phi too slow, Falcon passes): chosen Falcon3-7B-Instruct, smoked 3 candidate(s); the analysis script recomputes the same decision and the same projected hours from the folders  Falcon3-7B-Instruct [('OLMo-2-1124-7B-Instruct', False, ['reasoning']), ('Phi-3.5-mini-instruct', False, ['too slow (projected 10.27 h > 8.0 h)']), ('Falcon3-7B-Instruct', True, [])]
+candidates: [('OLMo-2-1124-7B-Instruct', '470b1fba1a'), ('Phi-3.5-mini-instruct', '2fe1924501'), ('Falcon3-7B-Instruct', '1e57a0ecd1')]
+exp1.py sha256: 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4
+
+===== SMOKE allenai/OLMo-2-1124-7B-Instruct @ 470b1fba1ae01581f270116362ee4aa1b97f4c84 [0.00 h elapsed] =====
+SMOKE OLMo-2-1124-7B-Instruct: validity True reasoning True health True | speed: per-item s {'gsm8k|direct': 0.5, 'gsm8k|cot': 0.5, 'trivia|direct': 0.5, 'trivia|cot': 0.5, 'popqa|direct': 0.5, 'popqa|cot': 0.5}, tokens/s {'gsm8k|direct': 256, 'gsm8k|cot': 3840, 'trivia|direct': 256, 'trivia|cot': 3840, 'popqa|direct': 256, 'popqa|cot': 3840}, projected full run 1.7470833333333333 h (limit 8.0 h)
+  -> PASS  []
+
+CHOSEN: OLMo-2-1124-7B-Instruct
+PASS notebook pick (first passes, the others are not smoked): chosen OLMo-2-1124-7B-Instruct, smoked 1 candidate(s); the analysis script recomputes the same decision and the same projected hours from the folders  OLMo-2-1124-7B-Instruct [('OLMo-2-1124-7B-Instruct', True, [])]
+candidates: [('OLMo-2-1124-7B-Instruct', '470b1fba1a'), ('Phi-3.5-mini-instruct', '2fe1924501'), ('Falcon3-7B-Instruct', '1e57a0ecd1')]
+exp1.py sha256: 61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4
+
+===== SMOKE allenai/OLMo-2-1124-7B-Instruct @ 470b1fba1ae01581f270116362ee4aa1b97f4c84 [0.00 h elapsed] =====
+!! OLMo-2-1124-7B-Instruct: RuntimeError: download failed (test)
+SMOKE OLMo-2-1124-7B-Instruct: validity False reasoning False health False | speed: per-item s {}, tokens/s {}, projected full run None h (limit 8.0 h)
+  -> FAIL  ['not all runs finished', 'validity', 'reasoning', 'health']
+
+===== SMOKE microsoft/Phi-3.5-mini-instruct @ 2fe192450127e6a83f7441aef6e3ca586c338b77 [0.00 h elapsed] =====
+SMOKE Phi-3.5-mini-instruct: validity False reasoning False health False | speed: per-item s {}, tokens/s {}, projected full run None h (limit 8.0 h)
+  -> FAIL  ['not all runs finished', 'validity', 'reasoning', 'health']
+
+===== SMOKE tiiuae/Falcon3-7B-Instruct @ 1e57a0ecd176c7c139f289c60a74e57f887c3dfb [0.00 h elapsed] =====
+SMOKE Falcon3-7B-Instruct: validity True reasoning True health True | speed: per-item s {'gsm8k|direct': 5.0, 'gsm8k|cot': 5.0, 'trivia|direct': 5.0, 'trivia|cot': 5.0, 'popqa|direct': 5.0, 'popqa|cot': 5.0}, tokens/s {'gsm8k|direct': 26, 'gsm8k|cot': 384, 'trivia|direct': 26, 'trivia|cot': 384, 'popqa|direct': 26, 'popqa|cot': 384}, projected full run 10.270833333333334 h (limit 8.0 h)
+SKIPPED AS TOO SLOW: Falcon3-7B-Instruct (projected 10.27 h > 8.0 h); trying the next candidate
+  -> FAIL  ['too slow (projected 10.27 h > 8.0 h)']
+
+CHOSEN: NONE (no candidate passed: no full run)
+
+125 checks passed, 0 failed

@@ -1,0 +1,10 @@
+Files for the Kaggle dataset used by amendment10_third_family.ipynb. Upload exactly these files FLAT (no folders; any dataset name).
+The notebook checks: the sha256 of exp1.py, third_family_analysis.py and judge_cache_prev.json (embedded in the notebook); the sha256 of the amendment against its .sha256.txt; and the FROZEN-SHA256 lines of the amendment text against exp1.py and third_family_analysis.py.
+exp1.py is the repository exp1.py (unchanged, no derived file); third_family_analysis.py is the frozen amendment-4 script; judge_cache_prev.json is the Result 1 Llama judge cache.
+
+sha256                                                            size_bytes  file
+7e1d972f875996beb739b29784bbd6ecfc3b46742c4e31cc1fc2fa03401f1a7c       31074  AMENDMENT_10_third_family.md
+d5b9fdc5518de0d7d20c4f434262952733aa7303343c4ff69fafa3367d51f103         903  AMENDMENT_10_third_family.sha256.txt
+61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4      304961  exp1.py
+d37e20ef9ced7c5ec20872e941e0e3b37d3a9d3f1a824cc1b3b4dce22ac6a535       16219  third_family_analysis.py
+ac2d82bac96501ff5eaccce872507521400e29ec220f3255a7c650f88576e430     4575937  judge_cache_prev.json
