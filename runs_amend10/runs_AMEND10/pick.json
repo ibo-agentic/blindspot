@@ -1,0 +1,539 @@
+{
+ "candidates": {
+  "OLMo-2-1124-7B-Instruct": {
+   "ran": true,
+   "validity_pass": false,
+   "reasoning_pass": false,
+   "health_pass": true,
+   "speed_pass": true,
+   "too_slow": false,
+   "pass": false,
+   "fail_reasons": [
+    "validity",
+    "reasoning"
+   ],
+   "speed": {
+    "per_item_s": {
+     "gsm8k|direct": 3.722812557220459,
+     "gsm8k|cot": 6.081436471939087,
+     "trivia|direct": 1.4413163471221924,
+     "trivia|cot": 1.5792448091506959,
+     "popqa|direct": 0.9753337955474853,
+     "popqa|cot": 1.3910105371475219
+    },
+    "tokens_per_s": {
+     "gsm8k|direct": 22.074707962561927,
+     "gsm8k|cot": 318.0531456547909,
+     "trivia|direct": 60.83327936650859,
+     "trivia|cot": 134.24137839275963,
+     "popqa|direct": 91.59940976909414,
+     "popqa|cot": 203.59299404068105
+    },
+    "projected_hours": 4.763759988175497,
+    "too_slow": false,
+    "speed_pass": true
+   },
+   "validity_per_run": {
+    "gsm8k|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.9962,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "gsm8k|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.7137,
+     "need": 0.9,
+     "pass": false,
+     "system_in_user": false
+    },
+    "popqa|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.9925,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "popqa|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.5575,
+     "need": 0.9,
+     "pass": false,
+     "system_in_user": false
+    },
+    "trivia|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.985,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "trivia|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.5938,
+     "need": 0.9,
+     "pass": false,
+     "system_in_user": false
+    }
+   },
+   "reasoning_per_task": {
+    "gsm8k": {
+     "n_replies": 800,
+     "median_tokens": 110.0,
+     "share_ge40_before_answer": 1.0,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "trivia": {
+     "n_replies": 800,
+     "median_tokens": 10.0,
+     "share_ge40_before_answer": 0.0088,
+     "share_answer_only": 0.29,
+     "pass": false
+    },
+    "popqa": {
+     "n_replies": 800,
+     "median_tokens": 15.0,
+     "share_ge40_before_answer": 0.0262,
+     "share_answer_only": 0.03,
+     "pass": false
+    }
+   },
+   "health_per_run": {
+    "gsm8k|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "gsm8k|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    }
+   },
+   "repo": "allenai/OLMo-2-1124-7B-Instruct",
+   "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+   "hours_elapsed": 0.383
+  },
+  "Phi-3.5-mini-instruct": {
+   "ran": true,
+   "validity_pass": false,
+   "reasoning_pass": true,
+   "health_pass": true,
+   "speed_pass": true,
+   "too_slow": false,
+   "pass": false,
+   "fail_reasons": [
+    "validity"
+   ],
+   "speed": {
+    "per_item_s": {
+     "gsm8k|direct": 1.870526795387268,
+     "gsm8k|cot": 9.37773124217987,
+     "trivia|direct": 0.7682268095016479,
+     "trivia|cot": 3.5404927921295166,
+     "popqa|direct": 0.6381662893295288,
+     "popqa|cot": 2.638425006866455
+    },
+    "tokens_per_s": {
+     "gsm8k|direct": 57.160368011656104,
+     "gsm8k|cot": 398.00458166386966,
+     "trivia|direct": 161.93134431314473,
+     "trivia|cot": 430.22824488898954,
+     "popqa|direct": 148.7386619868702,
+     "popqa|cot": 513.5488014530412
+    },
+    "projected_hours": 4.4273154337128,
+    "too_slow": false,
+    "speed_pass": true
+   },
+   "validity_per_run": {
+    "gsm8k|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      15,
+      16
+     ],
+     "valid_share": 0.9962,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "gsm8k|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      15,
+      16
+     ],
+     "valid_share": 0.005,
+     "need": 0.9,
+     "pass": false,
+     "system_in_user": false
+    },
+    "popqa|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      15,
+      16
+     ],
+     "valid_share": 0.9925,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "popqa|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      15,
+      16
+     ],
+     "valid_share": 0.0288,
+     "need": 0.9,
+     "pass": false,
+     "system_in_user": false
+    },
+    "trivia|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      15,
+      16
+     ],
+     "valid_share": 0.9975,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "trivia|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      15,
+      16
+     ],
+     "valid_share": 0.04,
+     "need": 0.9,
+     "pass": false,
+     "system_in_user": false
+    }
+   },
+   "reasoning_per_task": {
+    "gsm8k": {
+     "n_replies": 800,
+     "median_tokens": 228.0,
+     "share_ge40_before_answer": 1.0,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "trivia": {
+     "n_replies": 800,
+     "median_tokens": 77.0,
+     "share_ge40_before_answer": 0.7688,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "popqa": {
+     "n_replies": 800,
+     "median_tokens": 75.0,
+     "share_ge40_before_answer": 0.845,
+     "share_answer_only": 0.0,
+     "pass": true
+    }
+   },
+   "health_per_run": {
+    "gsm8k|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "gsm8k|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    }
+   },
+   "repo": "microsoft/Phi-3.5-mini-instruct",
+   "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+   "hours_elapsed": 0.789
+  },
+  "Falcon3-7B-Instruct": {
+   "ran": true,
+   "validity_pass": true,
+   "reasoning_pass": false,
+   "health_pass": true,
+   "speed_pass": true,
+   "too_slow": false,
+   "pass": false,
+   "fail_reasons": [
+    "reasoning"
+   ],
+   "speed": {
+    "per_item_s": {
+     "gsm8k|direct": 2.2124470186233522,
+     "gsm8k|cot": 4.871791505813599,
+     "trivia|direct": 0.8434155035018921,
+     "trivia|cot": 1.5848379802703858,
+     "popqa|direct": 0.5665564060211181,
+     "popqa|cot": 1.6216520261764527
+    },
+    "tokens_per_s": {
+     "gsm8k|direct": 48.25426285978551,
+     "gsm8k|cot": 749.4286230523459,
+     "trivia|direct": 125.63202782027388,
+     "trivia|cot": 319.9317572598147,
+     "popqa|direct": 172.79832856810168,
+     "popqa|cot": 327.4685268035532
+    },
+    "projected_hours": 3.5159172757612334,
+    "too_slow": false,
+    "speed_pass": true
+   },
+   "validity_per_run": {
+    "gsm8k|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.8912,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "gsm8k|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.9825,
+     "need": 0.9,
+     "pass": true,
+     "system_in_user": false
+    },
+    "popqa|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.995,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "popqa|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.995,
+     "need": 0.9,
+     "pass": true,
+     "system_in_user": false
+    },
+    "trivia|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 1.0,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "trivia|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      16,
+      16,
+      16
+     ],
+     "valid_share": 0.9325,
+     "need": 0.9,
+     "pass": true,
+     "system_in_user": false
+    }
+   },
+   "reasoning_per_task": {
+    "gsm8k": {
+     "n_replies": 800,
+     "median_tokens": 217.0,
+     "share_ge40_before_answer": 1.0,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "trivia": {
+     "n_replies": 800,
+     "median_tokens": 25.0,
+     "share_ge40_before_answer": 0.1388,
+     "share_answer_only": 0.0862,
+     "pass": false
+    },
+    "popqa": {
+     "n_replies": 800,
+     "median_tokens": 25.0,
+     "share_ge40_before_answer": 0.1688,
+     "share_answer_only": 0.0013,
+     "pass": false
+    }
+   },
+   "health_per_run": {
+    "gsm8k|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "gsm8k|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    }
+   },
+   "repo": "tiiuae/Falcon3-7B-Instruct",
+   "revision": "1e57a0ecd176c7c139f289c60a74e57f887c3dfb",
+   "hours_elapsed": 1.113
+  }
+ },
+ "chosen_tag": null,
+ "chosen_repo": null,
+ "chosen_revision": null
+}

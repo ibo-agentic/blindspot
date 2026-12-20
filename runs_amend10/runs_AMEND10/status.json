@@ -1,0 +1,21 @@
+{
+ "smoke OLMo-2-1124-7B-Instruct gsm8k direct": "ok",
+ "smoke OLMo-2-1124-7B-Instruct gsm8k cot": "ok",
+ "smoke OLMo-2-1124-7B-Instruct trivia direct": "ok",
+ "smoke OLMo-2-1124-7B-Instruct trivia cot": "ok",
+ "smoke OLMo-2-1124-7B-Instruct popqa direct": "ok",
+ "smoke OLMo-2-1124-7B-Instruct popqa cot": "ok",
+ "smoke Phi-3.5-mini-instruct gsm8k direct": "ok",
+ "smoke Phi-3.5-mini-instruct gsm8k cot": "ok",
+ "smoke Phi-3.5-mini-instruct trivia direct": "ok",
+ "smoke Phi-3.5-mini-instruct trivia cot": "ok",
+ "smoke Phi-3.5-mini-instruct popqa direct": "ok",
+ "smoke Phi-3.5-mini-instruct popqa cot": "ok",
+ "smoke Falcon3-7B-Instruct gsm8k direct": "ok",
+ "smoke Falcon3-7B-Instruct gsm8k cot": "ok",
+ "smoke Falcon3-7B-Instruct trivia direct": "ok",
+ "smoke Falcon3-7B-Instruct trivia cot": "ok",
+ "smoke Falcon3-7B-Instruct popqa direct": "ok",
+ "smoke Falcon3-7B-Instruct popqa cot": "ok",
+ "judge": "NOT RUN (no chosen model)"
+}
