@@ -1,0 +1,1662 @@
+{
+ "frozen": {
+  "amendment_sha256": "5d8cb5a84d322b02493ce9b3a07d0e82d3628c39ff93debe76d0a4567bc36636",
+  "scripts/amend11_analysis.py": "903f075441dc6dc10ff22c5d957f6d266a43c26413cffcb129fd94b048f12650",
+  "runs_combined/mechanism/third_family_analysis.py": "d37e20ef9ced7c5ec20872e941e0e3b37d3a9d3f1a824cc1b3b4dce22ac6a535",
+  "runs_combined/mechanism/conversion_analysis.py": "b9679ea4a12ed8955b9b6493d092339af1159540e84b4fae23a78a2a551cd3ff",
+  "exp1.py": "61fce6a66d963a8e5f6132205e26a90742802dc7b8bd3a5546dba5577ae253c4",
+  "scripts/amend11_exp1.py": "bda20861d6826e5309ee43e674e9695e9c557d4215837d1f480bd671168c90b5",
+  "kaggle/amendment11_qwen_scale.ipynb": "284f2e5145d33862c3158ef3b45309efcb0f6496e989f47a9d9c6de41dc2b2da"
+ },
+ "bootstrap": {
+  "n_boot": 10000,
+  "seed": 0,
+  "interval": "secondary results: percentile 2.5 / 97.5 (95%); H11a and H11b of the primary grader: percentile 1.25 / 98.75 (97.5%, Bonferroni for 2 tests); items resampled by group over the WHOLE terse pool, selection re-applied in every draw (as exp1.regress_stats); paired across tasks, graders and statistics"
+ },
+ "smoke": {
+  "candidates": {
+   "Qwen2.5-32B-Instruct-AWQ": {
+    "ran": true,
+    "n_runs_finished": 6,
+    "load_failed": false,
+    "outcome": "PASSED",
+    "validity_pass": true,
+    "reasoning_pass": true,
+    "health_pass": true,
+    "speed_pass": true,
+    "too_slow": false,
+    "pass": true,
+    "fail_reasons": [],
+    "speed": {
+     "per_item_s": {
+      "gsm8k|direct": 2.3078846130371096,
+      "gsm8k|cot": 16.770356212615965,
+      "trivia|direct": 1.450806252479553,
+      "trivia|cot": 9.674170030593872,
+      "popqa|direct": 1.217438998222351,
+      "popqa|cot": 7.917430216789246
+     },
+     "tokens_per_s": {
+      "gsm8k|direct": 50.14982089927342,
+      "gsm8k|cot": 226.47819472926633,
+      "trivia|direct": 72.16676921612287,
+      "trivia|cot": 217.2093309663491,
+      "popqa|direct": 93.5077652073114,
+      "popqa|cot": 233.75513889284775
+     },
+     "startup_s": {
+      "gsm8k|direct": 291.7,
+      "gsm8k|cot": 188.2,
+      "trivia|direct": 220.4,
+      "trivia|cot": 196.8,
+      "popqa|direct": 221.0,
+      "popqa|cot": 200.9
+     },
+     "projected_hours": 7.90043570444425,
+     "too_slow": false,
+     "speed_pass": true
+    },
+    "engine_quantization_reported": [
+     "auto_awq"
+    ],
+    "validity_per_run": {
+     "gsm8k|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       14,
+       13,
+       16
+      ],
+      "valid_share": 1.0,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "gsm8k|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       14,
+       13,
+       16
+      ],
+      "valid_share": 0.9213,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     },
+     "popqa|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       14,
+       13,
+       16
+      ],
+      "valid_share": 0.9962,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "popqa|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       14,
+       13,
+       16
+      ],
+      "valid_share": 1.0,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     },
+     "trivia|cot": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       14,
+       13,
+       16
+      ],
+      "valid_share": 0.9988,
+      "need": 0.8,
+      "pass": true,
+      "system_in_user": false
+     },
+     "trivia|terse": {
+      "ran": true,
+      "canary_ok": true,
+      "canary": [
+       14,
+       13,
+       16
+      ],
+      "valid_share": 1.0,
+      "need": 0.9,
+      "pass": true,
+      "system_in_user": false
+     }
+    },
+    "reasoning_per_task": {
+     "gsm8k": {
+      "n_replies": 800,
+      "median_tokens": 232.5,
+      "share_ge40_before_answer": 1.0,
+      "share_answer_only": 0.0,
+      "pass": true
+     },
+     "trivia": {
+      "n_replies": 800,
+      "median_tokens": 119.0,
+      "share_ge40_before_answer": 1.0,
+      "share_answer_only": 0.0,
+      "pass": true
+     },
+     "popqa": {
+      "n_replies": 800,
+      "median_tokens": 107.5,
+      "share_ge40_before_answer": 0.9975,
+      "share_answer_only": 0.0,
+      "pass": true
+     }
+    },
+    "health_per_run": {
+     "gsm8k|terse": {
+      "n_samples": 800,
+      "empty_share": 0.0,
+      "nan_logprob_share": 0.0,
+      "ok": true
+     },
+     "gsm8k|cot": {
+      "n_samples": 800,
+      "empty_share": 0.0,
+      "nan_logprob_share": 0.0,
+      "ok": true
+     },
+     "trivia|terse": {
+      "n_samples": 800,
+      "empty_share": 0.0,
+      "nan_logprob_share": 0.0,
+      "ok": true
+     },
+     "trivia|cot": {
+      "n_samples": 800,
+      "empty_share": 0.0,
+      "nan_logprob_share": 0.0,
+      "ok": true
+     },
+     "popqa|terse": {
+      "n_samples": 800,
+      "empty_share": 0.0,
+      "nan_logprob_share": 0.0,
+      "ok": true
+     },
+     "popqa|cot": {
+      "n_samples": 800,
+      "empty_share": 0.0,
+      "nan_logprob_share": 0.0,
+      "ok": true
+     }
+    },
+    "repo": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+    "revision": "5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c"
+   },
+   "Qwen2.5-14B-Instruct-AWQ": {
+    "ran": false,
+    "pass": false,
+    "too_slow": false,
+    "load_failed": false,
+    "outcome": "NOT SMOKED",
+    "note": "no smoke folder: not smoked (an earlier candidate passed, or the session ended)",
+    "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "revision": "539535859b135b0244c91f3e59816150c8056698"
+   }
+  },
+  "chosen_tag": "Qwen2.5-32B-Instruct-AWQ",
+  "notebook_pick_present": true,
+  "consistent_with_notebook": true
+ },
+ "cells": {
+  "gsm8k|lengths": {
+   "terse_all": {
+    "n": 21104,
+    "median": 7.0,
+    "iqr": [
+     7.0,
+     8.0
+    ],
+    "p95": 10.0
+   },
+   "cot_all": {
+    "n": 5280,
+    "median": 223.0,
+    "iqr": [
+     183.0,
+     269.0
+    ],
+    "p95": 357.0
+   },
+   "cot_selected": {
+    "n": 2448,
+    "median": 214.0,
+    "iqr": [
+     178.75,
+     258.0
+    ],
+    "p95": 340.0
+   },
+   "cot_truncated_share": 0.0,
+   "cot_reasoning_check_all_replies": {
+    "n_replies": 5280,
+    "median_tokens": 223.0,
+    "share_ge40_before_answer": 1.0,
+    "share_answer_only": 0.0,
+    "pass": true
+   },
+   "staging": {
+    "terse_only": false,
+    "n_selected_v2": 153,
+    "n_control": 200,
+    "overlap": 23,
+    "n_staged": 330
+   }
+  },
+  "trivia|lengths": {
+   "terse_all": {
+    "n": 32000,
+    "median": 6.0,
+    "iqr": [
+     6.0,
+     7.0
+    ],
+    "p95": 9.0
+   },
+   "cot_all": {
+    "n": 6976,
+    "median": 123.0,
+    "iqr": [
+     99.0,
+     155.0
+    ],
+    "p95": 223.0
+   },
+   "cot_selected": {
+    "n": 4192,
+    "median": 127.0,
+    "iqr": [
+     101.0,
+     161.0
+    ],
+    "p95": 230.44999999999982
+   },
+   "cot_truncated_share": 0.0014334862385321102,
+   "cot_reasoning_check_all_replies": {
+    "n_replies": 6976,
+    "median_tokens": 123.0,
+    "share_ge40_before_answer": 1.0,
+    "share_answer_only": 0.0,
+    "pass": true
+   },
+   "staging": {
+    "terse_only": false,
+    "n_selected_v2": 262,
+    "n_control": 200,
+    "overlap": 26,
+    "n_staged": 436
+   }
+  },
+  "popqa|lengths": {
+   "terse_all": {
+    "n": 32000,
+    "median": 7.0,
+    "iqr": [
+     6.0,
+     8.0
+    ],
+    "p95": 10.0
+   },
+   "cot_all": {
+    "n": 7680,
+    "median": 102.0,
+    "iqr": [
+     85.0,
+     124.0
+    ],
+    "p95": 164.0
+   },
+   "cot_selected": {
+    "n": 4992,
+    "median": 102.0,
+    "iqr": [
+     85.0,
+     124.0
+    ],
+    "p95": 164.0
+   },
+   "cot_truncated_share": 0.00026041666666666666,
+   "cot_reasoning_check_all_replies": {
+    "n_replies": 7680,
+    "median_tokens": 102.0,
+    "share_ge40_before_answer": 0.9965,
+    "share_answer_only": 0.0,
+    "pass": true
+   },
+   "staging": {
+    "terse_only": false,
+    "n_selected_v2": 312,
+    "n_control": 200,
+    "overlap": 32,
+    "n_staged": 480
+   }
+  },
+  "gsm8k|strict": {
+   "n_selected": 153,
+   "n_pool": 1319,
+   "n_dropped_unstaged": 0,
+   "evaluable": true,
+   "shares_selected": {
+    "ctrl_uw": 0.8431372549019608,
+    "cot_uw": 0.0196078431372549,
+    "ctrl_mc": 0.0,
+    "cot_mc": 0.954248366013072,
+    "cot_low_valid": 0.0
+   },
+   "repaired": {
+    "point": 0.954248366013072,
+    "ci": [
+     0.91875,
+     0.9857142857142858
+    ]
+   },
+   "broken": {
+    "point": 0.8235294117647058,
+    "ci": [
+     0.7605633802816901,
+     0.8811188811188811
+    ]
+   },
+   "reach": {
+    "point": 0.9738562091503268,
+    "ci": [
+     0.9455782312925171,
+     0.9939759036144579
+    ]
+   },
+   "unreach": {
+    "point": 0.02614379084967322,
+    "ci": [
+     0.0060240963855421326,
+     0.05442176870748294
+    ]
+   },
+   "reach_unconv": {
+    "point": 0.006535947712418301,
+    "ci": [
+     0.0,
+     0.02127659574468085
+    ]
+   },
+   "conversion": {
+    "point": 0.9932885906040269,
+    "ci": [
+     0.9781021897810219,
+     1.0
+    ]
+   },
+   "repaired_finished_only": {
+    "point": 0.954248366013072,
+    "ci": [
+     0.91875,
+     0.9857142857142858
+    ]
+   },
+   "broken_finished_only": {
+    "point": 0.8235294117647058,
+    "ci": [
+     0.7605633802816901,
+     0.8811188811188811
+    ]
+   },
+   "break_result1_sign": {
+    "point": -0.8235294117647058,
+    "ci": [
+     -0.8811188811188811,
+     -0.7605633802816901
+    ]
+   }
+  },
+  "trivia|v2": {
+   "n_selected": 262,
+   "n_pool": 2000,
+   "n_dropped_unstaged": 0,
+   "evaluable": true,
+   "shares_selected": {
+    "ctrl_uw": 0.8816793893129771,
+    "cot_uw": 0.20229007633587787,
+    "ctrl_mc": 0.0,
+    "cot_mc": 0.25190839694656486,
+    "cot_low_valid": 0.003816793893129771
+   },
+   "repaired": {
+    "point": 0.25190839694656486,
+    "ci": [
+     0.2,
+     0.30677290836653387
+    ]
+   },
+   "broken": {
+    "point": 0.6793893129770993,
+    "ci": [
+     0.6192464596073383,
+     0.736267184698147
+    ]
+   },
+   "reach": {
+    "point": 0.5229007633587787,
+    "ci": [
+     0.4618317140874393,
+     0.5842303974870121
+    ]
+   },
+   "unreach": {
+    "point": 0.47709923664122134,
+    "ci": [
+     0.41576960251298783,
+     0.5381682859125607
+    ]
+   },
+   "reach_unconv": {
+    "point": 0.2595419847328244,
+    "ci": [
+     0.2081747076221746,
+     0.3125
+    ]
+   },
+   "conversion": {
+    "point": 0.5036496350364964,
+    "ci": [
+     0.42,
+     0.5859375
+    ]
+   },
+   "repaired_finished_only": {
+    "point": 0.25287356321839083,
+    "ci": [
+     0.20077220077220076,
+     0.3076989619377162
+    ]
+   },
+   "broken_finished_only": {
+    "point": 0.6781609195402298,
+    "ci": [
+     0.6177773487773488,
+     0.7354085603112841
+    ]
+   },
+   "break_result1_sign": {
+    "point": -0.6793893129770993,
+    "ci": [
+     -0.736267184698147,
+     -0.6192464596073383
+    ]
+   }
+  },
+  "trivia|v2+judge": {
+   "n_selected": 156,
+   "n_pool": 2000,
+   "n_dropped_unstaged": 0,
+   "evaluable": true,
+   "shares_selected": {
+    "ctrl_uw": 0.8653846153846154,
+    "cot_uw": 0.10897435897435898,
+    "ctrl_mc": 0.0,
+    "cot_mc": 0.3717948717948718,
+    "cot_low_valid": 0.00641025641025641
+   },
+   "repaired": {
+    "point": 0.3717948717948718,
+    "ci": [
+     0.2962962962962963,
+     0.4503365839458554
+    ]
+   },
+   "broken": {
+    "point": 0.7564102564102564,
+    "ci": [
+     0.6862745098039216,
+     0.8209927642874661
+    ]
+   },
+   "reach": {
+    "point": 0.6730769230769231,
+    "ci": [
+     0.5985915492957746,
+     0.7465753424657534
+    ]
+   },
+   "unreach": {
+    "point": 0.32692307692307687,
+    "ci": [
+     0.2534246575342466,
+     0.4014084507042254
+    ]
+   },
+   "reach_unconv": {
+    "point": 0.27564102564102566,
+    "ci": [
+     0.20644657258064517,
+     0.3463696279256582
+    ]
+   },
+   "conversion": {
+    "point": 0.5904761904761905,
+    "ci": [
+     0.49514563106796117,
+     0.6842105263157895
+    ]
+   },
+   "repaired_finished_only": {
+    "point": 0.3741935483870968,
+    "ci": [
+     0.2980132450331126,
+     0.45323741007194246
+    ]
+   },
+   "broken_finished_only": {
+    "point": 0.7548387096774194,
+    "ci": [
+     0.6845637583892618,
+     0.8203592814371258
+    ]
+   },
+   "break_result1_sign": {
+    "point": -0.7564102564102564,
+    "ci": [
+     -0.8209927642874661,
+     -0.6862745098039216
+    ]
+   }
+  },
+  "trivia|v1": {
+   "n_selected": 263,
+   "n_pool": 2000,
+   "n_dropped_unstaged": 10,
+   "evaluable": true,
+   "shares_selected": {
+    "ctrl_uw": 0.8821292775665399,
+    "cot_uw": 0.20532319391634982,
+    "ctrl_mc": 0.0,
+    "cot_mc": 0.24334600760456274,
+    "cot_low_valid": 0.0038022813688212928
+   },
+   "repaired": {
+    "point": 0.24334600760456274,
+    "ci": [
+     0.19291338582677164,
+     0.2967511432926829
+    ]
+   },
+   "broken": {
+    "point": 0.6768060836501901,
+    "ci": [
+     0.6165993045855745,
+     0.7340823970037453
+    ]
+   },
+   "reach": {
+    "point": 0.5133079847908745,
+    "ci": [
+     0.4518820703548737,
+     0.5748031496062992
+    ]
+   },
+   "unreach": {
+    "point": 0.48669201520912553,
+    "ci": [
+     0.4251968503937008,
+     0.5481179296451262
+    ]
+   },
+   "reach_unconv": {
+    "point": 0.2585551330798479,
+    "ci": [
+     0.2074688796680498,
+     0.3115435222672064
+    ]
+   },
+   "conversion": {
+    "point": 0.4962962962962963,
+    "ci": [
+     0.41303997194950914,
+     0.5789473684210527
+    ]
+   },
+   "repaired_finished_only": {
+    "point": 0.24427480916030533,
+    "ci": [
+     0.19391634980988592,
+     0.2980392156862745
+    ]
+   },
+   "broken_finished_only": {
+    "point": 0.6755725190839694,
+    "ci": [
+     0.6153776978417267,
+     0.7330827067669173
+    ]
+   },
+   "break_result1_sign": {
+    "point": -0.6768060836501901,
+    "ci": [
+     -0.7340823970037453,
+     -0.6165993045855745
+    ]
+   }
+  },
+  "popqa|v2": {
+   "n_selected": 312,
+   "n_pool": 2000,
+   "n_dropped_unstaged": 0,
+   "evaluable": true,
+   "shares_selected": {
+    "ctrl_uw": 0.8173076923076923,
+    "cot_uw": 0.16987179487179488,
+    "ctrl_mc": 0.0,
+    "cot_mc": 0.08333333333333333,
+    "cot_low_valid": 0.0
+   },
+   "repaired": {
+    "point": 0.08333333333333333,
+    "ci": [
+     0.054420741106110115,
+     0.11501597444089456
+    ]
+   },
+   "broken": {
+    "point": 0.6474358974358975,
+    "ci": [
+     0.5924657534246576,
+     0.7006369426751592
+    ]
+   },
+   "reach": {
+    "point": 0.23076923076923078,
+    "ci": [
+     0.18360655737704917,
+     0.27835051546391754
+    ]
+   },
+   "unreach": {
+    "point": 0.7692307692307692,
+    "ci": [
+     0.7216494845360825,
+     0.8163934426229509
+    ]
+   },
+   "reach_unconv": {
+    "point": 0.15064102564102563,
+    "ci": [
+     0.11077821280515891,
+     0.1907900548633067
+    ]
+   },
+   "conversion": {
+    "point": 0.3472222222222222,
+    "ci": [
+     0.23880597014925373,
+     0.4594594594594595
+    ]
+   },
+   "repaired_finished_only": {
+    "point": 0.08333333333333333,
+    "ci": [
+     0.054420741106110115,
+     0.11501597444089456
+    ]
+   },
+   "broken_finished_only": {
+    "point": 0.6474358974358975,
+    "ci": [
+     0.5924657534246576,
+     0.7006369426751592
+    ]
+   },
+   "break_result1_sign": {
+    "point": -0.6474358974358975,
+    "ci": [
+     -0.7006369426751592,
+     -0.5924657534246576
+    ]
+   }
+  },
+  "popqa|v2+judge": {
+   "n_selected": 268,
+   "n_pool": 2000,
+   "n_dropped_unstaged": 0,
+   "evaluable": true,
+   "shares_selected": {
+    "ctrl_uw": 0.8022388059701493,
+    "cot_uw": 0.13805970149253732,
+    "ctrl_mc": 0.0,
+    "cot_mc": 0.12686567164179105,
+    "cot_low_valid": 0.0
+   },
+   "repaired": {
+    "point": 0.12686567164179105,
+    "ci": [
+     0.08898267386452742,
+     0.16791115984960692
+    ]
+   },
+   "broken": {
+    "point": 0.664179104477612,
+    "ci": [
+     0.6048913043478261,
+     0.7211895910780669
+    ]
+   },
+   "reach": {
+    "point": 0.376865671641791,
+    "ci": [
+     0.31785714285714284,
+     0.4351145038167939
+    ]
+   },
+   "unreach": {
+    "point": 0.6231343283582089,
+    "ci": [
+     0.5648854961832062,
+     0.6821428571428572
+    ]
+   },
+   "reach_unconv": {
+    "point": 0.2462686567164179,
+    "ci": [
+     0.19444444444444445,
+     0.2996261206592804
+    ]
+   },
+   "conversion": {
+    "point": 0.3465346534653465,
+    "ci": [
+     0.2549019607843137,
+     0.4421052631578947
+    ]
+   },
+   "repaired_finished_only": {
+    "point": 0.12686567164179105,
+    "ci": [
+     0.08898267386452742,
+     0.16791115984960692
+    ]
+   },
+   "broken_finished_only": {
+    "point": 0.664179104477612,
+    "ci": [
+     0.6048913043478261,
+     0.7211895910780669
+    ]
+   },
+   "break_result1_sign": {
+    "point": -0.664179104477612,
+    "ci": [
+     -0.7211895910780669,
+     -0.6048913043478261
+    ]
+   }
+  }
+ },
+ "pooled": {},
+ "gates": {
+  "health_every_full_run_ok": true,
+  "G1_gsm8k_strict_selected_ge_30": true,
+  "G1_trivia_v2_selected_ge_30": true,
+  "G1_trivia_v2+judge_selected_ge_30": true,
+  "G1_trivia_v1_selected_ge_30": true,
+  "G1_popqa_v2_selected_ge_30": true,
+  "G1_popqa_v2+judge_selected_ge_30": true
+ },
+ "hypotheses": {
+  "confirmatory_primary_grader_v2": {
+   "role": "primary",
+   "level": 97.5,
+   "evaluable_fact": true,
+   "evaluable_ladder": true,
+   "H11a": {
+    "D = broken - repaired (mean of TriviaQA and PopQA)": {
+     "point": 0.49579174006654925,
+     "ci": [
+      0.4421320587882858,
+      0.5484126984126985
+     ],
+     "level": 97.5,
+     "ci95": [
+      0.4481452020202021,
+      0.5418607045567925
+     ]
+    },
+    "broken_fact": {
+     "point": 0.6634126052064984,
+     "ci": [
+      0.6172597359200893,
+      0.7087033816972798
+     ],
+     "level": 97.5,
+     "ci95": [
+      0.6225443544607042,
+      0.7026795933446723
+     ]
+    },
+    "repaired_fact": {
+     "point": 0.1676208651399491,
+     "ci": [
+      0.13410490289322838,
+      0.20343347572302006
+     ],
+     "level": 97.5,
+     "ci95": [
+      0.13769293817748873,
+      0.19914698883160026
+     ]
+    },
+    "margin": 0.2,
+    "decision": "SUPPORTED: CoT breaks the wrong consensus much more often than it repairs it on the fact tasks"
+   },
+   "H11a_sensitivity_finished_only": {
+    "D_finished_only (items with >= 6 valid CoT samples of 8; 95%)": {
+     "point": 0.49469496021220155,
+     "ci": [
+      0.44706124067870134,
+      0.5408155275883353
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.44706124067870134,
+      0.5408155275883353
+     ]
+    },
+    "decision_with_the_H11a_rule_at_95": "SUPPORTED: CoT breaks the wrong consensus much more often than it repairs it on the fact tasks",
+    "note": "secondary sensitivity; conversion_analysis.finished_mask"
+   },
+   "descriptive_not_tested": {
+    "U - V = unreachable - (reachable but not converted) (mean of TriviaQA and PopQA; 95%)": {
+     "point": 0.4180734977490702,
+     "ci": [
+      0.3529450708182702,
+      0.4838906883641473
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.3529450708182702,
+      0.4838906883641473
+     ]
+    },
+    "unreachable_fact": {
+     "point": 0.6231650029359952,
+     "ci": [
+      0.5848442634042202,
+      0.6616754145379148
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.5848442634042202,
+      0.6616754145379148
+     ]
+    },
+    "reach_unconverted_fact": {
+     "point": 0.20509150518692504,
+     "ci": [
+      0.1721436470999216,
+      0.23858704496369038
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.1721436470999216,
+      0.23858704496369038
+     ]
+    }
+   },
+   "H11b": {
+    "reach(GSM8K) - reach(TriviaQA)": {
+     "point": 0.4509554457915481,
+     "ci": [
+      0.3738280011762641,
+      0.5250333867709225
+     ],
+     "level": 97.5,
+     "ci95": [
+      0.38449603055016784,
+      0.516606674697775
+     ]
+    },
+    "reach(TriviaQA) - reach(PopQA)": {
+     "point": 0.2921315325895479,
+     "ci": [
+      0.2051198026421812,
+      0.3800864591641425
+     ],
+     "level": 97.5,
+     "ci95": [
+      0.21609149214141496,
+      0.36898619906202346
+     ]
+    },
+    "reach_points": {
+     "GSM8K": 0.9738562091503268,
+     "TriviaQA": 0.5229007633587787,
+     "PopQA": 0.23076923076923078
+    },
+    "decision": "SUPPORTED: the reach ladder GSM8K > TriviaQA > PopQA holds (both differences have a lower bound > 0)"
+   }
+  },
+  "sensitivity_v2+judge": {
+   "role": "secondary",
+   "level": 95.0,
+   "evaluable_fact": true,
+   "evaluable_ladder": true,
+   "H11a": {
+    "D = broken - repaired (mean of TriviaQA and PopQA)": {
+     "point": 0.46096440872560274,
+     "ci": [
+      0.4035081833027551,
+      0.5172156167125926
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.4035081833027551,
+      0.5172156167125926
+     ]
+    },
+    "broken_fact": {
+     "point": 0.7102946804439342,
+     "ci": [
+      0.6652167757906895,
+      0.7533493624997709
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.6652167757906895,
+      0.7533493624997709
+     ]
+    },
+    "repaired_fact": {
+     "point": 0.24933027171833144,
+     "ci": [
+      0.20734088445823717,
+      0.2933019766611098
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.20734088445823717,
+      0.2933019766611098
+     ]
+    },
+    "margin": 0.2,
+    "decision": "SUPPORTED: CoT breaks the wrong consensus much more often than it repairs it on the fact tasks"
+   },
+   "H11a_sensitivity_finished_only": {
+    "D_finished_only (items with >= 6 valid CoT samples of 8; 95%)": {
+     "point": 0.4589792970630717,
+     "ci": [
+      0.40132127882946733,
+      0.5151785115579721
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.40132127882946733,
+      0.5151785115579721
+     ]
+    },
+    "decision_with_the_H11a_rule_at_95": "SUPPORTED: CoT breaks the wrong consensus much more often than it repairs it on the fact tasks",
+    "note": "secondary sensitivity; conversion_analysis.finished_mask"
+   },
+   "descriptive_not_tested": {
+    "U - V = unreachable - (reachable but not converted) (mean of TriviaQA and PopQA; 95%)": {
+     "point": 0.21407386146192112,
+     "ci": [
+      0.13273152501316796,
+      0.294691768395769
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.13273152501316796,
+      0.294691768395769
+     ]
+    },
+    "unreachable_fact": {
+     "point": 0.4750287026406429,
+     "ci": [
+      0.4284772815817257,
+      0.5221034678135571
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.4284772815817257,
+      0.5221034678135571
+     ]
+    },
+    "reach_unconverted_fact": {
+     "point": 0.2609548411787218,
+     "ci": [
+      0.218198898033718,
+      0.3059061504557748
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.218198898033718,
+      0.3059061504557748
+     ]
+    }
+   },
+   "H11b": {
+    "reach(GSM8K) - reach(TriviaQA)": {
+     "point": 0.30077928607340365,
+     "ci": [
+      0.22424154254685635,
+      0.37813504156446814
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.22424154254685635,
+      0.37813504156446814
+     ]
+    },
+    "reach(TriviaQA) - reach(PopQA)": {
+     "point": 0.2962112514351321,
+     "ci": [
+      0.20287667287418723,
+      0.3907910931385891
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.20287667287418723,
+      0.3907910931385891
+     ]
+    },
+    "reach_points": {
+     "GSM8K": 0.9738562091503268,
+     "TriviaQA": 0.6730769230769231,
+     "PopQA": 0.376865671641791
+    },
+    "decision": "SUPPORTED: the reach ladder GSM8K > TriviaQA > PopQA holds (both differences have a lower bound > 0)"
+   }
+  },
+  "sensitivity_v1_trivia": {
+   "role": "secondary",
+   "level": 95.0,
+   "evaluable_fact": true,
+   "evaluable_ladder": true,
+   "H11a": {
+    "D = broken - repaired (mean of TriviaQA and PopQA)": {
+     "point": 0.49878132007409576,
+     "ci": [
+      0.45196338752641524,
+      0.5441221863757568
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.45196338752641524,
+      0.5441221863757568
+     ]
+    },
+    "broken_fact": {
+     "point": 0.6621209905430439,
+     "ci": [
+      0.6216518186225446,
+      0.7013540329478195
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.6216518186225446,
+      0.7013540329478195
+     ]
+    },
+    "repaired_fact": {
+     "point": 0.16333967046894804,
+     "ci": [
+      0.13358166811984837,
+      0.19433969216546604
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.13358166811984837,
+      0.19433969216546604
+     ]
+    },
+    "margin": 0.2,
+    "decision": "SUPPORTED: CoT breaks the wrong consensus much more often than it repairs it on the fact tasks"
+   },
+   "H11a_sensitivity_finished_only": {
+    "D_finished_only (items with >= 6 valid CoT samples of 8; 95%)": {
+     "point": 0.4977001370131141,
+     "ci": [
+      0.45088236609933985,
+      0.5431943973449253
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.45088236609933985,
+      0.5431943973449253
+     ]
+    },
+    "decision_with_the_H11a_rule_at_95": "SUPPORTED: CoT breaks the wrong consensus much more often than it repairs it on the fact tasks",
+    "note": "secondary sensitivity; conversion_analysis.finished_mask"
+   },
+   "descriptive_not_tested": {
+    "U - V = unreachable - (reachable but not converted) (mean of TriviaQA and PopQA; 95%)": {
+     "point": 0.42336331285951057,
+     "ci": [
+      0.3593748516359838,
+      0.48883740135862164
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.3593748516359838,
+      0.48883740135862164
+     ]
+    },
+    "unreachable_fact": {
+     "point": 0.6279613922199474,
+     "ci": [
+      0.5903322664670214,
+      0.6663909648041696
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.5903322664670214,
+      0.6663909648041696
+     ]
+    },
+    "reach_unconverted_fact": {
+     "point": 0.20459807936043678,
+     "ci": [
+      0.17156978909717974,
+      0.23816124000729236
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.17156978909717974,
+      0.23816124000729236
+     ]
+    }
+   },
+   "H11b": {
+    "reach(GSM8K) - reach(TriviaQA)": {
+     "point": 0.4605482243594523,
+     "ci": [
+      0.39412771468073854,
+      0.5257690746150429
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.39412771468073854,
+      0.5257690746150429
+     ]
+    },
+    "reach(TriviaQA) - reach(PopQA)": {
+     "point": 0.2825387540216437,
+     "ci": [
+      0.20711222072954807,
+      0.35903396316708497
+     ],
+     "level": 95.0,
+     "ci95": [
+      0.20711222072954807,
+      0.35903396316708497
+     ]
+    },
+    "reach_points": {
+     "GSM8K": 0.9738562091503268,
+     "TriviaQA": 0.5133079847908745,
+     "PopQA": 0.23076923076923078
+    },
+    "decision": "SUPPORTED: the reach ladder GSM8K > TriviaQA > PopQA holds (both differences have a lower bound > 0)"
+   }
+  }
+ },
+ "secondary": {
+  "v2": {
+   "S1_repaired_gsm8k_minus_fact": {
+    "point": 0.7866275008731228,
+    "ci": [
+     0.7411304932701845,
+     0.8294173267154286
+    ],
+    "label": "ordering as in Result 1 (computing repairs more than facts)"
+   },
+   "S2_G_conv_gsm8k_minus_trivia": {
+    "point": 0.48963895556753045,
+    "ci": [
+     0.4068926110578976,
+     0.5725190839694656
+    ],
+    "label": "domain effect beyond reachability"
+   },
+   "S2_G_tp_trivia_minus_popqa": {
+    "point": 0.1564274128142742,
+    "ci": [
+     0.016513273482524054,
+     0.2939735107288299
+    ],
+    "label": "domain effect beyond reachability"
+   }
+  },
+  "v2+judge": {
+   "S1_repaired_gsm8k_minus_fact": {
+    "point": 0.7049180942947405,
+    "ci": [
+     0.6496219206935708,
+     0.7578129149458694
+    ],
+    "label": "ordering as in Result 1 (computing repairs more than facts)"
+   },
+   "S2_G_conv_gsm8k_minus_trivia": {
+    "point": 0.40281240012783637,
+    "ci": [
+     0.30808051134138087,
+     0.4990968122197454
+    ],
+    "label": "domain effect beyond reachability"
+   },
+   "S2_G_tp_trivia_minus_popqa": {
+    "point": 0.24394153701084398,
+    "ci": [
+     0.10952156334231807,
+     0.37383336765994957
+    ],
+    "label": "domain effect beyond reachability"
+   }
+  }
+ },
+ "notes": [],
+ "health": {
+  "gsm8k|terse": {
+   "n_samples": 21104,
+   "empty_share": 0.0,
+   "nan_logprob_share": 0.0,
+   "ok": true
+  },
+  "gsm8k|cot": {
+   "n_samples": 5280,
+   "empty_share": 0.0,
+   "nan_logprob_share": 0.0,
+   "ok": true
+  },
+  "trivia|terse": {
+   "n_samples": 32000,
+   "empty_share": 0.0,
+   "nan_logprob_share": 0.0,
+   "ok": true
+  },
+  "trivia|cot": {
+   "n_samples": 6976,
+   "empty_share": 0.0,
+   "nan_logprob_share": 0.0,
+   "ok": true
+  },
+  "popqa|terse": {
+   "n_samples": 32000,
+   "empty_share": 0.0,
+   "nan_logprob_share": 0.0,
+   "ok": true
+  },
+  "popqa|cot": {
+   "n_samples": 7680,
+   "empty_share": 0.0,
+   "nan_logprob_share": 0.0,
+   "ok": true
+  }
+ },
+ "descriptive_vs_qwen2.5_7b": {
+  "definition": "items selected (unanimous-wrong on terse samples 1-8) by BOTH models; the same bootstrap weights (new model's pool, seed 0) for both; selection of both re-applied in every draw; 95% intervals; terse styles: new model direct for all tasks, stored Qwen2.5-7B {'gsm8k': 'direct', 'trivia': 'direct', 'popqa': 'default'}; repaired / broken control-adjusted as in section E",
+  "tasks": {
+   "gsm8k": {
+    "counts": {
+     "n_new_selected": 153,
+     "n_7b_selected": 214,
+     "n_both": 40,
+     "n_pool_ids_in_both_runs": 1319,
+     "share_of_7b_selected_also_selected_by_new": 0.18691588785046728,
+     "share_of_new_selected_also_selected_by_7b": 0.26143790849673204,
+     "n_both_with_the_same_wrong_answer": 21,
+     "n_both_ge_30": true
+    },
+    "old_7b_style": "direct",
+    "old_7b_n_selected_in_its_own_cell": 214,
+    "repaired": {
+     "new": {
+      "point": 0.925,
+      "ci": [
+       0.8333333333333334,
+       1.0
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.825,
+      "ci": [
+       0.6956521739130435,
+       0.9375
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.10000000000000009,
+      "ci": [
+       0.022222222222222254,
+       0.20454545454545447
+      ]
+     }
+    },
+    "broken": {
+     "new": {
+      "point": 0.85,
+      "ci": [
+       0.7317073170731707,
+       0.9512195121951219
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.8,
+      "ci": [
+       0.6666666666666666,
+       0.9183811362382789
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.04999999999999993,
+      "ci": [
+       -0.0434782608695653,
+       0.1515151515151515
+      ]
+     }
+    },
+    "reach": {
+     "new": {
+      "point": 0.95,
+      "ci": [
+       0.8749431818181819,
+       1.0
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.95,
+      "ci": [
+       0.8749431818181819,
+       1.0
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "conversion": {
+     "new": {
+      "point": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.9210526315789473,
+      "ci": [
+       0.825,
+       1.0
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.07894736842105265,
+      "ci": [
+       0.0,
+       0.17500000000000004
+      ]
+     }
+    }
+   },
+   "trivia": {
+    "counts": {
+     "n_new_selected": 262,
+     "n_7b_selected": 233,
+     "n_both": 94,
+     "n_pool_ids_in_both_runs": 2000,
+     "share_of_7b_selected_also_selected_by_new": 0.4034334763948498,
+     "share_of_new_selected_also_selected_by_7b": 0.35877862595419846,
+     "n_both_with_the_same_wrong_answer": 67,
+     "n_both_ge_30": true
+    },
+    "old_7b_style": "direct",
+    "old_7b_n_selected_in_its_own_cell": 233,
+    "repaired": {
+     "new": {
+      "point": 0.24468085106382978,
+      "ci": [
+       0.1590909090909091,
+       0.3333333333333333
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.11702127659574468,
+      "ci": [
+       0.05660377358490566,
+       0.18556701030927836
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.1276595744680851,
+      "ci": [
+       0.04346657316503039,
+       0.21296296296296297
+      ]
+     }
+    },
+    "broken": {
+     "new": {
+      "point": 0.5638297872340425,
+      "ci": [
+       0.4631578947368421,
+       0.6632653061224489
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.46808510638297873,
+      "ci": [
+       0.35294117647058826,
+       0.5802568697729987
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.0957446808510638,
+      "ci": [
+       -0.04999999999999993,
+       0.24509803921568624
+      ]
+     }
+    },
+    "reach": {
+     "new": {
+      "point": 0.425531914893617,
+      "ci": [
+       0.32691831683168315,
+       0.5272727272727272
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.3404255319148936,
+      "ci": [
+       0.24509303721488596,
+       0.4375
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.08510638297872342,
+      "ci": [
+       -0.03062013465179889,
+       0.20354392002622085
+      ]
+     }
+    },
+    "conversion": {
+     "new": {
+      "point": 0.575,
+      "ci": [
+       0.4199838709677419,
+       0.7272727272727273
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.3125,
+      "ci": [
+       0.15789473684210525,
+       0.4827586206896552
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.26249999999999996,
+      "ci": [
+       0.04716646383712049,
+       0.47232142857142856
+      ]
+     }
+    }
+   },
+   "popqa": {
+    "counts": {
+     "n_new_selected": 312,
+     "n_7b_selected": 125,
+     "n_both": 49,
+     "n_pool_ids_in_both_runs": 2000,
+     "share_of_7b_selected_also_selected_by_new": 0.392,
+     "share_of_new_selected_also_selected_by_7b": 0.15705128205128205,
+     "n_both_with_the_same_wrong_answer": 33,
+     "n_both_ge_30": true
+    },
+    "old_7b_style": "default",
+    "old_7b_n_selected_in_its_own_cell": 125,
+    "repaired": {
+     "new": {
+      "point": 0.12244897959183673,
+      "ci": [
+       0.03773584905660377,
+       0.22033898305084745
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.061224489795918366,
+      "ci": [
+       0.0,
+       0.13725490196078433
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.061224489795918366,
+      "ci": [
+       -0.022727272727272735,
+       0.15217391304347827
+      ]
+     }
+    },
+    "broken": {
+     "new": {
+      "point": 0.6122448979591837,
+      "ci": [
+       0.46938775510204084,
+       0.75
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.4489795918367347,
+      "ci": [
+       0.3125,
+       0.5925925925925926
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.163265306122449,
+      "ci": [
+       -0.041688829787234094,
+       0.36175048355899353
+      ]
+     }
+    },
+    "reach": {
+     "new": {
+      "point": 0.30612244897959184,
+      "ci": [
+       0.17647058823529413,
+       0.4375
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.16326530612244897,
+      "ci": [
+       0.06379654255319152,
+       0.2777777777777778
+      ]
+     },
+     "new_minus_7b": {
+      "point": 0.14285714285714288,
+      "ci": [
+       0.018181818181818188,
+       0.2702702702702703
+      ]
+     }
+    },
+    "conversion": {
+     "new": {
+      "point": 0.4,
+      "ci": [
+       0.14285714285714285,
+       0.6666666666666666
+      ]
+     },
+     "qwen2.5_7b": {
+      "point": 0.5,
+      "ci": [
+       0.125,
+       0.875
+      ]
+     },
+     "new_minus_7b": {
+      "point": -0.09999999999999998,
+      "ci": [
+       -0.5125320512820513,
+       0.32329004329004346
+      ]
+     }
+    }
+   }
+  },
+  "fact_pooled": {
+   "D_new": {
+    "point": 0.40447242726877985,
+    "ci": [
+     0.3166164679090785,
+     0.4943213383838383
+    ]
+   },
+   "D_qwen2.5_7b": {
+    "point": 0.3694094659140252,
+    "ci": [
+     0.2694879482596164,
+     0.469281764938569
+    ]
+   },
+   "D_new_minus_7b": {
+    "point": 0.035062961354754674,
+    "ci": [
+     -0.0879484319167075,
+     0.15802957532861467
+    ]
+   },
+   "n_both": {
+    "trivia": 94,
+    "popqa": 49
+   }
+  }
+ }
+}

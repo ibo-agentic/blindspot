@@ -1,0 +1,197 @@
+{
+ "candidates": {
+  "Qwen2.5-32B-Instruct-AWQ": {
+   "ran": true,
+   "n_runs_finished": 6,
+   "load_failed": false,
+   "outcome": "PASSED",
+   "validity_pass": true,
+   "reasoning_pass": true,
+   "health_pass": true,
+   "speed_pass": true,
+   "too_slow": false,
+   "pass": true,
+   "fail_reasons": [],
+   "speed": {
+    "per_item_s": {
+     "gsm8k|direct": 2.3078846130371096,
+     "gsm8k|cot": 16.770356212615965,
+     "trivia|direct": 1.450806252479553,
+     "trivia|cot": 9.674170030593872,
+     "popqa|direct": 1.217438998222351,
+     "popqa|cot": 7.917430216789246
+    },
+    "tokens_per_s": {
+     "gsm8k|direct": 50.14982089927342,
+     "gsm8k|cot": 226.47819472926633,
+     "trivia|direct": 72.16676921612287,
+     "trivia|cot": 217.2093309663491,
+     "popqa|direct": 93.5077652073114,
+     "popqa|cot": 233.75513889284775
+    },
+    "startup_s": {
+     "gsm8k|direct": 291.7,
+     "gsm8k|cot": 188.2,
+     "trivia|direct": 220.4,
+     "trivia|cot": 196.8,
+     "popqa|direct": 221.0,
+     "popqa|cot": 200.9
+    },
+    "projected_hours": 7.90043570444425,
+    "too_slow": false,
+    "speed_pass": true
+   },
+   "engine_quantization_reported": [
+    "auto_awq"
+   ],
+   "validity_per_run": {
+    "gsm8k|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      14,
+      13,
+      16
+     ],
+     "valid_share": 1.0,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "gsm8k|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      14,
+      13,
+      16
+     ],
+     "valid_share": 0.9213,
+     "need": 0.9,
+     "pass": true,
+     "system_in_user": false
+    },
+    "popqa|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      14,
+      13,
+      16
+     ],
+     "valid_share": 0.9962,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "popqa|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      14,
+      13,
+      16
+     ],
+     "valid_share": 1.0,
+     "need": 0.9,
+     "pass": true,
+     "system_in_user": false
+    },
+    "trivia|cot": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      14,
+      13,
+      16
+     ],
+     "valid_share": 0.9988,
+     "need": 0.8,
+     "pass": true,
+     "system_in_user": false
+    },
+    "trivia|terse": {
+     "ran": true,
+     "canary_ok": true,
+     "canary": [
+      14,
+      13,
+      16
+     ],
+     "valid_share": 1.0,
+     "need": 0.9,
+     "pass": true,
+     "system_in_user": false
+    }
+   },
+   "reasoning_per_task": {
+    "gsm8k": {
+     "n_replies": 800,
+     "median_tokens": 232.5,
+     "share_ge40_before_answer": 1.0,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "trivia": {
+     "n_replies": 800,
+     "median_tokens": 119.0,
+     "share_ge40_before_answer": 1.0,
+     "share_answer_only": 0.0,
+     "pass": true
+    },
+    "popqa": {
+     "n_replies": 800,
+     "median_tokens": 107.5,
+     "share_ge40_before_answer": 0.9975,
+     "share_answer_only": 0.0,
+     "pass": true
+    }
+   },
+   "health_per_run": {
+    "gsm8k|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "gsm8k|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "trivia|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|terse": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    },
+    "popqa|cot": {
+     "n_samples": 800,
+     "empty_share": 0.0,
+     "nan_logprob_share": 0.0,
+     "ok": true
+    }
+   },
+   "repo": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+   "revision": "5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c",
+   "hours_elapsed": 1.046,
+   "candidate_hours": 0.976
+  }
+ },
+ "chosen_tag": "Qwen2.5-32B-Instruct-AWQ",
+ "chosen_repo": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+ "chosen_revision": "5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c"
+}

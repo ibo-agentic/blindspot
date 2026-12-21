@@ -1,0 +1,155 @@
+{
+ "vllm_log_hints": {
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k direct|quantization": "auto_awq",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k direct|weights_GiB": "9.1",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k direct|kv_cache_GiB": "2.93",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k direct|kv_cache_tokens": "13,312",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k direct|max_concurrency": "3.25",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k cot|quantization": "auto_awq",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k cot|weights_GiB": "9.1",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k cot|kv_cache_GiB": "2.93",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k cot|kv_cache_tokens": "13,312",
+  "smoke Qwen2.5-32B-Instruct-AWQ gsm8k cot|max_concurrency": "3.25",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia direct|quantization": "auto_awq",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia direct|weights_GiB": "9.1",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia direct|kv_cache_GiB": "2.93",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia direct|kv_cache_tokens": "13,312",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia direct|max_concurrency": "3.25",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia cot|quantization": "auto_awq",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia cot|weights_GiB": "9.1",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia cot|kv_cache_GiB": "2.93",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia cot|kv_cache_tokens": "13,312",
+  "smoke Qwen2.5-32B-Instruct-AWQ trivia cot|max_concurrency": "3.25",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa direct|quantization": "auto_awq",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa direct|weights_GiB": "9.1",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa direct|kv_cache_GiB": "2.93",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa direct|kv_cache_tokens": "13,312",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa direct|max_concurrency": "3.25",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa cot|quantization": "auto_awq",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa cot|weights_GiB": "9.1",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa cot|kv_cache_GiB": "2.93",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa cot|kv_cache_tokens": "13,312",
+  "smoke Qwen2.5-32B-Instruct-AWQ popqa cot|max_concurrency": "3.25",
+  "terse Qwen2.5-32B-Instruct-AWQ trivia|quantization": "auto_awq",
+  "terse Qwen2.5-32B-Instruct-AWQ trivia|weights_GiB": "9.1",
+  "terse Qwen2.5-32B-Instruct-AWQ trivia|kv_cache_GiB": "2.93",
+  "terse Qwen2.5-32B-Instruct-AWQ trivia|kv_cache_tokens": "13,312",
+  "terse Qwen2.5-32B-Instruct-AWQ trivia|max_concurrency": "3.25",
+  "cot Qwen2.5-32B-Instruct-AWQ trivia|quantization": "auto_awq",
+  "cot Qwen2.5-32B-Instruct-AWQ trivia|weights_GiB": "9.1",
+  "cot Qwen2.5-32B-Instruct-AWQ trivia|kv_cache_GiB": "2.93",
+  "cot Qwen2.5-32B-Instruct-AWQ trivia|kv_cache_tokens": "13,312",
+  "cot Qwen2.5-32B-Instruct-AWQ trivia|max_concurrency": "3.25",
+  "terse Qwen2.5-32B-Instruct-AWQ popqa|quantization": "auto_awq",
+  "terse Qwen2.5-32B-Instruct-AWQ popqa|weights_GiB": "9.1",
+  "terse Qwen2.5-32B-Instruct-AWQ popqa|kv_cache_GiB": "2.93",
+  "terse Qwen2.5-32B-Instruct-AWQ popqa|kv_cache_tokens": "13,312",
+  "terse Qwen2.5-32B-Instruct-AWQ popqa|max_concurrency": "3.25",
+  "cot Qwen2.5-32B-Instruct-AWQ popqa|quantization": "auto_awq",
+  "cot Qwen2.5-32B-Instruct-AWQ popqa|weights_GiB": "9.1",
+  "cot Qwen2.5-32B-Instruct-AWQ popqa|kv_cache_GiB": "2.93",
+  "cot Qwen2.5-32B-Instruct-AWQ popqa|kv_cache_tokens": "13,312",
+  "cot Qwen2.5-32B-Instruct-AWQ popqa|max_concurrency": "3.25",
+  "terse Qwen2.5-32B-Instruct-AWQ gsm8k|quantization": "auto_awq",
+  "terse Qwen2.5-32B-Instruct-AWQ gsm8k|weights_GiB": "9.1",
+  "terse Qwen2.5-32B-Instruct-AWQ gsm8k|kv_cache_GiB": "2.93",
+  "terse Qwen2.5-32B-Instruct-AWQ gsm8k|kv_cache_tokens": "13,312",
+  "terse Qwen2.5-32B-Instruct-AWQ gsm8k|max_concurrency": "3.25",
+  "cot Qwen2.5-32B-Instruct-AWQ gsm8k|quantization": "auto_awq",
+  "cot Qwen2.5-32B-Instruct-AWQ gsm8k|weights_GiB": "9.1",
+  "cot Qwen2.5-32B-Instruct-AWQ gsm8k|kv_cache_GiB": "2.93",
+  "cot Qwen2.5-32B-Instruct-AWQ gsm8k|kv_cache_tokens": "13,312",
+  "cot Qwen2.5-32B-Instruct-AWQ gsm8k|max_concurrency": "3.25",
+  "judge|quantization": "None",
+  "judge|weights_GiB": "7.49",
+  "judge|kv_cache_GiB": "4.98",
+  "judge|kv_cache_tokens": "68,608",
+  "judge|max_concurrency": "33.50"
+ },
+ "model_config": {
+  "Qwen2.5-32B-Instruct-AWQ": {
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "torch_dtype": "float16",
+   "quantization_config": {
+    "bits": 4,
+    "group_size": 128,
+    "modules_to_not_convert": null,
+    "quant_method": "awq",
+    "version": "gemm",
+    "zero_point": true
+   },
+   "num_hidden_layers": 64,
+   "num_key_value_heads": 8,
+   "max_position_embeddings": 32768
+  }
+ },
+ "smoke Qwen2.5-32B-Instruct-AWQ gsm8k direct": "ok",
+ "smoke Qwen2.5-32B-Instruct-AWQ gsm8k cot": "ok",
+ "smoke Qwen2.5-32B-Instruct-AWQ trivia direct": "ok",
+ "smoke Qwen2.5-32B-Instruct-AWQ trivia cot": "ok",
+ "smoke Qwen2.5-32B-Instruct-AWQ popqa direct": "ok",
+ "smoke Qwen2.5-32B-Instruct-AWQ popqa cot": "ok",
+ "terse Qwen2.5-32B-Instruct-AWQ trivia": "ok",
+ "health terse trivia": {
+  "n_samples": 32000,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "stage_ids trivia": "ok",
+ "staging trivia": {
+  "n_selected": 262,
+  "n_control": 200,
+  "overlap": 26
+ },
+ "cot Qwen2.5-32B-Instruct-AWQ trivia": "ok",
+ "health cot trivia": {
+  "n_samples": 6976,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "terse Qwen2.5-32B-Instruct-AWQ popqa": "ok",
+ "health terse popqa": {
+  "n_samples": 32000,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "stage_ids popqa": "ok",
+ "staging popqa": {
+  "n_selected": 312,
+  "n_control": 200,
+  "overlap": 32
+ },
+ "cot Qwen2.5-32B-Instruct-AWQ popqa": "ok",
+ "health cot popqa": {
+  "n_samples": 7680,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "terse Qwen2.5-32B-Instruct-AWQ gsm8k": "ok",
+ "health terse gsm8k": {
+  "n_samples": 21104,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "stage_ids gsm8k": "ok",
+ "staging gsm8k": {
+  "n_selected": 153,
+  "n_control": 200,
+  "overlap": 23
+ },
+ "cot Qwen2.5-32B-Instruct-AWQ gsm8k": "ok",
+ "health cot gsm8k": {
+  "n_samples": 5280,
+  "empty_share": 0.0,
+  "nan_logprob_share": 0.0,
+  "ok": true
+ },
+ "judge": "ok"
+}
